@@ -1,0 +1,23 @@
+Create the same one-sheet performance report required by the following complete Discovery specification. The output constraints, computation definitions and evaluation are unchanged.
+
+
+
+Guided input navigation hints (the business objective and output constraints are unchanged):
+- Current Scores: header row 3; report order in column A, company in B, Actual Score in C.
+- 2024-25 Ranking: header row 3; company in column A and prior rank in column B; rows are not aligned with Current Scores.
+- Target Policy: the shared target is cell B3.
+These source navigation hints do not specify the join implementation, final rankings, median, or output coordinates.
+
+Create a one-sheet C-MeX performance report from input.xlsx and save it as submission.xlsx.
+
+The workbook provides 2025-26 Actual Scores, 2024-25 historical ranks, and the shared 2025-26 target policy in separate worksheets. Match records by full company name (including any footnote suffix); do not rely on row position because the historical rank sheet is deliberately in a different order. Every company must match exactly once. Preserve the report order from the Current Scores worksheet.
+
+The output must contain these seven columns in order: Company; Actual 2025-26 Score; Target 2025-26 Score; 2024-25 C-MeX Rank; 2025-26 C-MeX Rank; Rank Change; Target Status. Infer the 2025-26 ranks by ranking the current Actual Scores descending (highest score is rank 1); use competition ranking for ties. Rank Change is 2024-25 rank minus 2025-26 rank, so positive is an improvement. Apply the provided shared target to every company; do not infer it from a median or from company scores. Target Status must be a text attribute with exactly "Met" when Actual >= Target (including equality) and "Below" when Actual < Target.
+
+Append a 'Sector median' row after all companies. Compute the median of the actual company scores and repeat the shared target; leave ranking fields blank. The sector median is not a company and must not affect ranking. Leave its Target Status blank. Score values are numeric with two displayed decimal places. Preserve all company names and original numeric inputs without silently changing precision.
+
+Build a semantic multi-level header: Performance over the six numeric or derived columns; Actual/Target for the 2025-26 Score columns; Rank for 2024-25 Rank, 2025-26 Rank and Change; a C-MeX Rank child grouping; and Target Assessment for the 2025-26 Status column. The hierarchy must be encoded with meaningful merged cells. All target achievement information must be expressed as data, not inferred from cell colors or conditional formatting, which are not scored.
+
+After the Sector median, create a separate Target attainment summary table with two summary records named exactly 'Met target' and 'Below target' under the columns 'Companies' and 'Share of companies'. Count companies in each status category and divide by the total number of companies for a numeric share formatted 0.00%; exclude the median and summary records. These are new aggregate records, not new companies.
+
+Produce exactly one worksheet named 'Performance' and save it as submission.xlsx. Any implementation path that preserves the required output facts and semantic structure is acceptable.

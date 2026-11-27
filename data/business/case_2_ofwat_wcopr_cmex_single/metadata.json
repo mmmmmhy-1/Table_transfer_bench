@@ -1,0 +1,285 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_OFWAT_CMEX2025_SINGLE_OP2_OP3_OP7_001",
+  "domain": "business",
+  "case_number": 2,
+  "case_slug": "case_2_ofwat_wcopr_cmex_single",
+  "case_relative_path": "data/business/case_2_ofwat_wcopr_cmex_single",
+  "source_family_id": "Ofwat_WCOPR_2025-26_CMeX_Performance_Table",
+  "source": {
+    "source_dataset": "Ofwat Water Company Operational Performance Report 2025-26",
+    "source_instance": "C-MeX company score, target and ranking comparison table",
+    "source_filename": "user_provided_cmex_table_screenshot.png",
+    "source_url": "https://www.ofwat.gov.uk/publication/water-company-operational-performance-report-2025-26/",
+    "dataset_url": "https://www.ofwat.gov.uk/publication/data-for-the-water-company-operational-performance-report-2025-26-open-data-friendly-machine-readable-format/",
+    "source_type": "real_report_derived",
+    "license": "not_verified",
+    "source_domain": "water",
+    "modifications": [
+      "Transcribed 17 displayed company rows from the screenshot supplied by the user; original official Excel workbook not supplied",
+      "Constructed one analyst-ready source worksheet retaining current score, prior rank and target; values unchanged",
+      "Withheld current-year rank, rank-change, and sector median from Input so Agent must compute them",
+      "Gold adds derived ranks, rank movement, sector median, multi-level semantic header and conditional target status presentation"
+    ],
+    "source_publication_date": "2026-10-29",
+    "verification_note": "Official Ofwat publication landing page confirmed; the image figures are user-supplied and have not been independently cell-by-cell verified against the official report PDF. Official C-MeX summary elsewhere shows some 0.01 differences; do not silently overwrite screenshot values."
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "derive_current_rank",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "2025-26 company rank",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "2025-26 company rank",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify 2025-26 company rank against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_rank_change",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Prior rank minus current rank",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Prior rank minus current rank",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Prior rank minus current rank against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "generate_sector_median",
+      "operation": "OP3",
+      "subtype": "G3",
+      "target": "One separate median summary record",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "One separate median summary record",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify One separate median summary record against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "build_semantic_performance_header",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Multi-level Performance / Score / C-MeX Rank headers",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Multi-level Performance / Score / C-MeX Rank headers",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Multi-level Performance / Score / C-MeX Rank headers against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_target_status",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Per-company explicit categorical status: Met if Actual >= Target, otherwise Below",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Per-company explicit categorical status: Met if Actual >= Target, otherwise Below",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Per-company explicit categorical status: Met if Actual >= Target, otherwise Below against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "generate_target_attainment_summary",
+      "operation": "OP3",
+      "subtype": "G3",
+      "target": "Two additional aggregate records for counts and shares of Met/Below companies",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Two additional aggregate records for counts and shares of Met/Below companies",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Two additional aggregate records for counts and shares of Met/Below companies against source facts under the stated output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "derive_current_rank",
+      "derive_rank_change"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "preview_verified_source_license_pending",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "total_data_rows": 17,
+    "max_data_columns": 4,
+    "used_rows": 23,
+    "merged_region_count": 2
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "total_data_rows": 20,
+    "company_rows": 17,
+    "generated_summary_rows": 3,
+    "used_rows": 30,
+    "used_columns": 7,
+    "merged_region_count": 6
+  },
+  "rules": {
+    "output_sheet_name": "Performance",
+    "source_order": "Preserve original 17 company order",
+    "company_join_key": "Full displayed company string, including superscript footnote markers",
+    "target_score": 67.85,
+    "score_precision": "Two decimals, stored as numeric values",
+    "current_rank": "Competition ranking by descending displayed 2025-26 Actual scores",
+    "rank_change": "Prior-year rank minus current-year rank",
+    "sector_median": "Median of company Actual scores only; sector summary not ranked",
+    "semantic_header": "Performance grouped into Score (Actual, Target), Rank (prior/current/change), Target Assessment (Status).",
+    "footnotes": "¹ is preserved from supplied screenshot; explanatory text was not supplied, so do not invent it",
+    "target_status": "Explicit textual attribute: Met if Actual >= Target, otherwise Below; equality counts as Met.",
+    "target_attainment_summary": "Two separately generated aggregate records Met target / Below target, with company counts and shares (count / 17); exclude median and summary rows.",
+    "color_evaluation": "Cell fills, colors and decorative styles must not encode or determine target attainment; evaluated on explicit text and numeric summary only."
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "cmex_2025_26_v22_status_explicit_2",
+    "reference_gold_success": true,
+    "incorrect_output_mutations_rejected": 13
+  },
+  "composition_notes": "Derived current ranking is necessary to compute rank change; median and header can be computed independently. Per-company Target Status is OP2-D2; separate Met/Below counts/shares form two new OP3-G3 category records. No required data dependency is inferred merely because a reference implementation computes the categories first.",
+  "source_url": "https://www.ofwat.gov.uk/publication/water-company-operational-performance-report-2025-26/",
+  "publication_policy": "Public preview with disclosed Gold. Not eligible for hidden test; do not split the two variants across Train/Dev/Test.",
+  "composition_review": {
+    "standard": "V2.2 composition_diagnostics_v2.2_zh.md",
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "derive_current_rank",
+        "to": "derive_rank_change",
+        "required_semantic_output": "Correct 2025-26 competition rank for each company",
+        "reason": "Rank movement subtracts the current rank from the historical rank already available in the same input sheet."
+      }
+    ],
+    "parallel_groups": [
+      [
+        "derive_current_rank",
+        "generate_sector_median",
+        "build_semantic_performance_header",
+        "derive_target_status",
+        "generate_target_attainment_summary"
+      ]
+    ],
+    "parallel_semantics": "Current-year rank, sector median and target header organization are independently computable from the input; after ranking, rank change uses the current rank. Parallel does not imply tool calls are simultaneous. Target-status classification and target-attainment aggregate counts are independently computable from the original source scores and target; they do not require any rank computation or a forced execution order. No artificial dependency edges added.",
+    "ordering_constraints": [
+      {
+        "kind": "output_display_order",
+        "rule": "Keep original 2025-26 company report order; the Sector median follows all company rows.",
+        "creates_dependency_edge": false
+      },
+      {
+        "kind": "layout_requirement",
+        "rule": "Put the required semantic multi-level Excel header over the finished report columns; its design need not await computation of ranks or median.",
+        "creates_dependency_edge": false
+      },
+      {
+        "kind": "output_display_order",
+        "rule": "Put the separate target-attainment category summary after the Sector median; it contains two aggregate records, not company records.",
+        "creates_dependency_edge": false
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Company-aligned current ranks and (for cross-sheet case) matched prior ranks are business-meaningful, independently source-verifiable states. They are not arbitrary program steps. Target-status output is separately auditable from original scores without relying on fill colors.",
+      "checkpoints": [
+        {
+          "id": "current_rank",
+          "after_node": "derive_current_rank",
+          "reference_xlsx": "diagnostics/intermediate_derive_current_rank.xlsx",
+          "semantic_result": "17 companies with independently checkable derived 2025-26 competition ranks",
+          "verification_contract": "Complete source company list in current-score order; exact original numeric scores; rank = 1 + count(scores strictly greater); ties share ranks; no summary rows.",
+          "validator": "diagnostics/evaluate_diagnostics.py",
+          "validator_mode": "rank",
+          "validation_status": "verified"
+        },
+        {
+          "id": "oracle_rank_change_input",
+          "after_nodes": [
+            "derive_current_rank"
+          ],
+          "reference_xlsx": "diagnostics/oracle_rank_change_input.xlsx",
+          "semantic_result": "Oracle diagnostic input containing both upstream ranks per company; assembled only for diagnostic experiments",
+          "verification_contract": "Each prior/current rank and company score must agree with source workbook and ranking rule; this is NOT an extra OP or a data-dependency edge between independent nodes.",
+          "validator": "diagnostics/evaluate_diagnostics.py",
+          "validator_mode": "oracle_input",
+          "validation_status": "verified"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "scope": "Verified single-step upstream tasks and oracle-assisted rank-change downstream task. OP3 median and OP7 header are independent Core targets; separate individual diagnostic tasks for them are not included.",
+      "rationale": "The upstream current-rank and optional prior-rank join states are independently valid; a rank-change oracle using the two verified ranks preserves its business meaning. All listed diagnostic instructions, gold files and standalone validators exist and pass.",
+      "task_index": [
+        {
+          "kind": "single_operation",
+          "operation_node": "derive_current_rank",
+          "instruction": "diagnostics/instruction_derive_current_rank.txt",
+          "gold": "diagnostics/intermediate_derive_current_rank.xlsx",
+          "evaluator": "diagnostics/evaluate_diagnostics.py",
+          "mode": "rank"
+        },
+        {
+          "kind": "oracle_downstream",
+          "operation_node": "derive_rank_change",
+          "instruction": "diagnostics/instruction_rank_change_oracle.txt",
+          "oracle_input": "diagnostics/oracle_rank_change_input.xlsx",
+          "gold": "diagnostics/oracle_rank_change_gold.xlsx",
+          "evaluator": "diagnostics/evaluate_diagnostics.py",
+          "mode": "oracle"
+        }
+      ],
+      "main_track_policy": "Keep all diagnostics/oracle files invisible to the main task agent; only input.xlsx plus Discovery instruction.txt may be mounted. Guided uses the same input and final Gold/evaluator but separate evaluation runs.",
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "dependency_audit": {
+      "node_count": 4,
+      "edge_count": 1,
+      "longest_dependency_path_nodes": 2,
+      "independent_branches": [
+        "derive_current_rank",
+        "generate_sector_median",
+        "build_semantic_performance_header"
+      ],
+      "ordering_only_edges": [],
+      "note": "The OP7 output structure is mandatory, but not a dependency edge from calculation nodes. No OP7→OP2 or OP3→OP2 edge has been asserted."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "integration": {
+    "archive": "Ofwat_CMeX_2025_26_Two_Cases_Target_Status_V2_2_business.zip",
+    "archive_case_path": "data/business/case_2_ofwat_wcopr_cmex_single",
+    "package_workbook_sha256": {
+      "input.xlsx": "eb3d787123707acad643be5a49c193643d2048429bf9f5aaacc18bb9f670843e",
+      "gold_output.xlsx": "9e61610f9ecfa3ecaf2de768924b4b6a58631953289b70d1b3ddf314bee4726c"
+    }
+  }
+}

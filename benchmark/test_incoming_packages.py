@@ -21,7 +21,8 @@ CASES=[e for e in json.loads((ROOT/'data/catalog.json').read_text(encoding='utf-
 
 class NovemberImportsTests(unittest.TestCase):
     def test_reference_and_changed_value_through_runner(self):
-        addresses = {'synthetic_ap':'B5', 'eia_usa':'A7', 'eia_epa2025':'B5'}
+        addresses = {'synthetic_ap':'B5', 'eia_usa':'A7', 'eia_epa2025':'B5',
+                     'ofwat_wcopr':'B5', 'rogs2026':'C5', 'fdic_qbp2026q1':'C5', 'table13':'C3', 'table14':'C5'}
         catalog = json.loads((ROOT/'data/catalog.json').read_text(encoding='utf-8'))['cases']
         with TemporaryDirectory() as directory:
             candidate = Path(directory)/'candidate.xlsx'
@@ -42,6 +43,45 @@ class NovemberImportsTests(unittest.TestCase):
                     book.save(candidate)
                     book.close()
                     self.assertEqual(score(case,candidate)['hard_task_success'],0)
+
+    def test_ofwat_diagnostic_references(self):
+        for case in (ROOT/'data/business').glob('case_*_ofwat_*'):
+            with self.subTest(case=case.name):
+                folder = case/'diagnostics'
+                spec = importlib.util.spec_from_file_location('ofwat_diagnostic',folder/'evaluate_diagnostics.py')
+                module = importlib.util.module_from_spec(spec)
+                spec.loader.exec_module(module)
+                meta = json.loads((case/'metadata.json').read_text(encoding='utf-8'))
+                review = meta['composition_review']
+                for item in review['checkpoint_review']['checkpoints']:
+                    result = module.assess(item['validator_mode'],case/item['reference_xlsx'])
+                    self.assertTrue(result['passed'],result)
+                for item in review['diagnostic_review']['task_index']:
+                    result = module.assess(item['mode'],case/item['gold'])
+                    self.assertTrue(result['passed'],result)
+
+    def test_fleet_age_shares_and_semantic_merges(self):
+        case = ROOT/'data/industry/case_2_mmo_ukfleet2025_table14'
+        gold = case/'gold_output.xlsx'
+        with TemporaryDirectory() as directory:
+            candidate = Path(directory)/'table14.xlsx'
+            for scenario in ('equivalent_formula', 'wrong_scale', 'filled_unknown', 'missing_merge'):
+                with self.subTest(scenario=scenario):
+                    book = load_workbook(gold)
+                    sheet = book.active
+                    if scenario == 'equivalent_formula':
+                        sheet['C14'] = '=SUM(C6:C10)'
+                    elif scenario == 'wrong_scale':
+                        sheet['F5'].number_format = '0.00%'
+                    elif scenario == 'filled_unknown':
+                        sheet['G5'] = 0
+                    else:
+                        sheet.unmerge_cells('A5:A15')
+                    book.save(candidate)
+                    book.close()
+                    result = score(case,candidate)
+                    self.assertEqual(result['hard_task_success'],int(scenario == 'equivalent_formula'),result)
+
 
 class IncomingPackageTests(unittest.TestCase):
     def test_package_bytes_and_source_family_isolation(self):

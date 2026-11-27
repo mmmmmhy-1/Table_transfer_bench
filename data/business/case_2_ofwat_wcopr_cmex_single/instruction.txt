@@ -1,0 +1,22 @@
+Create a one-sheet XLSX performance report from input.xlsx and save it as submission.xlsx.
+
+Use the existing company records in the Source Data sheet, preserving their original report order and exact company labels (including footnote markers). The business data describe C-MeX performance scores for 2025-26 and C-MeX rankings for 2024-25. The threshold in the input is the shared 2025-26 target score; it is not the sector median.
+
+The output must have seven columns in this order:
+1. Company
+2. Actual 2025-26 Score
+3. Target 2025-26 Score
+4. 2024-25 C-MeX Rank
+5. 2025-26 C-MeX Rank
+6. Rank Change
+7. Target Status (a text field)
+
+The current-year rank must be derived by ranking Actual Score descending across the listed companies (highest score ranks 1). In case of a tie, assign equal competition ranks (e.g. 1,2,2,4), without altering company order. Rank Change equals previous-year rank minus current-year rank; a positive value means improvement. Use the single target provided in the input for every company. For each company, derive Target Status by comparing its Actual 2025-26 Score with the shared target: use exactly "Met" when Actual >= Target, and "Below" when Actual < Target. The equality case counts as Met. Target Status is an explicit data attribute, not a cell color.
+
+After the company records, append one 'Sector median' summary row: the median of the companies' Actual Score, with the shared target repeated; leave all three ranking fields empty in this row. Do not include this summary row when computing company ranks or median. Leave its Target Status cell blank. Keep the displayed two-decimal score precision, and use numeric Excel cells for scores and ranks.
+
+Create a semantic multi-level header matching this organization: 'Performance' is the parent group of the six numeric or derived columns; 'Actual' and 'Target' identify the two 2025-26 Score columns; 'Rank' identifies the three C-MeX Rank columns (2024-25 Rank, 2025-26 Rank, Change); and 'Target Assessment' identifies the 2025-26 Status column. Represent the semantic groups using valid merged Excel cells. Cell colors, decorative fills and conditional formatting MUST NOT encode target achievement and are not part of correctness.
+
+Below the Sector median record, create a separate 'Target attainment summary' table with the columns 'Companies' and 'Share of companies'. Generate two new summary records: 'Met target' and 'Below target'. Count the companies of each status without including Sector median or summary records; calculate each share as the corresponding count divided by the total number of companies. Store counts as numeric cells and shares as numeric ratios formatted with 0.00%. These are new aggregate records, not additional companies.
+
+The output must contain all original company facts and no extra company records. Save exactly one output sheet named 'Performance'.

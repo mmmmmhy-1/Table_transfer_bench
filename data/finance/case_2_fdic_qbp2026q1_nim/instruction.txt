@@ -1,0 +1,10 @@
+Create an annual net interest margin (NIM) comparison workbook from the supplied FDIC quarterly dataset. Preserve every original NIM observation for the industry and all reported asset-size groups. The industry series is a published aggregate: do not reconstruct it by averaging or summing asset-size groups. Treat the source NIM numbers as percentage points (3.25 means 3.25%, not 325%); retain their full stored numerical precision. Normalize whitespace in the group labels without changing their meaning.
+
+Output exactly one worksheet named Annual NIM. Use one row per observed calendar year and asset group, ordered by the source group order and ascending year within each group. Place two header rows at the top. Use the following parent groups and child fields in order, merging each multi-column parent horizontally:
+Dimensions: Asset Group | Year
+Quarterly NIM (%): Q1 | Q2 | Q3 | Q4
+YoY Change (bps): Q1 | Q2 | Q3 | Q4
+Annual Statistics: Mean Quarterly NIM (%)
+Merge the Asset Group cells vertically across all years belonging to that group. Store Year as an integer. Do not add any other fields or worksheets.
+
+For each group and quarter, the year-over-year change in basis points is (current NIM minus the same quarter's NIM in the immediately preceding calendar year) multiplied by 100. If either observation is unavailable, leave the result blank; do not substitute zero or compare nonconsecutive years. Mean Quarterly NIM (%) is the arithmetic mean of all four quarterly observations in that year for the same group; leave it blank unless all four are present. This is not an official weighted annual NIM. Leave unavailable quarterly observations truly blank, including quarters outside the supplied snapshot. Retain full precision for all numeric values and calculations, without rounding stored values. Display NIM and mean values to two decimals with a literal percent suffix (Excel format 0.00"%"), keeping the original percentage-point storage convention. Display styling other than semantic merges and NIM unit display is optional. Correct numeric results or equivalent arithmetic formulas are accepted. Save as submission.xlsx.

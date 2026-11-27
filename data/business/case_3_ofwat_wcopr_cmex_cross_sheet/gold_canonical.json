@@ -1,0 +1,226 @@
+{
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_OFWAT_CMEX2025_CROSS_OP6_OP2_OP3_OP7_002",
+  "record_order": [
+    "Anglian Water",
+    "Dŵr Cymru",
+    "Hafren Dyfrdwy",
+    "Northumbrian Water",
+    "Severn Trent Water",
+    "South West region¹",
+    "Southern Water",
+    "Thames Water",
+    "United Utilities",
+    "Wessex Water",
+    "Yorkshire Water",
+    "Affinity Water",
+    "Bristol region¹",
+    "Portsmouth Water",
+    "South East Water",
+    "South Staffs Water",
+    "SES Water"
+  ],
+  "companies": [
+    {
+      "company": "Anglian Water",
+      "actual_2025_26": 70.41,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 7,
+      "rank_2025_26": 4,
+      "rank_change": 3,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Dŵr Cymru",
+      "actual_2025_26": 69.38,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 3,
+      "rank_2025_26": 6,
+      "rank_change": -3,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Hafren Dyfrdwy",
+      "actual_2025_26": 67.54,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 6,
+      "rank_2025_26": 8,
+      "rank_change": -2,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "Northumbrian Water",
+      "actual_2025_26": 75.17,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 1,
+      "rank_2025_26": 1,
+      "rank_change": 0,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Severn Trent Water",
+      "actual_2025_26": 62.04,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 11,
+      "rank_2025_26": 11,
+      "rank_change": 0,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "South West region¹",
+      "actual_2025_26": 52.27,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 15,
+      "rank_2025_26": 15,
+      "rank_change": 0,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "Southern Water",
+      "actual_2025_26": 47.95,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 16,
+      "rank_2025_26": 17,
+      "rank_change": -1,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "Thames Water",
+      "actual_2025_26": 50.13,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 17,
+      "rank_2025_26": 16,
+      "rank_change": 1,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "United Utilities",
+      "actual_2025_26": 67.92,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 8,
+      "rank_2025_26": 7,
+      "rank_change": 1,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Wessex Water",
+      "actual_2025_26": 74.54,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 2,
+      "rank_2025_26": 3,
+      "rank_change": -1,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Yorkshire Water",
+      "actual_2025_26": 61.09,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 10,
+      "rank_2025_26": 12,
+      "rank_change": -2,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "Affinity Water",
+      "actual_2025_26": 60.06,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 13,
+      "rank_2025_26": 13,
+      "rank_change": 0,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "Bristol region¹",
+      "actual_2025_26": 70.04,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 5,
+      "rank_2025_26": 5,
+      "rank_change": 0,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "Portsmouth Water",
+      "actual_2025_26": 75.0,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 4,
+      "rank_2025_26": 2,
+      "rank_change": 2,
+      "at_or_above_target": true,
+      "target_status": "Met"
+    },
+    {
+      "company": "South East Water",
+      "actual_2025_26": 58.45,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 12,
+      "rank_2025_26": 14,
+      "rank_change": -2,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "South Staffs Water",
+      "actual_2025_26": 63.02,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 9,
+      "rank_2025_26": 9,
+      "rank_change": 0,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    },
+    {
+      "company": "SES Water",
+      "actual_2025_26": 62.49,
+      "target_2025_26": 67.85,
+      "rank_2024_25": 14,
+      "rank_2025_26": 10,
+      "rank_change": 4,
+      "at_or_above_target": false,
+      "target_status": "Below"
+    }
+  ],
+  "sector_median": 63.02,
+  "header_hierarchy": {
+    "Performance": {
+      "Score": {
+        "Actual": "2025-26",
+        "Target": "2025-26"
+      },
+      "C-MeX Rank": {
+        "Previous": "2024-25",
+        "Current": "2025-26",
+        "Change": "prior-current"
+      },
+      "Target Assessment": {
+        "Status": "2025-26"
+      }
+    }
+  },
+  "rank_formula": "1+number of companies with strictly greater Actual score; competition ranking on ties",
+  "no_extra_company_records": true,
+  "year_context": "2025-26",
+  "target_attainment_summary": {
+    "Met target": {
+      "company_count": 7,
+      "share_of_companies": 0.4117647058823529
+    },
+    "Below target": {
+      "company_count": 10,
+      "share_of_companies": 0.5882352941176471
+    }
+  },
+  "target_status_rule": "Actual >= Target: Met; Actual < Target: Below; exact equality counts as Met"
+}

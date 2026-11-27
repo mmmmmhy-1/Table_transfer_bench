@@ -1,0 +1,212 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_FDIC_QBP2026Q1_NIM_OP1_OP2_OP7_001",
+  "case_number": 2,
+  "case_slug": "case_2_fdic_qbp2026q1_nim",
+  "case_relative_path": "data/finance/case_2_fdic_qbp2026q1_nim",
+  "domain": "finance",
+  "category": "finance",
+  "source_family_id": "FDIC_QBP_2026Q1_Quarterly_NIM",
+  "source_id": "FDIC_QBP_2026Q1_Quarterly_NIM",
+  "source": {
+    "source_dataset": "FDIC Quarterly Banking Profile, First Quarter 2026",
+    "source_instance": "Quarterly NIM-DATA",
+    "source_table_id": "Quarterly Net Interest Margin (Percent)",
+    "source_filename": "qbp-all-fdic-insured-institutions-charts-and-data-first-quarter-2026_Quarterly NIM-DATA.xlsx",
+    "source_url": "https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q1-2026",
+    "source_type": "government_statistics",
+    "source_domain": "finance",
+    "license": "not_verified",
+    "license_url": null,
+    "source_sha256": "0c753765a3faacd27d400bc8de0a965c33b24ff5f447a92c585ad4a47965ad3b",
+    "modifications": [
+      "Retain user-supplied workbook byte-for-byte as input.xlsx.",
+      "Trim and collapse label whitespace in output; preserve all 486 values in percentage-point units.",
+      "Reorganize quarters into year and asset group records, build semantic header and row merges.",
+      "Derive annual arithmetic means for complete years and same-quarter prior-year basis-point changes."
+    ],
+    "verification_note": "FDIC publication and charts-and-data listing located. Case input is the researcher-supplied extract."
+  },
+  "primary_operation": "OP1",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape_panel",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Reorganize the original quarter and asset-group dimensions into group-year rows and four quarter columns",
+      "preconditions": "Unique year-quarter source observations and distinct group columns",
+      "semantic_effect": "Re-express all 486 source facts",
+      "invariants": "Preserve group, year, quarter, percentage-point value and unavailable slots",
+      "postconditions": "Unique group-year records with exact quarterly values",
+      "semantic_contract": {
+        "precondition": "Original quarter, asset group and NIM percentage-point series.",
+        "semantic_effect": "Reorganize the original quarter and asset-group dimensions into group-year rows and four quarter columns",
+        "invariant": "Preserve each source observation and all absent quarters.",
+        "postcondition": "One row per asset group and year with original quarters in matching columns."
+      }
+    },
+    {
+      "id": "derive_yoy_bps",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Same-group same-quarter prior-year change in basis points",
+      "preconditions": "Current and preceding calendar-year quarter values exist",
+      "semantic_effect": "Add a new change attribute per existing quarter",
+      "invariants": "Use source precision; missing prior or current value remains blank",
+      "postconditions": "All eligible differences are (current - prior)*100",
+      "semantic_contract": {
+        "precondition": "Observed current and prior-year same-quarter NIMs for each group.",
+        "semantic_effect": "Same-group same-quarter prior-year change in basis points",
+        "invariant": "Keep incomparable values blank and convert percentage points to basis points.",
+        "postcondition": "Values equal the same-quarter difference multiplied by 100."
+      }
+    },
+    {
+      "id": "derive_annual_mean",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Arithmetic mean of four observed quarters",
+      "preconditions": "All four quarters present for group-year",
+      "semantic_effect": "Add annual mean attribute",
+      "invariants": "No weighting or imputation; do not recalculate Industry",
+      "postconditions": "Complete years have correct means; partial years are blank",
+      "semantic_contract": {
+        "precondition": "All four quarterly observations for a complete year.",
+        "semantic_effect": "Arithmetic mean of four observed quarters",
+        "invariant": "Use the same asset group and preserve partial years as blank.",
+        "postcondition": "Each defined value is the simple arithmetic mean of four original quarters."
+      }
+    },
+    {
+      "id": "construct_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Two-level metric-group header and vertical asset-group merges",
+      "preconditions": "Known metric groups and reporting identities",
+      "semantic_effect": "Explicit semantic grouping in Excel",
+      "invariants": "Preserve all facts and group membership",
+      "postconditions": "Correct parent-child headers and contiguous asset group merge ranges",
+      "semantic_contract": {
+        "precondition": "NIM and year-on-year metric groups with ordered quarters.",
+        "semantic_effect": "Two-level metric-group header and vertical asset-group merges",
+        "invariant": "Retain group and year identities and semantic merge ranges.",
+        "postcondition": "Parent headers and asset-group row merges reflect the report hierarchy."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 88,
+    "used_columns": 8,
+    "total_data_rows": 81,
+    "source_observations": 486,
+    "merged_region_count": 0
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 128,
+    "used_columns": 11,
+    "total_data_rows": 126,
+    "original_numeric_cells": 486,
+    "derived_numeric_cells": 582,
+    "missing_quarter_slots": 18,
+    "missing_yoy_slots": 42,
+    "missing_mean_slots": 6,
+    "merged_region_count": 9,
+    "column_header_depth": 2
+  },
+  "header_merges_gold": [
+    "A1:B1",
+    "C1:F1",
+    "G1:J1"
+  ],
+  "difficulty": "L4",
+  "rules": {
+    "record_key": [
+      "Asset Group",
+      "Year"
+    ],
+    "yoy": "(current NIM minus previous calendar year same-quarter NIM)*100",
+    "annual_mean": "Arithmetic mean of all four quarters; otherwise blank",
+    "input_unit": "NIM percentage points, not decimal fractions",
+    "missing_value_policy": "Unavailable observations and derivatives remain blank; no imputation",
+    "display_format": "0.00\"%\" for NIM and mean; basis points are numeric",
+    "precision": "Keep original precision and do not round underlying derived values",
+    "industry_policy": "Preserve published industry series, not a sum or average of the size groups"
+  },
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "local_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "fdic_nim_v1",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "scaffold": "Agent receives only input.xlsx and selected instruction; evaluation outside sandbox",
+    "formula_policy": "Numeric literals or supported safe same-sheet arithmetic formulas; unsupported formulas require numeric values"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_notes": "All four semantic goals can be determined from the original observations and defined output contract. Computing in a pivoted worksheet is one valid implementation, not a required predecessor.",
+  "composition_review": {
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "parallel_operations": [
+      [
+        "reshape_panel",
+        "derive_yoy_bps",
+        "derive_annual_mean",
+        "construct_hierarchy"
+      ]
+    ],
+    "ordering_constraints": [
+      "Source asset group order and ascending year within each group are presentation constraints, not DAG edges."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "The reshaped panel is independently meaningful and preserves source observation identities.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_panel",
+          "semantic_result": "Annual base panel without computed metrics or merges",
+          "verification_contract": "Exact 486 source observations keyed by group/year/quarter, correct missing slots and explicit labels",
+          "reference_xlsx": "diagnostics/intermediate_reshape_panel.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "No necessary semantic data dependencies among these goals. The standalone reshape diagnostic is available; do not use as a dependency-chain or causal oracle experiment.",
+      "standalone_reshape_diagnostic": "ready"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "integration": {
+    "archive": "FDIC_2026Q1_NIM_V2_2_Case.zip",
+    "archive_case_path": "data/finance/case_2_fdic_qbp2026q1_nim",
+    "package_workbook_sha256": {
+      "input.xlsx": "0c753765a3faacd27d400bc8de0a965c33b24ff5f447a92c585ad4a47965ad3b",
+      "gold_output.xlsx": "b99d47ccd8c5c54a5eecdaf3007bad6a946d2ea0e602aca9e4cb6bc35280a85d"
+    }
+  }
+}

@@ -296,6 +296,132 @@
       "path": "data/education/case_3_synthetic_ap_grade_groups",
       "source_dataset": "Synthetic AP-style score distributions",
       "source_table_id": "Student grade-level panels"
+    },
+    {
+      "case_id": "TTB_V2_2_OFWAT_CMEX2025_SINGLE_OP2_OP3_OP7_001",
+      "domain": "business",
+      "source_family_id": "Ofwat_WCOPR_2025-26_CMeX_Performance_Table",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 2,
+      "case_slug": "case_2_ofwat_wcopr_cmex_single",
+      "path": "data/business/case_2_ofwat_wcopr_cmex_single",
+      "source_dataset": "Ofwat Water Company Operational Performance Report 2025-26",
+      "source_table_id": "C-MeX company score, target and ranking comparison table"
+    },
+    {
+      "case_id": "TTB_V2_2_OFWAT_CMEX2025_CROSS_OP6_OP2_OP3_OP7_002",
+      "domain": "business",
+      "source_family_id": "Ofwat_WCOPR_2025-26_CMeX_Performance_Table",
+      "operations": [
+        "OP6",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 3,
+      "case_slug": "case_3_ofwat_wcopr_cmex_cross_sheet",
+      "path": "data/business/case_3_ofwat_wcopr_cmex_cross_sheet",
+      "source_dataset": "Ofwat Water Company Operational Performance Report 2025-26",
+      "source_table_id": "C-MeX company score, target and ranking comparison table"
+    },
+    {
+      "case_id": "TTB_V2_2_ROGS_2026_9A1_OP1_OP2_OP7_001",
+      "domain": "finance",
+      "source_family_id": "AU_RoGS_2026_Table9A1_FireServiceRevenue",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 1,
+      "case_slug": "case_1_rogs2026_fire_revenue",
+      "path": "data/finance/case_1_rogs2026_fire_revenue",
+      "source_dataset": "Australian Productivity Commission, Report on Government Services 2026",
+      "source_table_id": "Table 9A.1 (Part D, Section 9): Major sources of fire service organisations revenue"
+    },
+    {
+      "case_id": "TTB_V2_2_MMO_UKFLEET2025_T13_OP1_OP2_OP3_OP7_001",
+      "domain": "industry",
+      "source_family_id": "MMO_UK_Sea_Fisheries_2025_Fleet",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 1,
+      "case_slug": "case_1_mmo_ukfleet2025_table13",
+      "path": "data/industry/case_1_mmo_ukfleet2025_table13",
+      "source_dataset": "UK Sea Fisheries Statistics 2025",
+      "source_table_id": "Table 1.3"
+    },
+    {
+      "case_id": "TTB_V2_2_FDIC_QBP2026Q1_NIM_OP1_OP2_OP7_001",
+      "domain": "finance",
+      "source_family_id": "FDIC_QBP_2026Q1_Quarterly_NIM",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 2,
+      "case_slug": "case_2_fdic_qbp2026q1_nim",
+      "path": "data/finance/case_2_fdic_qbp2026q1_nim",
+      "source_dataset": "FDIC Quarterly Banking Profile, First Quarter 2026",
+      "source_table_id": "Quarterly NIM-DATA"
+    },
+    {
+      "case_id": "TTB_V2_2_MMO_UKFLEET2025_T14_OP1_OP2_OP3_OP7_002",
+      "domain": "industry",
+      "source_family_id": "MMO_UK_Sea_Fisheries_2025_Fleet",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 2,
+      "case_slug": "case_2_mmo_ukfleet2025_table14",
+      "path": "data/industry/case_2_mmo_ukfleet2025_table14",
+      "source_dataset": "UK Sea Fisheries Statistics 2025",
+      "source_table_id": "Table 1.4, Age of UK vessels by country of administration: 2025"
     }
   ]
 }

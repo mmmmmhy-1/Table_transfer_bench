@@ -1,0 +1,145 @@
+Administration,Vessel length,Metric,Input cell,Screenshot value,Interpreted numeric value
+England,8.00m and under,Number,C6,1328,1328
+England,8.00m and under,Gross tonnage,C7,2285,2285
+England,8.00m and under,Engine power,C8,47349,47349
+England,8.01 - 10.00m,Number,D6,631,631
+England,8.01 - 10.00m,Gross tonnage,D7,4887,4887
+England,8.01 - 10.00m,Engine power,D8,72132,72132
+England,10.01 - 12.00m,Number,E6,144,144
+England,10.01 - 12.00m,Gross tonnage,E7,2253,2253
+England,10.01 - 12.00m,Engine power,E8,22901,22901
+England,12.01 - 15.00m,Number,F6,153,153
+England,12.01 - 15.00m,Gross tonnage,F7,5069,5069
+England,12.01 - 15.00m,Engine power,F8,31629,31629
+England,15.01 - 18.00m,Number,G6,23,23
+England,15.01 - 18.00m,Gross tonnage,G7,1722,1722
+England,15.01 - 18.00m,Engine power,G8,5450,5450
+England,18.01 - 24.00m,Number,H6,47,47
+England,18.01 - 24.00m,Gross tonnage,H7,6713,6713
+England,18.01 - 24.00m,Engine power,H8,14287,14287
+England,24.01 - 40.00m,Number,I6,56,56
+England,24.01 - 40.00m,Gross tonnage,I7,15176,15176
+England,24.01 - 40.00m,Engine power,I8,39009,39009
+England,Over 40m,Number,J6,8,8
+England,Over 40m,Gross tonnage,J7,14280,14280
+England,Over 40m,Engine power,J8,18731,18731
+Wales,8.00m and under,Number,C10,233,233
+Wales,8.00m and under,Gross tonnage,C11,315,315
+Wales,8.00m and under,Engine power,C12,8868,8868
+Wales,8.01 - 10.00m,Number,D10,64,64
+Wales,8.01 - 10.00m,Gross tonnage,D11,396,396
+Wales,8.01 - 10.00m,Engine power,D12,6386,6386
+Wales,10.01 - 12.00m,Number,E10,11,11
+Wales,10.01 - 12.00m,Gross tonnage,E11,159,159
+Wales,10.01 - 12.00m,Engine power,E12,1681,1681
+Wales,12.01 - 15.00m,Number,F10,9,9
+Wales,12.01 - 15.00m,Gross tonnage,F11,317,317
+Wales,12.01 - 15.00m,Engine power,F12,1541,1541
+Wales,15.01 - 18.00m,Number,G10,1,1
+Wales,15.01 - 18.00m,Gross tonnage,G11,46,46
+Wales,15.01 - 18.00m,Engine power,G12,84,84
+Wales,18.01 - 24.00m,Number,H10,1,1
+Wales,18.01 - 24.00m,Gross tonnage,H11,97,97
+Wales,18.01 - 24.00m,Engine power,H12,221,221
+Wales,24.01 - 40.00m,Number,I10,2,2
+Wales,24.01 - 40.00m,Gross tonnage,I11,367,367
+Wales,24.01 - 40.00m,Engine power,I12,882,882
+Wales,Over 40m,Number,J10,-,0
+Wales,Over 40m,Gross tonnage,J11,-,0
+Wales,Over 40m,Engine power,J12,-,0
+Scotland,8.00m and under,Number,C14,915,915
+Scotland,8.00m and under,Gross tonnage,C15,1795,1795
+Scotland,8.00m and under,Engine power,C16,31528,31528
+Scotland,8.01 - 10.00m,Number,D14,515,515
+Scotland,8.01 - 10.00m,Gross tonnage,D15,3597,3597
+Scotland,8.01 - 10.00m,Engine power,D16,56909,56909
+Scotland,10.01 - 12.00m,Number,E14,133,133
+Scotland,10.01 - 12.00m,Gross tonnage,E15,1915,1915
+Scotland,10.01 - 12.00m,Engine power,E16,19627,19627
+Scotland,12.01 - 15.00m,Number,F14,55,55
+Scotland,12.01 - 15.00m,Gross tonnage,F15,1631,1631
+Scotland,12.01 - 15.00m,Engine power,F16,10631,10631
+Scotland,15.01 - 18.00m,Number,G14,64,64
+Scotland,15.01 - 18.00m,Gross tonnage,G15,4574,4574
+Scotland,15.01 - 18.00m,Engine power,G16,16557,16557
+Scotland,18.01 - 24.00m,Number,H14,107,107
+Scotland,18.01 - 24.00m,Gross tonnage,H15,17682,17682
+Scotland,18.01 - 24.00m,Engine power,H16,46314,46314
+Scotland,24.01 - 40.00m,Number,I14,95,95
+Scotland,24.01 - 40.00m,Gross tonnage,I15,29232,29232
+Scotland,24.01 - 40.00m,Engine power,I16,61098,61098
+Scotland,Over 40m,Number,J14,22,22
+Scotland,Over 40m,Gross tonnage,J15,56218,56218
+Scotland,Over 40m,Engine power,J16,115198,115198
+Northern Ireland,8.00m and under,Number,C18,119,119
+Northern Ireland,8.00m and under,Gross tonnage,C19,219,219
+Northern Ireland,8.00m and under,Engine power,C20,3113,3113
+Northern Ireland,8.01 - 10.00m,Number,D18,59,59
+Northern Ireland,8.01 - 10.00m,Gross tonnage,D19,416,416
+Northern Ireland,8.01 - 10.00m,Engine power,D20,5576,5576
+Northern Ireland,10.01 - 12.00m,Number,E18,16,16
+Northern Ireland,10.01 - 12.00m,Gross tonnage,E19,237,237
+Northern Ireland,10.01 - 12.00m,Engine power,E20,1929,1929
+Northern Ireland,12.01 - 15.00m,Number,F18,21,21
+Northern Ireland,12.01 - 15.00m,Gross tonnage,F19,799,799
+Northern Ireland,12.01 - 15.00m,Engine power,F20,4210,4210
+Northern Ireland,15.01 - 18.00m,Number,G18,13,13
+Northern Ireland,15.01 - 18.00m,Gross tonnage,G19,804,804
+Northern Ireland,15.01 - 18.00m,Engine power,G20,3009,3009
+Northern Ireland,18.01 - 24.00m,Number,H18,38,38
+Northern Ireland,18.01 - 24.00m,Gross tonnage,H19,5003,5003
+Northern Ireland,18.01 - 24.00m,Engine power,H20,15779,15779
+Northern Ireland,24.01 - 40.00m,Number,I18,8,8
+Northern Ireland,24.01 - 40.00m,Gross tonnage,I19,1553,1553
+Northern Ireland,24.01 - 40.00m,Engine power,I20,4139,4139
+Northern Ireland,Over 40m,Number,J18,6,6
+Northern Ireland,Over 40m,Gross tonnage,J19,6711,6711
+Northern Ireland,Over 40m,Engine power,J20,13970,13970
+Islands (a),8.00m and under,Number,C22,104,104
+Islands (a),8.00m and under,Gross tonnage,C23,196,196
+Islands (a),8.00m and under,Engine power,C24,3588,3588
+Islands (a),8.01 - 10.00m,Number,D22,26,26
+Islands (a),8.01 - 10.00m,Gross tonnage,D23,201,201
+Islands (a),8.01 - 10.00m,Engine power,D24,3077,3077
+Islands (a),10.01 - 12.00m,Number,E22,4,4
+Islands (a),10.01 - 12.00m,Gross tonnage,E23,67,67
+Islands (a),10.01 - 12.00m,Engine power,E24,802,802
+Islands (a),12.01 - 15.00m,Number,F22,14,14
+Islands (a),12.01 - 15.00m,Gross tonnage,F23,441,441
+Islands (a),12.01 - 15.00m,Engine power,F24,2146,2146
+Islands (a),15.01 - 18.00m,Number,G22,8,8
+Islands (a),15.01 - 18.00m,Gross tonnage,G23,359,359
+Islands (a),15.01 - 18.00m,Engine power,G24,1611,1611
+Islands (a),18.01 - 24.00m,Number,H22,2,2
+Islands (a),18.01 - 24.00m,Gross tonnage,H23,113,113
+Islands (a),18.01 - 24.00m,Engine power,H24,365,365
+Islands (a),24.01 - 40.00m,Number,I22,-,0
+Islands (a),24.01 - 40.00m,Gross tonnage,I23,-,0
+Islands (a),24.01 - 40.00m,Engine power,I24,-,0
+Islands (a),Over 40m,Number,J22,-,0
+Islands (a),Over 40m,Gross tonnage,J23,-,0
+Islands (a),Over 40m,Engine power,J24,-,0
+Other (b),8.00m and under,Number,C26,15,15
+Other (b),8.00m and under,Gross tonnage,C27,42,42
+Other (b),8.00m and under,Engine power,C28,462,462
+Other (b),8.01 - 10.00m,Number,D26,3,3
+Other (b),8.01 - 10.00m,Gross tonnage,D27,8,8
+Other (b),8.01 - 10.00m,Engine power,D28,374,374
+Other (b),10.01 - 12.00m,Number,E26,1,1
+Other (b),10.01 - 12.00m,Gross tonnage,E27,6,6
+Other (b),10.01 - 12.00m,Engine power,E28,89,89
+Other (b),12.01 - 15.00m,Number,F26,1,1
+Other (b),12.01 - 15.00m,Gross tonnage,F27,46,46
+Other (b),12.01 - 15.00m,Engine power,F28,331,331
+Other (b),15.01 - 18.00m,Number,G26,-,0
+Other (b),15.01 - 18.00m,Gross tonnage,G27,-,0
+Other (b),15.01 - 18.00m,Engine power,G28,-,0
+Other (b),18.01 - 24.00m,Number,H26,-,0
+Other (b),18.01 - 24.00m,Gross tonnage,H27,-,0
+Other (b),18.01 - 24.00m,Engine power,H28,-,0
+Other (b),24.01 - 40.00m,Number,I26,1,1
+Other (b),24.01 - 40.00m,Gross tonnage,I27,588,588
+Other (b),24.01 - 40.00m,Engine power,I28,736,736
+Other (b),Over 40m,Number,J26,-,0
+Other (b),Over 40m,Gross tonnage,J27,-,0
+Other (b),Over 40m,Engine power,J28,-,0

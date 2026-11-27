@@ -1,0 +1,24 @@
+Input locations: In the Table1.4_Original worksheet, row 4 contains the cohort headers. Country of administration is in column A, with each group label merged over its three statistic rows. Column B names the statistics, columns C:K contain the construction cohorts, and column L contains published totals. Data blocks are in rows 5–25; the source notes are below them.
+
+Transform the supplied fleet age table into a single-sheet analytical report. Name the worksheet 'Fleet_Age_Profile' and save it as submission.xlsx.
+
+Requirements:
+1. Reshape the original wide table into a long table. Convert the year-of-construction columns into row values under a new field called Construction cohort.
+2. Keep one row per country (including the national Total group) and construction cohort, with the following columns in this exact order:
+   Country | Construction cohort | Number | Gross tonnage | Engine power (kW) | All fleet share (%) | Known-year fleet share (%)
+3. Use the source order for country groups. Within each group, preserve the nine original cohorts in this order:
+   Unknown; 1960 or earlier; 1961-1970; 1971-1980; 1981-1990; 1991-2000; 2001-2010; 2011-2020; 2021 or later.
+4. Append two aggregate rows after the original cohorts for each country/group, in the order below. For each aggregate sum Number, Gross tonnage, and Engine power across its member cohorts:
+   - Built in 2000 or earlier = sum of 1960 or earlier, 1961-1970, 1971-1980, 1981-1990, and 1991-2000.
+   - Built in 2001 or later = sum of 2001-2010, 2011-2020, and 2021 or later.
+5. Compute All fleet share (%) as Number divided by the country's total Number, multiplied by 100. Round to 2 decimal places.
+6. Compute Known-year fleet share (%) as Number divided by the country's known-year Number total, multiplied by 100. The denominator excludes the Unknown cohort. Round to 2 decimal places.
+7. For the Unknown cohort, leave Known-year fleet share (%) blank.
+8. Rebuild the output with a two-row hierarchical header. Use actual Excel merges across the child columns for both metric parents:
+   - Top header groups: Fleet statistics; Fleet share.
+   - Under Fleet statistics: Number, Gross tonnage, Engine power (kW).
+   - Under Fleet share: All fleet share (%), Known-year fleet share (%).
+9. Vertically merge the Country label over all records for its group, including the aggregate rows.
+10. Keep all numeric values as numbers, not text. Use the published regional/national totals already present in the source table as the denominators for share calculations.
+
+Treat source dashes as numeric zero throughout the report. Store shares as numbers on the 0–100 scale, with two-decimal rounding. Use the same denominators for the aggregate rows as for the original cohorts. An optional title or subtitle may appear above the table.

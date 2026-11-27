@@ -1,0 +1,65 @@
+{
+  "purpose": "Review-only diagnostic artifact definitions; all diagnostics withheld from the main Agent. No implementation order is forced.",
+  "checkpoints": [
+    {
+      "id": "matched_prior_ranks",
+      "after_node": "match_prior_ranks",
+      "reference_xlsx": "diagnostics/intermediate_match_prior_ranks.xlsx",
+      "semantic_result": "17 current company score records aligned to historical 2024-25 rank by full company identity",
+      "verification_contract": "One-to-one company key match, no positional join, no missed/duplicated company, preserve score and current-score order.",
+      "validator": "diagnostics/evaluate_diagnostics.py",
+      "validator_mode": "join",
+      "validation_status": "verified"
+    },
+    {
+      "id": "current_rank",
+      "after_node": "derive_current_rank",
+      "reference_xlsx": "diagnostics/intermediate_derive_current_rank.xlsx",
+      "semantic_result": "17 companies with independently checkable derived 2025-26 competition ranks",
+      "verification_contract": "Complete source company list in current-score order; exact original numeric scores; rank = 1 + count(scores strictly greater); ties share ranks; no summary rows.",
+      "validator": "diagnostics/evaluate_diagnostics.py",
+      "validator_mode": "rank",
+      "validation_status": "verified"
+    },
+    {
+      "id": "oracle_rank_change_input",
+      "after_nodes": [
+        "match_prior_ranks",
+        "derive_current_rank"
+      ],
+      "reference_xlsx": "diagnostics/oracle_rank_change_input.xlsx",
+      "semantic_result": "Oracle diagnostic input containing both upstream ranks per company; assembled only for diagnostic experiments",
+      "verification_contract": "Each prior/current rank and company score must agree with source workbook and ranking rule; this is NOT an extra OP or a data-dependency edge between independent nodes.",
+      "validator": "diagnostics/evaluate_diagnostics.py",
+      "validator_mode": "oracle_input",
+      "validation_status": "verified"
+    }
+  ],
+  "task_index": [
+    {
+      "kind": "single_operation",
+      "operation_node": "derive_current_rank",
+      "instruction": "diagnostics/instruction_derive_current_rank.txt",
+      "gold": "diagnostics/intermediate_derive_current_rank.xlsx",
+      "evaluator": "diagnostics/evaluate_diagnostics.py",
+      "mode": "rank"
+    },
+    {
+      "kind": "single_operation",
+      "operation_node": "match_prior_ranks",
+      "instruction": "diagnostics/instruction_match_prior_ranks.txt",
+      "gold": "diagnostics/intermediate_match_prior_ranks.xlsx",
+      "evaluator": "diagnostics/evaluate_diagnostics.py",
+      "mode": "join"
+    },
+    {
+      "kind": "oracle_downstream",
+      "operation_node": "derive_rank_change",
+      "instruction": "diagnostics/instruction_rank_change_oracle.txt",
+      "oracle_input": "diagnostics/oracle_rank_change_input.xlsx",
+      "gold": "diagnostics/oracle_rank_change_gold.xlsx",
+      "evaluator": "diagnostics/evaluate_diagnostics.py",
+      "mode": "oracle"
+    }
+  ]
+}

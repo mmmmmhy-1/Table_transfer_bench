@@ -1,0 +1,774 @@
+{
+  "rows": [
+    {
+      "country": "England",
+      "construction_cohort": "Unknown",
+      "number": 81,
+      "gross_tonnage": 306,
+      "engine_power_kw": 4421,
+      "all_fleet_share_pct": 3.39,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "1960 or earlier",
+      "number": 16,
+      "gross_tonnage": 120,
+      "engine_power_kw": 649,
+      "all_fleet_share_pct": 0.67,
+      "known_year_fleet_share_pct": 0.69,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "1961-1970",
+      "number": 60,
+      "gross_tonnage": 2117,
+      "engine_power_kw": 7635,
+      "all_fleet_share_pct": 2.51,
+      "known_year_fleet_share_pct": 2.6,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "1971-1980",
+      "number": 331,
+      "gross_tonnage": 4775,
+      "engine_power_kw": 27113,
+      "all_fleet_share_pct": 13.85,
+      "known_year_fleet_share_pct": 14.34,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "1981-1990",
+      "number": 555,
+      "gross_tonnage": 10197,
+      "engine_power_kw": 52917,
+      "all_fleet_share_pct": 23.22,
+      "known_year_fleet_share_pct": 24.04,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "1991-2000",
+      "number": 479,
+      "gross_tonnage": 13403,
+      "engine_power_kw": 50772,
+      "all_fleet_share_pct": 20.04,
+      "known_year_fleet_share_pct": 20.74,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "2001-2010",
+      "number": 498,
+      "gross_tonnage": 8729,
+      "engine_power_kw": 56398,
+      "all_fleet_share_pct": 20.84,
+      "known_year_fleet_share_pct": 21.57,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "2011-2020",
+      "number": 296,
+      "gross_tonnage": 11238,
+      "engine_power_kw": 43233,
+      "all_fleet_share_pct": 12.38,
+      "known_year_fleet_share_pct": 12.82,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "2021 or later",
+      "number": 74,
+      "gross_tonnage": 1500,
+      "engine_power_kw": 8351,
+      "all_fleet_share_pct": 3.1,
+      "known_year_fleet_share_pct": 3.2,
+      "record_type": "base"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 1441,
+      "gross_tonnage": 30612,
+      "engine_power_kw": 139086,
+      "all_fleet_share_pct": 60.29,
+      "known_year_fleet_share_pct": 62.41,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "England",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 868,
+      "gross_tonnage": 21467,
+      "engine_power_kw": 107982,
+      "all_fleet_share_pct": 36.32,
+      "known_year_fleet_share_pct": 37.59,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "Unknown",
+      "number": 22,
+      "gross_tonnage": 26,
+      "engine_power_kw": 856,
+      "all_fleet_share_pct": 6.85,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "1960 or earlier",
+      "number": 3,
+      "gross_tonnage": 50,
+      "engine_power_kw": 101,
+      "all_fleet_share_pct": 0.93,
+      "known_year_fleet_share_pct": 1.0,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "1961-1970",
+      "number": 5,
+      "gross_tonnage": 115,
+      "engine_power_kw": 385,
+      "all_fleet_share_pct": 1.56,
+      "known_year_fleet_share_pct": 1.67,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "1971-1980",
+      "number": 29,
+      "gross_tonnage": 105,
+      "engine_power_kw": 1306,
+      "all_fleet_share_pct": 9.03,
+      "known_year_fleet_share_pct": 9.7,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "1981-1990",
+      "number": 78,
+      "gross_tonnage": 474,
+      "engine_power_kw": 4296,
+      "all_fleet_share_pct": 24.3,
+      "known_year_fleet_share_pct": 26.09,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "1991-2000",
+      "number": 50,
+      "gross_tonnage": 444,
+      "engine_power_kw": 3338,
+      "all_fleet_share_pct": 15.58,
+      "known_year_fleet_share_pct": 16.72,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "2001-2010",
+      "number": 72,
+      "gross_tonnage": 283,
+      "engine_power_kw": 4542,
+      "all_fleet_share_pct": 22.43,
+      "known_year_fleet_share_pct": 24.08,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "2011-2020",
+      "number": 45,
+      "gross_tonnage": 161,
+      "engine_power_kw": 3924,
+      "all_fleet_share_pct": 14.02,
+      "known_year_fleet_share_pct": 15.05,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "2021 or later",
+      "number": 17,
+      "gross_tonnage": 38,
+      "engine_power_kw": 916,
+      "all_fleet_share_pct": 5.3,
+      "known_year_fleet_share_pct": 5.69,
+      "record_type": "base"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 165,
+      "gross_tonnage": 1188,
+      "engine_power_kw": 9426,
+      "all_fleet_share_pct": 51.4,
+      "known_year_fleet_share_pct": 55.18,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Wales",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 134,
+      "gross_tonnage": 482,
+      "engine_power_kw": 9382,
+      "all_fleet_share_pct": 41.74,
+      "known_year_fleet_share_pct": 44.82,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "Unknown",
+      "number": 53,
+      "gross_tonnage": 117,
+      "engine_power_kw": 1629,
+      "all_fleet_share_pct": 2.78,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "1960 or earlier",
+      "number": 24,
+      "gross_tonnage": 413,
+      "engine_power_kw": 1435,
+      "all_fleet_share_pct": 1.26,
+      "known_year_fleet_share_pct": 1.3,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "1961-1970",
+      "number": 54,
+      "gross_tonnage": 1425,
+      "engine_power_kw": 5594,
+      "all_fleet_share_pct": 2.83,
+      "known_year_fleet_share_pct": 2.91,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "1971-1980",
+      "number": 244,
+      "gross_tonnage": 5167,
+      "engine_power_kw": 23964,
+      "all_fleet_share_pct": 12.8,
+      "known_year_fleet_share_pct": 13.17,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "1981-1990",
+      "number": 463,
+      "gross_tonnage": 13296,
+      "engine_power_kw": 56288,
+      "all_fleet_share_pct": 24.29,
+      "known_year_fleet_share_pct": 24.99,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "1991-2000",
+      "number": 320,
+      "gross_tonnage": 10795,
+      "engine_power_kw": 43973,
+      "all_fleet_share_pct": 16.79,
+      "known_year_fleet_share_pct": 17.27,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "2001-2010",
+      "number": 339,
+      "gross_tonnage": 13383,
+      "engine_power_kw": 55240,
+      "all_fleet_share_pct": 17.79,
+      "known_year_fleet_share_pct": 18.29,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "2011-2020",
+      "number": 322,
+      "gross_tonnage": 52595,
+      "engine_power_kw": 126180,
+      "all_fleet_share_pct": 16.89,
+      "known_year_fleet_share_pct": 17.38,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "2021 or later",
+      "number": 87,
+      "gross_tonnage": 19454,
+      "engine_power_kw": 43556,
+      "all_fleet_share_pct": 4.56,
+      "known_year_fleet_share_pct": 4.7,
+      "record_type": "base"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 1105,
+      "gross_tonnage": 31096,
+      "engine_power_kw": 131254,
+      "all_fleet_share_pct": 57.97,
+      "known_year_fleet_share_pct": 59.63,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Scotland",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 748,
+      "gross_tonnage": 85432,
+      "engine_power_kw": 224976,
+      "all_fleet_share_pct": 39.24,
+      "known_year_fleet_share_pct": 40.37,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "Unknown",
+      "number": 9,
+      "gross_tonnage": 379,
+      "engine_power_kw": 1261,
+      "all_fleet_share_pct": 3.21,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "1960 or earlier",
+      "number": 2,
+      "gross_tonnage": 170,
+      "engine_power_kw": 585,
+      "all_fleet_share_pct": 0.71,
+      "known_year_fleet_share_pct": 0.74,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "1961-1970",
+      "number": 8,
+      "gross_tonnage": 260,
+      "engine_power_kw": 1054,
+      "all_fleet_share_pct": 2.86,
+      "known_year_fleet_share_pct": 2.95,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "1971-1980",
+      "number": 51,
+      "gross_tonnage": 1627,
+      "engine_power_kw": 6246,
+      "all_fleet_share_pct": 18.21,
+      "known_year_fleet_share_pct": 18.82,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "1981-1990",
+      "number": 90,
+      "gross_tonnage": 3859,
+      "engine_power_kw": 15018,
+      "all_fleet_share_pct": 32.14,
+      "known_year_fleet_share_pct": 33.21,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "1991-2000",
+      "number": 56,
+      "gross_tonnage": 1864,
+      "engine_power_kw": 7841,
+      "all_fleet_share_pct": 20.0,
+      "known_year_fleet_share_pct": 20.66,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "2001-2010",
+      "number": 41,
+      "gross_tonnage": 2459,
+      "engine_power_kw": 9067,
+      "all_fleet_share_pct": 14.64,
+      "known_year_fleet_share_pct": 15.13,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "2011-2020",
+      "number": 16,
+      "gross_tonnage": 5081,
+      "engine_power_kw": 9980,
+      "all_fleet_share_pct": 5.71,
+      "known_year_fleet_share_pct": 5.9,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "2021 or later",
+      "number": 7,
+      "gross_tonnage": 44,
+      "engine_power_kw": 674,
+      "all_fleet_share_pct": 2.5,
+      "known_year_fleet_share_pct": 2.58,
+      "record_type": "base"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 207,
+      "gross_tonnage": 7780,
+      "engine_power_kw": 30744,
+      "all_fleet_share_pct": 73.93,
+      "known_year_fleet_share_pct": 76.38,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Northern Ireland",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 64,
+      "gross_tonnage": 7584,
+      "engine_power_kw": 19721,
+      "all_fleet_share_pct": 22.86,
+      "known_year_fleet_share_pct": 23.62,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "Unknown",
+      "number": 29,
+      "gross_tonnage": 76,
+      "engine_power_kw": 1086,
+      "all_fleet_share_pct": 18.35,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "1960 or earlier",
+      "number": 2,
+      "gross_tonnage": 4,
+      "engine_power_kw": 35,
+      "all_fleet_share_pct": 1.27,
+      "known_year_fleet_share_pct": 1.55,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "1961-1970",
+      "number": 10,
+      "gross_tonnage": 255,
+      "engine_power_kw": 1106,
+      "all_fleet_share_pct": 6.33,
+      "known_year_fleet_share_pct": 7.75,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "1971-1980",
+      "number": 29,
+      "gross_tonnage": 514,
+      "engine_power_kw": 2932,
+      "all_fleet_share_pct": 18.35,
+      "known_year_fleet_share_pct": 22.48,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "1981-1990",
+      "number": 32,
+      "gross_tonnage": 222,
+      "engine_power_kw": 1891,
+      "all_fleet_share_pct": 20.25,
+      "known_year_fleet_share_pct": 24.81,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "1991-2000",
+      "number": 27,
+      "gross_tonnage": 143,
+      "engine_power_kw": 1738,
+      "all_fleet_share_pct": 17.09,
+      "known_year_fleet_share_pct": 20.93,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "2001-2010",
+      "number": 21,
+      "gross_tonnage": 95,
+      "engine_power_kw": 1707,
+      "all_fleet_share_pct": 13.29,
+      "known_year_fleet_share_pct": 16.28,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "2011-2020",
+      "number": 8,
+      "gross_tonnage": 69,
+      "engine_power_kw": 1093,
+      "all_fleet_share_pct": 5.06,
+      "known_year_fleet_share_pct": 6.2,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "2021 or later",
+      "number": 0,
+      "gross_tonnage": 0,
+      "engine_power_kw": 0,
+      "all_fleet_share_pct": 0.0,
+      "known_year_fleet_share_pct": 0.0,
+      "record_type": "base"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 100,
+      "gross_tonnage": 1138,
+      "engine_power_kw": 7702,
+      "all_fleet_share_pct": 63.29,
+      "known_year_fleet_share_pct": 77.52,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Islands",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 29,
+      "gross_tonnage": 164,
+      "engine_power_kw": 2800,
+      "all_fleet_share_pct": 18.35,
+      "known_year_fleet_share_pct": 22.48,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "Unknown",
+      "number": 2,
+      "gross_tonnage": 3,
+      "engine_power_kw": 66,
+      "all_fleet_share_pct": 9.52,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "1960 or earlier",
+      "number": 0,
+      "gross_tonnage": 0,
+      "engine_power_kw": 0,
+      "all_fleet_share_pct": 0.0,
+      "known_year_fleet_share_pct": 0.0,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "1961-1970",
+      "number": 0,
+      "gross_tonnage": 0,
+      "engine_power_kw": 0,
+      "all_fleet_share_pct": 0.0,
+      "known_year_fleet_share_pct": 0.0,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "1971-1980",
+      "number": 2,
+      "gross_tonnage": 8,
+      "engine_power_kw": 125,
+      "all_fleet_share_pct": 9.52,
+      "known_year_fleet_share_pct": 10.53,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "1981-1990",
+      "number": 1,
+      "gross_tonnage": 2,
+      "engine_power_kw": 47,
+      "all_fleet_share_pct": 4.76,
+      "known_year_fleet_share_pct": 5.26,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "1991-2000",
+      "number": 2,
+      "gross_tonnage": 1,
+      "engine_power_kw": 6,
+      "all_fleet_share_pct": 9.52,
+      "known_year_fleet_share_pct": 10.53,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "2001-2010",
+      "number": 2,
+      "gross_tonnage": 2,
+      "engine_power_kw": 44,
+      "all_fleet_share_pct": 9.52,
+      "known_year_fleet_share_pct": 10.53,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "2011-2020",
+      "number": 2,
+      "gross_tonnage": 5,
+      "engine_power_kw": 166,
+      "all_fleet_share_pct": 9.52,
+      "known_year_fleet_share_pct": 10.53,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "2021 or later",
+      "number": 10,
+      "gross_tonnage": 669,
+      "engine_power_kw": 1537,
+      "all_fleet_share_pct": 47.62,
+      "known_year_fleet_share_pct": 52.63,
+      "record_type": "base"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 5,
+      "gross_tonnage": 11,
+      "engine_power_kw": 178,
+      "all_fleet_share_pct": 23.81,
+      "known_year_fleet_share_pct": 26.32,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Other",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 14,
+      "gross_tonnage": 676,
+      "engine_power_kw": 1747,
+      "all_fleet_share_pct": 66.67,
+      "known_year_fleet_share_pct": 73.68,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "Unknown",
+      "number": 196,
+      "gross_tonnage": 907,
+      "engine_power_kw": 9319,
+      "all_fleet_share_pct": 3.86,
+      "known_year_fleet_share_pct": null,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "1960 or earlier",
+      "number": 47,
+      "gross_tonnage": 757,
+      "engine_power_kw": 2806,
+      "all_fleet_share_pct": 0.93,
+      "known_year_fleet_share_pct": 0.96,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "1961-1970",
+      "number": 137,
+      "gross_tonnage": 4172,
+      "engine_power_kw": 15774,
+      "all_fleet_share_pct": 2.7,
+      "known_year_fleet_share_pct": 2.81,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "1971-1980",
+      "number": 686,
+      "gross_tonnage": 12196,
+      "engine_power_kw": 61686,
+      "all_fleet_share_pct": 13.51,
+      "known_year_fleet_share_pct": 14.06,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "1981-1990",
+      "number": 1219,
+      "gross_tonnage": 28050,
+      "engine_power_kw": 130457,
+      "all_fleet_share_pct": 24.01,
+      "known_year_fleet_share_pct": 24.98,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "1991-2000",
+      "number": 934,
+      "gross_tonnage": 26651,
+      "engine_power_kw": 107667,
+      "all_fleet_share_pct": 18.4,
+      "known_year_fleet_share_pct": 19.14,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "2001-2010",
+      "number": 973,
+      "gross_tonnage": 24950,
+      "engine_power_kw": 126998,
+      "all_fleet_share_pct": 19.17,
+      "known_year_fleet_share_pct": 19.94,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "2011-2020",
+      "number": 689,
+      "gross_tonnage": 69149,
+      "engine_power_kw": 184577,
+      "all_fleet_share_pct": 13.57,
+      "known_year_fleet_share_pct": 14.12,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "2021 or later",
+      "number": 195,
+      "gross_tonnage": 21705,
+      "engine_power_kw": 55034,
+      "all_fleet_share_pct": 3.84,
+      "known_year_fleet_share_pct": 4.0,
+      "record_type": "base"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "Built in 2000 or earlier",
+      "number": 3023,
+      "gross_tonnage": 71826,
+      "engine_power_kw": 318390,
+      "all_fleet_share_pct": 59.55,
+      "known_year_fleet_share_pct": 61.95,
+      "record_type": "aggregate"
+    },
+    {
+      "country": "Total",
+      "construction_cohort": "Built in 2001 or later",
+      "number": 1857,
+      "gross_tonnage": 115804,
+      "engine_power_kw": 366609,
+      "all_fleet_share_pct": 36.58,
+      "known_year_fleet_share_pct": 38.05,
+      "record_type": "aggregate"
+    }
+  ]
+}

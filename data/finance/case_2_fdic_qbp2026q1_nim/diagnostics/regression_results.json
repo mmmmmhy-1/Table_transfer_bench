@@ -1,0 +1,128 @@
+[
+  {
+    "test": "gold",
+    "expected": true,
+    "actual": true,
+    "detail": "PASS (126 records)"
+  },
+  {
+    "test": "base_checkpoint",
+    "expected": true,
+    "actual": true,
+    "detail": "PASS (126 records)"
+  },
+  {
+    "test": "uncached_formulas",
+    "expected": true,
+    "actual": true,
+    "detail": "PASS (126 records)"
+  },
+  {
+    "test": "numeric_literals",
+    "expected": true,
+    "actual": true,
+    "detail": "PASS (126 records)"
+  },
+  {
+    "test": "color_change",
+    "expected": true,
+    "actual": true,
+    "detail": "PASS (126 records)"
+  },
+  {
+    "test": "changed_source",
+    "expected": false,
+    "actual": false,
+    "detail": "C3 Q1: got 3.45, expected 3.45481260428133"
+  },
+  {
+    "test": "wrong_yoy",
+    "expected": false,
+    "actual": false,
+    "detail": "G23 Q1: got Decimal('0.06277544110355'), expected 6.277544110354993"
+  },
+  {
+    "test": "wrong_prior_quarter",
+    "expected": false,
+    "actual": false,
+    "detail": "G23 Q1: got Decimal('5.54168487216500'), expected 6.277544110354993"
+  },
+  {
+    "test": "first_year_yoy",
+    "expected": false,
+    "actual": false,
+    "detail": "G3 Q1: got 0, expected None"
+  },
+  {
+    "test": "unobserved_quarter",
+    "expected": false,
+    "actual": false,
+    "detail": "D23 Q2: got 0, expected None"
+  },
+  {
+    "test": "unobserved_yoy",
+    "expected": false,
+    "actual": false,
+    "detail": "H23 Q2: got 0, expected None"
+  },
+  {
+    "test": "partial_year_mean",
+    "expected": false,
+    "actual": false,
+    "detail": "K23 Mean Quarterly NIM (%): got Decimal('3.31117445314039'), expected None"
+  },
+  {
+    "test": "wrong_mean",
+    "expected": false,
+    "actual": false,
+    "detail": "K22 Mean Quarterly NIM (%): got Decimal('13.23815527834436'), expected 3.30953881958609"
+  },
+  {
+    "test": "wrong_percent_format",
+    "expected": false,
+    "actual": false,
+    "detail": "C3: percent-point values need literal percent display, two decimals"
+  },
+  {
+    "test": "incorrect_header_group",
+    "expected": false,
+    "actual": false,
+    "detail": "parent headers mismatch"
+  },
+  {
+    "test": "missing_group_merge",
+    "expected": false,
+    "actual": false,
+    "detail": "incorrect semantic merges"
+  },
+  {
+    "test": "missing_header_merge",
+    "expected": false,
+    "actual": false,
+    "detail": "incorrect semantic merges"
+  },
+  {
+    "test": "duplicate_year",
+    "expected": false,
+    "actual": false,
+    "detail": "B4 Year: got 2006, expected 2007"
+  },
+  {
+    "test": "extra_sheet",
+    "expected": false,
+    "actual": false,
+    "detail": "expected a single Annual NIM worksheet"
+  },
+  {
+    "test": "unsafe_formula",
+    "expected": false,
+    "actual": false,
+    "detail": "unsupported formula; provide numeric result or supported arithmetic"
+  },
+  {
+    "test": "bad_checkpoint",
+    "expected": false,
+    "actual": false,
+    "detail": "C2 Q1: got 0, expected 3.45481260428133"
+  }
+]

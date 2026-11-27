@@ -1,0 +1,1621 @@
+﻿year,jurisdiction,metric_id,metric_group,source_metric,unit,source_cell,value,kind
+2015-16,NSW,gov_australian,Government grants ($m),Australian,$m,M203,7.4,numeric
+2015-16,NSW,gov_state,Government grants ($m),State and territory,$m,M204,194.4,numeric
+2015-16,NSW,gov_local,Government grants ($m),Local,$m,M205,138.8,numeric
+2015-16,NSW,gov_total,Government grants ($m),Total government grants,$m,M206,340.6,numeric
+2015-16,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M208,874.2,numeric
+2015-16,NSW,levies_property,Levies ($m),On property owners,$m,M209,0,numeric
+2015-16,NSW,levies_total,Levies ($m),Total levies,$m,M210,874.2,numeric
+2015-16,NSW,other_user,Other sources ($m),User charges,$m,M211,53.3,numeric
+2015-16,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M212,62,numeric
+2015-16,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M213,0,numeric
+2015-16,NSW,total_revenue,Overall total ($m),Total revenue,$m,M214,1330.1,numeric
+2015-16,NSW,per_person,Per person ($),Revenue per person,$,M215,173.39,numeric
+2015-16,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M217,25.6,numeric
+2015-16,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M218,65.7,numeric
+2015-16,NSW,pct_user,Revenue composition (percentage points),User charges,%,M219,4,numeric
+2015-16,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M220,4.7,numeric
+2015-16,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M221,0,numeric
+2015-16,NSW,pct_total,Revenue composition (percentage points),Total,%,M222,100,numeric
+2015-16,Vic,gov_australian,Government grants ($m),Australian,$m,N203,..,not_applicable
+2015-16,Vic,gov_state,Government grants ($m),State and territory,$m,N204,632,numeric
+2015-16,Vic,gov_local,Government grants ($m),Local,$m,N205,0,numeric
+2015-16,Vic,gov_total,Government grants ($m),Total government grants,$m,N206,632,numeric
+2015-16,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N208,0,numeric
+2015-16,Vic,levies_property,Levies ($m),On property owners,$m,N209,809.1,numeric
+2015-16,Vic,levies_total,Levies ($m),Total levies,$m,N210,809.1,numeric
+2015-16,Vic,other_user,Other sources ($m),User charges,$m,N211,70.8,numeric
+2015-16,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N212,26.2,numeric
+2015-16,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N213,5.9,numeric
+2015-16,Vic,total_revenue,Overall total ($m),Total revenue,$m,N214,1544,numeric
+2015-16,Vic,per_person,Per person ($),Revenue per person,$,N215,253.4,numeric
+2015-16,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N217,40.9,numeric
+2015-16,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N218,52.4,numeric
+2015-16,Vic,pct_user,Revenue composition (percentage points),User charges,%,N219,4.6,numeric
+2015-16,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N220,1.7,numeric
+2015-16,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N221,0.4,numeric
+2015-16,Vic,pct_total,Revenue composition (percentage points),Total,%,N222,100,numeric
+2015-16,Qld,gov_australian,Government grants ($m),Australian,$m,O203,5.1,numeric
+2015-16,Qld,gov_state,Government grants ($m),State and territory,$m,O204,85.7,numeric
+2015-16,Qld,gov_local,Government grants ($m),Local,$m,O205,0,numeric
+2015-16,Qld,gov_total,Government grants ($m),Total government grants,$m,O206,90.8,numeric
+2015-16,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O208,0,numeric
+2015-16,Qld,levies_property,Levies ($m),On property owners,$m,O209,578.3,numeric
+2015-16,Qld,levies_total,Levies ($m),Total levies,$m,O210,578.3,numeric
+2015-16,Qld,other_user,Other sources ($m),User charges,$m,O211,67.5,numeric
+2015-16,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O212,24.5,numeric
+2015-16,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O213,0,numeric
+2015-16,Qld,total_revenue,Overall total ($m),Total revenue,$m,O214,761.2,numeric
+2015-16,Qld,per_person,Per person ($),Revenue per person,$,O215,158.41,numeric
+2015-16,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O217,11.9,numeric
+2015-16,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O218,76,numeric
+2015-16,Qld,pct_user,Revenue composition (percentage points),User charges,%,O219,8.9,numeric
+2015-16,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O220,3.2,numeric
+2015-16,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O221,0,numeric
+2015-16,Qld,pct_total,Revenue composition (percentage points),Total,%,O222,100,numeric
+2015-16,WA,gov_australian,Government grants ($m),Australian,$m,P203,5.3,numeric
+2015-16,WA,gov_state,Government grants ($m),State and territory,$m,P204,64.2,numeric
+2015-16,WA,gov_local,Government grants ($m),Local,$m,P205,0.9,numeric
+2015-16,WA,gov_total,Government grants ($m),Total government grants,$m,P206,70.4,numeric
+2015-16,WA,levies_insurance,Levies ($m),On insurance companies,$m,P208,..,not_applicable
+2015-16,WA,levies_property,Levies ($m),On property owners,$m,P209,408.7,numeric
+2015-16,WA,levies_total,Levies ($m),Total levies,$m,P210,408.7,numeric
+2015-16,WA,other_user,Other sources ($m),User charges,$m,P211,12.3,numeric
+2015-16,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P212,8.3,numeric
+2015-16,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P213,0,numeric
+2015-16,WA,total_revenue,Overall total ($m),Total revenue,$m,P214,499.8,numeric
+2015-16,WA,per_person,Per person ($),Revenue per person,$,P215,196.16,numeric
+2015-16,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P217,14.1,numeric
+2015-16,WA,pct_levies,Revenue composition (percentage points),Levies,%,P218,81.8,numeric
+2015-16,WA,pct_user,Revenue composition (percentage points),User charges,%,P219,2.5,numeric
+2015-16,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P220,1.7,numeric
+2015-16,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P221,0,numeric
+2015-16,WA,pct_total,Revenue composition (percentage points),Total,%,P222,100,numeric
+2015-16,SA,gov_australian,Government grants ($m),Australian,$m,Q203,3.9,numeric
+2015-16,SA,gov_state,Government grants ($m),State and territory,$m,Q204,0.9,numeric
+2015-16,SA,gov_local,Government grants ($m),Local,$m,Q205,0,numeric
+2015-16,SA,gov_total,Government grants ($m),Total government grants,$m,Q206,4.8,numeric
+2015-16,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q208,0,numeric
+2015-16,SA,levies_property,Levies ($m),On property owners,$m,Q209,266.5,numeric
+2015-16,SA,levies_total,Levies ($m),Total levies,$m,Q210,266.5,numeric
+2015-16,SA,other_user,Other sources ($m),User charges,$m,Q211,7.6,numeric
+2015-16,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q212,2,numeric
+2015-16,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q213,0,numeric
+2015-16,SA,total_revenue,Overall total ($m),Total revenue,$m,Q214,280.9,numeric
+2015-16,SA,per_person,Per person ($),Revenue per person,$,Q215,164.69,numeric
+2015-16,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q217,1.7,numeric
+2015-16,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q218,94.9,numeric
+2015-16,SA,pct_user,Revenue composition (percentage points),User charges,%,Q219,2.7,numeric
+2015-16,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q220,0.7,numeric
+2015-16,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q221,0,numeric
+2015-16,SA,pct_total,Revenue composition (percentage points),Total,%,Q222,100,numeric
+2015-16,Tas,gov_australian,Government grants ($m),Australian,$m,R203,1.8,numeric
+2015-16,Tas,gov_state,Government grants ($m),State and territory,$m,R204,45.9,numeric
+2015-16,Tas,gov_local,Government grants ($m),Local,$m,R205,0,numeric
+2015-16,Tas,gov_total,Government grants ($m),Total government grants,$m,R206,47.7,numeric
+2015-16,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R208,21,numeric
+2015-16,Tas,levies_property,Levies ($m),On property owners,$m,R209,49.1,numeric
+2015-16,Tas,levies_total,Levies ($m),Total levies,$m,R210,70.1,numeric
+2015-16,Tas,other_user,Other sources ($m),User charges,$m,R211,13.8,numeric
+2015-16,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R212,40.8,numeric
+2015-16,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R213,0,numeric
+2015-16,Tas,total_revenue,Overall total ($m),Total revenue,$m,R214,172.5,numeric
+2015-16,Tas,per_person,Per person ($),Revenue per person,$,R215,334.57,numeric
+2015-16,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R217,27.7,numeric
+2015-16,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R218,40.7,numeric
+2015-16,Tas,pct_user,Revenue composition (percentage points),User charges,%,R219,8,numeric
+2015-16,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R220,23.7,numeric
+2015-16,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R221,0,numeric
+2015-16,Tas,pct_total,Revenue composition (percentage points),Total,%,R222,100,numeric
+2015-16,ACT,gov_australian,Government grants ($m),Australian,$m,S203,0,numeric
+2015-16,ACT,gov_state,Government grants ($m),State and territory,$m,S204,80.7,numeric
+2015-16,ACT,gov_local,Government grants ($m),Local,$m,S205,0,numeric
+2015-16,ACT,gov_total,Government grants ($m),Total government grants,$m,S206,80.7,numeric
+2015-16,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S208,..,not_applicable
+2015-16,ACT,levies_property,Levies ($m),On property owners,$m,S209,..,not_applicable
+2015-16,ACT,levies_total,Levies ($m),Total levies,$m,S210,..,not_applicable
+2015-16,ACT,other_user,Other sources ($m),User charges,$m,S211,0,numeric
+2015-16,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S212,6.7,numeric
+2015-16,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S213,0,numeric
+2015-16,ACT,total_revenue,Overall total ($m),Total revenue,$m,S214,87.4,numeric
+2015-16,ACT,per_person,Per person ($),Revenue per person,$,S215,219.09,numeric
+2015-16,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S217,92.3,numeric
+2015-16,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S218,..,not_applicable
+2015-16,ACT,pct_user,Revenue composition (percentage points),User charges,%,S219,0,numeric
+2015-16,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S220,7.7,numeric
+2015-16,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S221,0,numeric
+2015-16,ACT,pct_total,Revenue composition (percentage points),Total,%,S222,100,numeric
+2015-16,NT,gov_australian,Government grants ($m),Australian,$m,T203,1.3,numeric
+2015-16,NT,gov_state,Government grants ($m),State and territory,$m,T204,39.5,numeric
+2015-16,NT,gov_local,Government grants ($m),Local,$m,T205,0,numeric
+2015-16,NT,gov_total,Government grants ($m),Total government grants,$m,T206,40.7,numeric
+2015-16,NT,levies_insurance,Levies ($m),On insurance companies,$m,T208,..,not_applicable
+2015-16,NT,levies_property,Levies ($m),On property owners,$m,T209,..,not_applicable
+2015-16,NT,levies_total,Levies ($m),Total levies,$m,T210,..,not_applicable
+2015-16,NT,other_user,Other sources ($m),User charges,$m,T211,3.3,numeric
+2015-16,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T212,0,numeric
+2015-16,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T213,..,not_applicable
+2015-16,NT,total_revenue,Overall total ($m),Total revenue,$m,T214,44,numeric
+2015-16,NT,per_person,Per person ($),Revenue per person,$,T215,180.33,numeric
+2015-16,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T217,92.5,numeric
+2015-16,NT,pct_levies,Revenue composition (percentage points),Levies,%,T218,..,not_applicable
+2015-16,NT,pct_user,Revenue composition (percentage points),User charges,%,T219,7.5,numeric
+2015-16,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T220,0,numeric
+2015-16,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T221,..,not_applicable
+2015-16,NT,pct_total,Revenue composition (percentage points),Total,%,T222,100,numeric
+2015-16,Aust,gov_australian,Government grants ($m),Australian,$m,U203,24.7,numeric
+2015-16,Aust,gov_state,Government grants ($m),State and territory,$m,U204,1143.3,numeric
+2015-16,Aust,gov_local,Government grants ($m),Local,$m,U205,139.7,numeric
+2015-16,Aust,gov_total,Government grants ($m),Total government grants,$m,U206,1307.8,numeric
+2015-16,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U208,895.2,numeric
+2015-16,Aust,levies_property,Levies ($m),On property owners,$m,U209,2111.7,numeric
+2015-16,Aust,levies_total,Levies ($m),Total levies,$m,U210,3006.9,numeric
+2015-16,Aust,other_user,Other sources ($m),User charges,$m,U211,228.7,numeric
+2015-16,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U212,170.7,numeric
+2015-16,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U213,5.9,numeric
+2015-16,Aust,total_revenue,Overall total ($m),Total revenue,$m,U214,4719.9,numeric
+2015-16,Aust,per_person,Per person ($),Revenue per person,$,U215,196.79,numeric
+2015-16,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U217,27.7,numeric
+2015-16,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U218,63.7,numeric
+2015-16,Aust,pct_user,Revenue composition (percentage points),User charges,%,U219,4.8,numeric
+2015-16,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U220,3.6,numeric
+2015-16,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U221,0.1,numeric
+2015-16,Aust,pct_total,Revenue composition (percentage points),Total,%,U222,100,numeric
+2016-17,NSW,gov_australian,Government grants ($m),Australian,$m,M181,6.7,numeric
+2016-17,NSW,gov_state,Government grants ($m),State and territory,$m,M182,237.9,numeric
+2016-17,NSW,gov_local,Government grants ($m),Local,$m,M183,139.4,numeric
+2016-17,NSW,gov_total,Government grants ($m),Total government grants,$m,M184,383.9,numeric
+2016-17,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M186,877.8,numeric
+2016-17,NSW,levies_property,Levies ($m),On property owners,$m,M187,0,numeric
+2016-17,NSW,levies_total,Levies ($m),Total levies,$m,M188,877.8,numeric
+2016-17,NSW,other_user,Other sources ($m),User charges,$m,M189,60.4,numeric
+2016-17,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M190,46.7,numeric
+2016-17,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M191,0,numeric
+2016-17,NSW,total_revenue,Overall total ($m),Total revenue,$m,M192,1368.7,numeric
+2016-17,NSW,per_person,Per person ($),Revenue per person,$,M193,175.57,numeric
+2016-17,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M195,28,numeric
+2016-17,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M196,64.1,numeric
+2016-17,NSW,pct_user,Revenue composition (percentage points),User charges,%,M197,4.4,numeric
+2016-17,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M198,3.4,numeric
+2016-17,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M199,0,numeric
+2016-17,NSW,pct_total,Revenue composition (percentage points),Total,%,M200,100,numeric
+2016-17,Vic,gov_australian,Government grants ($m),Australian,$m,N181,..,not_applicable
+2016-17,Vic,gov_state,Government grants ($m),State and territory,$m,N182,689.8,numeric
+2016-17,Vic,gov_local,Government grants ($m),Local,$m,N183,0,numeric
+2016-17,Vic,gov_total,Government grants ($m),Total government grants,$m,N184,689.8,numeric
+2016-17,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N186,..,not_applicable
+2016-17,Vic,levies_property,Levies ($m),On property owners,$m,N187,846.7,numeric
+2016-17,Vic,levies_total,Levies ($m),Total levies,$m,N188,846.7,numeric
+2016-17,Vic,other_user,Other sources ($m),User charges,$m,N189,69.6,numeric
+2016-17,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N190,26.3,numeric
+2016-17,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N191,5.5,numeric
+2016-17,Vic,total_revenue,Overall total ($m),Total revenue,$m,N192,1637.7,numeric
+2016-17,Vic,per_person,Per person ($),Revenue per person,$,N193,262.64,numeric
+2016-17,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N195,42.1,numeric
+2016-17,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N196,51.7,numeric
+2016-17,Vic,pct_user,Revenue composition (percentage points),User charges,%,N197,4.2,numeric
+2016-17,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N198,1.6,numeric
+2016-17,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N199,0.3,numeric
+2016-17,Vic,pct_total,Revenue composition (percentage points),Total,%,N200,100,numeric
+2016-17,Qld,gov_australian,Government grants ($m),Australian,$m,O181,5.5,numeric
+2016-17,Qld,gov_state,Government grants ($m),State and territory,$m,O182,81.7,numeric
+2016-17,Qld,gov_local,Government grants ($m),Local,$m,O183,0,numeric
+2016-17,Qld,gov_total,Government grants ($m),Total government grants,$m,O184,87.2,numeric
+2016-17,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O186,0,numeric
+2016-17,Qld,levies_property,Levies ($m),On property owners,$m,O187,607,numeric
+2016-17,Qld,levies_total,Levies ($m),Total levies,$m,O188,607,numeric
+2016-17,Qld,other_user,Other sources ($m),User charges,$m,O189,68.5,numeric
+2016-17,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O190,20.7,numeric
+2016-17,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O191,0,numeric
+2016-17,Qld,total_revenue,Overall total ($m),Total revenue,$m,O192,783.5,numeric
+2016-17,Qld,per_person,Per person ($),Revenue per person,$,O193,160.45,numeric
+2016-17,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O195,11.1,numeric
+2016-17,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O196,77.5,numeric
+2016-17,Qld,pct_user,Revenue composition (percentage points),User charges,%,O197,8.7,numeric
+2016-17,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O198,2.6,numeric
+2016-17,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O199,0,numeric
+2016-17,Qld,pct_total,Revenue composition (percentage points),Total,%,O200,100,numeric
+2016-17,WA,gov_australian,Government grants ($m),Australian,$m,P181,6.1,numeric
+2016-17,WA,gov_state,Government grants ($m),State and territory,$m,P182,41.8,numeric
+2016-17,WA,gov_local,Government grants ($m),Local,$m,P183,1.8,numeric
+2016-17,WA,gov_total,Government grants ($m),Total government grants,$m,P184,49.7,numeric
+2016-17,WA,levies_insurance,Levies ($m),On insurance companies,$m,P186,..,not_applicable
+2016-17,WA,levies_property,Levies ($m),On property owners,$m,P187,427.3,numeric
+2016-17,WA,levies_total,Levies ($m),Total levies,$m,P188,427.3,numeric
+2016-17,WA,other_user,Other sources ($m),User charges,$m,P189,13.4,numeric
+2016-17,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P190,5.1,numeric
+2016-17,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P191,0,numeric
+2016-17,WA,total_revenue,Overall total ($m),Total revenue,$m,P192,495.5,numeric
+2016-17,WA,per_person,Per person ($),Revenue per person,$,P193,192.84,numeric
+2016-17,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P195,10,numeric
+2016-17,WA,pct_levies,Revenue composition (percentage points),Levies,%,P196,86.2,numeric
+2016-17,WA,pct_user,Revenue composition (percentage points),User charges,%,P197,2.7,numeric
+2016-17,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P198,1,numeric
+2016-17,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P199,0,numeric
+2016-17,WA,pct_total,Revenue composition (percentage points),Total,%,P200,100,numeric
+2016-17,SA,gov_australian,Government grants ($m),Australian,$m,Q181,4,numeric
+2016-17,SA,gov_state,Government grants ($m),State and territory,$m,Q182,0.5,numeric
+2016-17,SA,gov_local,Government grants ($m),Local,$m,Q183,0,numeric
+2016-17,SA,gov_total,Government grants ($m),Total government grants,$m,Q184,4.4,numeric
+2016-17,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q186,0,numeric
+2016-17,SA,levies_property,Levies ($m),On property owners,$m,Q187,266.1,numeric
+2016-17,SA,levies_total,Levies ($m),Total levies,$m,Q188,266.1,numeric
+2016-17,SA,other_user,Other sources ($m),User charges,$m,Q189,7.4,numeric
+2016-17,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q190,3.5,numeric
+2016-17,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q191,0,numeric
+2016-17,SA,total_revenue,Overall total ($m),Total revenue,$m,Q192,281.5,numeric
+2016-17,SA,per_person,Per person ($),Revenue per person,$,Q193,163.68,numeric
+2016-17,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q195,1.6,numeric
+2016-17,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q196,94.5,numeric
+2016-17,SA,pct_user,Revenue composition (percentage points),User charges,%,Q197,2.6,numeric
+2016-17,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q198,1.3,numeric
+2016-17,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q199,0,numeric
+2016-17,SA,pct_total,Revenue composition (percentage points),Total,%,Q200,100,numeric
+2016-17,Tas,gov_australian,Government grants ($m),Australian,$m,R181,1.8,numeric
+2016-17,Tas,gov_state,Government grants ($m),State and territory,$m,R182,12.3,numeric
+2016-17,Tas,gov_local,Government grants ($m),Local,$m,R183,0,numeric
+2016-17,Tas,gov_total,Government grants ($m),Total government grants,$m,R184,14.1,numeric
+2016-17,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R186,21.5,numeric
+2016-17,Tas,levies_property,Levies ($m),On property owners,$m,R187,51.4,numeric
+2016-17,Tas,levies_total,Levies ($m),Total levies,$m,R188,72.9,numeric
+2016-17,Tas,other_user,Other sources ($m),User charges,$m,R189,14.2,numeric
+2016-17,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R190,7.7,numeric
+2016-17,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R191,0,numeric
+2016-17,Tas,total_revenue,Overall total ($m),Total revenue,$m,R192,108.8,numeric
+2016-17,Tas,per_person,Per person ($),Revenue per person,$,R193,208.49,numeric
+2016-17,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R195,13,numeric
+2016-17,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R196,67,numeric
+2016-17,Tas,pct_user,Revenue composition (percentage points),User charges,%,R197,13,numeric
+2016-17,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R198,7.1,numeric
+2016-17,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R199,0,numeric
+2016-17,Tas,pct_total,Revenue composition (percentage points),Total,%,R200,100,numeric
+2016-17,ACT,gov_australian,Government grants ($m),Australian,$m,S181,0,numeric
+2016-17,ACT,gov_state,Government grants ($m),State and territory,$m,S182,76.3,numeric
+2016-17,ACT,gov_local,Government grants ($m),Local,$m,S183,0,numeric
+2016-17,ACT,gov_total,Government grants ($m),Total government grants,$m,S184,76.3,numeric
+2016-17,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S186,..,not_applicable
+2016-17,ACT,levies_property,Levies ($m),On property owners,$m,S187,..,not_applicable
+2016-17,ACT,levies_total,Levies ($m),Total levies,$m,S188,..,not_applicable
+2016-17,ACT,other_user,Other sources ($m),User charges,$m,S189,5.3,numeric
+2016-17,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S190,1.5,numeric
+2016-17,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S191,0,numeric
+2016-17,ACT,total_revenue,Overall total ($m),Total revenue,$m,S192,83.1,numeric
+2016-17,ACT,per_person,Per person ($),Revenue per person,$,S193,203.29,numeric
+2016-17,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S195,91.8,numeric
+2016-17,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S196,..,not_applicable
+2016-17,ACT,pct_user,Revenue composition (percentage points),User charges,%,S197,6.4,numeric
+2016-17,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S198,1.8,numeric
+2016-17,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S199,0,numeric
+2016-17,ACT,pct_total,Revenue composition (percentage points),Total,%,S200,100,numeric
+2016-17,NT,gov_australian,Government grants ($m),Australian,$m,T181,0.9,numeric
+2016-17,NT,gov_state,Government grants ($m),State and territory,$m,T182,45.3,numeric
+2016-17,NT,gov_local,Government grants ($m),Local,$m,T183,0,numeric
+2016-17,NT,gov_total,Government grants ($m),Total government grants,$m,T184,46.3,numeric
+2016-17,NT,levies_insurance,Levies ($m),On insurance companies,$m,T186,..,not_applicable
+2016-17,NT,levies_property,Levies ($m),On property owners,$m,T187,..,not_applicable
+2016-17,NT,levies_total,Levies ($m),Total levies,$m,T188,..,not_applicable
+2016-17,NT,other_user,Other sources ($m),User charges,$m,T189,3.5,numeric
+2016-17,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T190,0.1,numeric
+2016-17,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T191,..,not_applicable
+2016-17,NT,total_revenue,Overall total ($m),Total revenue,$m,T192,49.8,numeric
+2016-17,NT,per_person,Per person ($),Revenue per person,$,T193,202.34,numeric
+2016-17,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T195,92.9,numeric
+2016-17,NT,pct_levies,Revenue composition (percentage points),Levies,%,T196,..,not_applicable
+2016-17,NT,pct_user,Revenue composition (percentage points),User charges,%,T197,6.9,numeric
+2016-17,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T198,0.1,numeric
+2016-17,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T199,..,not_applicable
+2016-17,NT,pct_total,Revenue composition (percentage points),Total,%,T200,100,numeric
+2016-17,Aust,gov_australian,Government grants ($m),Australian,$m,U181,24.9,numeric
+2016-17,Aust,gov_state,Government grants ($m),State and territory,$m,U182,1185.7,numeric
+2016-17,Aust,gov_local,Government grants ($m),Local,$m,U183,141.2,numeric
+2016-17,Aust,gov_total,Government grants ($m),Total government grants,$m,U184,1351.8,numeric
+2016-17,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U186,899.3,numeric
+2016-17,Aust,levies_property,Levies ($m),On property owners,$m,U187,2198.4,numeric
+2016-17,Aust,levies_total,Levies ($m),Total levies,$m,U188,3097.7,numeric
+2016-17,Aust,other_user,Other sources ($m),User charges,$m,U189,242.1,numeric
+2016-17,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U190,111.5,numeric
+2016-17,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U191,5.5,numeric
+2016-17,Aust,total_revenue,Overall total ($m),Total revenue,$m,U192,4808.6,numeric
+2016-17,Aust,per_person,Per person ($),Revenue per person,$,U193,197.2,numeric
+2016-17,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U195,28.1,numeric
+2016-17,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U196,64.4,numeric
+2016-17,Aust,pct_user,Revenue composition (percentage points),User charges,%,U197,5,numeric
+2016-17,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U198,2.3,numeric
+2016-17,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U199,0.1,numeric
+2016-17,Aust,pct_total,Revenue composition (percentage points),Total,%,U200,100,numeric
+2017-18,NSW,gov_australian,Government grants ($m),Australian,$m,M159,5.9,numeric
+2017-18,NSW,gov_state,Government grants ($m),State and territory,$m,M160,619.8,numeric
+2017-18,NSW,gov_local,Government grants ($m),Local,$m,M161,95.6,numeric
+2017-18,NSW,gov_total,Government grants ($m),Total government grants,$m,M162,721.3,numeric
+2017-18,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M164,602.2,numeric
+2017-18,NSW,levies_property,Levies ($m),On property owners,$m,M165,0,numeric
+2017-18,NSW,levies_total,Levies ($m),Total levies,$m,M166,602.2,numeric
+2017-18,NSW,other_user,Other sources ($m),User charges,$m,M167,58.8,numeric
+2017-18,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M168,56.5,numeric
+2017-18,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M169,0,numeric
+2017-18,NSW,total_revenue,Overall total ($m),Total revenue,$m,M170,1438.7,numeric
+2017-18,NSW,per_person,Per person ($),Revenue per person,$,M171,182.1,numeric
+2017-18,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M173,50.1,numeric
+2017-18,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M174,41.9,numeric
+2017-18,NSW,pct_user,Revenue composition (percentage points),User charges,%,M175,4.1,numeric
+2017-18,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M176,3.9,numeric
+2017-18,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M177,0,numeric
+2017-18,NSW,pct_total,Revenue composition (percentage points),Total,%,M178,100,numeric
+2017-18,Vic,gov_australian,Government grants ($m),Australian,$m,N159,..,not_applicable
+2017-18,Vic,gov_state,Government grants ($m),State and territory,$m,N160,773.5,numeric
+2017-18,Vic,gov_local,Government grants ($m),Local,$m,N161,0,numeric
+2017-18,Vic,gov_total,Government grants ($m),Total government grants,$m,N162,773.5,numeric
+2017-18,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N164,..,not_applicable
+2017-18,Vic,levies_property,Levies ($m),On property owners,$m,N165,856.9,numeric
+2017-18,Vic,levies_total,Levies ($m),Total levies,$m,N166,856.9,numeric
+2017-18,Vic,other_user,Other sources ($m),User charges,$m,N167,80.5,numeric
+2017-18,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N168,40.8,numeric
+2017-18,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N169,7,numeric
+2017-18,Vic,total_revenue,Overall total ($m),Total revenue,$m,N170,1758.7,numeric
+2017-18,Vic,per_person,Per person ($),Revenue per person,$,N171,276.61,numeric
+2017-18,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N173,44,numeric
+2017-18,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N174,48.7,numeric
+2017-18,Vic,pct_user,Revenue composition (percentage points),User charges,%,N175,4.6,numeric
+2017-18,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N176,2.3,numeric
+2017-18,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N177,0.4,numeric
+2017-18,Vic,pct_total,Revenue composition (percentage points),Total,%,N178,100,numeric
+2017-18,Qld,gov_australian,Government grants ($m),Australian,$m,O159,5.3,numeric
+2017-18,Qld,gov_state,Government grants ($m),State and territory,$m,O160,102.4,numeric
+2017-18,Qld,gov_local,Government grants ($m),Local,$m,O161,0,numeric
+2017-18,Qld,gov_total,Government grants ($m),Total government grants,$m,O162,107.7,numeric
+2017-18,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O164,0,numeric
+2017-18,Qld,levies_property,Levies ($m),On property owners,$m,O165,632,numeric
+2017-18,Qld,levies_total,Levies ($m),Total levies,$m,O166,632,numeric
+2017-18,Qld,other_user,Other sources ($m),User charges,$m,O167,66.3,numeric
+2017-18,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O168,16.6,numeric
+2017-18,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O169,0,numeric
+2017-18,Qld,total_revenue,Overall total ($m),Total revenue,$m,O170,822.5,numeric
+2017-18,Qld,per_person,Per person ($),Revenue per person,$,O171,165.8,numeric
+2017-18,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O173,13.1,numeric
+2017-18,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O174,76.8,numeric
+2017-18,Qld,pct_user,Revenue composition (percentage points),User charges,%,O175,8.1,numeric
+2017-18,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O176,2,numeric
+2017-18,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O177,0,numeric
+2017-18,Qld,pct_total,Revenue composition (percentage points),Total,%,O178,100,numeric
+2017-18,WA,gov_australian,Government grants ($m),Australian,$m,P159,5.5,numeric
+2017-18,WA,gov_state,Government grants ($m),State and territory,$m,P160,49.9,numeric
+2017-18,WA,gov_local,Government grants ($m),Local,$m,P161,1.8,numeric
+2017-18,WA,gov_total,Government grants ($m),Total government grants,$m,P162,57.3,numeric
+2017-18,WA,levies_insurance,Levies ($m),On insurance companies,$m,P164,..,not_applicable
+2017-18,WA,levies_property,Levies ($m),On property owners,$m,P165,439.7,numeric
+2017-18,WA,levies_total,Levies ($m),Total levies,$m,P166,439.7,numeric
+2017-18,WA,other_user,Other sources ($m),User charges,$m,P167,14.9,numeric
+2017-18,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P168,7.2,numeric
+2017-18,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P169,0,numeric
+2017-18,WA,total_revenue,Overall total ($m),Total revenue,$m,P170,519,numeric
+2017-18,WA,per_person,Per person ($),Revenue per person,$,P171,199.64,numeric
+2017-18,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P173,11,numeric
+2017-18,WA,pct_levies,Revenue composition (percentage points),Levies,%,P174,84.7,numeric
+2017-18,WA,pct_user,Revenue composition (percentage points),User charges,%,P175,2.9,numeric
+2017-18,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P176,1.4,numeric
+2017-18,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P177,0,numeric
+2017-18,WA,pct_total,Revenue composition (percentage points),Total,%,P178,100,numeric
+2017-18,SA,gov_australian,Government grants ($m),Australian,$m,Q159,4,numeric
+2017-18,SA,gov_state,Government grants ($m),State and territory,$m,Q160,0.2,numeric
+2017-18,SA,gov_local,Government grants ($m),Local,$m,Q161,0,numeric
+2017-18,SA,gov_total,Government grants ($m),Total government grants,$m,Q162,4.2,numeric
+2017-18,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q164,0,numeric
+2017-18,SA,levies_property,Levies ($m),On property owners,$m,Q165,267.4,numeric
+2017-18,SA,levies_total,Levies ($m),Total levies,$m,Q166,267.4,numeric
+2017-18,SA,other_user,Other sources ($m),User charges,$m,Q167,8,numeric
+2017-18,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q168,5,numeric
+2017-18,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q169,0,numeric
+2017-18,SA,total_revenue,Overall total ($m),Total revenue,$m,Q170,284.6,numeric
+2017-18,SA,per_person,Per person ($),Revenue per person,$,Q171,163.97,numeric
+2017-18,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q173,1.5,numeric
+2017-18,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q174,93.9,numeric
+2017-18,SA,pct_user,Revenue composition (percentage points),User charges,%,Q175,2.8,numeric
+2017-18,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q176,1.8,numeric
+2017-18,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q177,0,numeric
+2017-18,SA,pct_total,Revenue composition (percentage points),Total,%,Q178,100,numeric
+2017-18,Tas,gov_australian,Government grants ($m),Australian,$m,R159,1.8,numeric
+2017-18,Tas,gov_state,Government grants ($m),State and territory,$m,R160,13.6,numeric
+2017-18,Tas,gov_local,Government grants ($m),Local,$m,R161,0,numeric
+2017-18,Tas,gov_total,Government grants ($m),Total government grants,$m,R162,15.4,numeric
+2017-18,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R164,22.6,numeric
+2017-18,Tas,levies_property,Levies ($m),On property owners,$m,R165,53.4,numeric
+2017-18,Tas,levies_total,Levies ($m),Total levies,$m,R166,76,numeric
+2017-18,Tas,other_user,Other sources ($m),User charges,$m,R167,14.3,numeric
+2017-18,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R168,14.5,numeric
+2017-18,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R169,0,numeric
+2017-18,Tas,total_revenue,Overall total ($m),Total revenue,$m,R170,120.2,numeric
+2017-18,Tas,per_person,Per person ($),Revenue per person,$,R171,226.18,numeric
+2017-18,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R173,12.8,numeric
+2017-18,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R174,63.2,numeric
+2017-18,Tas,pct_user,Revenue composition (percentage points),User charges,%,R175,11.9,numeric
+2017-18,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R176,12.1,numeric
+2017-18,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R177,0,numeric
+2017-18,Tas,pct_total,Revenue composition (percentage points),Total,%,R178,100,numeric
+2017-18,ACT,gov_australian,Government grants ($m),Australian,$m,S159,0,numeric
+2017-18,ACT,gov_state,Government grants ($m),State and territory,$m,S160,84.8,numeric
+2017-18,ACT,gov_local,Government grants ($m),Local,$m,S161,0,numeric
+2017-18,ACT,gov_total,Government grants ($m),Total government grants,$m,S162,84.8,numeric
+2017-18,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S164,..,not_applicable
+2017-18,ACT,levies_property,Levies ($m),On property owners,$m,S165,..,not_applicable
+2017-18,ACT,levies_total,Levies ($m),Total levies,$m,S166,..,not_applicable
+2017-18,ACT,other_user,Other sources ($m),User charges,$m,S167,5.1,numeric
+2017-18,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S168,0.1,numeric
+2017-18,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S169,0,numeric
+2017-18,ACT,total_revenue,Overall total ($m),Total revenue,$m,S170,90,numeric
+2017-18,ACT,per_person,Per person ($),Revenue per person,$,S171,214.22,numeric
+2017-18,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S173,94.2,numeric
+2017-18,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S174,..,not_applicable
+2017-18,ACT,pct_user,Revenue composition (percentage points),User charges,%,S175,5.7,numeric
+2017-18,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S176,0.1,numeric
+2017-18,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S177,0,numeric
+2017-18,ACT,pct_total,Revenue composition (percentage points),Total,%,S178,100,numeric
+2017-18,NT,gov_australian,Government grants ($m),Australian,$m,T159,0,numeric
+2017-18,NT,gov_state,Government grants ($m),State and territory,$m,T160,49.5,numeric
+2017-18,NT,gov_local,Government grants ($m),Local,$m,T161,0,numeric
+2017-18,NT,gov_total,Government grants ($m),Total government grants,$m,T162,49.5,numeric
+2017-18,NT,levies_insurance,Levies ($m),On insurance companies,$m,T164,..,not_applicable
+2017-18,NT,levies_property,Levies ($m),On property owners,$m,T165,..,not_applicable
+2017-18,NT,levies_total,Levies ($m),Total levies,$m,T166,..,not_applicable
+2017-18,NT,other_user,Other sources ($m),User charges,$m,T167,3.9,numeric
+2017-18,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T168,0.1,numeric
+2017-18,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T169,..,not_applicable
+2017-18,NT,total_revenue,Overall total ($m),Total revenue,$m,T170,53.5,numeric
+2017-18,NT,per_person,Per person ($),Revenue per person,$,T171,216.73,numeric
+2017-18,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T173,92.5,numeric
+2017-18,NT,pct_levies,Revenue composition (percentage points),Levies,%,T174,..,not_applicable
+2017-18,NT,pct_user,Revenue composition (percentage points),User charges,%,T175,7.4,numeric
+2017-18,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T176,0.1,numeric
+2017-18,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T177,..,not_applicable
+2017-18,NT,pct_total,Revenue composition (percentage points),Total,%,T178,100,numeric
+2017-18,Aust,gov_australian,Government grants ($m),Australian,$m,U159,22.5,numeric
+2017-18,Aust,gov_state,Government grants ($m),State and territory,$m,U160,1693.7,numeric
+2017-18,Aust,gov_local,Government grants ($m),Local,$m,U161,97.4,numeric
+2017-18,Aust,gov_total,Government grants ($m),Total government grants,$m,U162,1813.6,numeric
+2017-18,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U164,624.8,numeric
+2017-18,Aust,levies_property,Levies ($m),On property owners,$m,U165,2249.3,numeric
+2017-18,Aust,levies_total,Levies ($m),Total levies,$m,U166,2874.1,numeric
+2017-18,Aust,other_user,Other sources ($m),User charges,$m,U167,251.9,numeric
+2017-18,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U168,140.8,numeric
+2017-18,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U169,7,numeric
+2017-18,Aust,total_revenue,Overall total ($m),Total revenue,$m,U170,5087.4,numeric
+2017-18,Aust,per_person,Per person ($),Revenue per person,$,U171,205.48,numeric
+2017-18,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U173,35.6,numeric
+2017-18,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U174,56.5,numeric
+2017-18,Aust,pct_user,Revenue composition (percentage points),User charges,%,U175,5,numeric
+2017-18,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U176,2.8,numeric
+2017-18,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U177,0.1,numeric
+2017-18,Aust,pct_total,Revenue composition (percentage points),Total,%,U178,100,numeric
+2018-19,NSW,gov_australian,Government grants ($m),Australian,$m,M137,17.7,numeric
+2018-19,NSW,gov_state,Government grants ($m),State and territory,$m,M138,717,numeric
+2018-19,NSW,gov_local,Government grants ($m),Local,$m,M139,101.2,numeric
+2018-19,NSW,gov_total,Government grants ($m),Total government grants,$m,M140,835.9,numeric
+2018-19,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M142,637.4,numeric
+2018-19,NSW,levies_property,Levies ($m),On property owners,$m,M143,0,numeric
+2018-19,NSW,levies_total,Levies ($m),Total levies,$m,M144,637.4,numeric
+2018-19,NSW,other_user,Other sources ($m),User charges,$m,M145,59.6,numeric
+2018-19,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M146,75.9,numeric
+2018-19,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M147,0,numeric
+2018-19,NSW,total_revenue,Overall total ($m),Total revenue,$m,M148,1608.8,numeric
+2018-19,NSW,per_person,Per person ($),Revenue per person,$,M149,201.01,numeric
+2018-19,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M151,52,numeric
+2018-19,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M152,39.6,numeric
+2018-19,NSW,pct_user,Revenue composition (percentage points),User charges,%,M153,3.7,numeric
+2018-19,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M154,4.7,numeric
+2018-19,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M155,0,numeric
+2018-19,NSW,pct_total,Revenue composition (percentage points),Total,%,M156,100,numeric
+2018-19,Vic,gov_australian,Government grants ($m),Australian,$m,N137,..,not_applicable
+2018-19,Vic,gov_state,Government grants ($m),State and territory,$m,N138,880.6,numeric
+2018-19,Vic,gov_local,Government grants ($m),Local,$m,N139,0,numeric
+2018-19,Vic,gov_total,Government grants ($m),Total government grants,$m,N140,880.6,numeric
+2018-19,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N142,..,not_applicable
+2018-19,Vic,levies_property,Levies ($m),On property owners,$m,N143,779.4,numeric
+2018-19,Vic,levies_total,Levies ($m),Total levies,$m,N144,779.4,numeric
+2018-19,Vic,other_user,Other sources ($m),User charges,$m,N145,73.9,numeric
+2018-19,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N146,40,numeric
+2018-19,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N147,8.3,numeric
+2018-19,Vic,total_revenue,Overall total ($m),Total revenue,$m,N148,1782.1,numeric
+2018-19,Vic,per_person,Per person ($),Revenue per person,$,N149,275.03,numeric
+2018-19,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N151,49.4,numeric
+2018-19,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N152,43.7,numeric
+2018-19,Vic,pct_user,Revenue composition (percentage points),User charges,%,N153,4.1,numeric
+2018-19,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N154,2.2,numeric
+2018-19,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N155,0.5,numeric
+2018-19,Vic,pct_total,Revenue composition (percentage points),Total,%,N156,100,numeric
+2018-19,Qld,gov_australian,Government grants ($m),Australian,$m,O137,5.6,numeric
+2018-19,Qld,gov_state,Government grants ($m),State and territory,$m,O138,111,numeric
+2018-19,Qld,gov_local,Government grants ($m),Local,$m,O139,0,numeric
+2018-19,Qld,gov_total,Government grants ($m),Total government grants,$m,O140,116.6,numeric
+2018-19,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O142,0,numeric
+2018-19,Qld,levies_property,Levies ($m),On property owners,$m,O143,650.8,numeric
+2018-19,Qld,levies_total,Levies ($m),Total levies,$m,O144,650.8,numeric
+2018-19,Qld,other_user,Other sources ($m),User charges,$m,O145,68.3,numeric
+2018-19,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O146,16.3,numeric
+2018-19,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O147,0,numeric
+2018-19,Qld,total_revenue,Overall total ($m),Total revenue,$m,O148,852,numeric
+2018-19,Qld,per_person,Per person ($),Revenue per person,$,O149,168.84,numeric
+2018-19,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O151,13.7,numeric
+2018-19,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O152,76.4,numeric
+2018-19,Qld,pct_user,Revenue composition (percentage points),User charges,%,O153,8,numeric
+2018-19,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O154,1.9,numeric
+2018-19,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O155,0,numeric
+2018-19,Qld,pct_total,Revenue composition (percentage points),Total,%,O156,100,numeric
+2018-19,WA,gov_australian,Government grants ($m),Australian,$m,P137,16,numeric
+2018-19,WA,gov_state,Government grants ($m),State and territory,$m,P138,38.5,numeric
+2018-19,WA,gov_local,Government grants ($m),Local,$m,P139,0.8,numeric
+2018-19,WA,gov_total,Government grants ($m),Total government grants,$m,P140,55.4,numeric
+2018-19,WA,levies_insurance,Levies ($m),On insurance companies,$m,P142,0,numeric
+2018-19,WA,levies_property,Levies ($m),On property owners,$m,P143,473.6,numeric
+2018-19,WA,levies_total,Levies ($m),Total levies,$m,P144,473.6,numeric
+2018-19,WA,other_user,Other sources ($m),User charges,$m,P145,13.6,numeric
+2018-19,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P146,10.7,numeric
+2018-19,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P147,0,numeric
+2018-19,WA,total_revenue,Overall total ($m),Total revenue,$m,P148,553.2,numeric
+2018-19,WA,per_person,Per person ($),Revenue per person,$,P149,209.84,numeric
+2018-19,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P151,10,numeric
+2018-19,WA,pct_levies,Revenue composition (percentage points),Levies,%,P152,85.6,numeric
+2018-19,WA,pct_user,Revenue composition (percentage points),User charges,%,P153,2.5,numeric
+2018-19,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P154,1.9,numeric
+2018-19,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P155,0,numeric
+2018-19,WA,pct_total,Revenue composition (percentage points),Total,%,P156,100,numeric
+2018-19,SA,gov_australian,Government grants ($m),Australian,$m,Q137,1.4,numeric
+2018-19,SA,gov_state,Government grants ($m),State and territory,$m,Q138,4.5,numeric
+2018-19,SA,gov_local,Government grants ($m),Local,$m,Q139,0,numeric
+2018-19,SA,gov_total,Government grants ($m),Total government grants,$m,Q140,5.9,numeric
+2018-19,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q142,0,numeric
+2018-19,SA,levies_property,Levies ($m),On property owners,$m,Q143,290.6,numeric
+2018-19,SA,levies_total,Levies ($m),Total levies,$m,Q144,290.6,numeric
+2018-19,SA,other_user,Other sources ($m),User charges,$m,Q145,9.9,numeric
+2018-19,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q146,4.8,numeric
+2018-19,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q147,0,numeric
+2018-19,SA,total_revenue,Overall total ($m),Total revenue,$m,Q148,311.1,numeric
+2018-19,SA,per_person,Per person ($),Revenue per person,$,Q149,177.21,numeric
+2018-19,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q151,1.9,numeric
+2018-19,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q152,93.4,numeric
+2018-19,SA,pct_user,Revenue composition (percentage points),User charges,%,Q153,3.2,numeric
+2018-19,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q154,1.5,numeric
+2018-19,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q155,0,numeric
+2018-19,SA,pct_total,Revenue composition (percentage points),Total,%,Q156,100,numeric
+2018-19,Tas,gov_australian,Government grants ($m),Australian,$m,R137,0.4,numeric
+2018-19,Tas,gov_state,Government grants ($m),State and territory,$m,R138,4.3,numeric
+2018-19,Tas,gov_local,Government grants ($m),Local,$m,R139,0,numeric
+2018-19,Tas,gov_total,Government grants ($m),Total government grants,$m,R140,4.7,numeric
+2018-19,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R142,25.7,numeric
+2018-19,Tas,levies_property,Levies ($m),On property owners,$m,R143,54.9,numeric
+2018-19,Tas,levies_total,Levies ($m),Total levies,$m,R144,80.6,numeric
+2018-19,Tas,other_user,Other sources ($m),User charges,$m,R145,14.4,numeric
+2018-19,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R146,32.3,numeric
+2018-19,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R147,0,numeric
+2018-19,Tas,total_revenue,Overall total ($m),Total revenue,$m,R148,132.1,numeric
+2018-19,Tas,per_person,Per person ($),Revenue per person,$,R149,243.23,numeric
+2018-19,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R151,3.6,numeric
+2018-19,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R152,61.1,numeric
+2018-19,Tas,pct_user,Revenue composition (percentage points),User charges,%,R153,10.9,numeric
+2018-19,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R154,24.4,numeric
+2018-19,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R155,0,numeric
+2018-19,Tas,pct_total,Revenue composition (percentage points),Total,%,R156,100,numeric
+2018-19,ACT,gov_australian,Government grants ($m),Australian,$m,S137,0,numeric
+2018-19,ACT,gov_state,Government grants ($m),State and territory,$m,S138,79.9,numeric
+2018-19,ACT,gov_local,Government grants ($m),Local,$m,S139,0,numeric
+2018-19,ACT,gov_total,Government grants ($m),Total government grants,$m,S140,79.9,numeric
+2018-19,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S142,..,not_applicable
+2018-19,ACT,levies_property,Levies ($m),On property owners,$m,S143,..,not_applicable
+2018-19,ACT,levies_total,Levies ($m),Total levies,$m,S144,..,not_applicable
+2018-19,ACT,other_user,Other sources ($m),User charges,$m,S145,5.2,numeric
+2018-19,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S146,0.1,numeric
+2018-19,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S147,0,numeric
+2018-19,ACT,total_revenue,Overall total ($m),Total revenue,$m,S148,85.2,numeric
+2018-19,ACT,per_person,Per person ($),Revenue per person,$,S149,197.72,numeric
+2018-19,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S151,93.8,numeric
+2018-19,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S152,..,not_applicable
+2018-19,ACT,pct_user,Revenue composition (percentage points),User charges,%,S153,6.1,numeric
+2018-19,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S154,0.1,numeric
+2018-19,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S155,0,numeric
+2018-19,ACT,pct_total,Revenue composition (percentage points),Total,%,S156,100,numeric
+2018-19,NT,gov_australian,Government grants ($m),Australian,$m,T137,0,numeric
+2018-19,NT,gov_state,Government grants ($m),State and territory,$m,T138,43.5,numeric
+2018-19,NT,gov_local,Government grants ($m),Local,$m,T139,0,numeric
+2018-19,NT,gov_total,Government grants ($m),Total government grants,$m,T140,43.5,numeric
+2018-19,NT,levies_insurance,Levies ($m),On insurance companies,$m,T142,..,not_applicable
+2018-19,NT,levies_property,Levies ($m),On property owners,$m,T143,..,not_applicable
+2018-19,NT,levies_total,Levies ($m),Total levies,$m,T144,..,not_applicable
+2018-19,NT,other_user,Other sources ($m),User charges,$m,T145,4,numeric
+2018-19,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T146,0,numeric
+2018-19,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T147,..,not_applicable
+2018-19,NT,total_revenue,Overall total ($m),Total revenue,$m,T148,47.5,numeric
+2018-19,NT,per_person,Per person ($),Revenue per person,$,T149,192.97,numeric
+2018-19,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T151,91.6,numeric
+2018-19,NT,pct_levies,Revenue composition (percentage points),Levies,%,T152,..,not_applicable
+2018-19,NT,pct_user,Revenue composition (percentage points),User charges,%,T153,8.4,numeric
+2018-19,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T154,0.1,numeric
+2018-19,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T155,..,not_applicable
+2018-19,NT,pct_total,Revenue composition (percentage points),Total,%,T156,100,numeric
+2018-19,Aust,gov_australian,Government grants ($m),Australian,$m,U137,41.1,numeric
+2018-19,Aust,gov_state,Government grants ($m),State and territory,$m,U138,1879.2,numeric
+2018-19,Aust,gov_local,Government grants ($m),Local,$m,U139,102,numeric
+2018-19,Aust,gov_total,Government grants ($m),Total government grants,$m,U140,2022.3,numeric
+2018-19,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U142,663.1,numeric
+2018-19,Aust,levies_property,Levies ($m),On property owners,$m,U143,2249.3,numeric
+2018-19,Aust,levies_total,Levies ($m),Total levies,$m,U144,2912.4,numeric
+2018-19,Aust,other_user,Other sources ($m),User charges,$m,U145,248.9,numeric
+2018-19,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U146,180.1,numeric
+2018-19,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U147,8.3,numeric
+2018-19,Aust,total_revenue,Overall total ($m),Total revenue,$m,U148,5372,numeric
+2018-19,Aust,per_person,Per person ($),Revenue per person,$,U149,213.63,numeric
+2018-19,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U151,37.6,numeric
+2018-19,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U152,54.2,numeric
+2018-19,Aust,pct_user,Revenue composition (percentage points),User charges,%,U153,4.6,numeric
+2018-19,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U154,3.4,numeric
+2018-19,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U155,0.2,numeric
+2018-19,Aust,pct_total,Revenue composition (percentage points),Total,%,U156,100,numeric
+2019-20,NSW,gov_australian,Government grants ($m),Australian,$m,M115,6.3,numeric
+2019-20,NSW,gov_state,Government grants ($m),State and territory,$m,M116,1224.9,numeric
+2019-20,NSW,gov_local,Government grants ($m),Local,$m,M117,96.5,numeric
+2019-20,NSW,gov_total,Government grants ($m),Total government grants,$m,M118,1327.7,numeric
+2019-20,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M120,608.2,numeric
+2019-20,NSW,levies_property,Levies ($m),On property owners,$m,M121,0,numeric
+2019-20,NSW,levies_total,Levies ($m),Total levies,$m,M122,608.2,numeric
+2019-20,NSW,other_user,Other sources ($m),User charges,$m,M123,58.1,numeric
+2019-20,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M124,130.2,numeric
+2019-20,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M125,0,numeric
+2019-20,NSW,total_revenue,Overall total ($m),Total revenue,$m,M126,2124.2,numeric
+2019-20,NSW,per_person,Per person ($),Revenue per person,$,M127,262.63,numeric
+2019-20,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M129,62.5,numeric
+2019-20,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M130,28.6,numeric
+2019-20,NSW,pct_user,Revenue composition (percentage points),User charges,%,M131,2.7,numeric
+2019-20,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M132,6.1,numeric
+2019-20,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M133,0,numeric
+2019-20,NSW,pct_total,Revenue composition (percentage points),Total,%,M134,100,numeric
+2019-20,Vic,gov_australian,Government grants ($m),Australian,$m,N115,0,numeric
+2019-20,Vic,gov_state,Government grants ($m),State and territory,$m,N116,1422.9,numeric
+2019-20,Vic,gov_local,Government grants ($m),Local,$m,N117,0,numeric
+2019-20,Vic,gov_total,Government grants ($m),Total government grants,$m,N118,1422.9,numeric
+2019-20,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N120,0,numeric
+2019-20,Vic,levies_property,Levies ($m),On property owners,$m,N121,837,numeric
+2019-20,Vic,levies_total,Levies ($m),Total levies,$m,N122,837,numeric
+2019-20,Vic,other_user,Other sources ($m),User charges,$m,N123,76.6,numeric
+2019-20,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N124,66.6,numeric
+2019-20,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N125,4.2,numeric
+2019-20,Vic,total_revenue,Overall total ($m),Total revenue,$m,N126,2407.3,numeric
+2019-20,Vic,per_person,Per person ($),Revenue per person,$,N127,365.29,numeric
+2019-20,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N129,59.1,numeric
+2019-20,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N130,34.8,numeric
+2019-20,Vic,pct_user,Revenue composition (percentage points),User charges,%,N131,3.2,numeric
+2019-20,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N132,2.8,numeric
+2019-20,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N133,0.2,numeric
+2019-20,Vic,pct_total,Revenue composition (percentage points),Total,%,N134,100,numeric
+2019-20,Qld,gov_australian,Government grants ($m),Australian,$m,O115,7.5,numeric
+2019-20,Qld,gov_state,Government grants ($m),State and territory,$m,O116,173.1,numeric
+2019-20,Qld,gov_local,Government grants ($m),Local,$m,O117,0,numeric
+2019-20,Qld,gov_total,Government grants ($m),Total government grants,$m,O118,180.6,numeric
+2019-20,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O120,0,numeric
+2019-20,Qld,levies_property,Levies ($m),On property owners,$m,O121,664.9,numeric
+2019-20,Qld,levies_total,Levies ($m),Total levies,$m,O122,664.9,numeric
+2019-20,Qld,other_user,Other sources ($m),User charges,$m,O123,65.6,numeric
+2019-20,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O124,17.2,numeric
+2019-20,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O125,0,numeric
+2019-20,Qld,total_revenue,Overall total ($m),Total revenue,$m,O126,928.2,numeric
+2019-20,Qld,per_person,Per person ($),Revenue per person,$,O127,180.94,numeric
+2019-20,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O129,19.5,numeric
+2019-20,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O130,71.6,numeric
+2019-20,Qld,pct_user,Revenue composition (percentage points),User charges,%,O131,7.1,numeric
+2019-20,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O132,1.9,numeric
+2019-20,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O133,0,numeric
+2019-20,Qld,pct_total,Revenue composition (percentage points),Total,%,O134,100,numeric
+2019-20,WA,gov_australian,Government grants ($m),Australian,$m,P115,12.8,numeric
+2019-20,WA,gov_state,Government grants ($m),State and territory,$m,P116,63.6,numeric
+2019-20,WA,gov_local,Government grants ($m),Local,$m,P117,0.6,numeric
+2019-20,WA,gov_total,Government grants ($m),Total government grants,$m,P118,77,numeric
+2019-20,WA,levies_insurance,Levies ($m),On insurance companies,$m,P120,0,numeric
+2019-20,WA,levies_property,Levies ($m),On property owners,$m,P121,480.4,numeric
+2019-20,WA,levies_total,Levies ($m),Total levies,$m,P122,480.4,numeric
+2019-20,WA,other_user,Other sources ($m),User charges,$m,P123,14.1,numeric
+2019-20,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P124,19.4,numeric
+2019-20,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P125,0,numeric
+2019-20,WA,total_revenue,Overall total ($m),Total revenue,$m,P126,590.8,numeric
+2019-20,WA,per_person,Per person ($),Revenue per person,$,P127,219.73,numeric
+2019-20,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P129,13,numeric
+2019-20,WA,pct_levies,Revenue composition (percentage points),Levies,%,P130,81.3,numeric
+2019-20,WA,pct_user,Revenue composition (percentage points),User charges,%,P131,2.4,numeric
+2019-20,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P132,3.3,numeric
+2019-20,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P133,0,numeric
+2019-20,WA,pct_total,Revenue composition (percentage points),Total,%,P134,100,numeric
+2019-20,SA,gov_australian,Government grants ($m),Australian,$m,Q115,1.7,numeric
+2019-20,SA,gov_state,Government grants ($m),State and territory,$m,Q116,22.7,numeric
+2019-20,SA,gov_local,Government grants ($m),Local,$m,Q117,0,numeric
+2019-20,SA,gov_total,Government grants ($m),Total government grants,$m,Q118,24.4,numeric
+2019-20,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q120,0,numeric
+2019-20,SA,levies_property,Levies ($m),On property owners,$m,Q121,313.9,numeric
+2019-20,SA,levies_total,Levies ($m),Total levies,$m,Q122,313.9,numeric
+2019-20,SA,other_user,Other sources ($m),User charges,$m,Q123,10.4,numeric
+2019-20,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q124,9.8,numeric
+2019-20,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q125,0,numeric
+2019-20,SA,total_revenue,Overall total ($m),Total revenue,$m,Q126,358.5,numeric
+2019-20,SA,per_person,Per person ($),Revenue per person,$,Q127,201.55,numeric
+2019-20,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q129,6.8,numeric
+2019-20,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q130,87.6,numeric
+2019-20,SA,pct_user,Revenue composition (percentage points),User charges,%,Q131,2.9,numeric
+2019-20,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q132,2.7,numeric
+2019-20,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q133,0,numeric
+2019-20,SA,pct_total,Revenue composition (percentage points),Total,%,Q134,100,numeric
+2019-20,Tas,gov_australian,Government grants ($m),Australian,$m,R115,0.4,numeric
+2019-20,Tas,gov_state,Government grants ($m),State and territory,$m,R116,7.2,numeric
+2019-20,Tas,gov_local,Government grants ($m),Local,$m,R117,0,numeric
+2019-20,Tas,gov_total,Government grants ($m),Total government grants,$m,R118,7.6,numeric
+2019-20,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R120,30.4,numeric
+2019-20,Tas,levies_property,Levies ($m),On property owners,$m,R121,56.9,numeric
+2019-20,Tas,levies_total,Levies ($m),Total levies,$m,R122,87.3,numeric
+2019-20,Tas,other_user,Other sources ($m),User charges,$m,R123,18.4,numeric
+2019-20,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R124,10.5,numeric
+2019-20,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R125,34.2,numeric
+2019-20,Tas,total_revenue,Overall total ($m),Total revenue,$m,R126,157.9,numeric
+2019-20,Tas,per_person,Per person ($),Revenue per person,$,R127,285.34,numeric
+2019-20,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R129,4.8,numeric
+2019-20,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R130,55.3,numeric
+2019-20,Tas,pct_user,Revenue composition (percentage points),User charges,%,R131,11.6,numeric
+2019-20,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R132,6.6,numeric
+2019-20,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R133,21.7,numeric
+2019-20,Tas,pct_total,Revenue composition (percentage points),Total,%,R134,100,numeric
+2019-20,ACT,gov_australian,Government grants ($m),Australian,$m,S115,0,numeric
+2019-20,ACT,gov_state,Government grants ($m),State and territory,$m,S116,93.6,numeric
+2019-20,ACT,gov_local,Government grants ($m),Local,$m,S117,0,numeric
+2019-20,ACT,gov_total,Government grants ($m),Total government grants,$m,S118,93.6,numeric
+2019-20,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S120,0,numeric
+2019-20,ACT,levies_property,Levies ($m),On property owners,$m,S121,0,numeric
+2019-20,ACT,levies_total,Levies ($m),Total levies,$m,S122,0,numeric
+2019-20,ACT,other_user,Other sources ($m),User charges,$m,S123,5.9,numeric
+2019-20,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S124,5.4,numeric
+2019-20,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S125,0,numeric
+2019-20,ACT,total_revenue,Overall total ($m),Total revenue,$m,S126,104.9,numeric
+2019-20,ACT,per_person,Per person ($),Revenue per person,$,S127,238.32,numeric
+2019-20,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S129,89.2,numeric
+2019-20,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S130,0,numeric
+2019-20,ACT,pct_user,Revenue composition (percentage points),User charges,%,S131,5.6,numeric
+2019-20,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S132,5.2,numeric
+2019-20,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S133,0,numeric
+2019-20,ACT,pct_total,Revenue composition (percentage points),Total,%,S134,100,numeric
+2019-20,NT,gov_australian,Government grants ($m),Australian,$m,T115,0,numeric
+2019-20,NT,gov_state,Government grants ($m),State and territory,$m,T116,51.6,numeric
+2019-20,NT,gov_local,Government grants ($m),Local,$m,T117,0,numeric
+2019-20,NT,gov_total,Government grants ($m),Total government grants,$m,T118,51.6,numeric
+2019-20,NT,levies_insurance,Levies ($m),On insurance companies,$m,T120,0,numeric
+2019-20,NT,levies_property,Levies ($m),On property owners,$m,T121,0,numeric
+2019-20,NT,levies_total,Levies ($m),Total levies,$m,T122,0,numeric
+2019-20,NT,other_user,Other sources ($m),User charges,$m,T123,3.9,numeric
+2019-20,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T124,0.1,numeric
+2019-20,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T125,0,numeric
+2019-20,NT,total_revenue,Overall total ($m),Total revenue,$m,T126,55.6,numeric
+2019-20,NT,per_person,Per person ($),Revenue per person,$,T127,225.7,numeric
+2019-20,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T129,92.8,numeric
+2019-20,NT,pct_levies,Revenue composition (percentage points),Levies,%,T130,0,numeric
+2019-20,NT,pct_user,Revenue composition (percentage points),User charges,%,T131,7,numeric
+2019-20,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T132,0.3,numeric
+2019-20,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T133,0,numeric
+2019-20,NT,pct_total,Revenue composition (percentage points),Total,%,T134,100,numeric
+2019-20,Aust,gov_australian,Government grants ($m),Australian,$m,U115,28.7,numeric
+2019-20,Aust,gov_state,Government grants ($m),State and territory,$m,U116,3059.4,numeric
+2019-20,Aust,gov_local,Government grants ($m),Local,$m,U117,97.1,numeric
+2019-20,Aust,gov_total,Government grants ($m),Total government grants,$m,U118,3185.2,numeric
+2019-20,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U120,638.5,numeric
+2019-20,Aust,levies_property,Levies ($m),On property owners,$m,U121,2353.1,numeric
+2019-20,Aust,levies_total,Levies ($m),Total levies,$m,U122,2991.6,numeric
+2019-20,Aust,other_user,Other sources ($m),User charges,$m,U123,252.9,numeric
+2019-20,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U124,259.3,numeric
+2019-20,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U125,38.4,numeric
+2019-20,Aust,total_revenue,Overall total ($m),Total revenue,$m,U126,6727.4,numeric
+2019-20,Aust,per_person,Per person ($),Revenue per person,$,U127,263.61,numeric
+2019-20,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U129,47.3,numeric
+2019-20,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U130,44.5,numeric
+2019-20,Aust,pct_user,Revenue composition (percentage points),User charges,%,U131,3.8,numeric
+2019-20,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U132,3.9,numeric
+2019-20,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U133,0.6,numeric
+2019-20,Aust,pct_total,Revenue composition (percentage points),Total,%,U134,100,numeric
+2020-21,NSW,gov_australian,Government grants ($m),Australian,$m,M93,5.9,numeric
+2020-21,NSW,gov_state,Government grants ($m),State and territory,$m,M94,824.2,numeric
+2020-21,NSW,gov_local,Government grants ($m),Local,$m,M95,106.8,numeric
+2020-21,NSW,gov_total,Government grants ($m),Total government grants,$m,M96,936.8,numeric
+2020-21,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M98,672.6,numeric
+2020-21,NSW,levies_property,Levies ($m),On property owners,$m,M99,0,numeric
+2020-21,NSW,levies_total,Levies ($m),Total levies,$m,M100,672.6,numeric
+2020-21,NSW,other_user,Other sources ($m),User charges,$m,M101,55.7,numeric
+2020-21,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M102,101.1,numeric
+2020-21,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M103,0,numeric
+2020-21,NSW,total_revenue,Overall total ($m),Total revenue,$m,M104,1766.2,numeric
+2020-21,NSW,per_person,Per person ($),Revenue per person,$,M105,218.2,numeric
+2020-21,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M107,53,numeric
+2020-21,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M108,38.1,numeric
+2020-21,NSW,pct_user,Revenue composition (percentage points),User charges,%,M109,3.2,numeric
+2020-21,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M110,5.7,numeric
+2020-21,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M111,0,numeric
+2020-21,NSW,pct_total,Revenue composition (percentage points),Total,%,M112,100,numeric
+2020-21,Vic,gov_australian,Government grants ($m),Australian,$m,N93,0,numeric
+2020-21,Vic,gov_state,Government grants ($m),State and territory,$m,N94,1067.2,numeric
+2020-21,Vic,gov_local,Government grants ($m),Local,$m,N95,0,numeric
+2020-21,Vic,gov_total,Government grants ($m),Total government grants,$m,N96,1067.2,numeric
+2020-21,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N98,0,numeric
+2020-21,Vic,levies_property,Levies ($m),On property owners,$m,N99,852.6,numeric
+2020-21,Vic,levies_total,Levies ($m),Total levies,$m,N100,852.6,numeric
+2020-21,Vic,other_user,Other sources ($m),User charges,$m,N101,61.1,numeric
+2020-21,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N102,32.8,numeric
+2020-21,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N103,1.8,numeric
+2020-21,Vic,total_revenue,Overall total ($m),Total revenue,$m,N104,2015.5,numeric
+2020-21,Vic,per_person,Per person ($),Revenue per person,$,N105,306.91,numeric
+2020-21,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N107,53,numeric
+2020-21,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N108,42.3,numeric
+2020-21,Vic,pct_user,Revenue composition (percentage points),User charges,%,N109,3,numeric
+2020-21,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N110,1.6,numeric
+2020-21,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N111,0.1,numeric
+2020-21,Vic,pct_total,Revenue composition (percentage points),Total,%,N112,100,numeric
+2020-21,Qld,gov_australian,Government grants ($m),Australian,$m,O93,7.2,numeric
+2020-21,Qld,gov_state,Government grants ($m),State and territory,$m,O94,157.9,numeric
+2020-21,Qld,gov_local,Government grants ($m),Local,$m,O95,0,numeric
+2020-21,Qld,gov_total,Government grants ($m),Total government grants,$m,O96,165.1,numeric
+2020-21,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O98,0,numeric
+2020-21,Qld,levies_property,Levies ($m),On property owners,$m,O99,679.1,numeric
+2020-21,Qld,levies_total,Levies ($m),Total levies,$m,O100,679.1,numeric
+2020-21,Qld,other_user,Other sources ($m),User charges,$m,O101,62.9,numeric
+2020-21,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O102,22,numeric
+2020-21,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O103,0,numeric
+2020-21,Qld,total_revenue,Overall total ($m),Total revenue,$m,O104,929,numeric
+2020-21,Qld,per_person,Per person ($),Revenue per person,$,O105,179.2,numeric
+2020-21,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O107,17.8,numeric
+2020-21,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O108,73.1,numeric
+2020-21,Qld,pct_user,Revenue composition (percentage points),User charges,%,O109,6.8,numeric
+2020-21,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O110,2.4,numeric
+2020-21,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O111,0,numeric
+2020-21,Qld,pct_total,Revenue composition (percentage points),Total,%,O112,100,numeric
+2020-21,WA,gov_australian,Government grants ($m),Australian,$m,P93,12.2,numeric
+2020-21,WA,gov_state,Government grants ($m),State and territory,$m,P94,121.1,numeric
+2020-21,WA,gov_local,Government grants ($m),Local,$m,P95,0.9,numeric
+2020-21,WA,gov_total,Government grants ($m),Total government grants,$m,P96,134.2,numeric
+2020-21,WA,levies_insurance,Levies ($m),On insurance companies,$m,P98,0,numeric
+2020-21,WA,levies_property,Levies ($m),On property owners,$m,P99,439.5,numeric
+2020-21,WA,levies_total,Levies ($m),Total levies,$m,P100,439.5,numeric
+2020-21,WA,other_user,Other sources ($m),User charges,$m,P101,11.1,numeric
+2020-21,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P102,6.1,numeric
+2020-21,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P103,0,numeric
+2020-21,WA,total_revenue,Overall total ($m),Total revenue,$m,P104,590.9,numeric
+2020-21,WA,per_person,Per person ($),Revenue per person,$,P105,216.61,numeric
+2020-21,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P107,22.7,numeric
+2020-21,WA,pct_levies,Revenue composition (percentage points),Levies,%,P108,74.4,numeric
+2020-21,WA,pct_user,Revenue composition (percentage points),User charges,%,P109,1.9,numeric
+2020-21,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P110,1,numeric
+2020-21,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P111,0,numeric
+2020-21,WA,pct_total,Revenue composition (percentage points),Total,%,P112,100,numeric
+2020-21,SA,gov_australian,Government grants ($m),Australian,$m,Q93,1.5,numeric
+2020-21,SA,gov_state,Government grants ($m),State and territory,$m,Q94,6.7,numeric
+2020-21,SA,gov_local,Government grants ($m),Local,$m,Q95,0,numeric
+2020-21,SA,gov_total,Government grants ($m),Total government grants,$m,Q96,8.1,numeric
+2020-21,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q98,0,numeric
+2020-21,SA,levies_property,Levies ($m),On property owners,$m,Q99,295.2,numeric
+2020-21,SA,levies_total,Levies ($m),Total levies,$m,Q100,295.2,numeric
+2020-21,SA,other_user,Other sources ($m),User charges,$m,Q101,6.2,numeric
+2020-21,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q102,5,numeric
+2020-21,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q103,0,numeric
+2020-21,SA,total_revenue,Overall total ($m),Total revenue,$m,Q104,314.5,numeric
+2020-21,SA,per_person,Per person ($),Revenue per person,$,Q105,175.28,numeric
+2020-21,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q107,2.6,numeric
+2020-21,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q108,93.8,numeric
+2020-21,SA,pct_user,Revenue composition (percentage points),User charges,%,Q109,2,numeric
+2020-21,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q110,1.6,numeric
+2020-21,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q111,0,numeric
+2020-21,SA,pct_total,Revenue composition (percentage points),Total,%,Q112,100,numeric
+2020-21,Tas,gov_australian,Government grants ($m),Australian,$m,R93,0.4,numeric
+2020-21,Tas,gov_state,Government grants ($m),State and territory,$m,R94,9.4,numeric
+2020-21,Tas,gov_local,Government grants ($m),Local,$m,R95,0,numeric
+2020-21,Tas,gov_total,Government grants ($m),Total government grants,$m,R96,9.8,numeric
+2020-21,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R98,34.2,numeric
+2020-21,Tas,levies_property,Levies ($m),On property owners,$m,R99,56.3,numeric
+2020-21,Tas,levies_total,Levies ($m),Total levies,$m,R100,90.5,numeric
+2020-21,Tas,other_user,Other sources ($m),User charges,$m,R101,19.1,numeric
+2020-21,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R102,13.2,numeric
+2020-21,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R103,10.2,numeric
+2020-21,Tas,total_revenue,Overall total ($m),Total revenue,$m,R104,142.7,numeric
+2020-21,Tas,per_person,Per person ($),Revenue per person,$,R105,254.01,numeric
+2020-21,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R107,6.9,numeric
+2020-21,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R108,63.4,numeric
+2020-21,Tas,pct_user,Revenue composition (percentage points),User charges,%,R109,13.4,numeric
+2020-21,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R110,9.2,numeric
+2020-21,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R111,7.1,numeric
+2020-21,Tas,pct_total,Revenue composition (percentage points),Total,%,R112,100,numeric
+2020-21,ACT,gov_australian,Government grants ($m),Australian,$m,S93,0,numeric
+2020-21,ACT,gov_state,Government grants ($m),State and territory,$m,S94,91.6,numeric
+2020-21,ACT,gov_local,Government grants ($m),Local,$m,S95,0,numeric
+2020-21,ACT,gov_total,Government grants ($m),Total government grants,$m,S96,91.6,numeric
+2020-21,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S98,0,numeric
+2020-21,ACT,levies_property,Levies ($m),On property owners,$m,S99,0,numeric
+2020-21,ACT,levies_total,Levies ($m),Total levies,$m,S100,0,numeric
+2020-21,ACT,other_user,Other sources ($m),User charges,$m,S101,5.6,numeric
+2020-21,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S102,2.8,numeric
+2020-21,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S103,0,numeric
+2020-21,ACT,total_revenue,Overall total ($m),Total revenue,$m,S104,100.1,numeric
+2020-21,ACT,per_person,Per person ($),Revenue per person,$,S105,223.6,numeric
+2020-21,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S107,91.6,numeric
+2020-21,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S108,0,numeric
+2020-21,ACT,pct_user,Revenue composition (percentage points),User charges,%,S109,5.6,numeric
+2020-21,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S110,2.8,numeric
+2020-21,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S111,0,numeric
+2020-21,ACT,pct_total,Revenue composition (percentage points),Total,%,S112,100,numeric
+2020-21,NT,gov_australian,Government grants ($m),Australian,$m,T93,0,numeric
+2020-21,NT,gov_state,Government grants ($m),State and territory,$m,T94,40.6,numeric
+2020-21,NT,gov_local,Government grants ($m),Local,$m,T95,0,numeric
+2020-21,NT,gov_total,Government grants ($m),Total government grants,$m,T96,40.6,numeric
+2020-21,NT,levies_insurance,Levies ($m),On insurance companies,$m,T98,0,numeric
+2020-21,NT,levies_property,Levies ($m),On property owners,$m,T99,0,numeric
+2020-21,NT,levies_total,Levies ($m),Total levies,$m,T100,0,numeric
+2020-21,NT,other_user,Other sources ($m),User charges,$m,T101,3.9,numeric
+2020-21,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T102,0,numeric
+2020-21,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T103,0,numeric
+2020-21,NT,total_revenue,Overall total ($m),Total revenue,$m,T104,44.5,numeric
+2020-21,NT,per_person,Per person ($),Revenue per person,$,T105,179.59,numeric
+2020-21,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T107,91.2,numeric
+2020-21,NT,pct_levies,Revenue composition (percentage points),Levies,%,T108,0,numeric
+2020-21,NT,pct_user,Revenue composition (percentage points),User charges,%,T109,8.7,numeric
+2020-21,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T110,0.1,numeric
+2020-21,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T111,0,numeric
+2020-21,NT,pct_total,Revenue composition (percentage points),Total,%,T112,100,numeric
+2020-21,Aust,gov_australian,Government grants ($m),Australian,$m,U93,27.2,numeric
+2020-21,Aust,gov_state,Government grants ($m),State and territory,$m,U94,2318.7,numeric
+2020-21,Aust,gov_local,Government grants ($m),Local,$m,U95,107.6,numeric
+2020-21,Aust,gov_total,Government grants ($m),Total government grants,$m,U96,2453.5,numeric
+2020-21,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U98,706.8,numeric
+2020-21,Aust,levies_property,Levies ($m),On property owners,$m,U99,2322.7,numeric
+2020-21,Aust,levies_total,Levies ($m),Total levies,$m,U100,3029.5,numeric
+2020-21,Aust,other_user,Other sources ($m),User charges,$m,U101,225.5,numeric
+2020-21,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U102,183.2,numeric
+2020-21,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U103,12,numeric
+2020-21,Aust,total_revenue,Overall total ($m),Total revenue,$m,U104,5903.6,numeric
+2020-21,Aust,per_person,Per person ($),Revenue per person,$,U105,230.33,numeric
+2020-21,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U107,41.6,numeric
+2020-21,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U108,51.3,numeric
+2020-21,Aust,pct_user,Revenue composition (percentage points),User charges,%,U109,3.8,numeric
+2020-21,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U110,3.1,numeric
+2020-21,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U111,0.2,numeric
+2020-21,Aust,pct_total,Revenue composition (percentage points),Total,%,U112,100,numeric
+2021-22,NSW,gov_australian,Government grants ($m),Australian,$m,M71,5.8,numeric
+2021-22,NSW,gov_state,Government grants ($m),State and territory,$m,M72,728.1,numeric
+2021-22,NSW,gov_local,Government grants ($m),Local,$m,M73,100.9,numeric
+2021-22,NSW,gov_total,Government grants ($m),Total government grants,$m,M74,834.8,numeric
+2021-22,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M76,635.4,numeric
+2021-22,NSW,levies_property,Levies ($m),On property owners,$m,M77,0,numeric
+2021-22,NSW,levies_total,Levies ($m),Total levies,$m,M78,635.4,numeric
+2021-22,NSW,other_user,Other sources ($m),User charges,$m,M79,58.4,numeric
+2021-22,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M80,82.4,numeric
+2021-22,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M81,0,numeric
+2021-22,NSW,total_revenue,Overall total ($m),Total revenue,$m,M82,1611,numeric
+2021-22,NSW,per_person,Per person ($),Revenue per person,$,M83,199,numeric
+2021-22,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M85,51.8,numeric
+2021-22,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M86,39.4,numeric
+2021-22,NSW,pct_user,Revenue composition (percentage points),User charges,%,M87,3.6,numeric
+2021-22,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M88,5.1,numeric
+2021-22,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M89,0,numeric
+2021-22,NSW,pct_total,Revenue composition (percentage points),Total,%,M90,100,numeric
+2021-22,Vic,gov_australian,Government grants ($m),Australian,$m,N71,0,numeric
+2021-22,Vic,gov_state,Government grants ($m),State and territory,$m,N72,949.1,numeric
+2021-22,Vic,gov_local,Government grants ($m),Local,$m,N73,0,numeric
+2021-22,Vic,gov_total,Government grants ($m),Total government grants,$m,N74,949.1,numeric
+2021-22,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N76,0,numeric
+2021-22,Vic,levies_property,Levies ($m),On property owners,$m,N77,862.2,numeric
+2021-22,Vic,levies_total,Levies ($m),Total levies,$m,N78,862.2,numeric
+2021-22,Vic,other_user,Other sources ($m),User charges,$m,N79,69.2,numeric
+2021-22,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N80,36.4,numeric
+2021-22,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N81,1.1,numeric
+2021-22,Vic,total_revenue,Overall total ($m),Total revenue,$m,N82,1918.1,numeric
+2021-22,Vic,per_person,Per person ($),Revenue per person,$,N83,292.39,numeric
+2021-22,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N85,49.5,numeric
+2021-22,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N86,45,numeric
+2021-22,Vic,pct_user,Revenue composition (percentage points),User charges,%,N87,3.6,numeric
+2021-22,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N88,1.9,numeric
+2021-22,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N89,0.1,numeric
+2021-22,Vic,pct_total,Revenue composition (percentage points),Total,%,N90,100,numeric
+2021-22,Qld,gov_australian,Government grants ($m),Australian,$m,O71,6.1,numeric
+2021-22,Qld,gov_state,Government grants ($m),State and territory,$m,O72,146.2,numeric
+2021-22,Qld,gov_local,Government grants ($m),Local,$m,O73,0,numeric
+2021-22,Qld,gov_total,Government grants ($m),Total government grants,$m,O74,152.2,numeric
+2021-22,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O76,0,numeric
+2021-22,Qld,levies_property,Levies ($m),On property owners,$m,O77,686.8,numeric
+2021-22,Qld,levies_total,Levies ($m),Total levies,$m,O78,686.8,numeric
+2021-22,Qld,other_user,Other sources ($m),User charges,$m,O79,67,numeric
+2021-22,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O80,47.7,numeric
+2021-22,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O81,0,numeric
+2021-22,Qld,total_revenue,Overall total ($m),Total revenue,$m,O82,953.8,numeric
+2021-22,Qld,per_person,Per person ($),Revenue per person,$,O83,181.15,numeric
+2021-22,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O85,16,numeric
+2021-22,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O86,72,numeric
+2021-22,Qld,pct_user,Revenue composition (percentage points),User charges,%,O87,7,numeric
+2021-22,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O88,5,numeric
+2021-22,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O89,0,numeric
+2021-22,Qld,pct_total,Revenue composition (percentage points),Total,%,O90,100,numeric
+2021-22,WA,gov_australian,Government grants ($m),Australian,$m,P71,13.9,numeric
+2021-22,WA,gov_state,Government grants ($m),State and territory,$m,P72,103.8,numeric
+2021-22,WA,gov_local,Government grants ($m),Local,$m,P73,2,numeric
+2021-22,WA,gov_total,Government grants ($m),Total government grants,$m,P74,119.6,numeric
+2021-22,WA,levies_insurance,Levies ($m),On insurance companies,$m,P76,0,numeric
+2021-22,WA,levies_property,Levies ($m),On property owners,$m,P77,446.9,numeric
+2021-22,WA,levies_total,Levies ($m),Total levies,$m,P78,446.9,numeric
+2021-22,WA,other_user,Other sources ($m),User charges,$m,P79,19.1,numeric
+2021-22,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P80,13.7,numeric
+2021-22,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P81,0,numeric
+2021-22,WA,total_revenue,Overall total ($m),Total revenue,$m,P82,599.3,numeric
+2021-22,WA,per_person,Per person ($),Revenue per person,$,P83,216.97,numeric
+2021-22,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P85,20,numeric
+2021-22,WA,pct_levies,Revenue composition (percentage points),Levies,%,P86,74.6,numeric
+2021-22,WA,pct_user,Revenue composition (percentage points),User charges,%,P87,3.2,numeric
+2021-22,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P88,2.3,numeric
+2021-22,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P89,0,numeric
+2021-22,WA,pct_total,Revenue composition (percentage points),Total,%,P90,100,numeric
+2021-22,SA,gov_australian,Government grants ($m),Australian,$m,Q71,3.7,numeric
+2021-22,SA,gov_state,Government grants ($m),State and territory,$m,Q72,42.2,numeric
+2021-22,SA,gov_local,Government grants ($m),Local,$m,Q73,0,numeric
+2021-22,SA,gov_total,Government grants ($m),Total government grants,$m,Q74,45.9,numeric
+2021-22,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q76,0,numeric
+2021-22,SA,levies_property,Levies ($m),On property owners,$m,Q77,291.3,numeric
+2021-22,SA,levies_total,Levies ($m),Total levies,$m,Q78,291.3,numeric
+2021-22,SA,other_user,Other sources ($m),User charges,$m,Q79,8.3,numeric
+2021-22,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q80,0.2,numeric
+2021-22,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q81,0,numeric
+2021-22,SA,total_revenue,Overall total ($m),Total revenue,$m,Q82,345.8,numeric
+2021-22,SA,per_person,Per person ($),Revenue per person,$,Q83,191.4,numeric
+2021-22,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q85,13.3,numeric
+2021-22,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q86,84.2,numeric
+2021-22,SA,pct_user,Revenue composition (percentage points),User charges,%,Q87,2.4,numeric
+2021-22,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q88,0.1,numeric
+2021-22,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q89,0,numeric
+2021-22,SA,pct_total,Revenue composition (percentage points),Total,%,Q90,100,numeric
+2021-22,Tas,gov_australian,Government grants ($m),Australian,$m,R71,0.4,numeric
+2021-22,Tas,gov_state,Government grants ($m),State and territory,$m,R72,23.4,numeric
+2021-22,Tas,gov_local,Government grants ($m),Local,$m,R73,0,numeric
+2021-22,Tas,gov_total,Government grants ($m),Total government grants,$m,R74,23.8,numeric
+2021-22,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R76,37.9,numeric
+2021-22,Tas,levies_property,Levies ($m),On property owners,$m,R77,57.7,numeric
+2021-22,Tas,levies_total,Levies ($m),Total levies,$m,R78,95.6,numeric
+2021-22,Tas,other_user,Other sources ($m),User charges,$m,R79,18.3,numeric
+2021-22,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R80,2.2,numeric
+2021-22,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R81,15.2,numeric
+2021-22,Tas,total_revenue,Overall total ($m),Total revenue,$m,R82,155.2,numeric
+2021-22,Tas,per_person,Per person ($),Revenue per person,$,R83,272.35,numeric
+2021-22,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R85,15.4,numeric
+2021-22,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R86,61.6,numeric
+2021-22,Tas,pct_user,Revenue composition (percentage points),User charges,%,R87,11.8,numeric
+2021-22,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R88,1.4,numeric
+2021-22,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R89,9.8,numeric
+2021-22,Tas,pct_total,Revenue composition (percentage points),Total,%,R90,100,numeric
+2021-22,ACT,gov_australian,Government grants ($m),Australian,$m,S71,0,numeric
+2021-22,ACT,gov_state,Government grants ($m),State and territory,$m,S72,98.9,numeric
+2021-22,ACT,gov_local,Government grants ($m),Local,$m,S73,0,numeric
+2021-22,ACT,gov_total,Government grants ($m),Total government grants,$m,S74,98.9,numeric
+2021-22,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S76,0,numeric
+2021-22,ACT,levies_property,Levies ($m),On property owners,$m,S77,0,numeric
+2021-22,ACT,levies_total,Levies ($m),Total levies,$m,S78,0,numeric
+2021-22,ACT,other_user,Other sources ($m),User charges,$m,S79,5.3,numeric
+2021-22,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S80,1.4,numeric
+2021-22,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S81,0,numeric
+2021-22,ACT,total_revenue,Overall total ($m),Total revenue,$m,S82,105.5,numeric
+2021-22,ACT,per_person,Per person ($),Revenue per person,$,S83,232.81,numeric
+2021-22,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S85,93.7,numeric
+2021-22,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S86,0,numeric
+2021-22,ACT,pct_user,Revenue composition (percentage points),User charges,%,S87,5,numeric
+2021-22,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S88,1.3,numeric
+2021-22,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S89,0,numeric
+2021-22,ACT,pct_total,Revenue composition (percentage points),Total,%,S90,100,numeric
+2021-22,NT,gov_australian,Government grants ($m),Australian,$m,T71,0,numeric
+2021-22,NT,gov_state,Government grants ($m),State and territory,$m,T72,41.9,numeric
+2021-22,NT,gov_local,Government grants ($m),Local,$m,T73,0,numeric
+2021-22,NT,gov_total,Government grants ($m),Total government grants,$m,T74,41.9,numeric
+2021-22,NT,levies_insurance,Levies ($m),On insurance companies,$m,T76,0,numeric
+2021-22,NT,levies_property,Levies ($m),On property owners,$m,T77,0,numeric
+2021-22,NT,levies_total,Levies ($m),Total levies,$m,T78,0,numeric
+2021-22,NT,other_user,Other sources ($m),User charges,$m,T79,4.1,numeric
+2021-22,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T80,0.3,numeric
+2021-22,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T81,0,numeric
+2021-22,NT,total_revenue,Overall total ($m),Total revenue,$m,T82,46.3,numeric
+2021-22,NT,per_person,Per person ($),Revenue per person,$,T83,185.49,numeric
+2021-22,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T85,90.5,numeric
+2021-22,NT,pct_levies,Revenue composition (percentage points),Levies,%,T86,0,numeric
+2021-22,NT,pct_user,Revenue composition (percentage points),User charges,%,T87,8.9,numeric
+2021-22,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T88,0.6,numeric
+2021-22,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T89,0,numeric
+2021-22,NT,pct_total,Revenue composition (percentage points),Total,%,T90,100,numeric
+2021-22,Aust,gov_australian,Government grants ($m),Australian,$m,U71,29.9,numeric
+2021-22,Aust,gov_state,Government grants ($m),State and territory,$m,U72,2133.5,numeric
+2021-22,Aust,gov_local,Government grants ($m),Local,$m,U73,102.8,numeric
+2021-22,Aust,gov_total,Government grants ($m),Total government grants,$m,U74,2266.2,numeric
+2021-22,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U76,673.3,numeric
+2021-22,Aust,levies_property,Levies ($m),On property owners,$m,U77,2344.9,numeric
+2021-22,Aust,levies_total,Levies ($m),Total levies,$m,U78,3018.3,numeric
+2021-22,Aust,other_user,Other sources ($m),User charges,$m,U79,249.8,numeric
+2021-22,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U80,184.3,numeric
+2021-22,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U81,16.3,numeric
+2021-22,Aust,total_revenue,Overall total ($m),Total revenue,$m,U82,5734.9,numeric
+2021-22,Aust,per_person,Per person ($),Revenue per person,$,U83,222.57,numeric
+2021-22,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U85,39.5,numeric
+2021-22,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U86,52.6,numeric
+2021-22,Aust,pct_user,Revenue composition (percentage points),User charges,%,U87,4.4,numeric
+2021-22,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U88,3.2,numeric
+2021-22,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U89,0.3,numeric
+2021-22,Aust,pct_total,Revenue composition (percentage points),Total,%,U90,100,numeric
+2022-23,NSW,gov_australian,Government grants ($m),Australian,$m,M49,7,numeric
+2022-23,NSW,gov_state,Government grants ($m),State and territory,$m,M50,752,numeric
+2022-23,NSW,gov_local,Government grants ($m),Local,$m,M51,114.4,numeric
+2022-23,NSW,gov_total,Government grants ($m),Total government grants,$m,M52,873.5,numeric
+2022-23,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M54,720.9,numeric
+2022-23,NSW,levies_property,Levies ($m),On property owners,$m,M55,0,numeric
+2022-23,NSW,levies_total,Levies ($m),Total levies,$m,M56,720.9,numeric
+2022-23,NSW,other_user,Other sources ($m),User charges,$m,M57,57.4,numeric
+2022-23,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M58,110.5,numeric
+2022-23,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M59,0,numeric
+2022-23,NSW,total_revenue,Overall total ($m),Total revenue,$m,M60,1762.3,numeric
+2022-23,NSW,per_person,Per person ($),Revenue per person,$,M61,213.91,numeric
+2022-23,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M63,49.6,numeric
+2022-23,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M64,40.9,numeric
+2022-23,NSW,pct_user,Revenue composition (percentage points),User charges,%,M65,3.3,numeric
+2022-23,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M66,6.3,numeric
+2022-23,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M67,0,numeric
+2022-23,NSW,pct_total,Revenue composition (percentage points),Total,%,M68,100,numeric
+2022-23,Vic,gov_australian,Government grants ($m),Australian,$m,N49,0,numeric
+2022-23,Vic,gov_state,Government grants ($m),State and territory,$m,N50,993.2,numeric
+2022-23,Vic,gov_local,Government grants ($m),Local,$m,N51,0,numeric
+2022-23,Vic,gov_total,Government grants ($m),Total government grants,$m,N52,993.2,numeric
+2022-23,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N54,0,numeric
+2022-23,Vic,levies_property,Levies ($m),On property owners,$m,N55,859.8,numeric
+2022-23,Vic,levies_total,Levies ($m),Total levies,$m,N56,859.8,numeric
+2022-23,Vic,other_user,Other sources ($m),User charges,$m,N57,52.3,numeric
+2022-23,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N58,59.8,numeric
+2022-23,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N59,10.3,numeric
+2022-23,Vic,total_revenue,Overall total ($m),Total revenue,$m,N60,1975.4,numeric
+2022-23,Vic,per_person,Per person ($),Revenue per person,$,N61,294.64,numeric
+2022-23,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N63,50.3,numeric
+2022-23,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N64,43.5,numeric
+2022-23,Vic,pct_user,Revenue composition (percentage points),User charges,%,N65,2.6,numeric
+2022-23,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N66,3,numeric
+2022-23,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N67,0.5,numeric
+2022-23,Vic,pct_total,Revenue composition (percentage points),Total,%,N68,100,numeric
+2022-23,Qld,gov_australian,Government grants ($m),Australian,$m,O49,7.1,numeric
+2022-23,Qld,gov_state,Government grants ($m),State and territory,$m,O50,201.7,numeric
+2022-23,Qld,gov_local,Government grants ($m),Local,$m,O51,0,numeric
+2022-23,Qld,gov_total,Government grants ($m),Total government grants,$m,O52,208.8,numeric
+2022-23,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O54,0,numeric
+2022-23,Qld,levies_property,Levies ($m),On property owners,$m,O55,678.8,numeric
+2022-23,Qld,levies_total,Levies ($m),Total levies,$m,O56,678.8,numeric
+2022-23,Qld,other_user,Other sources ($m),User charges,$m,O57,65.7,numeric
+2022-23,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O58,29,numeric
+2022-23,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O59,0,numeric
+2022-23,Qld,total_revenue,Overall total ($m),Total revenue,$m,O60,982.4,numeric
+2022-23,Qld,per_person,Per person ($),Revenue per person,$,O61,182.65,numeric
+2022-23,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O63,21.3,numeric
+2022-23,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O64,69.1,numeric
+2022-23,Qld,pct_user,Revenue composition (percentage points),User charges,%,O65,6.7,numeric
+2022-23,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O66,3,numeric
+2022-23,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O67,0,numeric
+2022-23,Qld,pct_total,Revenue composition (percentage points),Total,%,O68,100,numeric
+2022-23,WA,gov_australian,Government grants ($m),Australian,$m,P49,27.5,numeric
+2022-23,WA,gov_state,Government grants ($m),State and territory,$m,P50,117.9,numeric
+2022-23,WA,gov_local,Government grants ($m),Local,$m,P51,3.4,numeric
+2022-23,WA,gov_total,Government grants ($m),Total government grants,$m,P52,148.9,numeric
+2022-23,WA,levies_insurance,Levies ($m),On insurance companies,$m,P54,0,numeric
+2022-23,WA,levies_property,Levies ($m),On property owners,$m,P55,455.4,numeric
+2022-23,WA,levies_total,Levies ($m),Total levies,$m,P56,455.4,numeric
+2022-23,WA,other_user,Other sources ($m),User charges,$m,P57,16.7,numeric
+2022-23,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P58,11.2,numeric
+2022-23,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P59,0,numeric
+2022-23,WA,total_revenue,Overall total ($m),Total revenue,$m,P60,632.2,numeric
+2022-23,WA,per_person,Per person ($),Revenue per person,$,P61,223.78,numeric
+2022-23,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P63,23.6,numeric
+2022-23,WA,pct_levies,Revenue composition (percentage points),Levies,%,P64,72,numeric
+2022-23,WA,pct_user,Revenue composition (percentage points),User charges,%,P65,2.6,numeric
+2022-23,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P66,1.8,numeric
+2022-23,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P67,0,numeric
+2022-23,WA,pct_total,Revenue composition (percentage points),Total,%,P68,100,numeric
+2022-23,SA,gov_australian,Government grants ($m),Australian,$m,Q49,1.6,numeric
+2022-23,SA,gov_state,Government grants ($m),State and territory,$m,Q50,38.2,numeric
+2022-23,SA,gov_local,Government grants ($m),Local,$m,Q51,0,numeric
+2022-23,SA,gov_total,Government grants ($m),Total government grants,$m,Q52,39.8,numeric
+2022-23,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q54,0,numeric
+2022-23,SA,levies_property,Levies ($m),On property owners,$m,Q55,284.2,numeric
+2022-23,SA,levies_total,Levies ($m),Total levies,$m,Q56,284.2,numeric
+2022-23,SA,other_user,Other sources ($m),User charges,$m,Q57,7.6,numeric
+2022-23,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q58,1.6,numeric
+2022-23,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q59,0,numeric
+2022-23,SA,total_revenue,Overall total ($m),Total revenue,$m,Q60,333.2,numeric
+2022-23,SA,per_person,Per person ($),Revenue per person,$,Q61,181.64,numeric
+2022-23,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q63,12,numeric
+2022-23,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q64,85.3,numeric
+2022-23,SA,pct_user,Revenue composition (percentage points),User charges,%,Q65,2.3,numeric
+2022-23,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q66,0.5,numeric
+2022-23,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q67,0,numeric
+2022-23,SA,pct_total,Revenue composition (percentage points),Total,%,Q68,100,numeric
+2022-23,Tas,gov_australian,Government grants ($m),Australian,$m,R49,0.4,numeric
+2022-23,Tas,gov_state,Government grants ($m),State and territory,$m,R50,17.6,numeric
+2022-23,Tas,gov_local,Government grants ($m),Local,$m,R51,0,numeric
+2022-23,Tas,gov_total,Government grants ($m),Total government grants,$m,R52,18,numeric
+2022-23,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R54,45.4,numeric
+2022-23,Tas,levies_property,Levies ($m),On property owners,$m,R55,58.2,numeric
+2022-23,Tas,levies_total,Levies ($m),Total levies,$m,R56,103.6,numeric
+2022-23,Tas,other_user,Other sources ($m),User charges,$m,R57,18.9,numeric
+2022-23,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R58,3,numeric
+2022-23,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R59,9.7,numeric
+2022-23,Tas,total_revenue,Overall total ($m),Total revenue,$m,R60,153.1,numeric
+2022-23,Tas,per_person,Per person ($),Revenue per person,$,R61,267.89,numeric
+2022-23,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R63,11.7,numeric
+2022-23,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R64,67.6,numeric
+2022-23,Tas,pct_user,Revenue composition (percentage points),User charges,%,R65,12.3,numeric
+2022-23,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R66,2,numeric
+2022-23,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R67,6.3,numeric
+2022-23,Tas,pct_total,Revenue composition (percentage points),Total,%,R68,100,numeric
+2022-23,ACT,gov_australian,Government grants ($m),Australian,$m,S49,0,numeric
+2022-23,ACT,gov_state,Government grants ($m),State and territory,$m,S50,98.4,numeric
+2022-23,ACT,gov_local,Government grants ($m),Local,$m,S51,0,numeric
+2022-23,ACT,gov_total,Government grants ($m),Total government grants,$m,S52,98.4,numeric
+2022-23,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S54,0,numeric
+2022-23,ACT,levies_property,Levies ($m),On property owners,$m,S55,0,numeric
+2022-23,ACT,levies_total,Levies ($m),Total levies,$m,S56,0,numeric
+2022-23,ACT,other_user,Other sources ($m),User charges,$m,S57,5.6,numeric
+2022-23,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S58,1.4,numeric
+2022-23,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S59,0,numeric
+2022-23,ACT,total_revenue,Overall total ($m),Total revenue,$m,S60,105.4,numeric
+2022-23,ACT,per_person,Per person ($),Revenue per person,$,S61,228.68,numeric
+2022-23,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S63,93.4,numeric
+2022-23,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S64,0,numeric
+2022-23,ACT,pct_user,Revenue composition (percentage points),User charges,%,S65,5.3,numeric
+2022-23,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S66,1.3,numeric
+2022-23,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S67,0,numeric
+2022-23,ACT,pct_total,Revenue composition (percentage points),Total,%,S68,100,numeric
+2022-23,NT,gov_australian,Government grants ($m),Australian,$m,T49,0,numeric
+2022-23,NT,gov_state,Government grants ($m),State and territory,$m,T50,76.3,numeric
+2022-23,NT,gov_local,Government grants ($m),Local,$m,T51,0,numeric
+2022-23,NT,gov_total,Government grants ($m),Total government grants,$m,T52,76.3,numeric
+2022-23,NT,levies_insurance,Levies ($m),On insurance companies,$m,T54,0,numeric
+2022-23,NT,levies_property,Levies ($m),On property owners,$m,T55,0,numeric
+2022-23,NT,levies_total,Levies ($m),Total levies,$m,T56,0,numeric
+2022-23,NT,other_user,Other sources ($m),User charges,$m,T57,3.8,numeric
+2022-23,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T58,0.1,numeric
+2022-23,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T59,0,numeric
+2022-23,NT,total_revenue,Overall total ($m),Total revenue,$m,T60,80.2,numeric
+2022-23,NT,per_person,Per person ($),Revenue per person,$,T61,320.58,numeric
+2022-23,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T63,95.1,numeric
+2022-23,NT,pct_levies,Revenue composition (percentage points),Levies,%,T64,0,numeric
+2022-23,NT,pct_user,Revenue composition (percentage points),User charges,%,T65,4.7,numeric
+2022-23,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T66,0.2,numeric
+2022-23,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T67,0,numeric
+2022-23,NT,pct_total,Revenue composition (percentage points),Total,%,T68,100,numeric
+2022-23,Aust,gov_australian,Government grants ($m),Australian,$m,U49,43.7,numeric
+2022-23,Aust,gov_state,Government grants ($m),State and territory,$m,U50,2295.3,numeric
+2022-23,Aust,gov_local,Government grants ($m),Local,$m,U51,117.9,numeric
+2022-23,Aust,gov_total,Government grants ($m),Total government grants,$m,U52,2456.9,numeric
+2022-23,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U54,766.3,numeric
+2022-23,Aust,levies_property,Levies ($m),On property owners,$m,U55,2336.4,numeric
+2022-23,Aust,levies_total,Levies ($m),Total levies,$m,U56,3102.7,numeric
+2022-23,Aust,other_user,Other sources ($m),User charges,$m,U57,227.9,numeric
+2022-23,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U58,216.7,numeric
+2022-23,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U59,20,numeric
+2022-23,Aust,total_revenue,Overall total ($m),Total revenue,$m,U60,6024.2,numeric
+2022-23,Aust,per_person,Per person ($),Revenue per person,$,U61,229.33,numeric
+2022-23,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U63,40.8,numeric
+2022-23,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U64,51.5,numeric
+2022-23,Aust,pct_user,Revenue composition (percentage points),User charges,%,U65,3.8,numeric
+2022-23,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U66,3.6,numeric
+2022-23,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U67,0.3,numeric
+2022-23,Aust,pct_total,Revenue composition (percentage points),Total,%,U68,100,numeric
+2023-24,NSW,gov_australian,Government grants ($m),Australian,$m,M27,7,numeric
+2023-24,NSW,gov_state,Government grants ($m),State and territory,$m,M28,825,numeric
+2023-24,NSW,gov_local,Government grants ($m),Local,$m,M29,123.3,numeric
+2023-24,NSW,gov_total,Government grants ($m),Total government grants,$m,M30,955.3,numeric
+2023-24,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M32,776.4,numeric
+2023-24,NSW,levies_property,Levies ($m),On property owners,$m,M33,0,numeric
+2023-24,NSW,levies_total,Levies ($m),Total levies,$m,M34,776.4,numeric
+2023-24,NSW,other_user,Other sources ($m),User charges,$m,M35,48.8,numeric
+2023-24,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M36,113.1,numeric
+2023-24,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M37,0,numeric
+2023-24,NSW,total_revenue,Overall total ($m),Total revenue,$m,M38,1893.5,numeric
+2023-24,NSW,per_person,Per person ($),Revenue per person,$,M39,224.49,numeric
+2023-24,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M41,50.5,numeric
+2023-24,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M42,41,numeric
+2023-24,NSW,pct_user,Revenue composition (percentage points),User charges,%,M43,2.6,numeric
+2023-24,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M44,6,numeric
+2023-24,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M45,0,numeric
+2023-24,NSW,pct_total,Revenue composition (percentage points),Total,%,M46,100,numeric
+2023-24,Vic,gov_australian,Government grants ($m),Australian,$m,N27,0,numeric
+2023-24,Vic,gov_state,Government grants ($m),State and territory,$m,N28,1066.3,numeric
+2023-24,Vic,gov_local,Government grants ($m),Local,$m,N29,0,numeric
+2023-24,Vic,gov_total,Government grants ($m),Total government grants,$m,N30,1066.3,numeric
+2023-24,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N32,0,numeric
+2023-24,Vic,levies_property,Levies ($m),On property owners,$m,N33,870.8,numeric
+2023-24,Vic,levies_total,Levies ($m),Total levies,$m,N34,870.8,numeric
+2023-24,Vic,other_user,Other sources ($m),User charges,$m,N35,46.1,numeric
+2023-24,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N36,36.3,numeric
+2023-24,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N37,14.8,numeric
+2023-24,Vic,total_revenue,Overall total ($m),Total revenue,$m,N38,2034.3,numeric
+2023-24,Vic,per_person,Per person ($),Revenue per person,$,N39,294.57,numeric
+2023-24,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N41,52.4,numeric
+2023-24,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N42,42.8,numeric
+2023-24,Vic,pct_user,Revenue composition (percentage points),User charges,%,N43,2.3,numeric
+2023-24,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N44,1.8,numeric
+2023-24,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N45,0.7,numeric
+2023-24,Vic,pct_total,Revenue composition (percentage points),Total,%,N46,100,numeric
+2023-24,Qld,gov_australian,Government grants ($m),Australian,$m,O27,7.2,numeric
+2023-24,Qld,gov_state,Government grants ($m),State and territory,$m,O28,237,numeric
+2023-24,Qld,gov_local,Government grants ($m),Local,$m,O29,0,numeric
+2023-24,Qld,gov_total,Government grants ($m),Total government grants,$m,O30,244.2,numeric
+2023-24,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O32,0,numeric
+2023-24,Qld,levies_property,Levies ($m),On property owners,$m,O33,684.3,numeric
+2023-24,Qld,levies_total,Levies ($m),Total levies,$m,O34,684.3,numeric
+2023-24,Qld,other_user,Other sources ($m),User charges,$m,O35,58.9,numeric
+2023-24,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O36,28.4,numeric
+2023-24,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O37,0,numeric
+2023-24,Qld,total_revenue,Overall total ($m),Total revenue,$m,O38,1015.7,numeric
+2023-24,Qld,per_person,Per person ($),Revenue per person,$,O39,183.73,numeric
+2023-24,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O41,24,numeric
+2023-24,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O42,67.4,numeric
+2023-24,Qld,pct_user,Revenue composition (percentage points),User charges,%,O43,5.8,numeric
+2023-24,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O44,2.8,numeric
+2023-24,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O45,0,numeric
+2023-24,Qld,pct_total,Revenue composition (percentage points),Total,%,O46,100,numeric
+2023-24,WA,gov_australian,Government grants ($m),Australian,$m,P27,24.5,numeric
+2023-24,WA,gov_state,Government grants ($m),State and territory,$m,P28,193.2,numeric
+2023-24,WA,gov_local,Government grants ($m),Local,$m,P29,1.1,numeric
+2023-24,WA,gov_total,Government grants ($m),Total government grants,$m,P30,218.8,numeric
+2023-24,WA,levies_insurance,Levies ($m),On insurance companies,$m,P32,0,numeric
+2023-24,WA,levies_property,Levies ($m),On property owners,$m,P33,437.4,numeric
+2023-24,WA,levies_total,Levies ($m),Total levies,$m,P34,437.4,numeric
+2023-24,WA,other_user,Other sources ($m),User charges,$m,P35,17.6,numeric
+2023-24,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P36,9.9,numeric
+2023-24,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P37,0,numeric
+2023-24,WA,total_revenue,Overall total ($m),Total revenue,$m,P38,683.6,numeric
+2023-24,WA,per_person,Per person ($),Revenue per person,$,P39,233.49,numeric
+2023-24,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P41,32,numeric
+2023-24,WA,pct_levies,Revenue composition (percentage points),Levies,%,P42,64,numeric
+2023-24,WA,pct_user,Revenue composition (percentage points),User charges,%,P43,2.6,numeric
+2023-24,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P44,1.4,numeric
+2023-24,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P45,0,numeric
+2023-24,WA,pct_total,Revenue composition (percentage points),Total,%,P46,100,numeric
+2023-24,SA,gov_australian,Government grants ($m),Australian,$m,Q27,2,numeric
+2023-24,SA,gov_state,Government grants ($m),State and territory,$m,Q28,35.8,numeric
+2023-24,SA,gov_local,Government grants ($m),Local,$m,Q29,0,numeric
+2023-24,SA,gov_total,Government grants ($m),Total government grants,$m,Q30,37.7,numeric
+2023-24,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q32,0,numeric
+2023-24,SA,levies_property,Levies ($m),On property owners,$m,Q33,290.4,numeric
+2023-24,SA,levies_total,Levies ($m),Total levies,$m,Q34,290.4,numeric
+2023-24,SA,other_user,Other sources ($m),User charges,$m,Q35,9.4,numeric
+2023-24,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q36,7.4,numeric
+2023-24,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q37,0,numeric
+2023-24,SA,total_revenue,Overall total ($m),Total revenue,$m,Q38,344.8,numeric
+2023-24,SA,per_person,Per person ($),Revenue per person,$,Q39,184.77,numeric
+2023-24,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q41,10.9,numeric
+2023-24,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q42,84.2,numeric
+2023-24,SA,pct_user,Revenue composition (percentage points),User charges,%,Q43,2.7,numeric
+2023-24,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q44,2.1,numeric
+2023-24,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q45,0,numeric
+2023-24,SA,pct_total,Revenue composition (percentage points),Total,%,Q46,100,numeric
+2023-24,Tas,gov_australian,Government grants ($m),Australian,$m,R27,0.2,numeric
+2023-24,Tas,gov_state,Government grants ($m),State and territory,$m,R28,22.2,numeric
+2023-24,Tas,gov_local,Government grants ($m),Local,$m,R29,0,numeric
+2023-24,Tas,gov_total,Government grants ($m),Total government grants,$m,R30,22.4,numeric
+2023-24,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R32,43.4,numeric
+2023-24,Tas,levies_property,Levies ($m),On property owners,$m,R33,58.1,numeric
+2023-24,Tas,levies_total,Levies ($m),Total levies,$m,R34,101.5,numeric
+2023-24,Tas,other_user,Other sources ($m),User charges,$m,R35,19.4,numeric
+2023-24,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R36,4,numeric
+2023-24,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R37,19.4,numeric
+2023-24,Tas,total_revenue,Overall total ($m),Total revenue,$m,R38,166.6,numeric
+2023-24,Tas,per_person,Per person ($),Revenue per person,$,R39,289.95,numeric
+2023-24,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R41,13.5,numeric
+2023-24,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R42,60.9,numeric
+2023-24,Tas,pct_user,Revenue composition (percentage points),User charges,%,R43,11.6,numeric
+2023-24,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R44,2.4,numeric
+2023-24,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R45,11.6,numeric
+2023-24,Tas,pct_total,Revenue composition (percentage points),Total,%,R46,100,numeric
+2023-24,ACT,gov_australian,Government grants ($m),Australian,$m,S27,0.2,numeric
+2023-24,ACT,gov_state,Government grants ($m),State and territory,$m,S28,99.7,numeric
+2023-24,ACT,gov_local,Government grants ($m),Local,$m,S29,0,numeric
+2023-24,ACT,gov_total,Government grants ($m),Total government grants,$m,S30,99.9,numeric
+2023-24,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S32,0,numeric
+2023-24,ACT,levies_property,Levies ($m),On property owners,$m,S33,0,numeric
+2023-24,ACT,levies_total,Levies ($m),Total levies,$m,S34,0,numeric
+2023-24,ACT,other_user,Other sources ($m),User charges,$m,S35,5.5,numeric
+2023-24,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S36,6.4,numeric
+2023-24,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S37,0,numeric
+2023-24,ACT,total_revenue,Overall total ($m),Total revenue,$m,S38,111.8,numeric
+2023-24,ACT,per_person,Per person ($),Revenue per person,$,S39,237.77,numeric
+2023-24,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S41,89.3,numeric
+2023-24,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S42,0,numeric
+2023-24,ACT,pct_user,Revenue composition (percentage points),User charges,%,S43,4.9,numeric
+2023-24,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S44,5.7,numeric
+2023-24,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S45,0,numeric
+2023-24,ACT,pct_total,Revenue composition (percentage points),Total,%,S46,100,numeric
+2023-24,NT,gov_australian,Government grants ($m),Australian,$m,T27,0,numeric
+2023-24,NT,gov_state,Government grants ($m),State and territory,$m,T28,54.7,numeric
+2023-24,NT,gov_local,Government grants ($m),Local,$m,T29,0,numeric
+2023-24,NT,gov_total,Government grants ($m),Total government grants,$m,T30,54.7,numeric
+2023-24,NT,levies_insurance,Levies ($m),On insurance companies,$m,T32,0,numeric
+2023-24,NT,levies_property,Levies ($m),On property owners,$m,T33,0,numeric
+2023-24,NT,levies_total,Levies ($m),Total levies,$m,T34,0,numeric
+2023-24,NT,other_user,Other sources ($m),User charges,$m,T35,4.2,numeric
+2023-24,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T36,0.2,numeric
+2023-24,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T37,0,numeric
+2023-24,NT,total_revenue,Overall total ($m),Total revenue,$m,T38,59.2,numeric
+2023-24,NT,per_person,Per person ($),Revenue per person,$,T39,233.26,numeric
+2023-24,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T41,92.5,numeric
+2023-24,NT,pct_levies,Revenue composition (percentage points),Levies,%,T42,0,numeric
+2023-24,NT,pct_user,Revenue composition (percentage points),User charges,%,T43,7.1,numeric
+2023-24,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T44,0.3,numeric
+2023-24,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T45,0,numeric
+2023-24,NT,pct_total,Revenue composition (percentage points),Total,%,T46,100,numeric
+2023-24,Aust,gov_australian,Government grants ($m),Australian,$m,U27,41.1,numeric
+2023-24,Aust,gov_state,Government grants ($m),State and territory,$m,U28,2533.9,numeric
+2023-24,Aust,gov_local,Government grants ($m),Local,$m,U29,124.3,numeric
+2023-24,Aust,gov_total,Government grants ($m),Total government grants,$m,U30,2699.4,numeric
+2023-24,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U32,819.7,numeric
+2023-24,Aust,levies_property,Levies ($m),On property owners,$m,U33,2340.9,numeric
+2023-24,Aust,levies_total,Levies ($m),Total levies,$m,U34,3160.7,numeric
+2023-24,Aust,other_user,Other sources ($m),User charges,$m,U35,209.8,numeric
+2023-24,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U36,205.6,numeric
+2023-24,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U37,34.2,numeric
+2023-24,Aust,total_revenue,Overall total ($m),Total revenue,$m,U38,6309.6,numeric
+2023-24,Aust,per_person,Per person ($),Revenue per person,$,U39,233.98,numeric
+2023-24,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U41,42.8,numeric
+2023-24,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U42,50.1,numeric
+2023-24,Aust,pct_user,Revenue composition (percentage points),User charges,%,U43,3.3,numeric
+2023-24,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U44,3.3,numeric
+2023-24,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U45,0.5,numeric
+2023-24,Aust,pct_total,Revenue composition (percentage points),Total,%,U46,100,numeric
+2024-25,NSW,gov_australian,Government grants ($m),Australian,$m,M5,7,numeric
+2024-25,NSW,gov_state,Government grants ($m),State and territory,$m,M6,782.9,numeric
+2024-25,NSW,gov_local,Government grants ($m),Local,$m,M7,124.6,numeric
+2024-25,NSW,gov_total,Government grants ($m),Total government grants,$m,M8,914.6,numeric
+2024-25,NSW,levies_insurance,Levies ($m),On insurance companies,$m,M10,785,numeric
+2024-25,NSW,levies_property,Levies ($m),On property owners,$m,M11,0,numeric
+2024-25,NSW,levies_total,Levies ($m),Total levies,$m,M12,785,numeric
+2024-25,NSW,other_user,Other sources ($m),User charges,$m,M13,57.3,numeric
+2024-25,NSW,other_misc,Other sources ($m),Miscellaneous revenue,$m,M14,127.1,numeric
+2024-25,NSW,other_indirect,Other sources ($m),Indirect government funding,$m,M15,0,numeric
+2024-25,NSW,total_revenue,Overall total ($m),Total revenue,$m,M16,1884,numeric
+2024-25,NSW,per_person,Per person ($),Revenue per person,$,M17,220.48,numeric
+2024-25,NSW,pct_grants,Revenue composition (percentage points),Government grants,%,M19,48.5,numeric
+2024-25,NSW,pct_levies,Revenue composition (percentage points),Levies,%,M20,41.7,numeric
+2024-25,NSW,pct_user,Revenue composition (percentage points),User charges,%,M21,3,numeric
+2024-25,NSW,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,M22,6.7,numeric
+2024-25,NSW,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,M23,0,numeric
+2024-25,NSW,pct_total,Revenue composition (percentage points),Total,%,M24,100,numeric
+2024-25,Vic,gov_australian,Government grants ($m),Australian,$m,N5,0,numeric
+2024-25,Vic,gov_state,Government grants ($m),State and territory,$m,N6,989.5,numeric
+2024-25,Vic,gov_local,Government grants ($m),Local,$m,N7,0,numeric
+2024-25,Vic,gov_total,Government grants ($m),Total government grants,$m,N8,989.5,numeric
+2024-25,Vic,levies_insurance,Levies ($m),On insurance companies,$m,N10,0,numeric
+2024-25,Vic,levies_property,Levies ($m),On property owners,$m,N11,1030.6,numeric
+2024-25,Vic,levies_total,Levies ($m),Total levies,$m,N12,1030.6,numeric
+2024-25,Vic,other_user,Other sources ($m),User charges,$m,N13,57.9,numeric
+2024-25,Vic,other_misc,Other sources ($m),Miscellaneous revenue,$m,N14,40.3,numeric
+2024-25,Vic,other_indirect,Other sources ($m),Indirect government funding,$m,N15,13.5,numeric
+2024-25,Vic,total_revenue,Overall total ($m),Total revenue,$m,N16,2131.8,numeric
+2024-25,Vic,per_person,Per person ($),Revenue per person,$,N17,304.06,numeric
+2024-25,Vic,pct_grants,Revenue composition (percentage points),Government grants,%,N19,46.4,numeric
+2024-25,Vic,pct_levies,Revenue composition (percentage points),Levies,%,N20,48.3,numeric
+2024-25,Vic,pct_user,Revenue composition (percentage points),User charges,%,N21,2.7,numeric
+2024-25,Vic,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,N22,1.9,numeric
+2024-25,Vic,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,N23,0.6,numeric
+2024-25,Vic,pct_total,Revenue composition (percentage points),Total,%,N24,100,numeric
+2024-25,Qld,gov_australian,Government grants ($m),Australian,$m,O5,10.5,numeric
+2024-25,Qld,gov_state,Government grants ($m),State and territory,$m,O6,323.5,numeric
+2024-25,Qld,gov_local,Government grants ($m),Local,$m,O7,0,numeric
+2024-25,Qld,gov_total,Government grants ($m),Total government grants,$m,O8,334,numeric
+2024-25,Qld,levies_insurance,Levies ($m),On insurance companies,$m,O10,0,numeric
+2024-25,Qld,levies_property,Levies ($m),On property owners,$m,O11,667.7,numeric
+2024-25,Qld,levies_total,Levies ($m),Total levies,$m,O12,667.7,numeric
+2024-25,Qld,other_user,Other sources ($m),User charges,$m,O13,64.7,numeric
+2024-25,Qld,other_misc,Other sources ($m),Miscellaneous revenue,$m,O14,41.1,numeric
+2024-25,Qld,other_indirect,Other sources ($m),Indirect government funding,$m,O15,0,numeric
+2024-25,Qld,total_revenue,Overall total ($m),Total revenue,$m,O16,1107.5,numeric
+2024-25,Qld,per_person,Per person ($),Revenue per person,$,O17,197.11,numeric
+2024-25,Qld,pct_grants,Revenue composition (percentage points),Government grants,%,O19,30.2,numeric
+2024-25,Qld,pct_levies,Revenue composition (percentage points),Levies,%,O20,60.3,numeric
+2024-25,Qld,pct_user,Revenue composition (percentage points),User charges,%,O21,5.8,numeric
+2024-25,Qld,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,O22,3.7,numeric
+2024-25,Qld,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,O23,0,numeric
+2024-25,Qld,pct_total,Revenue composition (percentage points),Total,%,O24,100,numeric
+2024-25,WA,gov_australian,Government grants ($m),Australian,$m,P5,49.5,numeric
+2024-25,WA,gov_state,Government grants ($m),State and territory,$m,P6,195.6,numeric
+2024-25,WA,gov_local,Government grants ($m),Local,$m,P7,1.8,numeric
+2024-25,WA,gov_total,Government grants ($m),Total government grants,$m,P8,247,numeric
+2024-25,WA,levies_insurance,Levies ($m),On insurance companies,$m,P10,0,numeric
+2024-25,WA,levies_property,Levies ($m),On property owners,$m,P11,447.2,numeric
+2024-25,WA,levies_total,Levies ($m),Total levies,$m,P12,447.2,numeric
+2024-25,WA,other_user,Other sources ($m),User charges,$m,P13,19.2,numeric
+2024-25,WA,other_misc,Other sources ($m),Miscellaneous revenue,$m,P14,9.2,numeric
+2024-25,WA,other_indirect,Other sources ($m),Indirect government funding,$m,P15,0,numeric
+2024-25,WA,total_revenue,Overall total ($m),Total revenue,$m,P16,722.6,numeric
+2024-25,WA,per_person,Per person ($),Revenue per person,$,P17,240.16,numeric
+2024-25,WA,pct_grants,Revenue composition (percentage points),Government grants,%,P19,34.2,numeric
+2024-25,WA,pct_levies,Revenue composition (percentage points),Levies,%,P20,61.9,numeric
+2024-25,WA,pct_user,Revenue composition (percentage points),User charges,%,P21,2.7,numeric
+2024-25,WA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,P22,1.3,numeric
+2024-25,WA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,P23,0,numeric
+2024-25,WA,pct_total,Revenue composition (percentage points),Total,%,P24,100,numeric
+2024-25,SA,gov_australian,Government grants ($m),Australian,$m,Q5,1.7,numeric
+2024-25,SA,gov_state,Government grants ($m),State and territory,$m,Q6,45.8,numeric
+2024-25,SA,gov_local,Government grants ($m),Local,$m,Q7,0,numeric
+2024-25,SA,gov_total,Government grants ($m),Total government grants,$m,Q8,47.5,numeric
+2024-25,SA,levies_insurance,Levies ($m),On insurance companies,$m,Q10,0,numeric
+2024-25,SA,levies_property,Levies ($m),On property owners,$m,Q11,295.9,numeric
+2024-25,SA,levies_total,Levies ($m),Total levies,$m,Q12,295.9,numeric
+2024-25,SA,other_user,Other sources ($m),User charges,$m,Q13,8.8,numeric
+2024-25,SA,other_misc,Other sources ($m),Miscellaneous revenue,$m,Q14,8.9,numeric
+2024-25,SA,other_indirect,Other sources ($m),Indirect government funding,$m,Q15,0,numeric
+2024-25,SA,total_revenue,Overall total ($m),Total revenue,$m,Q16,361,numeric
+2024-25,SA,per_person,Per person ($),Revenue per person,$,Q17,190.86,numeric
+2024-25,SA,pct_grants,Revenue composition (percentage points),Government grants,%,Q19,13.1,numeric
+2024-25,SA,pct_levies,Revenue composition (percentage points),Levies,%,Q20,82,numeric
+2024-25,SA,pct_user,Revenue composition (percentage points),User charges,%,Q21,2.4,numeric
+2024-25,SA,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,Q22,2.5,numeric
+2024-25,SA,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,Q23,0,numeric
+2024-25,SA,pct_total,Revenue composition (percentage points),Total,%,Q24,100,numeric
+2024-25,Tas,gov_australian,Government grants ($m),Australian,$m,R5,0.2,numeric
+2024-25,Tas,gov_state,Government grants ($m),State and territory,$m,R6,18.9,numeric
+2024-25,Tas,gov_local,Government grants ($m),Local,$m,R7,0,numeric
+2024-25,Tas,gov_total,Government grants ($m),Total government grants,$m,R8,19.1,numeric
+2024-25,Tas,levies_insurance,Levies ($m),On insurance companies,$m,R10,47.2,numeric
+2024-25,Tas,levies_property,Levies ($m),On property owners,$m,R11,58.5,numeric
+2024-25,Tas,levies_total,Levies ($m),Total levies,$m,R12,105.7,numeric
+2024-25,Tas,other_user,Other sources ($m),User charges,$m,R13,20.1,numeric
+2024-25,Tas,other_misc,Other sources ($m),Miscellaneous revenue,$m,R14,4.5,numeric
+2024-25,Tas,other_indirect,Other sources ($m),Indirect government funding,$m,R15,37.5,numeric
+2024-25,Tas,total_revenue,Overall total ($m),Total revenue,$m,R16,187,numeric
+2024-25,Tas,per_person,Per person ($),Revenue per person,$,R17,324.73,numeric
+2024-25,Tas,pct_grants,Revenue composition (percentage points),Government grants,%,R19,10.2,numeric
+2024-25,Tas,pct_levies,Revenue composition (percentage points),Levies,%,R20,56.5,numeric
+2024-25,Tas,pct_user,Revenue composition (percentage points),User charges,%,R21,10.8,numeric
+2024-25,Tas,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,R22,2.4,numeric
+2024-25,Tas,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,R23,20.1,numeric
+2024-25,Tas,pct_total,Revenue composition (percentage points),Total,%,R24,100,numeric
+2024-25,ACT,gov_australian,Government grants ($m),Australian,$m,S5,0.1,numeric
+2024-25,ACT,gov_state,Government grants ($m),State and territory,$m,S6,102.5,numeric
+2024-25,ACT,gov_local,Government grants ($m),Local,$m,S7,0,numeric
+2024-25,ACT,gov_total,Government grants ($m),Total government grants,$m,S8,102.6,numeric
+2024-25,ACT,levies_insurance,Levies ($m),On insurance companies,$m,S10,0,numeric
+2024-25,ACT,levies_property,Levies ($m),On property owners,$m,S11,0,numeric
+2024-25,ACT,levies_total,Levies ($m),Total levies,$m,S12,0,numeric
+2024-25,ACT,other_user,Other sources ($m),User charges,$m,S13,5.9,numeric
+2024-25,ACT,other_misc,Other sources ($m),Miscellaneous revenue,$m,S14,6.8,numeric
+2024-25,ACT,other_indirect,Other sources ($m),Indirect government funding,$m,S15,0,numeric
+2024-25,ACT,total_revenue,Overall total ($m),Total revenue,$m,S16,115.2,numeric
+2024-25,ACT,per_person,Per person ($),Revenue per person,$,S17,239.22,numeric
+2024-25,ACT,pct_grants,Revenue composition (percentage points),Government grants,%,S19,89,numeric
+2024-25,ACT,pct_levies,Revenue composition (percentage points),Levies,%,S20,0,numeric
+2024-25,ACT,pct_user,Revenue composition (percentage points),User charges,%,S21,5.1,numeric
+2024-25,ACT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,S22,5.9,numeric
+2024-25,ACT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,S23,0,numeric
+2024-25,ACT,pct_total,Revenue composition (percentage points),Total,%,S24,100,numeric
+2024-25,NT,gov_australian,Government grants ($m),Australian,$m,T5,1,numeric
+2024-25,NT,gov_state,Government grants ($m),State and territory,$m,T6,61.7,numeric
+2024-25,NT,gov_local,Government grants ($m),Local,$m,T7,0,numeric
+2024-25,NT,gov_total,Government grants ($m),Total government grants,$m,T8,62.7,numeric
+2024-25,NT,levies_insurance,Levies ($m),On insurance companies,$m,T10,0,numeric
+2024-25,NT,levies_property,Levies ($m),On property owners,$m,T11,0,numeric
+2024-25,NT,levies_total,Levies ($m),Total levies,$m,T12,0,numeric
+2024-25,NT,other_user,Other sources ($m),User charges,$m,T13,9.5,numeric
+2024-25,NT,other_misc,Other sources ($m),Miscellaneous revenue,$m,T14,4.7,numeric
+2024-25,NT,other_indirect,Other sources ($m),Indirect government funding,$m,T15,0,numeric
+2024-25,NT,total_revenue,Overall total ($m),Total revenue,$m,T16,76.8,numeric
+2024-25,NT,per_person,Per person ($),Revenue per person,$,T17,292.96,numeric
+2024-25,NT,pct_grants,Revenue composition (percentage points),Government grants,%,T19,81.6,numeric
+2024-25,NT,pct_levies,Revenue composition (percentage points),Levies,%,T20,0,numeric
+2024-25,NT,pct_user,Revenue composition (percentage points),User charges,%,T21,12.3,numeric
+2024-25,NT,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,T22,6.1,numeric
+2024-25,NT,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,T23,0,numeric
+2024-25,NT,pct_total,Revenue composition (percentage points),Total,%,T24,100,numeric
+2024-25,Aust,gov_australian,Government grants ($m),Australian,$m,U5,69.9,numeric
+2024-25,Aust,gov_state,Government grants ($m),State and territory,$m,U6,2520.4,numeric
+2024-25,Aust,gov_local,Government grants ($m),Local,$m,U7,126.4,numeric
+2024-25,Aust,gov_total,Government grants ($m),Total government grants,$m,U8,2716.8,numeric
+2024-25,Aust,levies_insurance,Levies ($m),On insurance companies,$m,U10,832.2,numeric
+2024-25,Aust,levies_property,Levies ($m),On property owners,$m,U11,2500,numeric
+2024-25,Aust,levies_total,Levies ($m),Total levies,$m,U12,3332.2,numeric
+2024-25,Aust,other_user,Other sources ($m),User charges,$m,U13,243.4,numeric
+2024-25,Aust,other_misc,Other sources ($m),Miscellaneous revenue,$m,U14,242.6,numeric
+2024-25,Aust,other_indirect,Other sources ($m),Indirect government funding,$m,U15,51,numeric
+2024-25,Aust,total_revenue,Overall total ($m),Total revenue,$m,U16,6585.9,numeric
+2024-25,Aust,per_person,Per person ($),Revenue per person,$,U17,240.36,numeric
+2024-25,Aust,pct_grants,Revenue composition (percentage points),Government grants,%,U19,41.3,numeric
+2024-25,Aust,pct_levies,Revenue composition (percentage points),Levies,%,U20,50.6,numeric
+2024-25,Aust,pct_user,Revenue composition (percentage points),User charges,%,U21,3.7,numeric
+2024-25,Aust,pct_misc,Revenue composition (percentage points),Miscellaneous revenue,%,U22,3.7,numeric
+2024-25,Aust,pct_indirect,Revenue composition (percentage points),Indirect government funds,%,U23,0.8,numeric
+2024-25,Aust,pct_total,Revenue composition (percentage points),Total,%,U24,100,numeric

@@ -1,0 +1,214 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_MMO_UKFLEET2025_T13_OP1_OP2_OP3_OP7_001",
+  "case_number": 1,
+  "case_slug": "case_1_mmo_ukfleet2025_table13",
+  "case_relative_path": "data/industry/case_1_mmo_ukfleet2025_table13",
+  "domain": "industry",
+  "category": "industry",
+  "source_family_id": "MMO_UK_Sea_Fisheries_2025_Fleet",
+  "source_id": "MMO_UK_Sea_Fisheries_2025_Fleet_Table1_3",
+  "source": {
+    "source_dataset": "UK Sea Fisheries Statistics 2025",
+    "source_instance": "Table 1.3",
+    "source_table_id": "1.3",
+    "source_filename": "image(20261127-145104).png",
+    "source_url": "https://www.gov.uk/government/statistics/uk-sea-fisheries-annual-statistics-report-2025",
+    "source_type": "real_report_derived",
+    "source_domain": "industry",
+    "license": "GOV.UK OGL v3.0 general terms; table-specific exceptions not independently verified",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "source_sha256": "7fd9de3fedd492560a7bf587d9ece3b4c22bcd7b60e8bc2fe63a747c5a39df87",
+    "modifications": [
+      "Manual reconstruction from supplied screenshot; not an official original workbook.",
+      "Remove published total column and total block; preserve split headings and Northern/Ireland labels.",
+      "Explicit task convention interprets each all-dash triple as three numeric zeros; source legend not confirmed.",
+      "Recompute summaries from displayed detail; original rounding differences retained in audit.",
+      "Build new merged headers and administration groups."
+    ],
+    "dataset_url": "https://assets.publishing.service.gov.uk/media/6ae1c6949bca21f1c5036e4e/Section_1_Fleet_2025.ods",
+    "verification_note": "Researcher-supplied screenshot reconstruction. Official Fleet workbook listed by MMO; table-specific reuse terms and cell-level source comparison pending."
+  },
+  "primary_operation": "OP1",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape_detail",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "48 administration/length detail records with three base metrics",
+      "precondition": "Source dimensions and metric labels identifiable",
+      "semantic_effect": "Reorient metric and length dimensions",
+      "invariant": "All 144 fact positions and category identities",
+      "postcondition": "Exactly one record per observed administration/length pair",
+      "semantic_contract": {
+        "precondition": "Country-by-metric blocks and length-band columns from Table 1.3.",
+        "semantic_effect": "48 administration/length detail records with three base metrics",
+        "invariant": "Preserve band, administration and metric identities; apply the explicit dash convention.",
+        "postcondition": "Each base record carries the correct three metrics for its key."
+      }
+    },
+    {
+      "id": "derive_detail_averages",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Two ratios for each existing detail record",
+      "precondition": "Matched count, tonnage and power",
+      "semantic_effect": "Add two per-vessel attributes",
+      "invariant": "Original grain and base values",
+      "postcondition": "Ratios correct; blank for zero count",
+      "semantic_contract": {
+        "precondition": "Detail counts and corresponding tonnage and engine power.",
+        "semantic_effect": "Two ratios for each existing detail record",
+        "invariant": "Keep averages undefined when the vessel count is zero.",
+        "postcondition": "Ratios use values belonging to the same detail record."
+      }
+    },
+    {
+      "id": "generate_totals",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "6 administration totals and 8 length totals",
+      "precondition": "Disjoint detail groups",
+      "semantic_effect": "Generate 14 new summary records",
+      "invariant": "No double-counting; base facts unchanged",
+      "postcondition": "Each summary sums base metrics and computes weighted per-vessel ratios",
+      "semantic_contract": {
+        "precondition": "Original metric values with administration and length band keys.",
+        "semantic_effect": "6 administration totals and 8 length totals",
+        "invariant": "Sum detail observations without including subtotal records.",
+        "postcondition": "Administration and length totals match the eligible detail sums."
+      }
+    },
+    {
+      "id": "generate_grand_total",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Grand total from all original detail",
+      "precondition": "Original detail facts",
+      "semantic_effect": "Generate one grand total record",
+      "invariant": "No duplicate inclusion",
+      "postcondition": "Correct totals and ratios",
+      "semantic_contract": {
+        "precondition": "All original detail metrics.",
+        "semantic_effect": "Grand total from all original detail",
+        "invariant": "Count each base record once and avoid double-counting derived totals.",
+        "postcondition": "Grand total equals the sums of all base metrics."
+      }
+    },
+    {
+      "id": "rebuild_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Two-level headers and seven merged administration blocks",
+      "precondition": "Known metric and administration identities",
+      "semantic_effect": "Explicit semantic grouping",
+      "invariant": "Preserve labels and metric associations",
+      "postcondition": "Required parent-child and administration merges correct",
+      "semantic_contract": {
+        "precondition": "Required report columns and the country and total group boundaries.",
+        "semantic_effect": "Two-level headers and seven merged administration blocks",
+        "invariant": "Keep rows associated with their logical administration group.",
+        "postcondition": "Merged parent fields and group spans represent the required hierarchy."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "detail_fact_positions": 144,
+    "numeric_values": 126,
+    "dash_cells": 18,
+    "administrations": 6,
+    "length_bands": 8
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "total_data_rows": 63,
+    "used_columns": 7,
+    "detail_rows": 48,
+    "summary_rows": 15,
+    "derived_formula_cells": 159,
+    "merged_region_count": 11
+  },
+  "rules": {
+    "dash_policy": "All-dash triple represents three zeros by explicit task convention; not verified as official legend.",
+    "zero_denominator": "Blank average",
+    "summaries": "Sum original displayed detail, not official rounded totals; divide aggregate tonnage/power by aggregate count.",
+    "precision": "Retain full precision; display averages to two decimals.",
+    "order": "Source order; Total after bands and after original administrations.",
+    "style": "Only semantic merges required; colors not scored."
+  },
+  "composition_review": {
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "parallel_operations": [
+      "reshape_detail",
+      "derive_detail_averages",
+      "generate_totals",
+      "generate_grand_total",
+      "rebuild_hierarchy"
+    ],
+    "ordering_constraints": [
+      "Display regional totals after their detail bands and final Total group last; not execution dependency."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "The base detail panel is independently verifiable.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_detail",
+          "semantic_result": "48 base detail records",
+          "verification_contract": "Exact category keys and three numeric metrics, including explicit zero convention.",
+          "reference_xlsx": "diagnostics/intermediate_reshape_detail.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "No necessary inter-operation data dependency; suitable for isolated reshape diagnostic but not a strong dependency-chain or Oracle experiment.",
+      "single_operation_diagnostic_status": "ready"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "screenshot_derived_preview_local_evaluator_checked",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "ukfleet_table13_v1",
+    "numeric_tolerance_abs": 1e-08,
+    "numeric_tolerance_rel": 1e-10,
+    "formula_support": "Numeric results or restricted simple SUM and cell division formulas. Other equivalent formula expressions not yet supported."
+  },
+  "integration": {
+    "archive": "UK_Fishing_Fleet_2025_V2_2_Case.zip",
+    "archive_case_path": "data/industry/case_1_mmo_ukfleet2025_table13",
+    "package_workbook_sha256": {
+      "input.xlsx": "4d2aa65bef40c0e361d9a926f2df5c6712bfbbd26fbcee40b39f595e7c0d72ec",
+      "gold_output.xlsx": "105592b901b30537940419e53c4498ac417f81f842b1ec19849b7f125d463885"
+    }
+  },
+  "difficulty": "L4"
+}

@@ -1,0 +1,68 @@
+{
+  "case_id": "TTB_V2_2_OFWAT_CMEX2025_SINGLE_OP2_OP3_OP7_001",
+  "source_input_sha256": "eb3d787123707acad643be5a49c193643d2048429bf9f5aaacc18bb9f670843e",
+  "reference_gold_pass": true,
+  "target_status_rule": "Explicit textual attribute: Met if Actual >= Target, otherwise Below; equality counts as Met.",
+  "meeting_target": 7,
+  "below_target": 10,
+  "negative_tests": [
+    {
+      "mutation": "wrong_status",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_status_formula",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_met_count",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_met_share",
+      "rejected": true
+    },
+    {
+      "mutation": "missing_below_summary",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_rank",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_median",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_target",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_actual",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_company",
+      "rejected": true
+    },
+    {
+      "mutation": "missing_status_header",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_below_count",
+      "rejected": true
+    },
+    {
+      "mutation": "wrong_below_share",
+      "rejected": true
+    }
+  ],
+  "positive_tests": [
+    {
+      "variant": "uniform_target_fill",
+      "accepted": true
+    }
+  ]
+}

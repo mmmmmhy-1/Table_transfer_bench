@@ -1,0 +1,16 @@
+Transform the attached RoGS 2026 Table 9A.1 Excel workbook into a chronological jurisdiction-level annual revenue comparison workbook named submission.xlsx. The input has repeated financial-year sections and jurisdiction columns. Do not use any external data.
+
+Create a worksheet named "Revenue Panel" with one record per existing financial year and source jurisdiction. Sort fiscal years from earliest to latest, and within each year preserve the left-to-right source jurisdiction order (including the published "Aust" aggregate, which must not be recomputed). The first two fields must be "Financial Year" and "Jurisdiction". Each year-jurisdiction record must contain all the following eighteen distinct published measures, in the indicated group and field order:
+
+Government grants ($m): Australian; State and territory; Local; Total government grants.
+Levies ($m): On insurance companies; On property owners; Total levies.
+Other sources ($m): User charges; Miscellaneous revenue; Indirect government funding.
+Overall total ($m): Total revenue.
+Per person ($): Revenue per person.
+Revenue composition (percentage points): Government grants; Levies; User charges; Miscellaneous revenue; Indirect government funds; Total.
+
+Represent the hierarchical measure groups as a genuine two-row column header with appropriate parent headers and merged Excel cells. Use single identity columns for Financial Year and Jurisdiction. Do not add fictional subgroup hierarchy, and keep the overall Total revenue measure distinct from other revenue sources. Keep the original numerical facts, including source-published subtotals and the "Aust" aggregate, exactly as given; do not recompute any original measure from components. Keep the original missing-value marker ".." as text meaning Not applicable, distinct from numeric zero. Preserve all units: monetary-revenue fields are in millions of dollars, revenue per person is dollars, and the six published revenue-composition values are numeric *percentage points* (for instance 48.5 means 48.5%, not 0.485). Display those source percentages with a percent symbol without scaling their stored values.
+
+Append one new column "Total revenue YoY (%)": for each jurisdiction and fiscal year after its earliest available year, calculate (current-year published Total revenue / previous-year published Total revenue) - 1. The comparison must use the immediately preceding financial year for the same jurisdiction. Store a numeric fractional growth rate (such as 0.05 for 5%) and display it to two decimal places as a percentage; do not round the underlying numeric calculation. Leave YoY blank if the prior year is unavailable, missing, or zero. Do not generate new summary rows.
+
+Preserve source units, notation, interpretation cautions, provenance and footnotes in a separate worksheet named "Source Notes". Exclude pure styling attributes (fill color/font) from factual correctness. Keep the final result as a valid .xlsx workbook named submission.xlsx.

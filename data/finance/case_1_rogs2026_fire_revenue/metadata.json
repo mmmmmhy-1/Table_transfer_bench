@@ -1,0 +1,182 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_ROGS_2026_9A1_OP1_OP2_OP7_001",
+  "case_number": 1,
+  "case_slug": "case_1_rogs2026_fire_revenue",
+  "case_relative_path": "data/finance/case_1_rogs2026_fire_revenue",
+  "domain": "finance",
+  "category": "finance",
+  "source_family_id": "AU_RoGS_2026_Table9A1_FireServiceRevenue",
+  "source_id": "RoGS_2026_Table9A1",
+  "source": {
+    "source_dataset": "Australian Productivity Commission, Report on Government Services 2026",
+    "source_instance": "Table 9A.1 (Part D, Section 9): Major sources of fire service organisations revenue",
+    "source_table_id": "9A.1",
+    "source_filename": "rogs-2026-partd-section9-emergency-services-data-tables_0.xlsx",
+    "source_title": "Major sources of fire service organisations' revenue, 2024-25 dollars",
+    "source_url": "https://www.pc.gov.au/ongoing/report-on-government-services/emergency-management/emergency-services/",
+    "dataset_url": "https://www.pc.gov.au/ongoing/report-on-government-services/emergency-management/emergency-services/",
+    "source_type": "real_public_report_derived",
+    "license": "republication_terms_for_attached_data_table_not_independently_verified",
+    "source_sha256": "021d91c483031ef5967f1b942949c6d2d26f45aa6dd5d312f5072b8b76441942",
+    "source_domain": "finance",
+    "modifications": [
+      "Preserve the supplied 10 financial-year blocks, 9 jurisdictions and 18 reported measures per year-jurisdiction without adding or recomputing the source totals",
+      "Reshape vertically repeated annual blocks and geographic columns into a chronological Year x Jurisdiction panel",
+      "Retain source percentage-point units and the literal .. Not applicable marker; never replace .. with zero",
+      "Retain the original Aust aggregate independently; do not sum 8 jurisdictions",
+      "Add one derived within-jurisdiction published Total revenue growth percentage using the immediately preceding fiscal year",
+      "Rebuild a semantically nested two-row merged column header grouping grants, levies, other sources and revenue shares",
+      "Preserve original source footnotes and interpretation cautions in a Source Notes sheet"
+    ]
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP7"
+  ],
+  "primary_operation": "OP1",
+  "operation_nodes": [
+    {
+      "id": "reshape_annual_blocks",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Preserve and reorganize annual x jurisdiction source facts into one record per year-jurisdiction",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Preserve and reorganize annual x jurisdiction source facts into one record per year-jurisdiction",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Preserve and reorganize annual x jurisdiction source facts into one record per year-jurisdiction against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_total_revenue_yoy",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Compute change in source-published Total revenue for consecutive financial years within the same jurisdiction",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Compute change in source-published Total revenue for consecutive financial years within the same jurisdiction",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Compute change in source-published Total revenue for consecutive financial years within the same jurisdiction against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "rebuild_revenue_header_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build semantically distinct two-row Excel column headers grouping the revenue sources and composition measures",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Build semantically distinct two-row Excel column headers grouping the revenue sources and composition measures",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Build semantically distinct two-row Excel column headers grouping the revenue sources and composition measures against source facts under the stated output rules."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "composition_review": {
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      "Display years in ascending order; preserve the input jurisdiction column order within each year. The presentation order does not create a DAG dependency."
+    ],
+    "parallel_semantic_targets": [
+      "reshape_annual_blocks",
+      "derive_total_revenue_yoy",
+      "rebuild_revenue_header_hierarchy"
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "An OP1-only flat Year x Jurisdiction panel has a clear business meaning and permits a one-to-one check of all original facts.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_annual_blocks",
+          "semantic_result": "Canonical Year x Jurisdiction panel retaining 18 reported source facts per record",
+          "verification_contract": "Reconcile source fact multiset with all original year-region-metric values and preserve 50 .. symbols",
+          "reference_xlsx": "diagnostics/intermediate_reshape_panel.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Reshape-only oracle and derived-rate-only tasks are semantically definable; full single-operation Gold and independent evaluators have not yet been supplied for all ablation arms."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "composition_notes": "OP2 can derive prior/current source totals directly from each year block; OP7 can construct the grouping from source labels; neither requires that OP1 be materialized first. The Gold formulas referencing a restructured panel are one reference implementation, not semantic dependencies.",
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 232,
+    "used_columns": 21,
+    "year_blocks": 10,
+    "jurisdiction_columns": 9,
+    "metric_rows_per_block": 18,
+    "original_measure_cells": 1620,
+    "numeric_facts": 1570,
+    "not_applicable_markers": 50,
+    "merged_region_count": 8
+  },
+  "gold_table_stats": {
+    "num_sheets": 2,
+    "data_rows": 90,
+    "data_columns": 21,
+    "source_measure_columns": 18,
+    "derived_columns": 1,
+    "derived_cells": 81,
+    "original_measure_cells": 1620,
+    "header_depth": 2,
+    "header_merged_regions": 9
+  },
+  "difficulty": "L4",
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "candidate_local_gold_evaluator_mutations_verified_no_agent_trials",
+  "rules": {
+    "metric_count": 18,
+    "year_count": 10,
+    "jurisdiction_count": 9,
+    "percent_value_semantics": "original percentage points: store e.g. 48.5 as 48.5, never 0.485",
+    "source_price_basis": "All reported monetary years are adjusted to 2024-25 dollars; do not adjust again",
+    "missing_value_policy": "Literal .. is Not applicable, not zero or blank",
+    "zero_policy": "Zero is a genuine observed numeric zero; do not infer ..",
+    "yoy_formula": "Revenue_t / Revenue_(t-1) - 1 for the same jurisdiction, using the original source-published Total revenue ($m)",
+    "yoy_precision": "unrounded numeric Excel value; display 0.00%",
+    "first_year": "YoY blank for 2015-16, no prior-year data",
+    "jurisdiction_policy": "NSW, Vic, Qld, WA, SA, Tas, ACT, NT, Aust; Aust is a published aggregate, not the sum of local jurisdictions",
+    "header_requirement": "Genuine semantic two-level grouped headers with merged group cells, not color/font-based correctness",
+    "preservation": "all 18 original measure values for each year x jurisdiction, including totals, zero, text placeholders and footnotes"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "rogs2026_9a1_panel_v1",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-11,
+    "prompt_mode": "discovery",
+    "reference_gold_success": 1
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "publication_policy": "Candidate public example; not held-out test. Verify the exact workbook reuse conditions before public redistribution.",
+  "integration": {
+    "archive": "ROGS_2026_OP1_OP2_OP7_V2_2_Case_Preview.zip",
+    "archive_case_path": "data/finance/case_1_rogs2026_fire_revenue",
+    "package_workbook_sha256": {
+      "input.xlsx": "021d91c483031ef5967f1b942949c6d2d26f45aa6dd5d312f5072b8b76441942",
+      "gold_output.xlsx": "25f529b27c482dde7e9d0e487c9aefa3b7006a11d777fa0d320294020f4e3d3e"
+    }
+  }
+}

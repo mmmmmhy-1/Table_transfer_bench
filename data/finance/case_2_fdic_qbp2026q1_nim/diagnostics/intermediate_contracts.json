@@ -1,0 +1,13 @@
+{
+  "status": "available",
+  "rationale": "The reshaped panel is independently meaningful and preserves source observation identities.",
+  "checkpoints": [
+    {
+      "after_node": "reshape_panel",
+      "semantic_result": "Annual base panel without computed metrics or merges",
+      "verification_contract": "Exact 486 source observations keyed by group/year/quarter, correct missing slots and explicit labels",
+      "reference_xlsx": "diagnostics/intermediate_reshape_panel.xlsx",
+      "verified": true
+    }
+  ]
+}

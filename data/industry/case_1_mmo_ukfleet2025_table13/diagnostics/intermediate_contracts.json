@@ -1,0 +1,32 @@
+{
+  "dependency_type": "parallel",
+  "dependency_rationales": [],
+  "parallel_operations": [
+    "reshape_detail",
+    "derive_detail_averages",
+    "generate_totals",
+    "generate_grand_total",
+    "rebuild_hierarchy"
+  ],
+  "ordering_constraints": [
+    "Display regional totals after their detail bands and final Total group last; not execution dependency."
+  ],
+  "checkpoint_review": {
+    "status": "available",
+    "rationale": "The base detail panel is independently verifiable.",
+    "checkpoints": [
+      {
+        "after_node": "reshape_detail",
+        "semantic_result": "48 base detail records",
+        "verification_contract": "Exact category keys and three numeric metrics, including explicit zero convention.",
+        "reference_xlsx": "diagnostics/intermediate_reshape_detail.xlsx"
+      }
+    ]
+  },
+  "diagnostic_review": {
+    "suitable": false,
+    "status": "not_applicable",
+    "rationale": "No necessary inter-operation data dependency; suitable for isolated reshape diagnostic but not a strong dependency-chain or Oracle experiment.",
+    "single_operation_diagnostic_status": "ready"
+  }
+}

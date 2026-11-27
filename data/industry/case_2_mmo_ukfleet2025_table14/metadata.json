@@ -1,0 +1,158 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_MMO_UKFLEET2025_T14_OP1_OP2_OP3_OP7_002",
+  "title": "UK Fishing Fleet Age Profile by Country of Administration (2025)",
+  "domain": "industry",
+  "case_number": 2,
+  "source_family_id": "MMO_UK_Sea_Fisheries_2025_Fleet",
+  "source_id": "MMO_UK_Sea_Fisheries_2025_Fleet_Table1_4",
+  "source": {
+    "source_dataset": "UK Sea Fisheries Statistics 2025",
+    "source_instance": "Table 1.4, Age of UK vessels by country of administration: 2025",
+    "source_table_id": "1.4",
+    "source_filename": "Screenshot of Table 1.4 (filename not supplied)",
+    "source_url": "https://www.gov.uk/government/statistics/uk-sea-fisheries-annual-statistics-report-2025",
+    "dataset_url": "https://assets.publishing.service.gov.uk/media/6ae1c6949bca21f1c5036e4e/Section_1_Fleet_2025.ods",
+    "source_type": "real_report_derived",
+    "source_domain": "industry",
+    "license": "not_verified",
+    "verification_note": "Researcher-supplied screenshot reconstruction. Official Fleet workbook listed by MMO; cell-level source comparison pending.",
+    "modifications": [
+      "Screenshot reconstruction; not directly exported from the official workbook.",
+      "Displayed dash values in the source were treated as zero for computation.",
+      "Known-year fleet share excludes the Unknown cohort from the denominator.",
+      "Benchmark-defined aggregate rows were added for 2000-or-earlier and 2001-or-later cohorts."
+    ]
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "primary_operation": "OP1",
+  "operation_nodes": [
+    {
+      "id": "reshape_age_cohorts",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Move cohorts into rows and statistics into columns.",
+      "semantic_contract": {
+        "precondition": "Original country-by-metric blocks and nine cohort columns.",
+        "semantic_effect": "Move cohorts into rows and statistics into columns.",
+        "invariant": "Each source country, cohort and metric keeps its identity; dashes map to task-defined zeros.",
+        "postcondition": "One base record per original country and cohort with all three numeric metrics."
+      }
+    },
+    {
+      "id": "aggregate_age_groups",
+      "operation": "OP3",
+      "subtype": "G3",
+      "target": "Create two aggregate records per country for the cutoff years specified in the task.",
+      "semantic_contract": {
+        "precondition": "Original counts, tonnage and engine power and their age-cohort membership.",
+        "semantic_effect": "Create two aggregate records per country for the cutoff years specified in the task.",
+        "invariant": "Exclude Unknown from both aggregates and leave the original records intact.",
+        "postcondition": "Each aggregate metric equals the sum of its member cohorts."
+      }
+    },
+    {
+      "id": "derive_fleet_shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive all-fleet and known-year shares in percentage points.",
+      "semantic_contract": {
+        "precondition": "Published country counts and the count for each original or aggregate record.",
+        "semantic_effect": "Derive all-fleet and known-year shares in percentage points.",
+        "invariant": "Use the supplied published denominator; the known-year denominator excludes Unknown.",
+        "postcondition": "Round both defined shares to two decimals and keep Unknown known-year share blank."
+      }
+    },
+    {
+      "id": "rebuild_age_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild the two-level metric header and merge each country label.",
+      "semantic_contract": {
+        "precondition": "Expected output field roles and contiguous country groups.",
+        "semantic_effect": "Rebuild the two-level metric header and merge each country label.",
+        "invariant": "Keep the group labels, ordered fields and underlying records.",
+        "postcondition": "Real Excel merges associate each metric with its parent and all country records with their country."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "aggregate_age_groups",
+      "derive_fleet_shares"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "preview_verified_pending_source_and_human_review",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 30,
+    "used_columns": 12,
+    "merged_region_count": 8
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 81,
+    "used_columns": 7,
+    "total_data_rows": 77,
+    "merged_region_count": 12
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "aggregate_age_groups",
+        "to": "derive_fleet_shares",
+        "reason": "For the two aggregate rows the share numerator is the new cohort-group count. Original cohort shares are independent."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "planned",
+      "checkpoints": []
+    },
+    "diagnostic_review": {
+      "status": "planned",
+      "suitable": true
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "composition_notes": "Aggregate shares use the two new logical cohort-group counts. Reshaping and header construction otherwise add no data dependencies.",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "reference_gold_success": 1,
+    "checker_version": "mmo_table14_source_derived_v1"
+  },
+  "case_slug": "case_2_mmo_ukfleet2025_table14",
+  "case_relative_path": "data/industry/case_2_mmo_ukfleet2025_table14",
+  "integration": {
+    "archive": "UK_Fishing_Fleet_2025_Table14_V22_Case.zip",
+    "archive_case_path": "data/industry/case_2_mmo_ukfleet2025_table14",
+    "package_workbook_sha256": {
+      "input.xlsx": "549cf86c2a40fdad85a54bba05dfba341f44651256de75df8e76d9d2796cda9a",
+      "gold_output.xlsx": "5829dc850ea29ec952dbd5f61d4892c5798dbfbe5191ab64b0b5f7f56929fa11"
+    },
+    "archive_case_id": "case_2_mmo_ukfleet2025_table14"
+  }
+}
