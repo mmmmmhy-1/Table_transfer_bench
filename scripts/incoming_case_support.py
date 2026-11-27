@@ -78,7 +78,7 @@ def bls_source(case):
             assert coverage
             records.append({'state_section':key[1],'parent_metro':key[2] if key[0]=='division' else key[-1],
                             'area':key[-1],'year':year,'values':values,'coverage':coverage,
-                            'published_sector_sum':sum(value for value in values.values() if type(value) in (int,float))})
+                            'published_sector_sum':math.fsum(value for value in values.values() if type(value) in (int,float))})
     assert len(facts)==2013 and len(records)==111 and len(industries)==11
     book.close()
     return records,industries,blocks
