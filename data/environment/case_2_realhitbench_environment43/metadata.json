@@ -42,25 +42,43 @@
       "id": "pivot_treatment",
       "operation": "OP1",
       "subtype": "R2",
-      "target": "Wide cohort records by Genotype + Group; Vehicle and Fluoxetine child columns"
+      "target": "Wide cohort records by Genotype + Group; Vehicle and Fluoxetine child columns",
+      "semantic_contract": {
+        "precondition": "Each source Animal has Genotype, Group, Treatment and a numeric measurement; cohorts contain independent animals.",
+        "semantic_effect": "Wide cohort records by Genotype + Group; Vehicle and Fluoxetine child columns",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Preserve all animal-keyed facts, order and missing states while aligning treatment-local ordinals; do not assert biological pairing."
+      }
     },
     {
       "id": "construct_hierarchy",
       "operation": "OP7",
       "subtype": "T3",
-      "target": "Two-level merged treatment headers and genotype/group row-section merges"
+      "target": "Two-level merged treatment headers and genotype/group row-section merges",
+      "semantic_contract": {
+        "precondition": "Treatment/field dimensions identify column paths; generated statistic identities join each genotype/group section.",
+        "semantic_effect": "Two-level merged treatment headers and genotype/group row-section merges",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Two-level treatment headers and row-section spans include the correct detail and new statistic members, without cross-group merges."
+      }
     },
     {
       "id": "generate_statistics",
       "operation": "OP3",
       "subtype": "G3",
-      "target": "Three computed statistic rows for each observed genotype/group"
+      "target": "Three computed statistic rows for each observed genotype/group",
+      "semantic_contract": {
+        "precondition": "Original long-form cohorts identify all observed genotype/group/treatment combinations and measurements.",
+        "semantic_effect": "Three computed statistic rows for each observed genotype/group",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "One Mean, sample SD and SEM record per observed cohort/group slot, using N-1 SD and SD/sqrt(N), with no invented cohort."
+      }
     }
   ],
   "dependency_edges": [
     [
-      "pivot_treatment",
-      "generate_statistics"
+      "generate_statistics",
+      "construct_hierarchy"
     ]
   ],
   "structure_tags": [
@@ -71,13 +89,14 @@
     "S2",
     "S3"
   ],
-  "difficulty": "L3",
+  "difficulty": "L4",
   "split": "example",
   "release_role": "public_demo",
   "dataset_status": "public_demo_gold_and_evaluator_verified_locally",
   "prompt_mode": "discovery",
   "prompt_tracks": {
-    "discovery": "instruction.txt"
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
   },
   "input_table_stats": {
     "num_sheets": 1,
@@ -134,14 +153,95 @@
       "SEM"
     ],
     "formula_cache_policy": "Gold has cached values; evaluator also accepts known, exact, safe uncached formulas",
-    "rounding": "No rounding of underlying numeric values"
+    "rounding": "No rounding of underlying numeric values",
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "evaluation": {
     "primary_metric": "Hard Task Success",
-    "checker_version": "environment43_op1_op7_op3_v1",
-    "numeric_tolerance_abs": 1e-9,
+    "checker_version": "environment43_op1_op7_op3_v1_semantic_review_20261119",
+    "numeric_tolerance_abs": 1e-09,
     "reference_gold_success": 1,
-    "scaffold": "Agent receives input.xlsx plus instruction.txt only"
+    "scaffold": "Agent receives input.xlsx and the single instruction for the selected track",
+    "review_revision": "semantic_review_2026-11-19",
+    "instruction_contract_revision": "2026-11-19"
   },
-  "publication_policy": "Public example with Gold disclosed; do not include in held-out test"
+  "publication_policy": "Public example with Gold disclosed; do not include in held-out test",
+  "guided_diagnostic": {
+    "status": "available",
+    "scope": "Flat-input navigation control covering the worksheet, header row, data range, and source column mapping."
+  },
+  "composition_notes": "Mean, sample SD and SEM are calculated directly from long source cohorts; pivot -> statistics was implementation order. Reconstructed row-section groups include the new statistic record identities, giving generate_statistics -> construct_hierarchy. Header reconstruction itself is parallel.",
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "generate_statistics",
+        "to": "construct_hierarchy",
+        "reason": "Mean, sample SD and SEM are calculated directly from long source cohorts; pivot -> statistics was implementation order. Reconstructed row-section groups include the new statistic record identities, giving generate_statistics -> construct_hierarchy. Header reconstruction itself is parallel."
+      }
+    ],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "pivot_treatment",
+          "semantic_result": "Wide cohort records by Genotype + Group; Vehicle and Fluoxetine child columns",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "construct_hierarchy",
+          "semantic_result": "Two-level merged treatment headers and genotype/group row-section merges",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "generate_statistics",
+          "semantic_result": "Three computed statistic rows for each observed genotype/group",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The source supports a dependency-focused diagnostic subset."
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 3,
+    "longest_dependency_path_nodes": 2
+  },
+  "difficulty_rationale": "Three required semantic operations; only one retained semantic dependency, not a three-stage chain.",
+  "taxonomy": {
+    "operations": [
+      "OP1",
+      "OP7",
+      "OP3"
+    ],
+    "structure_tags": [
+      "S0"
+    ]
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [
+        [
+          "pivot_treatment",
+          "generate_statistics"
+        ]
+      ],
+      "reason": "Mean, sample SD and SEM are calculated directly from long source cohorts; pivot -> statistics was implementation order. Reconstructed row-section groups include the new statistic record identities, giving generate_statistics -> construct_hierarchy. Header reconstruction itself is parallel.",
+      "human_review": "pending"
+    }
+  ]
 }

@@ -1,0 +1,352 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "domain": "energy",
+  "category": "energy",
+  "case_id": "TTB_V2_2_EIA_USA2024_CONSUMPTION_PROFILE_OP2_OP7_002",
+  "case_number": 2,
+  "case_slug": "case_2_eia_usa2024_consumption_profile",
+  "case_relative_path": "data/energy/case_2_eia_usa2024_consumption_profile",
+  "source_family_id": "EIA_SEP_USA_2024_Table8",
+  "source_id": "EIA_SEP_USA_2024_Table8",
+  "split": "example",
+  "release_role": "review",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "publication_policy": "Public research preview; independent model trial pending.",
+  "source": {
+    "source_dataset": "U.S. Energy Information Administration, State Electricity Profiles (SEP)",
+    "source_instance": "United States Electricity Profile 2024, Table 8: Sales to ultimate customers, revenue, and average price by sector, 1990 through 2024",
+    "source_filename": "SEP Tables for US.xlsx",
+    "source_url": "https://www.eia.gov/electricity/State/unitedstates/state_tables.php",
+    "source_type": "official_government_statistics_derived",
+    "source_domain": "energy",
+    "license": "U.S. government public domain (published statistical data)",
+    "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "source_sha256": "72316abbbe4e7b4a9322bff702647b758f612d1d7a70f616ce105fc9440db935",
+    "input_sha256": "c990ac09df6f2622697d8068bd33e0bd3ba7bf0589b2d6747055db1d29e6d6df",
+    "modifications": [
+      "Retained only Table 8 of the 21-sheet original 2024 U.S. SEP workbook.",
+      "Preserved the complete 1990–2024 Sales, Revenue, and Customers sector-by-year values, sector labels, and displayed source NA markers.",
+      "Retained the source multi-block organization and descending year-column order in the task input; added source attribution and clear source-derived styling.",
+      "Removed the published Average Price block and the four historical Percent Share columns to prevent direct answer leakage.",
+      "Replaced the benchmark hint in A27 with a neutral source-adaptation note; source numeric values are unchanged."
+    ],
+    "rights_review": "Reuse confirmed for official publisher statistics. Attribution is recorded in the case README and metadata."
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "derive_sales_share",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive sector sales share of the sum of applicable non-Total sectors, not published national Total",
+      "semantic_contract": {
+        "precondition": "Year/sector Sales observations with applicable sectors identified.",
+        "semantic_effect": "Derive sector sales share of the sum of applicable non-Total sectors, not published national Total",
+        "invariant": "Use reconstructed national sector sums and preserve NA.",
+        "postcondition": "Valid sector shares sum to one for each year."
+      }
+    },
+    {
+      "id": "derive_customer_share",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive sector customer share of the sum of applicable non-Total sectors, not published national Total",
+      "semantic_contract": {
+        "precondition": "Year/sector Customers observations with applicable sectors identified.",
+        "semantic_effect": "Derive sector customer share of the sum of applicable non-Total sectors, not published national Total",
+        "invariant": "Use reconstructed national sector sums and preserve NA.",
+        "postcondition": "Valid sector shares sum to one for each year."
+      }
+    },
+    {
+      "id": "derive_usage_per_customer",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive sector MWh/account and national MWh/account from recomputed sector sums",
+      "semantic_contract": {
+        "precondition": "Applicable Sales and Customers by sector/year.",
+        "semantic_effect": "Derive sector MWh/account and national MWh/account from recomputed sector sums",
+        "invariant": "Use recomputed national totals and retain full precision.",
+        "postcondition": "Ratios match MWh per customer for each eligible key."
+      }
+    },
+    {
+      "id": "derive_usage_index",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive relative usage index based on the reaggregated national MWh/account",
+      "semantic_contract": {
+        "precondition": "Same-year sector and national MWh per account.",
+        "semantic_effect": "Derive relative usage index based on the reaggregated national MWh/account",
+        "invariant": "Leave NA undefined and use national usage as the baseline.",
+        "postcondition": "Eligible values equal 100 times sector usage divided by total usage."
+      }
+    },
+    {
+      "id": "derive_yoy_usage_growth",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive current-year versus prior-year full-precision usage/account growth for sectors and national Total",
+      "semantic_contract": {
+        "precondition": "Comparable full-precision same-sector usage in adjacent years.",
+        "semantic_effect": "Derive current-year versus prior-year full-precision usage/account growth for sectors and national Total",
+        "invariant": "Keep the first year and inapplicable transitions blank.",
+        "postcondition": "Growth uses matching sector and prior year without handoffs."
+      }
+    },
+    {
+      "id": "rebuild_profile_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build five parent metric groups and the two-level merged sector/Year header",
+      "semantic_contract": {
+        "precondition": "Five metric groups with the sector leaves required for each.",
+        "semantic_effect": "Build five parent metric groups and the two-level merged sector/Year header",
+        "invariant": "Retain the Year key and the intended metric identities.",
+        "postcondition": "Year and metric parents are actual merged Excel cells."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "derive_usage_per_customer",
+      "derive_usage_index"
+    ],
+    [
+      "derive_usage_per_customer",
+      "derive_yoy_usage_growth"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "difficulty": "L3",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "8. Sales",
+    "source_years": 35,
+    "year_first": 1990,
+    "year_last": 2024,
+    "source_industry_rows_per_block": 6,
+    "source_metric_blocks": 3,
+    "source_observation_cells": 630,
+    "source_numeric_observations": 525,
+    "source_na_observations": 105,
+    "source_year_order": "descending left-to-right",
+    "original_workbook_sheets": 21,
+    "row_header_depth": 2,
+    "row_group_semantics": "Metric section label (Sales / Revenue / Customers) -> sector records, presented in vertically stacked blocks.",
+    "semantic_merged_region_count": 0,
+    "decorative_merged_region_count": 4,
+    "decorative_merged_ranges": [
+      "A1:AJ1",
+      "A2:AJ2",
+      "A26:AJ26",
+      "A27:AJ27"
+    ]
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Consumption Profile",
+    "data_rows": 35,
+    "used_columns": 28,
+    "metric_groups": 5,
+    "valid_sales_share_cells": 140,
+    "valid_customer_share_cells": 140,
+    "valid_usage_cells": 175,
+    "valid_index_cells": 140,
+    "valid_derived_cells": 764,
+    "missing_derived_cells": 181,
+    "required_semantic_header_merges": 6,
+    "valid_yoy_growth_cells": 169
+  },
+  "rules": {
+    "year_order": "1990–2024 ascending; 1990 YoY blanks; 2003 Transportation YoY blank",
+    "sector_order": [
+      "Residential",
+      "Commercial",
+      "Industrial",
+      "Other",
+      "Transportation",
+      "Total"
+    ],
+    "sales_share": "Source sector Sales / same-year SUM of applicable non-Total sector Sales, fractional percentage",
+    "customer_share": "Source sector Customers / same-year SUM of applicable non-Total sector Customers, fractional percentage",
+    "usage": "Sector Sales/Customers, and recomputed national TotalSales/TotalCustomers, full precision MWh/account",
+    "usage_index": "100 × full-precision sector usage / full-precision recomputed Total usage (index points, not percent)",
+    "source_other": "valid 1990–2002",
+    "source_transportation": "valid 2003–2024",
+    "missing": "genuinely blank not numeric 0",
+    "total_policy": "Always calculate national Total as sum of applicable five non-Total sectors for Sales and Customers; never use source published Total rows",
+    "numeric_precision": "Store all values full precision; display sales share 0.00%, customer share 0.00000%, usage #,##0.00, index #,##0.0, YoY growth 0.00%. No rounding of stored values or intermediates.",
+    "row_granularity": "one Year per row",
+    "yoy_usage_growth": "Full-precision current-year sector/Total usage divided by the same sector/Total prior-year usage minus one; blank if either year inapplicable"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "eia_consumption_profile_case2_v2_6_20261124",
+    "expected_value_source": "Independently sum valid non-Total sector source values from input.xlsx; never depend on Gold or published Total",
+    "reference_gold_success": 1,
+    "accept_equivalent_numeric_values": true,
+    "accept_safe_same_sheet_formulas": true,
+    "verify_formula_caches": true,
+    "prompt_track_policy": "Discovery and Guided are separate runs with identical task contract; Guided only adds source navigation.",
+    "numeric_tolerance_relative": 1e-09,
+    "numeric_tolerance_abs_by_metric": {
+      "sales_share": 0,
+      "customer_share": 0,
+      "usage": 1e-12,
+      "index": 1e-12,
+      "yoy_growth": 1e-12
+    },
+    "full_used_range_check": true,
+    "accepted_formula_functions": [
+      "IF",
+      "IFERROR",
+      "ROUND",
+      "SUM"
+    ],
+    "accepted_formula_operators": [
+      "+",
+      "-",
+      "*",
+      "/",
+      "^",
+      "comparison"
+    ],
+    "exact_numeric_display_format_check": true,
+    "negative_parentheses_format_supported": true,
+    "source_attribution_note_accepts": [
+      "EIA with explicit source context",
+      "Energy Information Administration with identifiable table/profile context",
+      "eia.gov with source context"
+    ],
+    "decorative_numbers_before_table_allowed": true,
+    "excel_number_format_sections": "1-3 sections are positive;negative;zero; optional 4th section is text. @ cannot replace a numeric negative/zero section.",
+    "source_attribution_note_policy": "Accepts positive contextual EIA attribution in post-table note, immediately pre-header identifiable note, or explicit source-labeled note elsewhere. Rejects bare agency words and negated source claims; unrelated later NA/derived-data disclaimers do not invalidate an already valid attribution.",
+    "byte_reproducible_gold": "fixed ZipInfo timestamp/create_system/external_attr (and content) across platforms"
+  },
+  "data_status": "automated_gold_and_regression_validated_pending_human_review_and_agent_trial",
+  "operation_taxonomy_revision": "2026-11-19-semantic-boundaries",
+  "taxonomy_review": {
+    "included_OP2": "Five distinct derived attributes: sales share, customer share, full-precision usage/account, relative index and temporal YoY growth of usage/account.",
+    "included_OP7": "Five new parent metric groups with physically merged headings.",
+    "excluded_OP1": "Source block/year alignment is needed to compute metrics, but the output does not separately preserve/re-reshape source sales/customer facts.",
+    "excluded_OP5": "NA semantics only constrain valid output cells; no independently normalized source attribute is required.",
+    "excluded_OP6": "No independent multi-logical-table join/split output target; source metric lookup is preparation for deriving metrics.",
+    "excluded_OP3_OP4": "No generated independent records or compound field decomposition."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "derive_usage_per_customer",
+        "to": "derive_usage_index",
+        "reason": "Sector and national index ratios both depend on full-precision usage/account; national usage uses recomputed sums."
+      },
+      {
+        "from": "derive_usage_per_customer",
+        "to": "derive_yoy_usage_growth",
+        "reason": "Each growth figure compares current-year and previous-year sector/Total usage/account, not Sales alone or Customers alone."
+      }
+    ],
+    "ordering_constraints": [
+      "Ascending Year presentation, group/sector column order and source block lookup are not independent semantic dependencies."
+    ],
+    "parallel_nodes": [
+      "derive_sales_share",
+      "derive_customer_share",
+      "rebuild_profile_headers"
+    ],
+    "checkpoint_review": {
+      "status": "conceptual_candidate_not_shipped",
+      "rationale": "A full-precision Year × sector usage/account matrix including recomputed Total is independently verifiable before index and YoY derivation. No checkpoint workbook is included in this release.",
+      "checkpoints": [
+        {
+          "after_node": "derive_usage_per_customer",
+          "semantic_result": "Year/sector and recomputed national MWh/customer with NA remaining undefined",
+          "verification_contract": "Verify numeric sectors and each Total against valid-sector sums, including the published-source discrepancy in 1992.",
+          "reference_xlsx_generated": false
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Separate usage-only and oracle-correct usage follow-on tasks could isolate source-aggregation errors from relative-index and temporal-growth errors; no diagnostic XLSX shipped."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "semantic_contracts": {
+    "derive_sales_share": {
+      "precondition": "Numeric sector Sales, valid sector set and positive reconstructed national sector sum.",
+      "semantic_effect": "Add sector fractional share of reaggregated annual sales.",
+      "invariant": "Never use published Total rows or NA as numeric zero, and never double-count Total.",
+      "postcondition": "Full-precision sector Sales divided by recomputed sum, 0.00% display."
+    },
+    "derive_customer_share": {
+      "precondition": "Numeric sector Customers and positive reconstructed annual sector customer sum.",
+      "semantic_effect": "Add customer account share.",
+      "invariant": "Accounts are not households, NA is undefined, published Total ignored.",
+      "postcondition": "Full-precision fractional share, 0.00000% display."
+    },
+    "derive_usage_per_customer": {
+      "precondition": "Numeric positive sector Customers and annual recomputed national sums.",
+      "semantic_effect": "Add sector usage MWh/account and new national Total usage derived from sector totals.",
+      "invariant": "Never use published Total Sales/Customers and do not round before downstream ratios.",
+      "postcondition": "Sales/Customers for sectors; summed Sales / summed Customers for Total, #,##0.00 display."
+    },
+    "derive_usage_index": {
+      "precondition": "Full-precision sector usage and reconstructed national Total usage.",
+      "semantic_effect": "Add relative index points.",
+      "invariant": "Index points are not percentages; no Total index output.",
+      "postcondition": "100 × Usage_sector/Usage_recomputed_total, #,##0.0 display."
+    },
+    "rebuild_profile_headers": {
+      "precondition": "Five parent metrics and child category lists defined.",
+      "semantic_effect": "Five-parent, sector-child merged two-level Year table.",
+      "invariant": "Never add extra data columns/sheets; meaningful notes allowed outside table.",
+      "postcondition": "A:AB with six required semantic merges."
+    },
+    "derive_yoy_usage_growth": {
+      "precondition": "Full-precision usage per customer for consecutive calendar years of the same sector (or recomputed national Total).",
+      "semantic_effect": "Add usage/account growth between consecutive years.",
+      "invariant": "No 1990 growth; no handoff from Other to Transportation at 2003; undefined when current or previous usage NA.",
+      "postcondition": "Usage_y/Usage_y-1 − 1 with 0.00% display and genuinely blank missing cells."
+    }
+  },
+  "case_revision": "2.6",
+  "revision_notes": {
+    "previous_version": "2.5",
+    "compatibility": "same_output_contract_as_2.3_to_2.5",
+    "source_1992_sales_delta_mwh": 22,
+    "changes": [
+      "Evaluate a positive EIA source clause independently from later explanatory disclaimers in the same note; retain rejection of negative-only attributions.",
+      "Clarify metadata source attribution examples; remove misleading bare EIA allowance.",
+      "Add regression tests for the reported attribution edge cases; no Gold or instruction changes."
+    ],
+    "dependencies": "Python 3.11+ standard library; no pip distributions required."
+  },
+  "integration": {
+    "archive": "EIA_USA_2024_Case2_Consumption_Profile_V2_6.zip",
+    "archive_case_path": "data/energy/case_2_eia_usa2024_consumption_profile",
+    "package_workbook_sha256": {
+      "input.xlsx": "c990ac09df6f2622697d8068bd33e0bd3ba7bf0589b2d6747055db1d29e6d6df",
+      "gold_output.xlsx": "b10a6694e32d50b58b19b8e1d29e64d60180b38cb5e45bde89861aa902711a3e"
+    }
+  }
+}

@@ -18,11 +18,12 @@ def evaluate(path):
     if book.sheetnames!=gold.sheetnames:errors.append('Original sheet name/count must be preserved')
     w=book.active;g=gold.active;calc=SpreadsheetFormulaEvaluator(w,cached.active)
     # Blank styled cells and decorative merge widths are not extra data fields.
-    populated=[cell for row in w.iter_rows() for cell in row if cell.value is not None]
+    populated=[cell for cell in w._cells.values() if cell.value is not None]
     content_columns=max((cell.column for cell in populated),default=0)
     content_rows=max((cell.row for cell in populated),default=0)
     if content_columns!=7:errors.append('Expected original fields plus rightmost Total')
     if content_rows!=32:errors.append('Unexpected populated row count')
+    if errors:return {'hard_task_success':0,'error_count':len(errors),'errors':errors}
     required={'A4:A5','B4:B5','C4:F4'}
     actual={str(x) for x in w.merged_cells.ranges}
     if not required.issubset(actual):errors.append('Incorrect original semantic header merges')

@@ -41,18 +41,29 @@
       "id": "rebuild_transport_hierarchy",
       "operation": "OP7",
       "subtype": "T3",
-      "target": "Three-level semantic headers and contiguous Region row grouping"
+      "target": "Three-level semantic headers and contiguous Region row grouping",
+      "semantic_contract": {
+        "precondition": "Source indicator IDs/short codes identify each mode, metric and threshold; Regions define contiguous runs.",
+        "semantic_effect": "Three-level semantic headers and contiguous Region row grouping",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Correct three-level parent paths, field-ID/code comments, geography headers and Region memberships; all original records stay intact."
+      }
     },
     {
       "id": "derive_signed_time_gap",
       "operation": "OP2",
       "subtype": "D1",
-      "target": "Average minimum journey time: public transport/walking minus car"
+      "target": "Average minimum journey time: public transport/walking minus car",
+      "semantic_contract": {
+        "precondition": "PSPTt/PS101 and PSCart/PS119 identify the two source minute values for each original local authority.",
+        "semantic_effect": "Average minimum journey time: public transport/walking minus car",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Signed PSPTt-PSCart at the unchanged local-authority grain, with no dependence on header-rebuild materialization."
+      }
     }
   ],
   "dependency_edges": [],
   "structure_tags": [
-    "S3",
     "S4"
   ],
   "input_table_stats": {
@@ -74,7 +85,7 @@
     "merged_region_count": 25,
     "column_header_depth": 3
   },
-  "difficulty": "L3",
+  "difficulty": "L4",
   "rules": {
     "row_order": "unchanged, 361 records",
     "column_order": "31 original fields in source order; append derived gap",
@@ -85,22 +96,85 @@
     "source_traceability": "field codes and indicator IDs preserved in header comments",
     "region_merges": "contiguous same-name Region blocks only",
     "original_data_fidelity": "exact source values, types and text, except repeated region labels represented by merged regions",
-    "layout_equivalence": "header can be preceded by arbitrary short title rows, must retain 3 header levels"
+    "layout_equivalence": "header can be preceded by arbitrary short title rows, must retain 3 header levels",
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "split": "example",
   "release_role": "public_demo",
   "dataset_status": "source_gold_prompt_independent_evaluator_and_mutation_tests_audited_no_agent_trial",
   "evaluation": {
     "primary_metric": "Hard Task Success",
-    "checker_version": "jts0402_op7_op2_001",
+    "checker_version": "jts0402_op7_op2_001_semantic_review_20261119",
     "numeric_tolerance_abs": 1e-09,
     "numeric_tolerance_rel": 1e-12,
     "prompt_mode": "discovery",
-    "scaffold": "lightweight tool-calling agent; evaluator runs outside sandbox"
+    "scaffold": "lightweight tool-calling agent; evaluator runs outside sandbox",
+    "review_revision": "semantic_review_2026-11-19",
+    "instruction_contract_revision": "2026-11-19"
   },
   "prompt_mode": "discovery",
   "prompt_tracks": {
-    "discovery": "instruction.txt"
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
   },
-  "composition_notes": "OP7 and OP2 both appear in the output; OP2 depends on mapping two source fields but need not depend on the header rebuild itself."
+  "composition_notes": "The source short codes identify the two travel-time fields. Their signed difference can be computed before reconstructing headers/Region groups. No semantic dependency on OP7 is necessary.",
+  "structure_evidence": {
+    "S4": "Separate provenance/explanatory blocks and multiple identifier/header rows require locating the actual fact region; decorative text merges are not semantic S3.",
+    "decorative_merges_excluded_from_S3": true
+  },
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "rebuild_transport_hierarchy",
+          "semantic_result": "Three-level semantic headers and contiguous Region row grouping",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_signed_time_gap",
+          "semantic_result": "Average minimum journey time: public transport/walking minus car",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "Independent output objectives are retained in Core; they are not evidence of dependent-chain composition."
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 2,
+    "longest_dependency_path_nodes": 1
+  },
+  "difficulty_rationale": "Multiple semantic objectives with complex input structure; no dependent L3 chain is claimed. L4 is a heuristic, not a measured difficulty rank.",
+  "taxonomy": {
+    "operations": [
+      "OP7",
+      "OP2"
+    ],
+    "structure_tags": [
+      "S4"
+    ]
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [],
+      "reason": "The source short codes identify the two travel-time fields. Their signed difference can be computed before reconstructing headers/Region groups. No semantic dependency on OP7 is necessary.",
+      "human_review": "pending"
+    }
+  ]
 }

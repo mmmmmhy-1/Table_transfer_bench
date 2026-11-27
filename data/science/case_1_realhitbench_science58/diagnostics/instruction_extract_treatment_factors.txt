@@ -1,0 +1,5 @@
+Extract TNF Treatment and siRNA Target from each original Treatment in the supplied workbook. Save submission.xlsx.
+
+Preserve the original worksheet name, header hierarchy, merged ranges, records, measurements, text and existing numeric/text types. Append only two fields at the right: TNF Treatment and siRNA Target, with their field names on the final existing header row and their values alongside the original records. Do not flatten headers, add comparison rows or change the original columns.
+
+TNF Treatment is Yes for a final +TNF suffix and No for a final -TNF suffix, ignoring spacing. siRNA Target is None for -siRNA, Control for Ctrl siRNA, Runx1 for Runx1 siRNA, Runx3 for Runx3 siRNA, and Runx1 + Runx3 for Runx1+3 siRNA. Spaces do not change meaning; the plus inside Runx1+3 does not indicate the TNF condition. Preserve original Treatment text verbatim. Keep all original records in order and do not add worksheets. Styling of the added fields is flexible.

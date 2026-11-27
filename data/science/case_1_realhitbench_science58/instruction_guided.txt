@@ -1,6 +1,4 @@
-Guided diagnostic only; use this file instead of instruction.txt.
-
-Input structure locations: A=Set, B=Treatment, CD40 in C:H, and b-actin in I:N. Row 1 identifies the gene, row 2 the experiment across replicate pairs, row 3 the replicate, and row 4 the Ct measurement. Data begin after this header block.
+Input locations: A=Set and B=Treatment; C:H contain CD40 and I:N contain b-actin. Rows 1–4 identify gene, experiment, replicate and Ct respectively. Records start below that header block.
 
 Convert the supplied qPCR science workbook into a single-sheet TNF paired-comparison Excel report, saved as submission.xlsx.
 

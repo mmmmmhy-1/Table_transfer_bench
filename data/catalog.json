@@ -57,7 +57,6 @@
         "OP2"
       ],
       "structure_tags": [
-        "S3",
         "S4"
       ],
       "split": "example",
@@ -98,7 +97,6 @@
         "OP2"
       ],
       "structure_tags": [
-        "S3",
         "S4"
       ],
       "split": "example",
@@ -126,6 +124,178 @@
       "path": "data/environment/case_2_realhitbench_environment43",
       "case_number": 2,
       "case_slug": "case_2_realhitbench_environment43"
+    },
+    {
+      "case_id": "TTB_V2_2_BLS_SAE_T2_2025_EMPLOYMENT_001",
+      "domain": "labor",
+      "source_dataset": "U.S. Bureau of Labor Statistics: State and Area Employment, Annual Averages",
+      "source_table_id": "Table 2, 2023–2025",
+      "source_family_id": "BLS_SAE_Table2_Annual_Average_2025",
+      "operations": [
+        "OP1",
+        "OP6",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/labor/case_2_bls_sae_table2_2025_employment",
+      "case_number": 2,
+      "case_slug": "case_2_bls_sae_table2_2025_employment"
+    },
+    {
+      "case_id": "TTB_V2_2_BLS_SAE_T2_2025_INDUSTRY_SHARE_002",
+      "domain": "labor",
+      "source_dataset": "U.S. Bureau of Labor Statistics: State and Area Employment, Annual Averages",
+      "source_table_id": "Table 2, 2023–2025",
+      "source_family_id": "BLS_SAE_Table2_Annual_Average_2025",
+      "operations": [
+        "OP1",
+        "OP6",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/labor/case_3_bls_sae_table2_2025_industry_share",
+      "case_number": 3,
+      "case_slug": "case_3_bls_sae_table2_2025_industry_share"
+    },
+    {
+      "case_id": "TTB_V2_2_EIA_USA2024_PRICE_DYNAMICS_OP2_OP7_001",
+      "domain": "energy",
+      "source_family_id": "EIA_SEP_USA_2024_Table8",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 1,
+      "case_slug": "case_1_eia_usa2024_retail_price_dynamics",
+      "path": "data/energy/case_1_eia_usa2024_retail_price_dynamics",
+      "source_dataset": "U.S. Energy Information Administration, State Electricity Profiles (SEP)",
+      "source_table_id": "United States Electricity Profile 2024, Table 8: Sales to ultimate customers, revenue, and average price by sector, 1990 through 2024"
+    },
+    {
+      "case_id": "TTB_V2_2_EIA_USA2024_CONSUMPTION_PROFILE_OP2_OP7_002",
+      "domain": "energy",
+      "source_family_id": "EIA_SEP_USA_2024_Table8",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 2,
+      "case_slug": "case_2_eia_usa2024_consumption_profile",
+      "path": "data/energy/case_2_eia_usa2024_consumption_profile",
+      "source_dataset": "U.S. Energy Information Administration, State Electricity Profiles (SEP)",
+      "source_table_id": "United States Electricity Profile 2024, Table 8: Sales to ultimate customers, revenue, and average price by sector, 1990 through 2024"
+    },
+    {
+      "case_id": "TTB_V2_2_EIA_EPA2025_SALES_OP1_OP2_OP3_OP6_OP7_001",
+      "domain": "energy",
+      "source_family_id": "EIA_EPA2025_Table1_1",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 3,
+      "case_slug": "case_3_eia_epa2025_sales_revenue",
+      "path": "data/energy/case_3_eia_epa2025_sales_revenue",
+      "source_dataset": "U.S. Energy Information Administration Electric Power Annual",
+      "source_table_id": "2025 Table 1.1, Sales, Revenue, and Average Price of Electricity to Ultimate Customers"
+    },
+    {
+      "case_id": "TTB_V2_2_SYNTHETIC_GCSE_OP1_OP2_OP7_001",
+      "domain": "education",
+      "source_dataset": "Synthetic GCSE-style grade profiles",
+      "source_table_id": "Table 3",
+      "source_family_id": "Synthetic_GCSE_Grade_Profile",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_1_synthetic_gcse_grade_pivot",
+      "case_number": 1,
+      "case_slug": "case_1_synthetic_gcse_grade_pivot"
+    },
+    {
+      "case_id": "TTB_V2_2_SYNTHETIC_GCSE_OP1_OP6_OP7_002",
+      "domain": "education",
+      "source_dataset": "Synthetic GCSE-style grade profiles",
+      "source_table_id": "Table 3",
+      "source_family_id": "Synthetic_GCSE_Grade_Profile",
+      "operations": [
+        "OP1",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_2_synthetic_gcse_sex_split",
+      "case_number": 2,
+      "case_slug": "case_2_synthetic_gcse_sex_split"
+    },
+    {
+      "case_id": "TTB_V2_2_SYNTHETIC_AP_GRADE_GROUPS_OP6_OP1_OP5_OP2_001",
+      "domain": "education",
+      "source_family_id": "Synthetic_AP_Score_Panels",
+      "operations": [
+        "OP6",
+        "OP1",
+        "OP5",
+        "OP2"
+      ],
+      "structure_tags": [
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "case_number": 3,
+      "case_slug": "case_3_synthetic_ap_grade_groups",
+      "path": "data/education/case_3_synthetic_ap_grade_groups",
+      "source_dataset": "Synthetic AP-style score distributions",
+      "source_table_id": "Student grade-level panels"
     }
   ]
 }

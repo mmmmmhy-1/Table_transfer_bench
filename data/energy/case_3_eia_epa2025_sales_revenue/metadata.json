@@ -1,0 +1,367 @@
+{
+  "case_id": "TTB_V2_2_EIA_EPA2025_SALES_OP1_OP2_OP3_OP6_OP7_001",
+  "benchmark_version": "2.2",
+  "benchmark": "Table Transformation Benchmark",
+  "domain": "energy",
+  "category": "energy",
+  "case_number": 3,
+  "case_slug": "case_3_eia_epa2025_sales_revenue",
+  "case_relative_path": "data/energy/case_3_eia_epa2025_sales_revenue",
+  "source_family_id": "EIA_EPA2025_Table1_1",
+  "source_id": "EIA_EPA2025_Table1_1_Sales",
+  "source": {
+    "source_dataset": "U.S. Energy Information Administration Electric Power Annual",
+    "source_instance": "2025 Table 1.1, Sales, Revenue, and Average Price of Electricity to Ultimate Customers",
+    "source_table_id": "Table 1.1 (sales/revenue/price section)",
+    "source_filename": "EIA_2025_Table_1_1_Reconstructed.xlsx",
+    "source_url": "https://www.eia.gov/electricity/annual/table.php?t=epa_01_01.html",
+    "source_type": "real_report_derived",
+    "source_domain": "energy",
+    "license": "U.S. government public domain (published statistical data)",
+    "source_sha256": "1fc4b10ce0596c024804a37c3ad6c10c6762b7c2a0a90332ed06f5fd9563c6bc",
+    "modifications": [
+      "Use displayed sector-level sales and revenue from the user-provided reconstructed workbook; split them into separate long-form Sales and Revenue worksheets.",
+      "Reverse Revenue row order to require composite-key matching, without altering source facts.",
+      "Remove all published All Sectors observations and published price/change values from agent input.",
+      "Recompute totals, prices and changes from the supplied rounded sector figures; these are task-derived values, not official published estimates.",
+      "Restore original three-level metric hierarchy with actual merges."
+    ],
+    "verification_note": "Official EIA Table 1.1 is listed. Case uses a researcher-supplied reconstruction of section figures and recomputes aggregates and prices.",
+    "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "rights_review": "Reuse confirmed for official publisher statistics. Attribution is recorded in the case README and metadata."
+  },
+  "primary_operation": "OP6",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP6",
+    "OP7"
+  ],
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "Public research preview; independent model trial pending.",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 2,
+    "total_data_rows": 16,
+    "used_columns": 3,
+    "merged_region_count": 0
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 9,
+    "used_columns": 10,
+    "total_data_rows": 5,
+    "generated_summary_rows": 1,
+    "column_header_depth": 3,
+    "merged_region_count": 6,
+    "derived_numeric_cells": 29
+  },
+  "rules": {
+    "keys": [
+      "Sector",
+      "Year"
+    ],
+    "missing_or_zero_denominator": "Leave affected derived value blank; input has complete positive values.",
+    "price": "100*Revenue/Sales; half-away-from-zero rounding to 2 decimal places.",
+    "change": "2025/2024-1; round numeric ratio to 3 decimal places and display one decimal percent. Use unrounded price ratios.",
+    "aggregate": "Sum source sector amounts by year; calculate weighted overall price from totals, not a simple mean of sector prices.",
+    "color_policy": "No color or decorative formatting scored.",
+    "row_order": [
+      "Residential",
+      "Commercial",
+      "Industrial",
+      "Transportation",
+      "All Sectors"
+    ],
+    "published_comparison": "Recomputed results may differ from published values; do not force published answers."
+  },
+  "operation_nodes": [
+    {
+      "id": "join_sector_year",
+      "operation": "OP6",
+      "subtype": "J4",
+      "target": "Match sales and revenue by sector and year",
+      "preconditions": "Both tables have unique complete compound keys.",
+      "semantic_effect": "Each sector-year has both measures.",
+      "invariants": "Preserve every source amount and key.",
+      "postconditions": "Eight correctly matched records.",
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Sales",
+          "Revenue"
+        ],
+        "output_tables": [
+          "joined_sector_year"
+        ],
+        "keys": [
+          {
+            "left": "Sector",
+            "right": "Sector"
+          },
+          {
+            "left": "Year",
+            "right": "Year"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "No unmatched keys in supplied input; any unmatched key is an invalid input, never silently drop.",
+        "duplicate_policy": "Reject duplicate composite keys; preserve all eight unique source observations.",
+        "null_policy": "Keys and measures complete; reject missing keys.",
+        "order_policy": "Match by key irrespective of input order; final display order explicitly specified."
+      },
+      "semantic_contract": {
+        "precondition": "Sales and Revenue sheets keyed by Sector and Year.",
+        "semantic_effect": "Match sales and revenue by sector and year",
+        "invariant": "Tolerance does not change keys or source facts.",
+        "postcondition": "Unique matches preserve all original sector-year pairs."
+      }
+    },
+    {
+      "id": "generate_all_sectors",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate yearly total sales and revenue records",
+      "preconditions": "All four disjoint customer sectors for both years.",
+      "semantic_effect": "Create new aggregate identities (All Sectors, Year).",
+      "invariants": "Retain sector amounts; do not mix years.",
+      "postconditions": "Both annual totals equal independent sums.",
+      "semantic_contract": {
+        "precondition": "Numeric sector amounts in both source tables for each year.",
+        "semantic_effect": "Generate yearly total sales and revenue records",
+        "invariant": "Include every sector once; never reuse the publisher’s rounded All Sectors figures.",
+        "postcondition": "Year totals equal the sums of sector sales and revenue."
+      }
+    },
+    {
+      "id": "derive_sector_price",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute sector average prices",
+      "preconditions": "Matching sector-year measures.",
+      "semantic_effect": "New price attribute for each sector-year.",
+      "invariants": "No change to source amounts.",
+      "postconditions": "Price is 100*revenue/sales, rounded to cents precision.",
+      "semantic_contract": {
+        "precondition": "Matched same-sector same-year sales and revenue.",
+        "semantic_effect": "Compute sector average prices",
+        "invariant": "Keep sales/revenue units and compute cents per kWh.",
+        "postcondition": "Published detail keys have the intended revenue/sales ratio."
+      }
+    },
+    {
+      "id": "derive_sector_changes",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Compute sector YoY for all three measures",
+      "preconditions": "Matching sector-year values and both years.",
+      "semantic_effect": "New annual comparison attributes.",
+      "invariants": "Compare same sector and same measure.",
+      "postconditions": "One rounded change ratio per sector/measure; price ratio unrounded.",
+      "semantic_contract": {
+        "precondition": "Comparable sector values in 2024 and 2025.",
+        "semantic_effect": "Compute sector YoY for all three measures",
+        "invariant": "Calculate percentage change from full-precision corresponding measures.",
+        "postcondition": "Each comparison is tied to the same sector and metric."
+      }
+    },
+    {
+      "id": "derive_total_price",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate total average prices",
+      "preconditions": "Annual aggregate amounts available conceptually.",
+      "semantic_effect": "New weighted price attribute on total records.",
+      "invariants": "Use sums not mean of sector prices.",
+      "postconditions": "Two total prices correctly rounded.",
+      "semantic_contract": {
+        "precondition": "New yearly total sales and revenue.",
+        "semantic_effect": "Calculate total average prices",
+        "invariant": "Apply the same price conversion to national totals.",
+        "postcondition": "All-sector price equals the ratio of total revenue and sales."
+      }
+    },
+    {
+      "id": "derive_total_changes",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Calculate total YoY for all three measures",
+      "preconditions": "Annual aggregate amounts for both years.",
+      "semantic_effect": "New aggregate annual comparison attributes.",
+      "invariants": "Use aggregate amounts, not averages of growth rates.",
+      "postconditions": "Three total change ratios correctly rounded.",
+      "semantic_contract": {
+        "precondition": "Both years of recomputed All Sectors sales, revenue and price.",
+        "semantic_effect": "Calculate total YoY for all three measures",
+        "invariant": "Use comparable annual totals and full-precision derived prices.",
+        "postcondition": "All Sectors changes are ratios against the preceding year."
+      }
+    },
+    {
+      "id": "reshape_year",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Reshape annual observations into 2025 and 2024 columns",
+      "preconditions": "Sector and year identities available.",
+      "semantic_effect": "Change dimension representation to wide report.",
+      "invariants": "Preserve all base facts.",
+      "postconditions": "Every annual measure in correct sector and year column.",
+      "semantic_contract": {
+        "precondition": "Both observed years across all report measures.",
+        "semantic_effect": "Reshape annual observations into 2025 and 2024 columns",
+        "invariant": "Preserve year identities as columns and retain sector order.",
+        "postcondition": "Each annual value appears under its matching year and metric."
+      }
+    },
+    {
+      "id": "construct_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild three-level metric hierarchy",
+      "preconditions": "Specified business metric paths.",
+      "semantic_effect": "Express parent, metric group, year/change leaves with merges.",
+      "invariants": "No change to data facts.",
+      "postconditions": "Exact hierarchy, valid merged cells and leaf order.",
+      "semantic_contract": {
+        "precondition": "Three metric families and their yearly and change columns.",
+        "semantic_effect": "Rebuild three-level metric hierarchy",
+        "invariant": "Group by named metrics without changing the record values.",
+        "postcondition": "All metric paths and semantic parent merges match the task."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "join_sector_year",
+      "derive_sector_price"
+    ],
+    [
+      "join_sector_year",
+      "derive_sector_changes"
+    ],
+    [
+      "generate_all_sectors",
+      "derive_total_price"
+    ],
+    [
+      "generate_all_sectors",
+      "derive_total_changes"
+    ]
+  ],
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "join_sector_year",
+        "to": "derive_sector_price",
+        "reason": "Price requires correctly matched sector-year sales and revenue."
+      },
+      {
+        "from": "join_sector_year",
+        "to": "derive_sector_changes",
+        "reason": "Price changes require correctly matched annual sales and revenue; sales/revenue changes alone can be independently computed."
+      },
+      {
+        "from": "generate_all_sectors",
+        "to": "derive_total_price",
+        "reason": "Total price uses the new aggregate sales and revenue, not a mean of sector prices."
+      },
+      {
+        "from": "generate_all_sectors",
+        "to": "derive_total_changes",
+        "reason": "Total changes compare new annual aggregate amounts; price changes use unrounded total ratios."
+      }
+    ],
+    "parallel_operations": {
+      "initial_independent_nodes": [
+        "join_sector_year",
+        "generate_all_sectors",
+        "reshape_year",
+        "construct_headers"
+      ],
+      "rationale": "Annual sums can be computed separately within each input worksheet; reshape and hierarchy targets do not prescribe computational order. Pairing is semantic, not a required materialized join. Rounded displayed prices are not prerequisites of change formulas."
+    },
+    "ordering_constraints": [
+      "Final report has specified row and column order; no mandated execution sequence."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Matched source facts and aggregated annual totals are independently verifiable.",
+      "checkpoints": [
+        {
+          "after_node": "join_sector_year",
+          "semantic_result": "Eight matched records",
+          "verification_contract": "Unique composite keys, exact source values and record multiset",
+          "reference_xlsx": "diagnostics/intermediate_join_sector_year.xlsx"
+        },
+        {
+          "after_node": "generate_all_sectors",
+          "semantic_result": "Ten matched or aggregate records",
+          "verification_contract": "Original facts preserved; both annual sums exact",
+          "reference_xlsx": "diagnostics/intermediate_generate_all_sectors.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "Selected join-only, aggregate-from-joined, and oracle-downstream tasks supplied and reference checked; no claim of full per-node ablation.",
+      "tasks": [
+        {
+          "name": "join_only",
+          "input": "input.xlsx",
+          "instruction": "diagnostics/instruction_join_sector_year.txt",
+          "gold": "diagnostics/intermediate_join_sector_year.xlsx",
+          "evaluator": "evaluate.py <submission> join"
+        },
+        {
+          "name": "aggregate_only",
+          "input": "diagnostics/intermediate_join_sector_year.xlsx",
+          "instruction": "diagnostics/instruction_generate_all_sectors.txt",
+          "gold": "diagnostics/intermediate_generate_all_sectors.xlsx",
+          "evaluator": "evaluate.py <submission> totals"
+        },
+        {
+          "name": "oracle_downstream",
+          "input": "diagnostics/intermediate_generate_all_sectors.xlsx",
+          "instruction": "diagnostics/instruction_oracle_downstream.txt",
+          "gold": "gold_output.xlsx",
+          "evaluator": "evaluate.py <submission>"
+        }
+      ],
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "eia_sales_v22_1",
+    "numeric_tolerance_abs": 1e-09,
+    "formula_policy": "Independently evaluate safe same-sheet arithmetic, SUM, ROUND; no arbitrary formulas or cached-only trust. Numeric results always supported.",
+    "reference_gold_success": 1
+  },
+  "integration": {
+    "archive": "EIA_2025_Sales_Revenue_V2_2_Case.zip",
+    "archive_case_path": "data/energy/case_2_eia_epa2025_sales_revenue",
+    "package_workbook_sha256": {
+      "input.xlsx": "1ff2cb5f7d2358eaea3e1d51ed9066659e601af2eeadb1c4645a848e477ed5f2",
+      "gold_output.xlsx": "9e965149a15357fe360c97e2cf5fcc37ed4b51378960332b021680c3c4a02111"
+    }
+  }
+}

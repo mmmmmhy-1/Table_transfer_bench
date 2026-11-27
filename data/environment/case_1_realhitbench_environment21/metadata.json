@@ -33,7 +33,13 @@
       "id": "generate_total_column",
       "operation": "OP2",
       "subtype": "D1",
-      "target": "Total"
+      "target": "Total",
+      "semantic_contract": {
+        "precondition": "Five numeric-or-dash count attributes exist per animal or annual row; Mammal/Primate are headings.",
+        "semantic_effect": "Total",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Total equals the five-category sum, treating dashes as zero only during arithmetic; headings remain nonnumeric."
+      }
     },
     {
       "id": "generate_three_statistical_rows",
@@ -43,7 +49,17 @@
         "Increase on 2010",
         "Percentage change from 2010",
         "Percentage of total for 2011"
-      ]
+      ],
+      "semantic_contract": {
+        "precondition": "2011 and 2010 annual category facts and the derived Total attribute; signed difference, absolute-base ratio and share definitions are specified.",
+        "semantic_effect": [
+          "Increase on 2010",
+          "Percentage change from 2010",
+          "Percentage of total for 2011"
+        ],
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Exactly three named comparison identities in order; percentage cells retain unrounded numeric ratios and whole-percent display."
+      }
     }
   ],
   "dependency_edges": [
@@ -86,7 +102,8 @@
     "percentage_change": "(2011-2010)/abs(2010)",
     "percentage_share": "2011 column total / 2011 grand total",
     "percentage_display": "0%",
-    "preserve_mammal_primate": true
+    "preserve_mammal_primate": true,
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "split": "example",
   "dataset_status": "public_example_gold_verified_locally",
@@ -96,8 +113,8 @@
     "mutated_gold_success": 0,
     "prompt_contract": "Discovery business requirements; any required output merge and header relation must be explicitly stated; equivalence where location unspecified",
     "uncached_formula_policy": "Safely calculate restricted supported same-sheet formulas; reject unevaluable/incorrect formulas",
-    "checker_version": "environment21_case_v4_layout_equivalence",
-    "instruction_contract_revision": "environment21_layout_v2_2026-11-09",
+    "checker_version": "environment21_case_v4_layout_equivalence_semantic_review_20261119",
+    "instruction_contract_revision": "2026-11-19",
     "required_header_merges": [
       "A4:A5",
       "B4:B5",
@@ -107,7 +124,8 @@
       "G4:G5"
     ],
     "decorative_merge_policy": "Title/footnote merge widths and Total vertical merge are optional; preserve text and independent header semantics",
-    "track_contract_policy": "Guided appends exactly the Discovery business contract and adds source locations only"
+    "track_contract_policy": "Guided appends exactly the Discovery business contract and adds source locations only",
+    "review_revision": "semantic_review_2026-11-19"
   },
   "publication_policy": "Example with public gold; never held-out test",
   "domain": "environment",
@@ -134,5 +152,66 @@
   "prompt_tracks": {
     "discovery": "instruction.txt",
     "guided": "instruction_guided.txt"
-  }
+  },
+  "composition_notes": "The OP3 Total-column comparisons concern the newly derived Total attribute. Individual anaesthesia statistics remain source-grounded. No particular materialization or API sequence is required.",
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "data_dependency",
+    "dependency_rationales": [
+      {
+        "from": "generate_total_column",
+        "to": "generate_three_statistical_rows",
+        "reason": "The OP3 Total-column comparisons concern the newly derived Total attribute. Individual anaesthesia statistics remain source-grounded. No particular materialization or API sequence is required."
+      }
+    ],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "generate_total_column",
+          "semantic_result": "Total",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "generate_three_statistical_rows",
+          "semantic_result": [
+            "Increase on 2010",
+            "Percentage change from 2010",
+            "Percentage of total for 2011"
+          ],
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The source supports a dependency-focused diagnostic subset."
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 2,
+    "longest_dependency_path_nodes": 2
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [
+        [
+          "generate_total_column",
+          "generate_three_statistical_rows"
+        ]
+      ],
+      "reason": "The OP3 Total-column comparisons concern the newly derived Total attribute. Individual anaesthesia statistics remain source-grounded. No particular materialization or API sequence is required.",
+      "human_review": "pending"
+    }
+  ]
 }

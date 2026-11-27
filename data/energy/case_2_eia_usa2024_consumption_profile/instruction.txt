@@ -1,0 +1,21 @@
+Transform the supplied U.S. Energy Information Administration (EIA) Table 8 workbook into a single-sheet annual electricity consumption-profile report saved as submission.xlsx. The source has Sales (megawatthours), Revenue (thousand dollars), and Customers (accounts) in vertically stacked metric blocks, with years in descending order across columns. Identify the years and sectors from the source headings, and keep all years 1990–2024 in ascending row order. Use Residential, Commercial, Industrial, Other, Transportation and nationwide Total. Other is applicable in 1990–2002; Transportation is applicable in 2003–2024. They represent different sectors. Source NA is not applicable, not numeric zero.
+
+IMPORTANT NATIONAL TOTAL RULE: Independently reconstruct annual Total Sales and Total Customers by summing ONLY the applicable numeric sector entries among Residential, Commercial, Industrial, Other and Transportation for that year. Ignore the source's published Total rows for ALL derived calculations, including shares, nationwide usage and the index. Do not add published Total as a sixth sector. Do not replace any missing sector value with an observed zero; skip NA sectors in the sums. This reconstructed Total may differ slightly from the source published Total because of original reporting inconsistencies.
+
+Produce exactly one worksheet named "Consumption Profile" and a contiguous two-level table with numeric Year rows and actual Excel-merged parent headings. Vertically merge Year across both header levels. There must be FIVE top-level metric groups in this order:
+1. "Sales Share (%)" — Residential, Commercial, Industrial, Other, Transportation;
+2. "Customer Share (%)" — the same five sectors;
+3. "Usage per Customer (MWh/customer)" — the five sectors, followed by Total;
+4. "Usage Index (US=100)" — the five sectors, with no Total index;
+5. "YoY Usage Growth (%)" — the five sectors, followed by Total.
+The output is 28 columns including Year, with no additional data columns or worksheets. A decorative title and human-readable source/metric notes outside the table are allowed.
+
+For year y and sector s, let Sales_s,y and Customers_s,y be the source numeric values, and let TotalSales_y and TotalCustomers_y be the recomputed sector sums. Compute:
+- Sales Share_s,y = Sales_s,y / TotalSales_y; Customer Share_s,y = Customers_s,y / TotalCustomers_y. Store Excel fractional percentages, NOT values already multiplied by 100.
+- Usage_s,y = Sales_s,y / Customers_s,y (MWh per customer account); Usage_Total,y = TotalSales_y / TotalCustomers_y using the recomputed totals. Accounts are NOT assumed to be households or unique people.
+- Usage Index_s,y = 100 * Usage_s,y / Usage_Total,y; it is an index in points (US=100), NOT a percentage.
+- YoY Usage Growth_s,y = Usage_s,y / Usage_s,y-1 - 1, including Total. This is a fractional Excel percentage. Do NOT use changes in absolute Sales or Customers as a substitute for changes in the Usage ratio.
+
+For every metric, source NA means a genuinely blank output cell; never place 0 or an empty-string formula in a non-applicable cell. YoY growth also MUST be genuinely blank in 1990 (no preceding year) and whenever either the current year or the preceding year has undefined usage: specifically Transportation growth is blank in 2003 because its 2002 baseline is NA. There is no cross-sector handoff between Other and Transportation. Preserve full numeric precision in ALL stored outputs and intermediate results: the specified Excel formats control display only and MUST NOT round actual stored values. Numeric literals or equivalent safe same-worksheet arithmetic formulas are permitted, including safe IF, IFERROR and ROUND functions when the computed value still meets full-precision requirements. Do not use formulas that reference other worksheets or external workbooks.
+
+Set Sales Share to 0.00%, Customer Share to 0.00000%, Usage per Customer to #,##0.00, Usage Index to #,##0.0 and YoY Usage Growth to 0.00%. Include an explicit source attribution note to the EIA, then save only submission.xlsx.

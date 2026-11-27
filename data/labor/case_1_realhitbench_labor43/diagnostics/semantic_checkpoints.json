@@ -1,0 +1,883 @@
+{
+  "source_family_id": "RealHiTBench_labor43",
+  "core_case_id": "TTB_V2_1_RHB_labor43_OP1_OP2_001",
+  "input_sha256": "4de0534b112d299a72ac1b80eb0d8badfc860c56a3846887c16f683d5e4637cb",
+  "semantic_checkpoints": {
+    "reshape_skill_area": [
+      {
+        "source_row": 2,
+        "company": "Hak Gas",
+        "name": "demo name 1",
+        "skills": [
+          "Gas engineer"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 3,
+        "company": "Hak Gas",
+        "name": "demo name 2",
+        "skills": [
+          "Intercom Specialist"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 4,
+        "company": "Hak Gas",
+        "name": "demo name 3",
+        "skills": [
+          "Plasterer"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 5,
+        "company": "Pipe Wise",
+        "name": "demo name 4",
+        "skills": [
+          "Plumber"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 6,
+        "company": "Pipe Wise",
+        "name": "demo name 5",
+        "skills": [
+          "electrician"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 7,
+        "company": "Plumb It Right",
+        "name": "demo name 6",
+        "skills": [
+          "Gas engineer",
+          "plumber"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 8,
+        "company": "Pristine Carpets",
+        "name": "demo name 7",
+        "skills": [
+          "Carpet fitter"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 9,
+        "company": "Pristine Carpets",
+        "name": "demo name 8",
+        "skills": [
+          "Roofer"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 10,
+        "company": "Pristine Carpets",
+        "name": "demo name 9",
+        "skills": [
+          "Gas engineer",
+          "plumber"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 11,
+        "company": "Pristine Carpets",
+        "name": "demo name 10",
+        "skills": [
+          "General"
+        ],
+        "areas": [
+          "Burnley",
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 12,
+        "company": "Pristine Carpets",
+        "name": "demo name 11",
+        "skills": [
+          "General"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 13,
+        "company": "Pristine Carpets",
+        "name": "demo name 12",
+        "skills": [
+          "Surveyor"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 14,
+        "company": "Pristine Carpets",
+        "name": "demo name 13",
+        "skills": [
+          "Roofer",
+          "Builder"
+        ],
+        "areas": [
+          "Burnley",
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 15,
+        "company": "Pristine Carpets",
+        "name": "demo name 14",
+        "skills": [
+          "Gas engineer",
+          "plumber"
+        ],
+        "areas": [
+          "Burnley",
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 16,
+        "company": "Cash & Carry",
+        "name": "demo name 15",
+        "skills": [
+          "Carpet fitter"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 17,
+        "company": "Cash & Carry",
+        "name": "demo name 16",
+        "skills": [
+          "Joiner"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 18,
+        "company": "Cash & Carry",
+        "name": "demo name 17",
+        "skills": [
+          "Decorator"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 19,
+        "company": "Cash & Carry",
+        "name": "demo name 18",
+        "skills": [
+          "Gardener"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 20,
+        "company": "Cash & Carry",
+        "name": "demo name 19",
+        "skills": [
+          "Surveyor"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 21,
+        "company": "Cash & Carry",
+        "name": "demo name 20",
+        "skills": [
+          "Decorator"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 22,
+        "company": "Cash & Carry",
+        "name": "demo name 21",
+        "skills": [
+          "Builder",
+          "Roofer"
+        ],
+        "areas": [
+          "Manchester",
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 23,
+        "company": "Cash & Carry",
+        "name": "demo name 22",
+        "skills": [
+          "decorator"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 24,
+        "company": "Cash & Carry",
+        "name": "demo name 23",
+        "skills": [
+          "Roofer"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 25,
+        "company": "Cash & Carry",
+        "name": "demo name 24",
+        "skills": [
+          "Carpet cleaning"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 26,
+        "company": "Cash & Carry",
+        "name": "demo name 25",
+        "skills": [
+          "electrician"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 27,
+        "company": "Cash & Carry",
+        "name": "demo name 26",
+        "skills": [
+          "decorator",
+          "Rubbish removal"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 28,
+        "company": "Elite Carpets",
+        "name": "demo name 27",
+        "skills": [
+          "Window fitter"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 29,
+        "company": "Elite Carpets",
+        "name": "demo name 28",
+        "skills": [
+          "carpet cleaning"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 30,
+        "company": "Assured Advanced Access",
+        "name": "demo name 29",
+        "skills": [
+          "Locksmith"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 31,
+        "company": "Assured Advanced Access",
+        "name": "demo name 30",
+        "skills": [
+          "damp specialist"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 32,
+        "company": "Assured Advanced Access",
+        "name": "demo name 31",
+        "skills": [
+          "Damp specialist"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 33,
+        "company": "Pini With A Van",
+        "name": "demo name 32",
+        "skills": [
+          "Rubbish removal"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 34,
+        "company": "Pini With A Van",
+        "name": "demo name 33",
+        "skills": [
+          "Joiner"
+        ],
+        "areas": []
+      },
+      {
+        "source_row": 35,
+        "company": "Pini With A Van",
+        "name": "demo name 34",
+        "skills": [
+          "electrician"
+        ],
+        "areas": [
+          "Burnley",
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 36,
+        "company": "Pini With A Van",
+        "name": "demo name 35",
+        "skills": [
+          "roofer"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 37,
+        "company": "Pini With A Van",
+        "name": "demo name 36",
+        "skills": [
+          "roofer"
+        ],
+        "areas": [
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 38,
+        "company": "Pini With A Van",
+        "name": "demo name 37",
+        "skills": [
+          "Damp specialist"
+        ],
+        "areas": [
+          "Manchester",
+          "Burnley"
+        ]
+      },
+      {
+        "source_row": 39,
+        "company": "Stardrops",
+        "name": "demo name 38",
+        "skills": [
+          "Cleaning"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 40,
+        "company": "Stardrops",
+        "name": "demo name 39",
+        "skills": [
+          "electrician"
+        ],
+        "areas": [
+          "Burnley",
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 41,
+        "company": "Stardrops",
+        "name": "demo name 40",
+        "skills": [
+          "general"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 42,
+        "company": "Bens Locksmith",
+        "name": "demo name 41",
+        "skills": [
+          "Locksmith"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      },
+      {
+        "source_row": 43,
+        "company": "Lawrence & Carl (Royton)",
+        "name": "demo name 42",
+        "skills": [
+          "Roofer"
+        ],
+        "areas": [
+          "Manchester"
+        ]
+      }
+    ],
+    "derive_company_count": {
+      "Hak Gas": 3,
+      "Pipe Wise": 2,
+      "Plumb It Right": 1,
+      "Pristine Carpets": 8,
+      "Cash & Carry": 12,
+      "Elite Carpets": 2,
+      "Assured Advanced Access": 3,
+      "Pini With A Van": 6,
+      "Stardrops": 3,
+      "Bens Locksmith": 1,
+      "Lawrence & Carl (Royton)": 1
+    },
+    "derive_employee_skill_count": [
+      {
+        "source_row": 2,
+        "skill_count": 1
+      },
+      {
+        "source_row": 3,
+        "skill_count": 1
+      },
+      {
+        "source_row": 4,
+        "skill_count": 1
+      },
+      {
+        "source_row": 5,
+        "skill_count": 1
+      },
+      {
+        "source_row": 6,
+        "skill_count": 1
+      },
+      {
+        "source_row": 7,
+        "skill_count": 2
+      },
+      {
+        "source_row": 8,
+        "skill_count": 1
+      },
+      {
+        "source_row": 9,
+        "skill_count": 1
+      },
+      {
+        "source_row": 10,
+        "skill_count": 2
+      },
+      {
+        "source_row": 11,
+        "skill_count": 1
+      },
+      {
+        "source_row": 12,
+        "skill_count": 1
+      },
+      {
+        "source_row": 13,
+        "skill_count": 1
+      },
+      {
+        "source_row": 14,
+        "skill_count": 2
+      },
+      {
+        "source_row": 15,
+        "skill_count": 2
+      },
+      {
+        "source_row": 16,
+        "skill_count": 1
+      },
+      {
+        "source_row": 17,
+        "skill_count": 1
+      },
+      {
+        "source_row": 18,
+        "skill_count": 1
+      },
+      {
+        "source_row": 19,
+        "skill_count": 1
+      },
+      {
+        "source_row": 20,
+        "skill_count": 1
+      },
+      {
+        "source_row": 21,
+        "skill_count": 1
+      },
+      {
+        "source_row": 22,
+        "skill_count": 2
+      },
+      {
+        "source_row": 23,
+        "skill_count": 1
+      },
+      {
+        "source_row": 24,
+        "skill_count": 1
+      },
+      {
+        "source_row": 25,
+        "skill_count": 1
+      },
+      {
+        "source_row": 26,
+        "skill_count": 1
+      },
+      {
+        "source_row": 27,
+        "skill_count": 2
+      },
+      {
+        "source_row": 28,
+        "skill_count": 1
+      },
+      {
+        "source_row": 29,
+        "skill_count": 1
+      },
+      {
+        "source_row": 30,
+        "skill_count": 1
+      },
+      {
+        "source_row": 31,
+        "skill_count": 1
+      },
+      {
+        "source_row": 32,
+        "skill_count": 1
+      },
+      {
+        "source_row": 33,
+        "skill_count": 1
+      },
+      {
+        "source_row": 34,
+        "skill_count": 1
+      },
+      {
+        "source_row": 35,
+        "skill_count": 1
+      },
+      {
+        "source_row": 36,
+        "skill_count": 1
+      },
+      {
+        "source_row": 37,
+        "skill_count": 1
+      },
+      {
+        "source_row": 38,
+        "skill_count": 1
+      },
+      {
+        "source_row": 39,
+        "skill_count": 1
+      },
+      {
+        "source_row": 40,
+        "skill_count": 1
+      },
+      {
+        "source_row": 41,
+        "skill_count": 1
+      },
+      {
+        "source_row": 42,
+        "skill_count": 1
+      },
+      {
+        "source_row": 43,
+        "skill_count": 1
+      }
+    ],
+    "reconstruct_semantic_merges": [
+      {
+        "source_row": 2,
+        "first_output_row": 2,
+        "last_output_row": 2
+      },
+      {
+        "source_row": 3,
+        "first_output_row": 3,
+        "last_output_row": 3
+      },
+      {
+        "source_row": 4,
+        "first_output_row": 4,
+        "last_output_row": 4
+      },
+      {
+        "source_row": 5,
+        "first_output_row": 5,
+        "last_output_row": 5
+      },
+      {
+        "source_row": 6,
+        "first_output_row": 6,
+        "last_output_row": 6
+      },
+      {
+        "source_row": 7,
+        "first_output_row": 7,
+        "last_output_row": 8
+      },
+      {
+        "source_row": 8,
+        "first_output_row": 9,
+        "last_output_row": 9
+      },
+      {
+        "source_row": 9,
+        "first_output_row": 10,
+        "last_output_row": 10
+      },
+      {
+        "source_row": 10,
+        "first_output_row": 11,
+        "last_output_row": 12
+      },
+      {
+        "source_row": 11,
+        "first_output_row": 13,
+        "last_output_row": 14
+      },
+      {
+        "source_row": 12,
+        "first_output_row": 15,
+        "last_output_row": 15
+      },
+      {
+        "source_row": 13,
+        "first_output_row": 16,
+        "last_output_row": 16
+      },
+      {
+        "source_row": 14,
+        "first_output_row": 17,
+        "last_output_row": 18
+      },
+      {
+        "source_row": 15,
+        "first_output_row": 19,
+        "last_output_row": 20
+      },
+      {
+        "source_row": 16,
+        "first_output_row": 21,
+        "last_output_row": 21
+      },
+      {
+        "source_row": 17,
+        "first_output_row": 22,
+        "last_output_row": 22
+      },
+      {
+        "source_row": 18,
+        "first_output_row": 23,
+        "last_output_row": 23
+      },
+      {
+        "source_row": 19,
+        "first_output_row": 24,
+        "last_output_row": 24
+      },
+      {
+        "source_row": 20,
+        "first_output_row": 25,
+        "last_output_row": 25
+      },
+      {
+        "source_row": 21,
+        "first_output_row": 26,
+        "last_output_row": 26
+      },
+      {
+        "source_row": 22,
+        "first_output_row": 27,
+        "last_output_row": 28
+      },
+      {
+        "source_row": 23,
+        "first_output_row": 29,
+        "last_output_row": 29
+      },
+      {
+        "source_row": 24,
+        "first_output_row": 30,
+        "last_output_row": 30
+      },
+      {
+        "source_row": 25,
+        "first_output_row": 31,
+        "last_output_row": 31
+      },
+      {
+        "source_row": 26,
+        "first_output_row": 32,
+        "last_output_row": 32
+      },
+      {
+        "source_row": 27,
+        "first_output_row": 33,
+        "last_output_row": 34
+      },
+      {
+        "source_row": 28,
+        "first_output_row": 35,
+        "last_output_row": 35
+      },
+      {
+        "source_row": 29,
+        "first_output_row": 36,
+        "last_output_row": 36
+      },
+      {
+        "source_row": 30,
+        "first_output_row": 37,
+        "last_output_row": 37
+      },
+      {
+        "source_row": 31,
+        "first_output_row": 38,
+        "last_output_row": 38
+      },
+      {
+        "source_row": 32,
+        "first_output_row": 39,
+        "last_output_row": 39
+      },
+      {
+        "source_row": 33,
+        "first_output_row": 40,
+        "last_output_row": 40
+      },
+      {
+        "source_row": 34,
+        "first_output_row": 41,
+        "last_output_row": 41
+      },
+      {
+        "source_row": 35,
+        "first_output_row": 42,
+        "last_output_row": 43
+      },
+      {
+        "source_row": 36,
+        "first_output_row": 44,
+        "last_output_row": 44
+      },
+      {
+        "source_row": 37,
+        "first_output_row": 45,
+        "last_output_row": 45
+      },
+      {
+        "source_row": 38,
+        "first_output_row": 46,
+        "last_output_row": 47
+      },
+      {
+        "source_row": 39,
+        "first_output_row": 48,
+        "last_output_row": 48
+      },
+      {
+        "source_row": 40,
+        "first_output_row": 49,
+        "last_output_row": 50
+      },
+      {
+        "source_row": 41,
+        "first_output_row": 51,
+        "last_output_row": 51
+      },
+      {
+        "source_row": 42,
+        "first_output_row": 52,
+        "last_output_row": 52
+      },
+      {
+        "source_row": 43,
+        "first_output_row": 53,
+        "last_output_row": 53
+      }
+    ]
+  },
+  "source_to_gold_evidence": {
+    "counts_computed_before_reshape": true,
+    "original_employees_checked": 42,
+    "expanded_rows_checked": 52
+  },
+  "scope": "Researcher-only semantic states; not an Agent execution plan or additional independent cases."
+}

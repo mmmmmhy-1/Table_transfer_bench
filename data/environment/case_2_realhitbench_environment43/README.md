@@ -8,6 +8,7 @@
 
 - `input.xlsx`: 67 original animal records, with precomputed `average`, `stdv`, `sterror` rows and blank separators removed.
 - `instruction.txt`: the English main/Discovery task instruction.
+- `instruction_guided.txt`: the same task with input worksheet, header, data range, and column locations supplied.
 - `gold_output.xlsx`: the target, with treatment parent headers, 35 aligned individual-data rows and 9 generated summary rows (18 calculated cells).
 - `metadata.json`: source information, operations, structure and evaluation rules.
 - `evaluate.py`: deterministic structural, content and statistics check for the proposed output workbook.
@@ -24,3 +25,14 @@ python data/environment/case_2_realhitbench_environment43/evaluate.py data/envir
 ```
 
 For the main benchmark, give an agent **only `input.xlsx` and `instruction.txt`**; withhold Gold and evaluation scripts. This is an openly released *public demo* and **not** a held-out test instance.
+
+
+## Local standards review — 2026-11-19
+
+Mean, sample SD and SEM are calculated directly from long source cohorts; pivot -> statistics was implementation order. Reconstructed row-section groups include the new statistic record identities, giving generate_statistics -> construct_hierarchy. Header reconstruction itself is parallel.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+The Guided variant supplies locations for the single flat input table. It serves as a flat-input control for measuring the effect of navigation hints. Both tracks use the same input workbook, reference workbook, and evaluator.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.

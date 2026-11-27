@@ -16,3 +16,14 @@
 - https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 
 **Release:** `split=example`, `release_role=public_demo`; NOT a held-out test sample. No real agent inference run has been conducted. All numeric/structure checks below are deterministic offline checks.
+
+
+## Local standards review — 2026-11-19
+
+The source short codes identify the two travel-time fields. Their signed difference can be computed before reconstructing headers/Region groups. No semantic dependency on OP7 is necessary.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+Guided has exactly the Discovery business contract with only source locations prepended.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.

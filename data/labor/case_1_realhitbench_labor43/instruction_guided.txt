@@ -1,8 +1,14 @@
-Source columns: A=Company, B=Name, C/D=Skill values, E/F=Area values. A vertically merged Company denotes a group of original employees.
+Input locations: row 1 is the header; A=Company, B=Name, C:D=Skill entries and E:F=Area entries. Vertically merged Company cells identify consecutive source employees.
 
-Produce one worksheet named "Labor Transformation" with this exact order:
-A Company | B Company Employee Count | C Name | D Employee Skill Count | E Skill | F Area.
+Transform the supplied labor workforce workbook into a grouped long-form Excel report. The input describes companies and their employees, with two Skill fields and two Area fields per employee. Some Company cells are merged to represent a group of consecutive employees.
 
-For each original employee row, independently expand both recorded Skill entries into column E and both Area entries into F. Allocate max(skill count, area count, 1) rows per employee. Do not pair specific skills with specific areas, do not create a Cartesian product, and do not change values. If a list has exactly one value over a multi-row employee group, merge that value across the group. Merge the employee's Name and skill count across multirow groups. Merge Company and company employee count over each company's complete output block.
+The output must be one worksheet named "Labor Transformation" with these columns in order:
+Company | Company Employee Count | Name | Employee Skill Count | Skill | Area
 
-B is the number of ORIGINAL employee entries belonging to the Company; D is the number of nonempty original Skill fields for that employee, duplicates included. Preserve original ordering; numeric counts are required. Save as submission.xlsx.
+For each employee, collect the recorded nonempty Skill entries into a single vertical Skill list, and independently collect the recorded nonempty Area entries into a vertical Area list. Preserve all entries, including duplicates, spelling, case, and original order. Skill and Area are separate lists: values that appear side by side do NOT describe an asserted skill-to-area relationship. Do not create pairings, a Cartesian product, or inferred entries.
+
+Display each employee as one contiguous group using enough rows to accommodate both lists, keeping the two lists side by side. If one list has a single value while the other requires multiple rows, show that single value as a vertically merged cell spanning the employee's group. If a list is absent, leave its cells blank. Merge the employee's Name and Employee Skill Count vertically across their group when necessary. Keep employees grouped by their original Company, merging Company and Company Employee Count over each company's whole block.
+
+Company Employee Count is the number of employee entries belonging to that company in the ORIGINAL source, not the number of expanded output rows. Employee Skill Count is the number of nonempty original Skill entries for the employee; repeated entries count separately. These counts must be numeric cells or evaluable numeric formulas, not text. Do not normalize skill names, reorder employees, discard records, or add unrelated columns or sheets. Styling is flexible; the required Excel group merges are not optional.
+
+Save the completed workbook as submission.xlsx.

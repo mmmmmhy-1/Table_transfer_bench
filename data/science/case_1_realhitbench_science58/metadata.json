@@ -45,19 +45,37 @@
       "id": "extract_treatment_factors",
       "operation": "OP4",
       "subtype": "F3",
-      "target": "TNF Treatment and siRNA Target"
+      "target": "TNF Treatment and siRNA Target",
+      "semantic_contract": {
+        "precondition": "Treatment text ends in a signed TNF suffix; Runx1+3 denotes the compound target, with spacing variation.",
+        "semantic_effect": "TNF Treatment and siRNA Target",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Preserve original Set/Treatment and extract exactly the No/Yes TNF state and one of the five permitted target identities."
+      }
     },
     {
       "id": "flatten_qpcr_column_hierarchy",
       "operation": "OP7",
       "subtype": "T2",
-      "target": "Gene_ExptN_repliN_Ct unmerged semantic header path"
+      "target": "Gene_ExptN_repliN_Ct unmerged semantic header path",
+      "semantic_contract": {
+        "precondition": "Source gene, experiment, replicate and Ct header paths identify twelve measurements.",
+        "semantic_effect": "Gene_ExptN_repliN_Ct unmerged semantic header path",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Each measurement has its complete unique semantic path in a single unmerged header row; no changed or swapped Ct facts."
+      }
     },
     {
       "id": "insert_paired_tnf_differences",
       "operation": "OP3",
       "subtype": "G3",
-      "target": "One signed Ct comparison row for each matched TNF contrast"
+      "target": "One signed Ct comparison row for each matched TNF contrast",
+      "semantic_contract": {
+        "precondition": "TNF state and siRNA target define negative/positive contrasts; measurements are keyed by gene/experiment/replicate.",
+        "semantic_effect": "One signed Ct comparison row for each matched TNF contrast",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "One signed positive-minus-negative comparison record after each source pair; preserve every original measurement and label."
+      }
     }
   ],
   "dependency_edges": [
@@ -107,16 +125,19 @@
     "no_rounding": true,
     "formula_policy": "Numeric constants or shared safe offline same-worksheet Excel formula subset; see instruction.txt.",
     "merge_policy": "Unmerged single-row semantic column header",
-    "layout_equivalence": "Contiguous table may have blank outer margins; styling-only cells and singleton merges are ignored."
+    "layout_equivalence": "Contiguous table may have blank outer margins; styling-only cells and singleton merges are ignored.",
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "evaluation": {
     "primary_metric": "Hard Task Success",
-    "checker_version": "science58_tnf_pair_v2_2_002",
+    "checker_version": "science58_tnf_pair_v2_2_002_semantic_review_20261119",
     "numeric_tolerance_abs": 1e-09,
     "numeric_tolerance_rel": 1e-12,
     "reference_gold_success": 1,
     "prompt_mode": "discovery",
-    "scaffold": "Independent lightweight tool-calling Agent; evaluator runs outside sandbox"
+    "scaffold": "Independent lightweight tool-calling Agent; evaluator runs outside sandbox",
+    "review_revision": "semantic_review_2026-11-19",
+    "instruction_contract_revision": "2026-11-19"
   },
   "prompt_mode": "discovery",
   "prompt_tracks": {
@@ -136,6 +157,70 @@
       "S3"
     ]
   },
-  "composition_notes": "OP4 provides TNF state and siRNA target used to identify and label OP3 comparison records. OP7 is an independent required output transformation: flattening headers need not precede difference calculation. This case is not evidence of a fully dependent three-operation chain. Adjacent fixed source pairs also limit pairing difficulty.",
-  "difficulty_rationale": "L4 heuristic: multiple required operations with S1+S3 input; dependency depth is two, not three."
+  "composition_notes": "Parsed TNF/siRNA factors define OP3 grouping and labels; OP7 flattening is independent. Fixed adjacent source pairs limit the difficulty; do not claim a dependent three-node chain.",
+  "difficulty_rationale": "L4 heuristic: multiple required operations with S1+S3 input; dependency depth is two, not three.",
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "extract_treatment_factors",
+        "to": "insert_paired_tnf_differences",
+        "reason": "Parsed TNF/siRNA factors define OP3 grouping and labels; OP7 flattening is independent. Fixed adjacent source pairs limit the difficulty; do not claim a dependent three-node chain."
+      }
+    ],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "extract_treatment_factors",
+          "semantic_result": "TNF Treatment and siRNA Target",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json",
+          "reference_xlsx": "diagnostics/intermediate_extract_treatment_factors.xlsx"
+        },
+        {
+          "after_node": "flatten_qpcr_column_hierarchy",
+          "semantic_result": "Gene_ExptN_repliN_Ct unmerged semantic header path",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "insert_paired_tnf_differences",
+          "semantic_result": "One signed Ct comparison row for each matched TNF contrast",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "OP4-only Gold, correct-factor oracle input, two task instructions and source-grounded evaluators are present and regression-tested. The oracle remainder contains OP7 and OP3, not OP3 alone.",
+      "manifest": "diagnostics/tasks.json"
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 3,
+    "longest_dependency_path_nodes": 2
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [
+        [
+          "extract_treatment_factors",
+          "insert_paired_tnf_differences"
+        ]
+      ],
+      "reason": "Parsed TNF/siRNA factors define OP3 grouping and labels; OP7 flattening is independent. Fixed adjacent source pairs limit the difficulty; do not claim a dependent three-node chain.",
+      "human_review": "pending"
+    }
+  ]
 }

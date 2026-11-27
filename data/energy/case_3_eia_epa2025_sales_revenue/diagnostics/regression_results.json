@@ -1,0 +1,116 @@
+[
+  {
+    "test": "gold",
+    "expected_pass": true,
+    "observed_pass": true,
+    "reason": "all source, derived, aggregate and semantic header checks passed"
+  },
+  {
+    "test": "recolored",
+    "expected_pass": true,
+    "observed_pass": true,
+    "reason": "all source, derived, aggregate and semantic header checks passed"
+  },
+  {
+    "test": "literal_numeric_equivalence",
+    "expected_pass": true,
+    "observed_pass": true,
+    "reason": "all source, derived, aggregate and semantic header checks passed"
+  },
+  {
+    "test": "wrong_sector_match",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "E5: expected 261819, got 200947"
+  },
+  {
+    "test": "wrong_year",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "B5: expected 1519151, got 1482874"
+  },
+  {
+    "test": "published_total_not_recomputed",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "E9: expected 553165, got 553164"
+  },
+  {
+    "test": "mean_of_sector_prices",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "H9: expected 13.56, got 12.25"
+  },
+  {
+    "test": "price_without_unit_conversion",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "H5: expected 17.23, got 0.1723"
+  },
+  {
+    "test": "rounded_price_change",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "J6: expected 0.048, got 0.049"
+  },
+  {
+    "test": "percentage_points_not_ratio",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "D5: expected 0.024, got 2.4"
+  },
+  {
+    "test": "missing_total",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "A9: expected All Sectors, got None"
+  },
+  {
+    "test": "duplicate_record",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "unexpected data outside report"
+  },
+  {
+    "test": "wrong_hierarchy",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "semantic header merge mismatch"
+  },
+  {
+    "test": "wrong_group",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "metric parent mismatch"
+  },
+  {
+    "test": "missing_percent_format",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "D5: percentage format must be 0.0%"
+  },
+  {
+    "test": "join_reference",
+    "expected_pass": true,
+    "observed_pass": true,
+    "reason": "diagnostic record multiset"
+  },
+  {
+    "test": "join_wrong_value",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "diagnostic record multiset"
+  },
+  {
+    "test": "totals_reference",
+    "expected_pass": true,
+    "observed_pass": true,
+    "reason": "diagnostic record multiset"
+  },
+  {
+    "test": "totals_wrong_value",
+    "expected_pass": false,
+    "observed_pass": false,
+    "reason": "diagnostic record multiset"
+  }
+]

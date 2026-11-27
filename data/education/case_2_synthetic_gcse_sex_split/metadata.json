@@ -1,0 +1,205 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "domain": "education",
+  "category": "education",
+  "case_number": 2,
+  "split": "example",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "primary_operation": "OP6",
+  "operations": [
+    "OP1",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "year_pivot",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Pivot original cumulative source grades and Number sat from 2025/2026 Year rows into year blocks by Subject/Age/Sex",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Pivot original cumulative source grades and Number sat from 2025/2026 Year rows into year blocks by Subject/Age/Sex",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Pivot original cumulative source grades and Number sat from 2025/2026 Year rows into year blocks by Subject/Age/Sex Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "sex_partition",
+      "operation": "OP6",
+      "subtype": "J6",
+      "table_contract": {
+        "kind": "partition_rows",
+        "input_tables": [
+          "Table 3"
+        ],
+        "output_tables": [
+          "Female",
+          "Male"
+        ],
+        "duplicate_policy": "Each eligible original Female/Male Subject/Age/Year record maps to exactly one destination sheet and year block",
+        "null_policy": "Retain original numeric values; reject missing subject, age, sex, Number sat or cumulative grade cutoff values",
+        "order_policy": "Preserve first-appearance Subject and Age order within each sex worksheet",
+        "partition_keys": [
+          "Sex"
+        ],
+        "routing_policy": "Route Female and Male source records to their matching worksheets; exclude the already published Male and Female aggregate observations",
+        "row_coverage": "exactly_once",
+        "unassigned_policy": "Exclude the Male and Female published aggregate records; no eligible female/male record may be left unassigned"
+      },
+      "target": "Select original Female/Male observations, excluding published combined-sex aggregates, into two separate worksheets",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Select original Female/Male observations, excluding published combined-sex aggregates, into two separate worksheets",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Select original Female/Male observations, excluding published combined-sex aggregates, into two separate worksheets Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "merged_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Merged three-level Year / cumulative-grade-cutoff headers and Subject row hierarchy in Female and Male sheets",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Merged three-level Year / cumulative-grade-cutoff headers and Subject row hierarchy in Female and Male sheets",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Merged three-level Year / cumulative-grade-cutoff headers and Subject row hierarchy in Female and Male sheets Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "input_table_stats": {
+    "num_sheets": 2,
+    "data_sheet": "Table 3",
+    "data_rows": 372,
+    "source_columns": 16,
+    "years": 2,
+    "subjects": 31,
+    "ages": 2,
+    "sex_categories": 3
+  },
+  "gold_table_stats": {
+    "num_sheets": 2,
+    "rows_per_sheet": 62,
+    "columns_per_sheet": 22,
+    "total_kept_rows": 124,
+    "preserved_source_rows": 248,
+    "excluded_aggregate_source_rows": 124,
+    "cumulative_grade_fields_per_year": 9,
+    "derived_numeric_cells": 0
+  },
+  "rules": {
+    "accepted_sheets": [
+      "Female",
+      "Male"
+    ],
+    "partition_key": "Sex",
+    "excluded_sex": [
+      "Male and Female"
+    ],
+    "retain_grade_measures": [
+      "A* %",
+      "A*-A %",
+      "A*-B %",
+      "A*-C %",
+      "A*-D %",
+      "A*-E %",
+      "A*-F %",
+      "A*-G %",
+      "A*-U %"
+    ],
+    "preserve_all_2025_2026_numeric_values": true,
+    "no_new_statistical_or_grade_derivations": true,
+    "no_hidden_worksheets": true,
+    "source_grade_columns": "Original cumulative A* through A*-U percent values, copied without subtraction or recomputation",
+    "no_annual_growth_or_other_metrics": true,
+    "grade_number_scale": "Already percentages on a 0-100 scale; do not use scaling Excel percent number format",
+    "display_precision": "Match the synthetic Table 3: eight cumulative grade fields A* through A*-G display at 1 decimal (Excel 0.0), A*-U at General; do not round underlying numeric values.",
+    "eligible_record_policy": "Only Female and Male source records are eligible; explicitly exclude Male and Female published aggregates before exactly_once coverage is assessed."
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "synthetic_v1",
+    "numeric_tolerance_abs": 1e-10,
+    "reference_gold_success": 1,
+    "prompt_track_policy": "Run Discovery and Guided independently with the same input/Gold/evaluator; Guided adds only source-layout hints.",
+    "source_grade_semantics": "Original cumulative percentages; no derived grades"
+  },
+  "composition_notes": "Year pivot, authorized sex partition and output hierarchy are separate semantic goals. Female/Male can be partitioned before or after pivoting; neither that execution order nor group rendering implies a necessary dependency. The J6 coverage contract applies to the explicitly eligible source records, with combined-sex aggregates excluded by instruction.",
+  "composition_review": {
+    "review_revision": "synthetic_public_preview_v1",
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Final record/year order and semantic grouping follow the instruction; alternate legal transformation orders are accepted."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON states are built and independently compared with the supplied Gold.",
+      "checkpoints": [
+        {
+          "after_node": "year_pivot",
+          "semantic_result": "Pivot original cumulative source grades and Number sat from 2025/2026 Year rows into year blocks by Subject/Age/Sex",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "sex_partition",
+          "semantic_result": "Select original Female/Male observations, excluding published combined-sex aggregates, into two separate worksheets",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "merged_hierarchy",
+          "semantic_result": "Merged three-level Year / cumulative-grade-cutoff headers and Subject row hierarchy in Female and Male sheets",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "Core integration is complete; no workbook-based Oracle suite is claimed. Parallel goals are not dependent-chain evidence."
+    },
+    "node_count": 3,
+    "longest_dependency_path_nodes": 1,
+    "human_review_status": "pending_user_audit"
+  },
+  "case_id": "TTB_V2_2_SYNTHETIC_GCSE_OP1_OP6_OP7_002",
+  "case_slug": "case_2_synthetic_gcse_sex_split",
+  "source_family_id": "Synthetic_GCSE_Grade_Profile",
+  "release_role": "public_demo",
+  "case_relative_path": "data/education/case_2_synthetic_gcse_sex_split",
+  "dataset_status": "synthetic_public_example",
+  "publication_policy": "Synthetic values generated independently, with public example Gold.",
+  "source": {
+    "source_dataset": "Synthetic GCSE-style grade profiles",
+    "source_instance": "Table 3",
+    "source_filename": "input.xlsx",
+    "source_url": "https://github.com/mmmmmhy-1/Table_transfer_bench/blob/main/scripts/build_synthetic_education.mjs",
+    "source_type": "synthetic",
+    "license": "Project-generated synthetic data",
+    "modifications": [
+      "Independent synthetic inputs; tasks and evaluation are source-relative."
+    ]
+  }
+}

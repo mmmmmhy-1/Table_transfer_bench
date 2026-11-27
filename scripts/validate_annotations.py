@@ -49,6 +49,39 @@ def validate_table_contract(node):
     return errors
 
 
+def validate_composition_review(meta,case_dir):
+    """Optional review-record consistency, not proof of semantic correctness."""
+    errors=[];review=meta.get('composition_review',{})
+    if not isinstance(review,dict):return ['composition_review must be an object']
+    edges={tuple(edge) for edge in meta.get('dependency_edges',[])}
+    rationales=review.get('dependency_rationales',[])
+    described={(x.get('from'),x.get('to')) for x in rationales if isinstance(x,dict) and x.get('reason')}
+    if described!=edges:errors.append('Composition rationales must exactly cover the semantic DAG edges')
+    dtype=review.get('dependency_type')
+    if dtype not in ('single','data_dependency','ordering_only','parallel','mixed'):errors.append('Unknown dependency_type')
+    if dtype in ('single','parallel','ordering_only') and edges:errors.append('Independent/ordering-only review must not have semantic DAG edges')
+    ids={n['id'] for n in meta.get('operation_nodes',[])}
+    for node in meta.get('operation_nodes',[]):
+        contract=node.get('semantic_contract',{})
+        if not all(contract.get(k) for k in ('precondition','semantic_effect','invariant','postcondition')):
+            errors.append('Incomplete semantic audit contract: '+node['id'])
+    def check_reference(path):
+        resolved=(case_dir/path).resolve()
+        if not resolved.is_relative_to(case_dir.resolve()) or not resolved.is_file():
+            errors.append('Missing or out-of-case diagnostic reference: '+str(path))
+    for checkpoint in review.get('checkpoint_review',{}).get('checkpoints',[]):
+        checkpoint_nodes=checkpoint.get('after_nodes') or [checkpoint.get('after_node')]
+        if any(node not in ids for node in checkpoint_nodes):errors.append('Unknown checkpoint node')
+        for key in ('reference_json','reference_xlsx'):
+            if checkpoint.get(key):check_reference(checkpoint[key])
+    diagnostic=review.get('diagnostic_review',{})
+    if diagnostic.get('status')=='ready':
+        manifest=diagnostic.get('manifest')
+        if not manifest:errors.append('Ready diagnostic requires an actual task manifest')
+        else:check_reference(manifest)
+    return errors
+
+
 def main() -> int:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
@@ -119,6 +152,8 @@ def main() -> int:
             errors.append(f'{path}: OP6 requires an operation node and a table_contract')
         for node in nodes:
             errors.extend(f'{path}: {err}' for err in validate_table_contract(node))
+        if 'composition_review' in meta:
+            errors.extend(f'{path}: {err}' for err in validate_composition_review(meta,case_dir))
         if nodes:
             ids = [n["id"] for n in nodes]
             if len(ids) != len(set(ids)):

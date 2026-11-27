@@ -1,0 +1,1 @@
+From the supplied workbook of joined sector-year records, keep each record and add one All Sectors record for each year, summing all four sector sales and revenue amounts separately. Preserve the input values and four header fields in a single flat worksheet; row order is unrestricted. Save submission.xlsx.

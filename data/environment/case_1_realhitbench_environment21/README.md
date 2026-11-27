@@ -43,3 +43,14 @@ The generated workbooks reproduce original data and the important semantic heade
 - **Gold / Evaluator:** preserve original semantic header groups and keep Total outside Type of anaesthesia. Values, row order, hierarchy, source text and percentage precision remain strict. Gold's title/footnote merge widths are illustrative. The evaluator accepts supported uncached numeric formulas.
 
 See [agentic prompt authoring](../../../docs/instruction_authoring_v2.1_zh.md). These public examples must not be counted in a held-out test set.
+
+
+## Local standards review — 2026-11-19
+
+The OP3 Total-column comparisons concern the newly derived Total attribute. Individual anaesthesia statistics remain source-grounded. No particular materialization or API sequence is required.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+Guided has exactly the Discovery business contract with only source locations prepended.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.

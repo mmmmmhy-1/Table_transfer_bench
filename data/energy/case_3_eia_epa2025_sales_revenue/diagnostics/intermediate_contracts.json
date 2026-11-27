@@ -1,0 +1,130 @@
+{
+  "join": {
+    "header": [
+      "Sector",
+      "Year",
+      "Sales (million kWh)",
+      "Revenue (million dollars)"
+    ],
+    "rows": [
+      [
+        "Residential",
+        2025,
+        1519151,
+        261819
+      ],
+      [
+        "Residential",
+        2024,
+        1482874,
+        244367
+      ],
+      [
+        "Commercial",
+        2025,
+        1503310,
+        200947
+      ],
+      [
+        "Commercial",
+        2024,
+        1450941,
+        185043
+      ],
+      [
+        "Industrial",
+        2025,
+        1050134,
+        89384
+      ],
+      [
+        "Industrial",
+        2024,
+        1034584,
+        84095
+      ],
+      [
+        "Transportation",
+        2025,
+        7314,
+        1015
+      ],
+      [
+        "Transportation",
+        2024,
+        6983,
+        890
+      ]
+    ]
+  },
+  "totals": {
+    "header": [
+      "Sector",
+      "Year",
+      "Sales (million kWh)",
+      "Revenue (million dollars)"
+    ],
+    "rows": [
+      [
+        "Residential",
+        2025,
+        1519151,
+        261819
+      ],
+      [
+        "Residential",
+        2024,
+        1482874,
+        244367
+      ],
+      [
+        "Commercial",
+        2025,
+        1503310,
+        200947
+      ],
+      [
+        "Commercial",
+        2024,
+        1450941,
+        185043
+      ],
+      [
+        "Industrial",
+        2025,
+        1050134,
+        89384
+      ],
+      [
+        "Industrial",
+        2024,
+        1034584,
+        84095
+      ],
+      [
+        "Transportation",
+        2025,
+        7314,
+        1015
+      ],
+      [
+        "Transportation",
+        2024,
+        6983,
+        890
+      ],
+      [
+        "All Sectors",
+        2025,
+        4079909,
+        553165
+      ],
+      [
+        "All Sectors",
+        2024,
+        3975382,
+        514395
+      ]
+    ]
+  }
+}

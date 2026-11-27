@@ -37,23 +37,29 @@
       "id": "reshape_metrics_years",
       "operation": "OP1",
       "subtype": "R2",
-      "target": "Grouped wide table"
+      "target": "Grouped wide table",
+      "semantic_contract": {
+        "precondition": "Country/Metric/Year/Value facts and separate Notes/Key blocks are present.",
+        "semantic_effect": "Grouped wide table",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "One wide record per Country in source order with the two required metric/year parent paths; all values and notes preserved."
+      }
     },
     {
       "id": "derive_growth",
       "operation": "OP2",
       "subtype": "D1",
-      "target": "Export services YoY growth (2015 vs 2014)"
+      "target": "Export services YoY growth (2015 vs 2014)",
+      "semantic_contract": {
+        "precondition": "Source-keyed country exports for 2014 and 2015 are available in long records without pivoting.",
+        "semantic_effect": "Export services YoY growth (2015 vs 2014)",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Numeric (2015-2014)/2014 ratio, blank for zero base, displayed 0.00%; percentage-point source shares remain unchanged."
+      }
     }
   ],
-  "dependency_edges": [
-    [
-      "reshape_metrics_years",
-      "derive_growth"
-    ]
-  ],
+  "dependency_edges": [],
   "structure_tags": [
-    "S3",
     "S4"
   ],
   "output_structure_tags": [
@@ -61,7 +67,7 @@
     "S3",
     "S4"
   ],
-  "difficulty": "L3",
+  "difficulty": "L4",
   "split": "example",
   "release_role": "public_demo",
   "dataset_status": "public_example_gold_verified_locally",
@@ -98,7 +104,8 @@
     "source_share_numeric_units": "percentage points, not fractions",
     "source_exports_units": "GBP millions (nearest million)",
     "retain_notes": true,
-    "formula_cache_policy": "Accept recognized correct formulas without cached values"
+    "formula_cache_policy": "Accept recognized correct formulas without cached values",
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "evaluation": {
     "primary_metric": "Hard Task Success",
@@ -107,8 +114,10 @@
     "prompt_contract": "Discovery business requirements; any required output merge and header relation must be explicitly stated; equivalence where location unspecified",
     "uncached_formula_policy": "Safely calculate restricted supported same-sheet formulas; reject unevaluable/incorrect formulas",
     "note_key_layout": "Preserved contents and order below data, coordinates and decorative merge widths may vary",
-    "checker_version": "business13_case_v3",
-    "year_header_storage_policy": "Exact 2014/2015 heading labels may be text or numeric years"
+    "checker_version": "business13_case_v3_semantic_review_20261119",
+    "year_header_storage_policy": "Exact 2014/2015 heading labels may be text or numeric years",
+    "review_revision": "semantic_review_2026-11-19",
+    "instruction_contract_revision": "2026-11-19"
   },
   "publication_policy": "Public example only, not eligible for held-out Test",
   "prompt_mode": "discovery",
@@ -116,5 +125,70 @@
     "discovery": "instruction.txt",
     "guided": "instruction_guided.txt"
   },
-  "input_structure_evidence": "The main 28-record table is flat, but the workbook also contains a separated Notes/Key block with six merged explanatory ranges (S3/S4)."
+  "input_structure_evidence": "The main 28-record table is flat, but the workbook also contains a separated Notes/Key block with six merged explanatory ranges (S3/S4).",
+  "structure_evidence": {
+    "S4": "Separate provenance/explanatory blocks and multiple identifier/header rows require locating the actual fact region; decorative text merges are not semantic S3.",
+    "decorative_merges_excluded_from_S3": true
+  },
+  "composition_notes": "Country/year export pairs and growth are recoverable from the long input before pivoting. A source-keyed calculation matches Gold without performing OP1. Required grouped headers remain part of the existing OP1 output contract; separate OP7 attribution is left as an explicit human classification question, not silently added.",
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_metrics_years",
+          "semantic_result": "Grouped wide table",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_growth",
+          "semantic_result": "Export services YoY growth (2015 vs 2014)",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "Independent output objectives are retained in Core; they are not evidence of dependent-chain composition."
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 2,
+    "longest_dependency_path_nodes": 1
+  },
+  "difficulty_rationale": "Multiple semantic objectives with complex input structure; no dependent L3 chain is claimed. L4 is a heuristic, not a measured difficulty rank.",
+  "taxonomy": {
+    "operations": [
+      "OP1",
+      "OP2"
+    ],
+    "structure_tags": [
+      "S4"
+    ]
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [
+        [
+          "reshape_metrics_years",
+          "derive_growth"
+        ]
+      ],
+      "reason": "Country/year export pairs and growth are recoverable from the long input before pivoting. A source-keyed calculation matches Gold without performing OP1. Required grouped headers remain part of the existing OP1 output contract; separate OP7 attribution is left as an explicit human classification question, not silently added.",
+      "human_review": "pending"
+    }
+  ]
 }

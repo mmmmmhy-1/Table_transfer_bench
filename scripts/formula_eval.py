@@ -7,6 +7,7 @@ Use as verification fallback when xlsx formula caches are missing.
 """
 import math
 import re
+import statistics
 from openpyxl.formula import Tokenizer
 from openpyxl.utils.cell import range_boundaries
 
@@ -196,6 +197,9 @@ class SpreadsheetFormulaEvaluator:
             if name=='ISNUMBER' and len(vals)==1:
                 return isinstance(vals[0],(int,float)) and not isinstance(vals[0],bool)
             if name=='SUM':return sum(numeric)
+            if name=='AVERAGE' and numeric:return statistics.mean(numeric)
+            if name in ('STDEV.S','STDEV') and len(numeric)>1:return statistics.stdev(numeric)
+            if name=='SQRT' and len(vals)==1:return math.sqrt(self._to_number(vals[0]))
             if name=='COUNT':return len(numeric)
             if name=='COUNTA':return sum(v is not None and v!='' for v in vals)
             if name=='ABS' and len(vals)==1:return abs(self._to_number(vals[0]))

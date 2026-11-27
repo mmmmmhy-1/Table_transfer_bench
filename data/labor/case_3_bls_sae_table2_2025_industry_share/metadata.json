@@ -1,0 +1,372 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_BLS_SAE_T2_2025_INDUSTRY_SHARE_002",
+  "case_number": 3,
+  "case_slug": "case_3_bls_sae_table2_2025_industry_share",
+  "case_relative_path": "data/labor/case_3_bls_sae_table2_2025_industry_share",
+  "domain": "labor",
+  "source_family_id": "BLS_SAE_Table2_Annual_Average_2025",
+  "source_id": "BLS_SAE_Table2_2025",
+  "source": {
+    "source_dataset": "U.S. Bureau of Labor Statistics: State and Area Employment, Annual Averages",
+    "source_instance": "Table 2, 2023–2025",
+    "source_filename": "table-2-employees-on-nonfarm-payrolls-by-states-selected-metropolitan-areas-and-metropolitan-divisions.xlsx",
+    "source_title": "Employees on nonfarm payrolls by States, selected metropolitan areas, and metropolitan divisions",
+    "source_url": "https://www.bls.gov/sae/tables/annual-average/table-2-employees-on-nonfarm-payrolls-by-states-selected-metropolitan-areas-and-metropolitan-divisions.xlsx",
+    "dataset_url": "https://www.bls.gov/sae/tables/annual-average/",
+    "source_type": "real_government_statistics_controlled_reshape",
+    "license": "U.S. government public domain (published statistical data)",
+    "source_sha256": "418b9b75168fc3fa22e0f90b6579245e82366026452fcba3115ad47247da201a",
+    "source_domain": "labor",
+    "modifications": [
+      "Preserved the one-sheet six-vertical-block report with all 61 geographic nodes, sector facts, and source footnotes",
+      "Removed original Total header and numeric columns entirely; moved Mining and Logging into the left three-year group of the first block",
+      "Permuted each block's year labels and complete corresponding numeric columns together; no unshuffled diagnostic Input exists",
+      "Re-encoded source indentation as 3/6 nonbreaking spaces to preserve visible geography levels after XLSX-import/export lost alignment.indent",
+      "Preserved all 2013 published industry observations, including original dash semantics, numerics, geography and year correspondence",
+      "Reconstructed Gold with 37 division groups × 3 years on one standalone, compact, explicitly grouped sheet; computed totals and shares from Agent Input alone",
+      "Separate standalone output per case, with identical shuffled-year Input and shared source_family_id",
+      "Industry-share case PARTIAL shares represent fractions of published sectors, not of total employment"
+    ],
+    "input_sha256": "c03144830e0161e86afd4e7ca7261e730a71e6acac6f1d20839c48b0b0f83cd3",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "rights_review": "Reuse confirmed for official publisher statistics. Attribution is recorded in the case README and metadata."
+  },
+  "primary_operation": "OP1",
+  "operations": [
+    "OP1",
+    "OP6",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape_sector_years",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Normalize each report block to geographic identity, Year, Industry, Published Employment facts.",
+      "semantic_contract": {
+        "precondition": "Source-keyed geography/year/industry observations, dash meanings and footnotes.",
+        "semantic_effect": "Normalize each report block to geographic identity, Year, Industry, Published Employment facts.",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Normalize each report block to geographic identity, Year, Industry, Published Employment facts. Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "integrate_sector_blocks",
+      "operation": "OP6",
+      "subtype": "J5",
+      "table_contract": {
+        "kind": "append_rows",
+        "input_tables": [
+          "normalized_sector_block_1",
+          "normalized_sector_block_2",
+          "normalized_sector_block_3",
+          "normalized_sector_block_4",
+          "normalized_sector_block_5",
+          "normalized_sector_block_6"
+        ],
+        "output_tables": [
+          "sector_facts"
+        ],
+        "duplicate_policy": "Preserve each authorized leaf-area/year/industry source occurrence exactly once; reject duplicate fact identities, never silently deduplicate.",
+        "null_policy": "Preserve Mining missing/combined dash states; do not convert a missing observation into zero.",
+        "order_policy": "Source block/area/year correspondence is preserved; final presentation uses the requested geography/year sort.",
+        "column_alignment": "by_name",
+        "schema_policy": "strict",
+        "missing_column_policy": "Reject absent identity/industry/year fields; retain explicitly published missing employment as a value state."
+      },
+      "target": "Consolidate the six independent industry blocks under one normalized fact schema.",
+      "semantic_contract": {
+        "precondition": "Source-keyed geography/year/industry observations, dash meanings and footnotes.",
+        "semantic_effect": "Consolidate the six independent industry blocks under one normalized fact schema.",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Consolidate the six independent industry blocks under one normalized fact schema. Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "classify_mining_coverage",
+      "operation": "OP2",
+      "subtype": "D3",
+      "target": "Derive the new Coverage attribute COMPLETE/COMBINED/PARTIAL from missing-value evidence and footnotes.",
+      "semantic_contract": {
+        "precondition": "Source-keyed geography/year/industry observations, dash meanings and footnotes.",
+        "semantic_effect": "Derive the new Coverage attribute COMPLETE/COMBINED/PARTIAL from missing-value evidence and footnotes.",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Derive the new Coverage attribute COMPLETE/COMBINED/PARTIAL from missing-value evidence and footnotes. Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "derive_sector_shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Published-sector shares and Share sum.",
+      "semantic_contract": {
+        "precondition": "Source-keyed geography/year/industry observations, dash meanings and footnotes.",
+        "semantic_effect": "Published-sector shares and Share sum.",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Published-sector shares and Share sum. Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "rebuild_grouped_header",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Explicit geographic paths, three-year geography groups and two-level industry headers.",
+      "semantic_contract": {
+        "precondition": "Source-keyed geography/year/industry observations, dash meanings and footnotes.",
+        "semantic_effect": "Explicit geographic paths, three-year geography groups and two-level industry headers.",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Explicit geographic paths, three-year geography groups and two-level industry headers. Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "reshape_sector_years",
+      "integrate_sector_blocks"
+    ],
+    [
+      "integrate_sector_blocks",
+      "derive_sector_shares"
+    ]
+  ],
+  "composition": {
+    "node_count": 5,
+    "edge_count": 2,
+    "longest_path_nodes": 3,
+    "reasoning_features": [
+      "6 vertically repeated sector blocks",
+      "3 different year positions by report block",
+      "State/metro/division semantic parentage",
+      "non-equivalent Mining dash semantics",
+      "single-sheet grouped output"
+    ]
+  },
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 506,
+    "used_columns": 7,
+    "industry_blocks": 6,
+    "source_state_sections": 11,
+    "source_metropolitan_areas": 13,
+    "source_metropolitan_divisions": 37,
+    "source_geographic_nodes": 61,
+    "original_industry_categories": 11,
+    "years": [
+      2023,
+      2024,
+      2025
+    ],
+    "source_sector_observations_including_missing": 2013,
+    "merged_region_count": 80,
+    "input_file_bytes": 23243
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Industry Share",
+    "data_rows": 111,
+    "leaf_divisions": 37,
+    "industry_columns": 11,
+    "max_data_columns": 17,
+    "derived_formula_column": "Share sum",
+    "coverage_counts": {
+      "COMPLETE": 39,
+      "COMBINED": 60,
+      "PARTIAL": 12
+    },
+    "derived_value_kind": "share of published sector sum as fractional percentages"
+  },
+  "difficulty": "L4",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "Public research preview; independent model trial pending.",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "lowest_level_geography": "Retain divisions when they exist, else their parent metro; no state/metro aggregate employment records",
+    "geographic_identity": "Parent state section + parent metro + leaf name; trailing numeric source footnote suffixes ignored only for entity matching",
+    "area_sort": "case-insensitive alphabetic by cleaned leaf name, then state and parent metro",
+    "year_sort": "2023,2024,2025 within each area, regardless of Input block year permutation",
+    "industry_order": [
+      "Mining and Logging",
+      "Construction",
+      "Manufacturing",
+      "Trade, transportation, and utilities",
+      "Information",
+      "Financial activities",
+      "Professional and business services",
+      "Education and health services",
+      "Leisure and hospitality",
+      "Other services",
+      "Government"
+    ],
+    "sector_sum": "Excel SUM of 11 published sector cells; ignore nonnumeric dash without treating as zero; original official Total is not reconstructible exactly from rounded published components",
+    "share": "numeric published industry figure / computed published sector sum; store underlying fraction and display 0.0%",
+    "coverage_policy": "COMPLETE all sectors published; COMBINED missing Mining value included in Construction (first-block footnote 2); PARTIAL Mining unavailable (first-block footnote 5)",
+    "partial_share_policy": "For PARTIAL years divide each available sector by the published sector sum, leave the unavailable Mining share blank, and display a numeric 100% Share sum. Explicitly state that these shares refer only to available published sectors, not total area employment",
+    "number_format_employment": "#,##0.0",
+    "number_format_shares": "0.0%",
+    "merged_geography": "Each of State section, Parent metro, Metropolitan division merges vertically over the 3 year rows",
+    "score_layout": "semantic row grouping and multi-level merged headings required; decorative title text/location flexible",
+    "output_sheets": [
+      "Industry Share"
+    ]
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "reference_gold_success": 1,
+    "checker_version": "bls_table2_two_cases_single_sheet_v1_local_integration_20261119",
+    "formula_policy": "plain numeric values or safe formulas; independently inspect source Input, tolerate Excel numeric precision",
+    "validation_mode": "strict semantic records and header/merge checks, flexible decorative titles",
+    "mutation_tests_rejected": 3,
+    "mutation_tests_details": [
+      "wrong year/order",
+      "wrong employment/share value",
+      "wrong coverage classification"
+    ]
+  },
+  "publication_policy": "Public research preview; independent model trial pending.",
+  "source_package_case_number": 2,
+  "integration": {
+    "revision": "local_integration_2026-11-19",
+    "original_package": "bls",
+    "original_case_slug": "case_2_bls_sae_table2_2025_industry_share",
+    "package_workbook_sha256": {
+      "input.xlsx": "c03144830e0161e86afd4e7ca7261e730a71e6acac6f1d20839c48b0b0f83cd3",
+      "gold_output.xlsx": "e25311d6d285e386c5dbcb13999d0c280b2cdecc14098564dda11bceea3a3828"
+    },
+    "summary": "Local source-grounded review, evaluator integration and semantic contracts; no model/API experiment or public upload.",
+    "original_operations": [
+      "OP1",
+      "OP2",
+      "OP5",
+      "OP7"
+    ],
+    "original_dependency_edges": [
+      [
+        "resolve_leaf_geography",
+        "reshape_sector_years"
+      ],
+      [
+        "reshape_sector_years",
+        "classify_mining_coverage"
+      ],
+      [
+        "classify_mining_coverage",
+        "derive_sector_shares"
+      ],
+      [
+        "reshape_sector_years",
+        "rebuild_grouped_header"
+      ],
+      [
+        "resolve_leaf_geography",
+        "rebuild_grouped_header"
+      ]
+    ],
+    "original_structure_tags": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ]
+  },
+  "composition_notes": "Coverage is a newly derived attribute (OP2-D3), not normalization of an existing field (OP5). The six sector blocks are separate logical tables: OP6-J5 records a normalized Append contract, while joins followed by reshaping are equally valid Agent implementations. Input hierarchy discovery is auxiliary and not a separate OP7 node; OP7 covers the requested output paths/merges. Coverage classification is parallel to the numeric sum/share calculation, so no four-stage chain is claimed.",
+  "composition_review": {
+    "review_revision": "local_integration_2026-11-19",
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "reshape_sector_years",
+        "to": "integrate_sector_blocks",
+        "reason": "Coverage is a newly derived attribute (OP2-D3), not normalization of an existing field (OP5). The six sector blocks are separate logical tables: OP6-J5 records a normalized Append contract, while joins followed by reshaping are equally valid Agent implementations. Input hierarchy discovery is auxiliary and not a separate OP7 node; OP7 covers the requested output paths/merges. Coverage classification is parallel to the numeric sum/share calculation, so no four-stage chain is claimed."
+      },
+      {
+        "from": "integrate_sector_blocks",
+        "to": "derive_sector_shares",
+        "reason": "Coverage is a newly derived attribute (OP2-D3), not normalization of an existing field (OP5). The six sector blocks are separate logical tables: OP6-J5 records a normalized Append contract, while joins followed by reshaping are equally valid Agent implementations. Input hierarchy discovery is auxiliary and not a separate OP7 node; OP7 covers the requested output paths/merges. Coverage classification is parallel to the numeric sum/share calculation, so no four-stage chain is claimed."
+      }
+    ],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Final record/year order and semantic grouping follow the instruction; alternate legal transformation orders are accepted."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON states are built and independently compared with the supplied Gold.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_sector_years",
+          "semantic_result": "Normalize each report block to geographic identity, Year, Industry, Published Employment facts.",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "integrate_sector_blocks",
+          "semantic_result": "Consolidate the six independent industry blocks under one normalized fact schema.",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "classify_mining_coverage",
+          "semantic_result": "Derive the new Coverage attribute COMPLETE/COMBINED/PARTIAL from missing-value evidence and footnotes.",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_sector_shares",
+          "semantic_result": "Published-sector shares and Share sum.",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "rebuild_grouped_header",
+          "semantic_result": "Explicit geographic paths, three-year geography groups and two-level industry headers.",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Core integration is complete; no workbook-based Oracle suite is claimed. Parallel goals are not dependent-chain evidence."
+    },
+    "node_count": 5,
+    "longest_dependency_path_nodes": 3,
+    "human_review_status": "pending_user_audit"
+  },
+  "taxonomy": {
+    "domain": "labor",
+    "operations": [
+      "OP1",
+      "OP6",
+      "OP2",
+      "OP7"
+    ],
+    "structure_tags": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ]
+  }
+}

@@ -40,46 +40,54 @@
       "id": "reshape_skill_area",
       "operation": "OP1",
       "subtype": "R3",
-      "target": "Grouped long form of Skill and Area"
+      "target": "Grouped long form of Skill and Area",
+      "semantic_contract": {
+        "precondition": "Each original employee has up to two independent Skill values and two independent Area values, with original company membership.",
+        "semantic_effect": "Grouped long form of Skill and Area",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Retain both ordered multisets in max(skill count, area count, 1) rows, with no asserted pairing or Cartesian expansion."
+      }
     },
     {
       "id": "derive_company_count",
       "operation": "OP2",
       "subtype": "D4",
-      "target": "Company Employee Count"
+      "target": "Company Employee Count",
+      "semantic_contract": {
+        "precondition": "Original employee entries and source company membership, before any row expansion.",
+        "semantic_effect": "Company Employee Count",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Each company count equals its number of original employees, not expanded rows."
+      }
     },
     {
       "id": "derive_employee_skill_count",
       "operation": "OP2",
       "subtype": "D1",
-      "target": "Employee Skill Count"
+      "target": "Employee Skill Count",
+      "semantic_contract": {
+        "precondition": "Original nonempty Skill entries for each source employee; duplicates count separately.",
+        "semantic_effect": "Employee Skill Count",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Numeric count equals the original Skill multiset length, independently of Area count and reshaping."
+      }
     },
     {
       "id": "reconstruct_semantic_merges",
       "operation": "OP7",
       "subtype": "T1",
-      "target": "Output Company / Company Employee Count, Name / Employee Skill Count, and singleton Skill / Area vertical merge ranges"
+      "target": "Output Company / Company Employee Count, Name / Employee Skill Count, and singleton Skill / Area vertical merge ranges",
+      "semantic_contract": {
+        "precondition": "Expanded employee blocks and their preserved company/list membership; newly derived count values do not define those blocks.",
+        "semantic_effect": "Output Company / Company Employee Count, Name / Employee Skill Count, and singleton Skill / Area vertical merge ranges",
+        "invariant": "Preserve source record identities, multiplicities, order where specified, values, units and missing states outside this target.",
+        "postcondition": "Company, employee and singleton-list spans encode the correct expanded memberships; no cross-company or cross-employee merges."
+      }
     }
   ],
   "dependency_edges": [
     [
       "reshape_skill_area",
-      "derive_company_count"
-    ],
-    [
-      "reshape_skill_area",
-      "derive_employee_skill_count"
-    ],
-    [
-      "reshape_skill_area",
-      "reconstruct_semantic_merges"
-    ],
-    [
-      "derive_company_count",
-      "reconstruct_semantic_merges"
-    ],
-    [
-      "derive_employee_skill_count",
       "reconstruct_semantic_merges"
     ]
   ],
@@ -133,17 +141,20 @@
     "empty_policy": "Preserve blank list as blank",
     "order": "Original company, employee, and within-field order",
     "structure_transformation": "Reconstruct vertically merged company and employee groups and singleton Skill/Area ranges after independent-list reshape; output merged ranges must encode source group semantics",
-    "structure_operation_subtype": "T1"
+    "structure_operation_subtype": "T1",
+    "source_fact_preservation_review": "diagnostics/semantic_checkpoints.json contains source-grounded target states and independent source-to-final-Gold correspondence checks."
   },
   "evaluation": {
     "primary_metric": "Hard Task Success",
     "reference_gold_success": 1,
     "mutated_gold_success": 0,
-    "checker_version": "labor43_case_v3",
+    "checker_version": "labor43_case_v3_semantic_review_20261119",
     "prompt_contract": "Discovery business requirements; any required output merge and header relation must be explicitly stated; equivalence where location unspecified",
     "uncached_formula_policy": "Safely calculate restricted supported same-sheet formulas; reject unevaluable/incorrect formulas",
     "structural_metric": "Merged range correctness and preservation of semantic grouping (45 output merged ranges)",
-    "singleton_merge_policy": "Ignore one-cell merge ranges; retain required semantic multi-cell groups"
+    "singleton_merge_policy": "Ignore one-cell merge ranges; retain required semantic multi-cell groups",
+    "review_revision": "semantic_review_2026-11-19",
+    "instruction_contract_revision": "2026-11-19"
   },
   "publication_policy": "Public demonstration with disclosed gold; never use for unseen evaluation",
   "taxonomy": {
@@ -163,5 +174,90 @@
     "discovery": "instruction.txt",
     "guided": "instruction_guided.txt"
   },
-  "annotation_revision": "V2.2 reclassification: OP7 T1 explicitly required by original Discovery prompt; existing gold/evaluator already tests output merges; original case_id intentionally stable. Difficulty upgraded L3 to L4 because three genuine OP classes are now annotated."
+  "annotation_revision": "V2.2 reclassification: OP7 T1 explicitly required by original Discovery prompt; existing gold/evaluator already tests output merges; original case_id intentionally stable. Difficulty upgraded L3 to L4 because three genuine OP classes are now annotated.",
+  "composition_notes": "Both counts are computed directly from original employee entries, independently of expansion. OP7 encodes the employee/company blocks of the expanded report; count values do not determine membership or merge span. Only reshape -> group reconstruction is retained, not a required execution order.",
+  "composition_review": {
+    "review_revision": "semantic_review_2026-11-19",
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "reshape_skill_area",
+        "to": "reconstruct_semantic_merges",
+        "reason": "Both counts are computed directly from original employee entries, independently of expansion. OP7 encodes the employee/company blocks of the expanded report; count values do not determine membership or merge span. Only reshape -> group reconstruction is retained, not a required execution order."
+      }
+    ],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Output record, field and grouping order follow instruction.txt; this does not mandate an Agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON checkpoints are generated and checked separately from any Agent trajectory. Intermediate XLSX is optional for legacy Core cases.",
+      "checkpoints": [
+        {
+          "after_node": "reshape_skill_area",
+          "semantic_result": "Grouped long form of Skill and Area",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_company_count",
+          "semantic_result": "Company Employee Count",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_employee_skill_count",
+          "semantic_result": "Employee Skill Count",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "reconstruct_semantic_merges",
+          "semantic_result": "Output Company / Company Employee Count, Name / Employee Skill Count, and singleton Skill / Area vertical merge ranges",
+          "verification_contract": "Source-keyed facts and numeric/record/structure invariants; see semantic_checkpoints.json.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The source supports a dependency-focused diagnostic subset."
+    },
+    "human_review_status": "pending_user_audit",
+    "node_count": 4,
+    "longest_dependency_path_nodes": 2
+  },
+  "revision_history": [
+    {
+      "revision": "semantic_review_2026-11-19",
+      "previous_dependency_edges": [
+        [
+          "reshape_skill_area",
+          "derive_company_count"
+        ],
+        [
+          "reshape_skill_area",
+          "derive_employee_skill_count"
+        ],
+        [
+          "reshape_skill_area",
+          "reconstruct_semantic_merges"
+        ],
+        [
+          "derive_company_count",
+          "reconstruct_semantic_merges"
+        ],
+        [
+          "derive_employee_skill_count",
+          "reconstruct_semantic_merges"
+        ]
+      ],
+      "reason": "Both counts are computed directly from original employee entries, independently of expansion. OP7 encodes the employee/company blocks of the expanded report; count values do not determine membership or merge span. Only reshape -> group reconstruction is retained, not a required execution order.",
+      "human_review": "pending"
+    }
+  ]
 }

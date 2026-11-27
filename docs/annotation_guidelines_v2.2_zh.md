@@ -217,6 +217,6 @@ Metadata 结构校验不代表已经验证输入事实或产出正确；整表�
 
 ## 九、V2.2 迁移判定记录
 
-- Labor43（`data/labor/case_1_realhitbench_labor43`）：OP1 负责 Skill/Area 列表向下展开；OP2 负责两个计数字段；OP7/T1 负责按输出公司、员工区块和单值列表重建合并区域。依赖 OP1→OP7 和 OP2→OP7，已有 Gold/evaluator 检查了实际合并。
+- Labor43（`data/labor/case_1_realhitbench_labor43`）：OP1 负责 Skill/Area 列表向下展开；OP2 负责两个计数字段；OP7/T1 负责按输出公司、员工区块和单值列表重建合并区域。2026-11-19 的独立源数据审核确认两个计数均可从原始员工记录计算，不决定合并范围，因此 DAG 仅保留 OP1→OP7；证据与人工待复核状态见案例的 `composition_review` 和 `diagnostics/semantic_checkpoints.json`。
 - Environment21、Business13：目前仍保留其 OP 标签；输入包含复杂结构或者 Gold 必须保留原来的合并结构，**并不自动**构成 OP7。以后只有确认为独立结构转换目标才重新标注。
 - 已公开案例 ID 视为不可变的身份主键，故可能保留 `V2_1` 前缀；以 `benchmark_version`、`operations` 与操作 DAG 判定现行标注版本。

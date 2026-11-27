@@ -1,7 +1,7 @@
 {
   "case_id": "TTB_V2_2_RHB_science58_OP4_OP7_OP3_001",
   "benchmark_version": "2.2",
-  "checker_version": "science58_tnf_pair_v2_2_002",
+  "checker_version": "science58_tnf_pair_v2_2_002_semantic_review_20261119",
   "automated_prompt_checks": {
     "guided_has_identical_discovery_business_requirements": true,
     "discovery_contains_no_literal_source_or_difference_numeric_answers": true

@@ -1,0 +1,1 @@
+From the supplied Sales and Revenue worksheets, match the full (Sector, Year) key exactly once. Create one flat worksheet with the headers Sector, Year, Sales (million kWh), Revenue (million dollars). Retain all source records, without adding totals or derived metrics. Row order is unrestricted. Save submission.xlsx.

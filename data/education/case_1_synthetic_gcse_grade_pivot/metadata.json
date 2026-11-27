@@ -1,0 +1,185 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "domain": "education",
+  "category": "education",
+  "case_number": 1,
+  "split": "example",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "primary_operation": "OP1",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "pivot_year",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Two year groups each with entries and nine grade shares",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Two year groups each with entries and nine grade shares",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Two year groups each with entries and nine grade shares Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "derive_exclusive_grades",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Individual A*,A,B,C,D,E,F,G,U percentages from cumulative cutoffs",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Individual A*,A,B,C,D,E,F,G,U percentages from cumulative cutoffs",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Individual A*,A,B,C,D,E,F,G,U percentages from cumulative cutoffs Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    },
+    {
+      "id": "rebuild_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Year metric grade three-level column headers and Subject/Age merged row hierarchy",
+      "semantic_contract": {
+        "precondition": "Source-keyed Subject/Age/Sex/Year records and original cumulative grade values.",
+        "semantic_effect": "Year metric grade three-level column headers and Subject/Age merged row hierarchy",
+        "invariant": "Preserve identities, multiplicity, original numeric precision and missing states for all authorized observations; apply only the declared exclusions.",
+        "postcondition": "Year metric grade three-level column headers and Subject/Age merged row hierarchy Validate source-keyed correspondence, declared output order and required hierarchy independently of Agent code."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "input_table_stats": {
+    "num_sheets": 2,
+    "data_sheet": "Table 3",
+    "data_rows": 372,
+    "source_columns": 16,
+    "years": 2,
+    "subjects": 31,
+    "ages": 2,
+    "sex_categories": 3
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 186,
+    "used_rows": 191,
+    "used_columns": 23,
+    "subject_merges": 31,
+    "age_merges": 62,
+    "derived_grade_share_cells": 3348
+  },
+  "rules": {
+    "year_order": [
+      2025,
+      2026
+    ],
+    "grade_order": [
+      "A*",
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "U"
+    ],
+    "grade_units": "percentage points (0-100 scale), not Excel fraction",
+    "exclusive_grade_rule": "A*=C_A*; each subsequent grade = cumulative threshold minus immediately preceding cumulative threshold",
+    "record_key": [
+      "Subject",
+      "Age",
+      "Sex",
+      "Year"
+    ],
+    "source_rounding_policy": "Preserve source-published 2025 precision and 2026 precision; no implied recovered higher precision",
+    "retain_all_subjects": "All subjects is a published aggregate category; retain but never sum it with component subjects",
+    "age_overlap": "All ages contains age 16; do not add overlapping age groups",
+    "sex_overlap": "Male and Female is aggregate; do not add to Male and Female detail",
+    "no_new_source_rows": true
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "synthetic_v1",
+    "numeric_tolerance_abs": 1e-09,
+    "reference_gold_success": 1,
+    "prompt_track_policy": "Run Discovery and Guided independently with the same input/Gold/evaluator; Guided adds only source-layout hints."
+  },
+  "composition_notes": "Exclusive grade attributes can be calculated directly from each original cumulative source record before pivoting. The year-pivot -> derivation edge was execution order, not a necessary semantic dependency. Output hierarchy is a separate target and all three objectives are parallel.",
+  "composition_review": {
+    "review_revision": "synthetic_public_preview_v1",
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Final record/year order and semantic grouping follow the instruction; alternate legal transformation orders are accepted."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source-grounded semantic JSON states are built and independently compared with the supplied Gold.",
+      "checkpoints": [
+        {
+          "after_node": "pivot_year",
+          "semantic_result": "Two year groups each with entries and nine grade shares",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "derive_exclusive_grades",
+          "semantic_result": "Individual A*,A,B,C,D,E,F,G,U percentages from cumulative cutoffs",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        },
+        {
+          "after_node": "rebuild_hierarchy",
+          "semantic_result": "Year metric grade three-level column headers and Subject/Age merged row hierarchy",
+          "verification_contract": "Source identities, authorized coverage, numerical values and missing-state contract.",
+          "reference_json": "diagnostics/semantic_checkpoints.json"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "Core integration is complete; no workbook-based Oracle suite is claimed. Parallel goals are not dependent-chain evidence."
+    },
+    "node_count": 3,
+    "longest_dependency_path_nodes": 1,
+    "human_review_status": "pending_user_audit"
+  },
+  "case_id": "TTB_V2_2_SYNTHETIC_GCSE_OP1_OP2_OP7_001",
+  "case_slug": "case_1_synthetic_gcse_grade_pivot",
+  "source_family_id": "Synthetic_GCSE_Grade_Profile",
+  "release_role": "public_demo",
+  "case_relative_path": "data/education/case_1_synthetic_gcse_grade_pivot",
+  "dataset_status": "synthetic_public_example",
+  "publication_policy": "Synthetic values generated independently, with public example Gold.",
+  "source": {
+    "source_dataset": "Synthetic GCSE-style grade profiles",
+    "source_instance": "Table 3",
+    "source_filename": "input.xlsx",
+    "source_url": "https://github.com/mmmmmhy-1/Table_transfer_bench/blob/main/scripts/build_synthetic_education.mjs",
+    "source_type": "synthetic",
+    "license": "Project-generated synthetic data",
+    "modifications": [
+      "Independent synthetic inputs; tasks and evaluation are source-relative."
+    ]
+  }
+}

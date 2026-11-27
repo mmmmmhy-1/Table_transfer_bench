@@ -19,7 +19,7 @@ python data/labor/case_1_realhitbench_labor43/evaluate.py data/labor/case_1_real
 python scripts/validate_annotations.py
 ```
 
-Excel semantics: F7:F8 is vertically merged for demo name 6's Manchester, whose Skill values occupy two separate rows. OP7 specifically covers the **required transformation** from input Company-only merges (8) into output company/employee/skill/area group merges (45), not the mere presence of merged cells. In the DAG, OP7 depends on OP1-expanded employee row blocks and OP2 count fields. The underlying input/Gold files and evaluator are unchanged: this is a metadata taxonomy revision.
+Excel semantics: F7:F8 is vertically merged for demo name 6's Manchester, whose Skill values occupy two separate rows. OP7 covers the required transformation from source Company groups to output company/employee/list group representations. The 2026-11-19 source-grounded review retains only OP1 -> OP7: company and skill counts are computed directly from original employee entries, and their values do not determine group membership or merge span. The two OP2 nodes are independent branches. Input and final Gold are unchanged; the evaluator now ignores styling-only empty extents.
 
 The evaluator checks exact values, row order, grouping and merges, with limited support for valid uncached COUNT formulas.
 
@@ -30,3 +30,14 @@ The evaluator checks exact values, row order, grouping and merges, with limited 
 - **Gold / Evaluator:** reference layout is illustrative where the main prompt does not prescribe a location; this case's evaluator checks specified business semantics, values and required merges, including supported uncached numeric formulas.
 
 See [agentic prompt authoring](../../../docs/instruction_authoring_v2.2_zh.md). These public examples must not be counted in a held-out test set.
+
+
+## Local standards review — 2026-11-19
+
+Both counts are computed directly from original employee entries, independently of expansion. OP7 encodes the employee/company blocks of the expanded report; count values do not determine membership or merge span. Only reshape -> group reconstruction is retained, not a required execution order.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+Guided has exactly the Discovery business contract with only source locations prepended.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.

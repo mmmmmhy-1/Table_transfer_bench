@@ -1,4 +1,4 @@
-Guided source-structure information: the input header occupies rows 4-5. A4:A5 is Species of animal; B4:B5 is No anaesthesia; C4:F4 groups the four Type of anaesthesia columns. The existing 2011 Total summary row appears immediately before 2010 Totals.
+Input locations: the two header levels are rows 4–5. Animal records and the two annual summaries follow them; the footnote is below the table. A identifies species/groups and B:F contain the five count categories.
 
 Complete the supplied workbook on scientific procedures in Great Britain. Preserve the source observations and hierarchy, and produce a finished Excel report.
 

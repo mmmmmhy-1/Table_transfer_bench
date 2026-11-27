@@ -49,3 +49,16 @@ python test_case.py
 ```
 
 Agent sees *only* `input.xlsx` and `instruction.txt` for the main Discovery track. Do not provide the Gold, builder, evaluator or Guided prompt to the model at run time. Published gold means this case is `split=example`, `release_role=public_demo` and **cannot be used as unseen/held-out test data**. As this example is derived from one source table, any later Science58 variants must share `source_family_id=RealHiTBench_science58` and must never cross evaluation splits.
+
+
+## Local standards review — 2026-11-19
+
+Parsed TNF/siRNA factors define OP3 grouping and labels; OP7 flattening is independent. Fixed adjacent source pairs limit the difficulty; do not claim a dependent three-node chain.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+Guided has exactly the Discovery business contract with only source locations prepended.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.
+
+`diagnostics/tasks.json` defines verified OP4-only and correct-intermediate remainder tasks. The oracle remainder still includes OP7 plus OP3, not an OP3-only task. Rebuild the intermediate with `python diagnostics/build_gold.py` from this case directory. The original source header and Ct values/types are retained.

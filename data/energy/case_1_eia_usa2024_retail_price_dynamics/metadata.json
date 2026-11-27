@@ -1,0 +1,269 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "domain": "energy",
+  "category": "energy",
+  "case_id": "TTB_V2_2_EIA_USA2024_PRICE_DYNAMICS_OP2_OP7_001",
+  "case_number": 1,
+  "case_slug": "case_1_eia_usa2024_retail_price_dynamics",
+  "case_relative_path": "data/energy/case_1_eia_usa2024_retail_price_dynamics",
+  "source_family_id": "EIA_SEP_USA_2024_Table8",
+  "source_id": "EIA_SEP_USA_2024_Table8",
+  "split": "example",
+  "release_role": "review",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "publication_policy": "Public research preview; independent model trial pending.",
+  "source": {
+    "source_dataset": "U.S. Energy Information Administration, State Electricity Profiles (SEP)",
+    "source_instance": "United States Electricity Profile 2024, Table 8: Sales to ultimate customers, revenue, and average price by sector, 1990 through 2024",
+    "source_filename": "SEP Tables for US.xlsx",
+    "source_url": "https://www.eia.gov/electricity/State/unitedstates/state_tables.php",
+    "source_type": "official_government_statistics_derived",
+    "source_domain": "energy",
+    "license": "U.S. government public domain (published statistical data)",
+    "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "source_sha256": "72316abbbe4e7b4a9322bff702647b758f612d1d7a70f616ce105fc9440db935",
+    "input_sha256": "93472c4279396c53503dc12d954970e65dd477c571b7c460f1bae7d4330349f0",
+    "modifications": [
+      "Retained only Table 8 of the 21-sheet original 2024 U.S. SEP workbook.",
+      "Preserved the complete 1990–2024 Sales, Revenue, and Customers sector-by-year values, sector labels, and displayed source NA markers.",
+      "Removed the published Average Price block and the four historical Percent Share columns to prevent answer leakage.",
+      "Retained the source multi-block organization and descending year-column order in the task input; added source attribution and clear source-derived styling."
+    ],
+    "rights_review": "Reuse confirmed for official publisher statistics. Attribution is recorded in the case README and metadata."
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "derive_average_price",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Generate unrounded annual sector and nationwide retail prices in cents/kWh from source Revenue and Sales",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Generate unrounded annual sector and nationwide retail prices in cents/kWh from source Revenue and Sales",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Generate unrounded annual sector and nationwide retail prices in cents/kWh from source Revenue and Sales against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_yoy_change",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive same-sector annual price growth from the current and preceding unrounded calculated prices",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Derive same-sector annual price growth from the current and preceding unrounded calculated prices",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Derive same-sector annual price growth from the current and preceding unrounded calculated prices against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_us_premium",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive sector price premium relative to the current-year nationwide Total price from unrounded calculated prices",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Derive sector price premium relative to the current-year nationwide Total price from unrounded calculated prices",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Derive sector price premium relative to the current-year nationwide Total price from unrounded calculated prices against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "build_semantic_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build the explicitly required two-level Price/YoY/Premium-to-Sector hierarchy with meaningful header merges",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Build the explicitly required two-level Price/YoY/Premium-to-Sector hierarchy with meaningful header merges",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Build the explicitly required two-level Price/YoY/Premium-to-Sector hierarchy with meaningful header merges against source facts under the stated output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "derive_average_price",
+      "derive_yoy_change"
+    ],
+    [
+      "derive_average_price",
+      "derive_us_premium"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "difficulty": "L3",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "8. Sales",
+    "source_years": 35,
+    "year_first": 1990,
+    "year_last": 2024,
+    "source_industry_rows_per_block": 6,
+    "source_metric_blocks": 3,
+    "source_observation_cells": 630,
+    "source_numeric_observations": 525,
+    "source_na_observations": 105,
+    "source_year_order": "descending left-to-right",
+    "original_workbook_sheets": 21,
+    "row_header_depth": 2,
+    "row_group_semantics": "Metric section label (Sales / Revenue / Customers) -> sector records, presented in vertically stacked blocks.",
+    "semantic_merged_region_count": 0,
+    "decorative_merged_region_count": 4,
+    "decorative_merged_ranges": [
+      "A1:AJ1",
+      "A2:AJ2",
+      "A26:AJ26",
+      "A27:AJ27"
+    ]
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Price Dynamics",
+    "data_rows": 35,
+    "used_columns": 18,
+    "metric_groups": 3,
+    "valid_price_cells": 175,
+    "valid_yoy_cells": 169,
+    "valid_premium_cells": 140,
+    "valid_derived_cells": 484,
+    "missing_derived_cells": 111,
+    "required_semantic_header_merges": 4
+  },
+  "rules": {
+    "year_order": "1990 to 2024 inclusive, ascending",
+    "sector_order": [
+      "Residential",
+      "Commercial",
+      "Industrial",
+      "Other",
+      "Transportation",
+      "Total"
+    ],
+    "price_units": "cents per kWh, calculated as 100 * Revenue(thousand USD)/Sales(MWh)",
+    "growth_units": "Excel fractional values displayed as percentage to 2 decimal places",
+    "premium_units": "Excel fractional values displayed as percentage to 2 decimal places",
+    "price_rounding": "Do not round intermediate price; final display 0.00 only",
+    "other_coverage": "1990–2002, outside range blank",
+    "transportation_coverage": "2003–2024, outside range blank",
+    "total_denominator": "Published Total sales and Total revenue; do not average sector prices",
+    "yoy_boundary": "Blank when preceding same-sector year does not exist or is not applicable",
+    "missing_value": "Blank, not zero or text NA in final output",
+    "row_granularity": "one row per Year",
+    "source_sector_names_are_categorical": true,
+    "input_total_is_not_extra_additive_sector": true
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "eia_price_dynamics_case1_v2_semantic_20261119",
+    "expected_value_source": "Independent recalculation from input.xlsx; no dependency on gold_output.xlsx",
+    "numeric_tolerance_abs": 1e-08,
+    "reference_gold_success": 1,
+    "prompt_track_policy": "Discovery and Guided must be run independently, same input/Gold/evaluation; Guided only adds source location hints.",
+    "accept_equivalent_numeric_values": true,
+    "accept_safe_same_sheet_formulas": true,
+    "verify_formula_caches": true,
+    "review_scope": "OP2/OP7 semantic classification, necessary-dependency DAG, composition checkpoints and prompt/evaluator alignment; original source and Gold numeric data unchanged."
+  },
+  "data_status": "automated_validated_semantic_review_updated_pending_independent_human_review_and_agent_trial",
+  "operation_taxonomy_revision": "2026-11-19-semantic-boundaries",
+  "taxonomy_review": {
+    "independent_goals": "Three numeric derived attributes (OP2 instances) and one new multi-level metric-to-sector header structure (OP7); output does not separately retain source Sales, Revenue or Customers facts.",
+    "excluded_OP1": "Year/sector extraction from stacked source blocks is necessary source parsing, but no separate reshaped representation of existing source facts is an independently required or checked output target.",
+    "excluded_OP5": "Source NA non-applicability is a required calculation/missingness rule; no independent normalization of an existing attribute is delivered as an output target.",
+    "excluded_OP6": "The task does not independently request a change in relationships between multiple logical tables. Looking up source metric blocks to derive prices is source mapping, not a separate join output contract.",
+    "included_OP7": "The prompt independently requires construction of three parent metric header groups with sector children and true semantic merges, a changed hierarchical representation.",
+    "input_structure_review": "Input S2: metric group labels with sector records nested beneath, S4: vertically stacked irregular metric sections. Four existing merges are title/notes decoration, not semantic S3. Output S1+S3: two-level metric-to-sector headers with required semantic merges."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "derive_average_price",
+        "to": "derive_yoy_change",
+        "reason": "The YoY attribute is defined as a ratio of two already-derived, unrounded same-sector price values."
+      },
+      {
+        "from": "derive_average_price",
+        "to": "derive_us_premium",
+        "reason": "The premium attribute is defined as a ratio between derived sector price and derived nationwide price in the same year."
+      }
+    ],
+    "ordering_constraints": [
+      "Ascending year presentation and metric-group column order are output layout requirements, not OP dependency edges.",
+      "Source year/block identification is input interpretation, not a separately scored output operation."
+    ],
+    "parallel_nodes": [
+      "build_semantic_headers"
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "The annual Year × Sector unrounded price values are a meaningful semantic state before YoY and premium calculations, independently derivable from source revenue and sales and cross-checkable against EIA published two-decimal prices.",
+      "checkpoints": [
+        {
+          "after_node": "derive_average_price",
+          "semantic_result": "Numeric annual prices indexed by source Year and Sector (including nationwide Total), with NA sectors absent rather than zero.",
+          "verification_contract": "Compare each valid price to 100 × source Revenue / Sales at full precision; assert exact source Year/Sector coverage and blank non-applicable sectors; published EIA prices provide a rounded independent audit.",
+          "reference_xlsx_generated": false
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "A price-only diagnostic and a second diagnostic using oracle-correct price input can isolate source mapping and missing-value understanding from YoY/premium computation. OP7 semantic grouping can be checked independently; no intermediate or diagnostic subtask is shipped in this eight-file Core case."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "semantic_contracts": {
+    "derive_average_price": {
+      "precondition": "Original Sales and Revenue observations can be matched by Year and Sector; Total is a nationwide aggregate; measurements and units known.",
+      "semantic_effect": "Create a new cents/kWh retail-price attribute on annual sector observations.",
+      "invariant": "Maintain source sector identity, year mapping and source non-applicability without inventing data.",
+      "postcondition": "Correct full-precision 100 × Revenue/Sales for each available Year/Sector."
+    },
+    "derive_yoy_change": {
+      "precondition": "Unrounded current-year and preceding-year prices for the identical comparable sector.",
+      "semantic_effect": "Create signed annual fractional price growth.",
+      "invariant": "Do not compare Other to Transportation or use rounded display prices.",
+      "postcondition": "Correct price ratio minus one when comparable, else genuinely blank."
+    },
+    "derive_us_premium": {
+      "precondition": "Derived sector price and derived nationwide Total price in the same year.",
+      "semantic_effect": "Create relative premium vs the national price, stored as fractional Excel percentages.",
+      "invariant": "Keep nationwide Total separate, not as average of the sector prices.",
+      "postcondition": "Correct sector price / Total price minus one; no redundant Total premium."
+    },
+    "build_semantic_headers": {
+      "precondition": "Metric and sector dimensions in the requested output are known.",
+      "semantic_effect": "Build a two-level metric-parent/sector-child header with actual Excel merges.",
+      "invariant": "Correct parent-child column affiliation and ordered sector identities.",
+      "postcondition": "Exactly the specified group names, sector child columns and meaningful merged header regions."
+    }
+  },
+  "integration": {
+    "archive": "EIA_USA_2024_Case1_Price_Dynamics_V2_2_Updated(1).zip",
+    "archive_case_path": "data/energy/case_1_eia_usa2024_retail_price_dynamics",
+    "package_workbook_sha256": {
+      "input.xlsx": "93472c4279396c53503dc12d954970e65dd477c571b7c460f1bae7d4330349f0",
+      "gold_output.xlsx": "163efd2f2afe8288322d59dbe7835e2b18a09fe3ac249cc4583b7ada9f353df0"
+    }
+  }
+}

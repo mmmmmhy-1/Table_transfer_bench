@@ -31,3 +31,14 @@ The generator transcribes source values and Notes/Key, with a deterministic cach
 - **Gold / Evaluator:** reference layout is illustrative where the main prompt does not prescribe a location; this case's evaluator checks specified business semantics, values and required merges, including supported uncached numeric formulas.
 
 See [agentic prompt authoring](../../../docs/instruction_authoring_v2.1_zh.md). These public examples must not be counted in a held-out test set.
+
+
+## Local standards review — 2026-11-19
+
+Country/year export pairs and growth are recoverable from the long input before pivoting. A source-keyed calculation matches Gold without performing OP1. Required grouped headers remain part of the existing OP1 output contract; separate OP7 attribution is left as an explicit human classification question, not silently added.
+
+Metadata records each node's four-part semantic contract, evidence-backed DAG rationales, node count and longest dependency path. `diagnostics/semantic_checkpoints.json` preserves source-grounded semantic states and checks against final Gold; these are researcher assets, not extra catalog examples or mandatory Agent steps. Input and final Gold are unchanged.
+
+Guided has exactly the Discovery business contract with only source locations prepended.
+
+Past model scores cannot be reused as results for revised prompts/checkers. No new model/API experiment has been run; human research review is pending.

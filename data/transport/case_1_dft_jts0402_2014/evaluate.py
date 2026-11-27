@@ -4,6 +4,8 @@ from __future__ import annotations
 import json, math, re, sys
 from pathlib import Path
 from openpyxl import load_workbook
+sys.path.insert(0,str(Path(__file__).resolve().parents[3]))
+from scripts.formula_eval import SpreadsheetFormulaEvaluator
 
 HERE = Path(__file__).resolve().parent
 MODE_NAMES = ['Public transport / walking', 'Cycling', 'Car']
@@ -28,10 +30,13 @@ def compare(candidate: Path) -> dict:
         return {'success':False,'errors':[f'Failed to open input or output: {exc}']}
     if len(fw.worksheets)!=1:
         errors.append(f'Exactly one worksheet required; got {len(fw.worksheets)}')
-    ws=fw.active;cached=vw.active
-    if ws.max_column!=32:errors.append(f'Expected 32 columns; found {ws.max_column}')
+    ws=fw.active;calc=SpreadsheetFormulaEvaluator(ws)
+    populated=[cell for cell in ws._cells.values() if cell.value is not None]
+    content_columns=max((cell.column for cell in populated),default=0)
+    content_rows=max((cell.row for cell in populated),default=0)
+    if content_columns!=32:errors.append(f'Expected 32 populated columns; found {content_columns}')
     # Find level-one header row without requiring one fixed number of title rows.
-    headers=[r for r in range(1,min(16,ws.max_row)+1)
+    headers=[r for r in sorted({cell.row for cell in populated if cell.column==5})
              if ws.cell(r,5).value==MODE_NAMES[0]
              and ws.cell(r,14).value==MODE_NAMES[1]
              and ws.cell(r,23).value==MODE_NAMES[2]]
@@ -39,7 +44,7 @@ def compare(candidate: Path) -> dict:
         errors.append(f'Expected exactly one 3-mode header row; found {headers}')
         return {'success':False,'errors':errors}
     h=headers[0];start=h+3;end=start+360
-    if ws.max_row!=end:errors.append(f'Expected exactly 361 data rows ending at row {end}; got last row {ws.max_row}')
+    if content_rows!=end:errors.append(f'Expected exactly 361 data rows ending at row {end}; got last populated row {content_rows}')
     expected_merges=set()
     for col in range(1,5):
         expected_merges.add((h,col,h+2,col))
@@ -84,23 +89,28 @@ def compare(candidate: Path) -> dict:
                 if r==first and cell.value != expected:region_errors.append(f'Region first-row mismatch at {r}')
                 elif r!=first and cell.value is not None:region_errors.append(f'Region inner cell not merged at {r}')
                 continue
-            actual=cached.cell(r,col).value
-            if actual!=expected:value_errors.append((r,col,expected,actual))
+            try:actual=calc.cell(ws.cell(r,col).coordinate)
+            except Exception as exc:actual=None;formula_errors.append((r,col,str(exc)))
+            if actual!=expected or isinstance(actual,bool)!=isinstance(expected,bool):value_errors.append((r,col,expected,actual))
+            if col in (10,11,12,13,19,20,21,22,28,29,30,31):
+                fmt=re.sub(r'"[^"]*"|\\.','',ws.cell(r,col).number_format)
+                if '%' in fmt:value_errors.append((r,col,'percentage points must not use scaling % format',actual))
         pt,car=source_row[4],source_row[22]
         expected_gap=pt-car
         formula=ws.cell(r,32).value
-        value=cached.cell(r,32).value
-        if isinstance(formula,str) and formula.startswith('='):
-            normalized=formula.replace('$','').replace(' ','').upper()
-            if normalized != f'=E{r}-W{r}':formula_errors.append((r,formula))
-        elif isinstance(formula,(float,int)) and not isinstance(formula,bool):pass
-        else:formula_errors.append((r,formula))
+        try:value=calc.cell(ws.cell(r,32).coordinate)
+        except Exception as exc:value=None;formula_errors.append((r,str(exc)))
         if isinstance(value,bool) or not isinstance(value,(int,float)) or not math.isclose(value,expected_gap,rel_tol=1e-12,abs_tol=1e-9):
             gap_errors.append((r,expected_gap,value))
     if value_errors: errors.append(f'{len(value_errors)} original source values changed; first: {value_errors[:3]}')
     if region_errors:errors.append(f'{len(region_errors)} Region grouping errors; first: {region_errors[:3]}')
     if formula_errors:errors.append(f'{len(formula_errors)} invalid formula/value expressions; first: {formula_errors[:3]}')
     if gap_errors:errors.append(f'{len(gap_errors)} incorrect or uncached signed gap values; first: {gap_errors[:3]}')
+    allowed_data_merges=expected_merges|{(a,1,b,1) for a,b,name in by_region if a<b}
+    for merged in ws.merged_cells.ranges:
+        item=(merged.min_row,merged.min_col,merged.max_row,merged.max_col)
+        if merged.max_row>=h and merged.size['rows']*merged.size['columns']>1 and item not in allowed_data_merges:
+            errors.append('Unexpected semantic merge: '+str(merged))
     # Output must retain source code mapping as Excel header comments (one field per original column).
     source_fields=list(load_workbook(HERE/'input.xlsx',data_only=True,read_only=False).active.iter_rows(min_row=6,max_row=7,max_col=31,values_only=True))
     id_row,code_row=source_fields
@@ -115,7 +125,14 @@ def compare(candidate: Path) -> dict:
             'derived_values_checked':len(rows),'mandatory_header_merges':len(expected_merges),
             'region_groups':len(by_region),'operation_labels':['OP7','OP2']}
 
+
+def evaluate(path):
+    try:result=compare(path)
+    except Exception as exc:result={'success':False,'errors':[str(exc) or type(exc).__name__]}
+    result['hard_task_success']=int(result['success'])
+    return result
+
 if __name__=='__main__':
-    result=compare(Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'gold_output.xlsx')
+    result=evaluate(Path(sys.argv[1]) if len(sys.argv)>1 else HERE/'gold_output.xlsx')
     print(json.dumps(result,ensure_ascii=False,indent=2))
     sys.exit(0 if result['success'] else 1)

@@ -1,0 +1,28 @@
+{
+  "source_family_id": "RealHiTBench_science58",
+  "core_case_id": "TTB_V2_2_RHB_science58_OP4_OP7_OP3_001",
+  "status": "ready",
+  "role": "public_diagnostic_development_only",
+  "not_additional_independent_cases": true,
+  "tasks": [
+    {
+      "id": "extract_treatment_factors_only",
+      "operations": ["OP4"],
+      "input": "../input.xlsx",
+      "instruction": "instruction_extract_treatment_factors.txt",
+      "gold": "intermediate_extract_treatment_factors.xlsx",
+      "evaluator": "evaluate.py",
+      "evaluation_task": "factors"
+    },
+    {
+      "id": "correct_factors_to_remainder",
+      "operations": ["OP7", "OP3"],
+      "input": "intermediate_extract_treatment_factors.xlsx",
+      "instruction": "instruction_oracle_remainder.txt",
+      "gold": "../gold_output.xlsx",
+      "evaluator": "evaluate.py",
+      "evaluation_task": "oracle"
+    }
+  ],
+  "experiment_policy": "Preselect source families; compare core, OP4-only and correct-intermediate remainder under fixed model/tool/budget conditions. No model run has been performed. Oracle remainder still contains independent OP7, so it is not an OP3-only trial. Never mount diagnostics or Gold for main-track agents."
+}

@@ -17,15 +17,18 @@ def evaluate(path):
     errors=[]
     if wb.sheetnames!=[c['sheet_name']]:errors.append('Incorrect sheet name/count')
     w=wb.active
-    if w.max_row!=c['used_rows'] or w.max_column!=c['used_columns']:
+    populated=[cell for cell in w._cells.values() if cell.value is not None]
+    content_rows=max((cell.row for cell in populated),default=0)
+    content_columns=max((cell.column for cell in populated),default=0)
+    if content_rows!=c['used_rows'] or content_columns!=c['used_columns']:
         errors.append('Workbook dimensions differ from specified schema')
     expected=set(c['merged_ranges'])
     actual={str(x) for x in w.merged_cells.ranges
             if x.min_row != x.max_row or x.min_col != x.max_col}
     if expected!=actual:errors.append('Merge mismatch: missing '+str(sorted(expected-actual)[:10])+' extra '+str(sorted(actual-expected)[:10]))
     calc=SpreadsheetFormulaEvaluator(w,values.active)
-    for row in range(1,max(c['used_rows'],w.max_row)+1):
-        for col in range(1,max(c['used_columns'],w.max_column)+1):
+    for row in range(1,c['used_rows']+1):
+        for col in range(1,c['used_columns']+1):
             coordinate=w.cell(row,col).coordinate;need=c['cells'].get(coordinate)
             try:have=calc.cell(coordinate)
             except Exception as exc:

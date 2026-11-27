@@ -21,9 +21,8 @@ def evaluate(path):
     except Exception as exc:return {'hard_task_success':0,'error_count':1,'errors':[str(exc)]}
     if b.sheetnames!=[reference['sheet']]:errors.append('Expected exactly one worksheet named Exports of services')
     w=b.active;v=cached.active;calc=SpreadsheetFormulaEvaluator(w,v)
-    if w.max_column>6:
-        if any(w.cell(r,c).value is not None for r in range(1,w.max_row+1) for c in range(7,w.max_column+1)):
-            errors.append('Extra populated data columns')
+    populated=[cell for cell in w._cells.values() if cell.value is not None]
+    if any(cell.column>6 for cell in populated):errors.append('Extra populated data columns')
     needed_merges=set(reference['header_merges'])
     merges={str(m) for m in w.merged_cells.ranges}
     if not needed_merges.issubset(merges):errors.append('Missing grouped header merges')
@@ -50,11 +49,9 @@ def evaluate(path):
     # Flatten the nonempty notes/key cells in row-major order: their absolute
     # coordinates, section spacing, and decorative merge widths are irrelevant.
     after=[]
-    for row in w.iter_rows(min_row=10):
-        for c in row:
-            if c.value is not None:
-                try: after.append(calc.cell(c.coordinate))
-                except Exception:after.append(c.value)
+    for c in sorted((cell for cell in populated if cell.row>=10),key=lambda cell:(cell.row,cell.column)):
+        try: after.append(calc.cell(c.coordinate))
+        except Exception:after.append(c.value)
     expected_section=['Notes',reference['notes'][0],reference['notes'][1],
                       'Key',reference['notes'][2],reference['notes'][3]]
     if after!=expected_section:errors.append('Notes / Key changed, missing, duplicated, reordered or extra text')

@@ -95,9 +95,11 @@ def require_cmd(args, timeout=90):
 def source_revision(root=ROOT):
     """Git checkouts and extracted source archives are both runnable."""
     try:
-        code, out, _ = run_cmd(['git', '-C', str(root), 'rev-parse', 'HEAD'])
-        if code == 0:
-            return out.strip()
+        # An archive nested inside another checkout must not inherit its parent's SHA.
+        if (Path(root)/'.git').exists():
+            code, out, _ = run_cmd(['git', '-C', str(root), 'rev-parse', 'HEAD'])
+            if code == 0:
+                return out.strip()
     except (OSError, subprocess.TimeoutExpired):
         pass
     revision_file = Path(root) / 'SOURCE_REVISION'
@@ -369,6 +371,20 @@ def run_episode(job, cfg, key, output_root, fingerprint):
     return result
 
 
+def plan_episodes(models,cases,tracks,repeats,root=ROOT):
+    """Optional Guided tracks are excluded explicitly, never counted as failures."""
+    available=[];unavailable=[]
+    for case in cases:
+        for track in tracks:
+            name='instruction.txt' if track=='discovery' else 'instruction_guided.txt'
+            if (root/case['path']/name).is_file():available.append((case,track))
+            elif track=='guided':unavailable.append({'case_id':case['case_id'],'track':track,'reason':'Guided diagnostic not applicable or not provided'})
+            else:raise ValueError('Missing mandatory Discovery instruction: '+case['path'])
+    jobs=[(model,case,track,repeat) for repeat in range(1,repeats+1)
+          for case,track in available for model in models]
+    return jobs,unavailable
+
+
 def aggregate(results):
     groups = {}
     for result in results:
@@ -424,13 +440,16 @@ def main():
     cases = [c for c in catalog['cases'] if not args.cases or c['domain'] in args.cases or c['case_id'] in args.cases]
     if not cases:
         parser.error('No matching cases')
-    source_files = ['data/catalog.json', 'benchmark/runner.py', 'benchmark/view_xlsx.py', 'benchmark/Dockerfile', 'benchmark/requirements-docker.lock', 'scripts/formula_eval.py']
+    jobs,unavailable_tracks=plan_episodes(cfg['models'],cases,cfg['tracks'],cfg['repeats'])
+    if not jobs:parser.error('No available case/track combinations')
+    source_files = ['data/catalog.json', 'benchmark/runner.py', 'benchmark/view_xlsx.py', 'benchmark/Dockerfile', 'benchmark/requirements-docker.lock', 'scripts/formula_eval.py', 'scripts/incoming_case_support.py']
     for case in cases:
-        source_files.extend(case['path'] + '/' + f for f in ('input.xlsx', 'instruction.txt', 'instruction_guided.txt', 'evaluate.py', 'gold_output.xlsx', 'gold_canonical.json'))
+        source_files.extend(case['path']+'/'+f for f in ('input.xlsx','instruction.txt','evaluate.py','gold_output.xlsx','metadata.json'))
+        source_files.extend(case['path']+'/'+f for f in ('instruction_guided.txt','gold_canonical.json','source_reference.py') if (ROOT/case['path']/f).is_file())
     hashes = {p: digest((ROOT / p).read_bytes()) for p in source_files}
     image_id = require_cmd(['docker', 'image', 'inspect', cfg['image'], '--format', '{{.Id}}'])
     fingerprint = digest(canonical({'config': cfg, 'files': hashes, 'image_id': image_id}))
-    manifest = {'scaffold': 'TTB lightweight three-tool function-calling agent v0.1 (not SWE-agent)',
+    manifest = {'unavailable_tracks':unavailable_tracks,'scaffold': 'TTB lightweight three-tool function-calling agent v0.1 (not SWE-agent)',
                 'config': cfg, 'image_id': image_id, 'file_sha256': hashes,
                 'git_revision': source_revision(),
                 'host_python': sys.version,
@@ -448,8 +467,7 @@ def main():
         parser.error('Output directory has a different experiment; use a fresh directory')
     write_json(manifest_path, manifest)
     # Interleave models so a provider outage or interruption does not exhaust only one model.
-    jobs = [(model, case, track, repeat) for repeat in range(1, cfg['repeats'] + 1)
-            for case in cases for track in cfg['tracks'] for model in cfg['models']]
+    # jobs is fixed above, including explicit exclusion of unavailable diagnostics.
     print(json.dumps({'episodes': len(jobs), 'output': str(output_root), 'workers': cfg['workers']}), flush=True)
     results = []
     with concurrent.futures.ThreadPoolExecutor(max_workers=cfg['workers']) as pool:

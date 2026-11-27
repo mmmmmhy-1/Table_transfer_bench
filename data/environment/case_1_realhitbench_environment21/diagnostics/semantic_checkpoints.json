@@ -1,0 +1,154 @@
+{
+  "source_family_id": "RealHiTBench_environment21",
+  "core_case_id": "TTB_V2_1_RHB_environment21_OP2_OP3_001",
+  "input_sha256": "d9d55fc568e53e8b9c758b12c85350fe78c6e12219e46932a7229c994e6c71f1",
+  "semantic_checkpoints": {
+    "generate_total_column": [
+      {
+        "source_row": 7,
+        "label": "Mouse",
+        "Total": 2679763
+      },
+      {
+        "source_row": 8,
+        "label": "Rat",
+        "Total": 271535
+      },
+      {
+        "source_row": 9,
+        "label": "All other rodents",
+        "Total": 17935
+      },
+      {
+        "source_row": 10,
+        "label": "Rabbit",
+        "Total": 15461
+      },
+      {
+        "source_row": 11,
+        "label": "Cat",
+        "Total": 235
+      },
+      {
+        "source_row": 12,
+        "label": "Dog",
+        "Total": 4552
+      },
+      {
+        "source_row": 13,
+        "label": "Ferret",
+        "Total": 691
+      },
+      {
+        "source_row": 14,
+        "label": "Other carnivore",
+        "Total": 795
+      },
+      {
+        "source_row": 15,
+        "label": "Horse and other equids",
+        "Total": 8380
+      },
+      {
+        "source_row": 16,
+        "label": "Pig",
+        "Total": 4340
+      },
+      {
+        "source_row": 17,
+        "label": "Sheep",
+        "Total": 37714
+      },
+      {
+        "source_row": 18,
+        "label": "All other ungulates",
+        "Total": 5617
+      },
+      {
+        "source_row": 20,
+        "label": "New World monkey",
+        "Total": 351
+      },
+      {
+        "source_row": 21,
+        "label": "Old World monkey",
+        "Total": 2124
+      },
+      {
+        "source_row": 22,
+        "label": "All other mammals",
+        "Total": 545
+      },
+      {
+        "source_row": 23,
+        "label": "Bird",
+        "Total": 162618
+      },
+      {
+        "source_row": 24,
+        "label": "Reptile",
+        "Total": 383
+      },
+      {
+        "source_row": 25,
+        "label": "Amphibian",
+        "Total": 15915
+      },
+      {
+        "source_row": 26,
+        "label": "Fish",
+        "Total": 563903
+      },
+      {
+        "source_row": 27,
+        "label": "Total",
+        "Total": 3792857
+      },
+      {
+        "source_row": 28,
+        "label": "2010 Totals",
+        "Total": 3724726
+      }
+    ],
+    "generate_three_statistical_rows": [
+      {
+        "label": "Increase on 2010",
+        "values": [
+          127435,
+          -63997,
+          -50049,
+          72294,
+          -17552,
+          68131
+        ]
+      },
+      {
+        "label": "Percentage change from 2010",
+        "values": [
+          0.04961869511417342,
+          -0.1028123714785112,
+          -0.24254422098376544,
+          0.3111600821220899,
+          -0.1841975464114431,
+          0.018291546814450246
+        ]
+      },
+      {
+        "label": "Percentage of total for 2011",
+        "values": [
+          0.7107362602913846,
+          0.14724177579065068,
+          0.04120930475364613,
+          0.08031702750723267,
+          0.020495631657085938,
+          1.0
+        ]
+      }
+    ]
+  },
+  "source_to_gold_evidence": {
+    "source_numeric_columns_checked": 5,
+    "statistic_numeric_cells_checked": 18
+  },
+  "scope": "Researcher-only semantic states; not an Agent execution plan or additional independent cases."
+}

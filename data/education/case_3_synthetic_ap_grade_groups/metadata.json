@@ -1,0 +1,185 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "domain": "education",
+  "case_number": 3,
+  "split": "example",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "primary_operation": "OP6",
+  "operations": [
+    "OP6",
+    "OP1",
+    "OP5",
+    "OP2"
+  ],
+  "operation_nodes": [
+    {
+      "id": "integrate_seven_panels",
+      "operation": "OP6",
+      "subtype": "J5",
+      "target": "Semantically align all source group panels into one group-comparison relation",
+      "table_contract": {
+        "kind": "append_rows",
+        "input_tables": [
+          "grade9",
+          "grade10",
+          "grade11",
+          "grade12",
+          "post_high_school",
+          "pre_grade9",
+          "all_students"
+        ],
+        "output_tables": [
+          "ap_group_comparison"
+        ],
+        "column_alignment": "by_name",
+        "schema_policy": "strict",
+        "missing_column_policy": "Each group must provide five score counts/shares and its published totals/rate/mean; fail on missing required source fields",
+        "duplicate_policy": "Preserve all original group records, do not deduplicate or combine All Students with subgroup counts",
+        "null_policy": "Retain blank versus zero semantics; no fabricated missing score data",
+        "order_policy": "Top-to-bottom, left-to-right source reading order; All Students last"
+      },
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Semantically align all source group panels into one group-comparison relation",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Semantically align all source group panels into one group-comparison relation against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "pivot_score_rows",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Each student group becomes one output record with Count/Share columns for Score 5 to 1",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Each student group becomes one output record with Count/Share columns for Score 5 to 1",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Each student group becomes one output record with Count/Share columns for Score 5 to 1 against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "normalize_published_metrics",
+      "operation": "OP5",
+      "subtype": "N2",
+      "target": "Published five score shares, total share and 3+ rate normalized to Excel fractional percentages; mean to numeric",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Published five score shares, total share and 3+ rate normalized to Excel fractional percentages; mean to numeric",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Published five score shares, total share and 3+ rate normalized to Excel fractional percentages; mean to numeric against source facts under the stated output rules."
+      }
+    },
+    {
+      "id": "derive_three_plus_comparison",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculated 3+ Count, Calculated 3+ Rate and Rate Difference in percentage points",
+      "semantic_contract": {
+        "precondition": "Required source records and business rules in the case instruction.",
+        "semantic_effect": "Calculated 3+ Count, Calculated 3+ Rate and Rate Difference in percentage points",
+        "invariant": "Keep source identities, units and missing states unless the instruction specifies a transformation.",
+        "postcondition": "Verify Calculated 3+ Count, Calculated 3+ Rate and Rate Difference in percentage points against source facts under the stated output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "normalize_published_metrics",
+      "derive_three_plus_comparison"
+    ]
+  ],
+  "structure_tags": [
+    "S3",
+    "S4"
+  ],
+  "difficulty": "L4",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 42,
+    "used_columns": 29,
+    "merged_region_count": 197,
+    "source_panels": 7,
+    "score_values_per_panel": 5
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "total_data_rows": 7,
+    "max_data_columns": 18,
+    "derived_numeric_cells": 21,
+    "published_numeric_fields": 98,
+    "output_semantic_header_levels": 1
+  },
+  "rules": {
+    "score_order": [
+      5,
+      4,
+      3,
+      2,
+      1
+    ],
+    "group_order": "Source reading order; overall group last",
+    "published_share_encoding": "True Excel fractions with percent format 0.00%",
+    "preserve_published_share_sums_even_if_not_100_percent": true,
+    "published_mean": "Parse textual Mean into numeric without recomputation",
+    "calculated_three_plus_count": "Count 5 + Count 4 + Count 3",
+    "calculated_three_plus_rate": "Calculated 3+ Count / Published Total Count",
+    "difference_pp": "(Published 3+ Rate - Calculated 3+ Rate) * 100",
+    "precision": "No early rounding; Excel display 0.00% and 0.0000 percentage points",
+    "format_semantics": "Only numeric percentage representation is OP5; cosmetic header title merges are not OP7",
+    "no_op3": "No new logical group record; All Students already exists in original",
+    "no_op7": "Output single flat semantic header; no requested hierarchy reconstruction",
+    "output_file": "submission.xlsx"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "reference_gold_success": 1,
+    "reference_source_numeric_fields_checked": 98,
+    "numeric_tolerance_abs": 1e-09,
+    "gold_source_formula_cache_checked": true,
+    "prompt_mode": "discovery",
+    "checker_version": "synthetic_v1"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "normalize_published_metrics",
+        "to": "derive_three_plus_comparison",
+        "reason": "The rate difference compares the calculated rate with the normalized published rate."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "planned",
+      "checkpoints": []
+    },
+    "diagnostic_review": {
+      "status": "planned",
+      "suitable": true
+    },
+    "human_review_status": "pending_user_audit",
+    "review_revision": "synthetic_public_preview_v1"
+  },
+  "case_id": "TTB_V2_2_SYNTHETIC_AP_GRADE_GROUPS_OP6_OP1_OP5_OP2_001",
+  "case_slug": "case_3_synthetic_ap_grade_groups",
+  "source_family_id": "Synthetic_AP_Score_Panels",
+  "release_role": "public_demo",
+  "case_relative_path": "data/education/case_3_synthetic_ap_grade_groups",
+  "dataset_status": "synthetic_public_example",
+  "publication_policy": "Synthetic values generated independently, with public example Gold.",
+  "source": {
+    "source_dataset": "Synthetic AP-style score distributions",
+    "source_instance": "Student grade-level panels",
+    "source_filename": "input.xlsx",
+    "source_url": "https://github.com/mmmmmhy-1/Table_transfer_bench/blob/main/scripts/build_synthetic_education.mjs",
+    "source_type": "synthetic",
+    "license": "Project-generated synthetic data",
+    "modifications": [
+      "Independent synthetic inputs; tasks and evaluation are source-relative."
+    ]
+  }
+}

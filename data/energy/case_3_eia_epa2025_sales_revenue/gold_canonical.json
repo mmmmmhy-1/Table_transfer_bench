@@ -1,0 +1,75 @@
+{
+  "header_root": "Total U.S. Electric Power Industry",
+  "metric_groups": [
+    "Sales of Electricity to Ultimate Customers (million kWh)",
+    "Revenue from Sales of Electricity to Ultimate Customers (million dollars)",
+    "Average Price of Electricity to Ultimate Customers (cents/kWh)"
+  ],
+  "children": [
+    "Year 2025",
+    "Year 2024",
+    "Percentage Change"
+  ],
+  "rows": [
+    [
+      "Residential",
+      1519151,
+      1482874,
+      0.024,
+      261819,
+      244367,
+      0.071,
+      17.23,
+      16.48,
+      0.046
+    ],
+    [
+      "Commercial",
+      1503310,
+      1450941,
+      0.036,
+      200947,
+      185043,
+      0.086,
+      13.37,
+      12.75,
+      0.048
+    ],
+    [
+      "Industrial",
+      1050134,
+      1034584,
+      0.015,
+      89384,
+      84095,
+      0.063,
+      8.51,
+      8.13,
+      0.047
+    ],
+    [
+      "Transportation",
+      7314,
+      6983,
+      0.047,
+      1015,
+      890,
+      0.14,
+      13.88,
+      12.75,
+      0.089
+    ],
+    [
+      "All Sectors",
+      4079909,
+      3975382,
+      0.026,
+      553165,
+      514395,
+      0.075,
+      13.56,
+      12.94,
+      0.048
+    ]
+  ]
+}
