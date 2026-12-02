@@ -1,6 +1,6 @@
 # Table Transformation Benchmark V2.2 — 七类语义操作定义与边界判定
 
-> **规范澄清：2026-11-19。** 本文与 [V2.2 总标准](benchmark_standard_v2.2_zh.md)、[标注 SOP](annotation_guidelines_v2.2_zh.md) 配套。本次仅修订文本定义和未来标注规则，**不增减 OP1–OP7 / 子型 ID，不更新旧 Case ID、Metadata、Input、Gold、Evaluator 或 Schema**。若旧案例的 DAG/分类可能存在争议，留待另一次有证据的审核；不把建议直接描述成已经验证的历史事实。
+> **规范澄清：2026-11-19；2026-12-02 补充 OP3 与逻辑表区块。** 本文与 [V2.2 总标准](benchmark_standard_v2.2_zh.md)、[标注 SOP](annotation_guidelines_v2.2_zh.md) 配套。本次仅修订文本定义和未来标注规则，**不增减 OP1–OP7 / 子型 ID，不更新旧 Case ID、Metadata、Input、Gold、Evaluator 或 Schema**。若旧案例的 DAG/分类可能存在争议，留待另一次有证据的审核；不把建议直接描述成已经验证的历史事实。
 
 ## 1. 定义对象：Semantic Transformation Primitives
 
@@ -12,19 +12,32 @@
 - **结构语义（structural semantics）**：单元格所属的行/列父子路径、分组身份及其表达；不是字体、颜色、标题装饰、单纯有合并单元格的输入事实。
 - **逻辑表（logical table）**：拥有独立字段语义与记录集合的数据块；多个逻辑表可以同属一个 XLSX Sheet。
 
-## 2. OP1–OP7 规范定义（ID 与历史英文名称均保留）
+## 2. OP1–OP7 规范定义（ID 保持不变）
 
-| OP | 历史名称（保持兼容） | 主要语义输出目标 | 正确性不变量 / 核验重点 |
+| OP | 现行名称 | 主要语义输出目标 | 正确性不变量 / 核验重点 |
 |---|---|---|---|
 | OP1 | Reshape | 重新组织**已有**事实的行列维度、记录粒度或宽长表形态 | 维度路径与值的对应关系、单位、缺失状态、事实多重集合不丢不增；新物理行不等于新事实 |
 | OP2 | Derive Column | 对已有记录身份生成**新语义属性**（Derived Attribute Generation） | 既有记录粒度、原值保持；新属性的业务规则和计算精度正确 |
-| OP3 | Generate Rows | 按确定性规则生成**新逻辑记录**（Derived Record Generation） | 新记录的身份、分组、生成条件、计算与完整性正确；不允许无依据预测/补值 |
+| OP3 | Derived Record Generation（派生记录生成） | 按明确、可验证的业务规则生成**新派生逻辑记录**，可在原表内生成，也可形成独立派生表 | 新记录的 grain、身份、Schema、分组范围、生成条件、数值与完整性正确；不允许无依据预测/补值 |
 | OP4 | Field Decomposition | 从一个复合字段拆出两个或多个独立语义组成 | 拆分后字段可追溯原始组成，不能错误配对、遗漏、凭空添加 |
 | OP5 | Field Normalization | 将**同一个既有属性**的值统一为指定类型、编码、单位或类别表达 | 业务身份与事实保持；来源/目标表示、歧义及舍入规则明确 |
 | OP6 | Table Integration & Decomposition | 改变多个逻辑表之间的关系、合并、记录分配或字段组分解 | 键、基数、Schema 对齐、分区路由与记录覆盖、字段可重建性 |
 | OP7 | Structural Transformation | 显式化、扁平化、改变或重建**语义分组与层级路径**（Semantic Structure Transformation） | 每条事实的父子路径/分组正确；有要求时验证有效合并范围；单纯样式不计 |
 
-保留 OP2“Derive Column”、OP3“Generate Rows”、OP7“Structural Transformation”等历史名称，是为了保证 ID 和文档兼容；上表括号中的语义表述用于消除“物理列/行数/合并 API 即标签”的歧义。
+保留 OP2“Derive Column”、OP7“Structural Transformation”等名称；自 2026-12-02 起，OP3 的现行名称统一为 **Derived Record Generation**，Generate Rows 仅为历史名称，OP3 ID 不变。语义表述用于消除“物理列/行数/合并 API 即标签”的歧义。
+
+### 2.1 OP3 子型及独立派生表（2026-12-02）
+
+| ID | 现行名称 | 判定与示例 |
+|---|---|---|
+| G1 | Grouped Aggregation | 分组聚合产生新记录，如地区小计、班级成绩分布、Learning Mode × Study Time Band 的统计副表；不局限于 SUM |
+| G2 | Global Aggregation | 整体范围汇总产生新记录，如 Overall、All Sectors；可用和、均值、计数、比例等明确统计规则 |
+| G3 | Rule-based Record Generation | 非单纯分组/整体聚合或维度补全的规则派生记录，如配对实验对照差值、明确规则的扩展记录 |
+| G4 | Dimension Completion | 依据已确定的目标维度域补齐缺失记录；值必须留空或由明确规则确定，不猜测缺失事实 |
+
+G1–G4 ID 保持不变。优先按主要业务生成规则选子型：普通分组聚合优先 G1、整体汇总优先 G2、维度域补全优先 G4，其他确定性派生记录用 G3；同一记录目标不因使用多种统计函数重复计 OP。一个任务有不同独立生成目标时可用多个 OP3 节点。
+
+**OP3 的输出**可以是 `inline_rows`、`separate_block` 或 `separate_sheet`。独立派生表允许新的 Schema 与 grain；其创建不自动构成 OP6。具体标注及评测见 [输出 Table Block 规范](output_table_blocks_v2.2_zh.md)。
 
 ## 3. 五组关键边界：正反例与判定规则
 
@@ -39,7 +52,7 @@
 
 - **OP2 正例**：每位员工记录增加 `Performance Score`；每个国家现有行增加 2015 对 2014 同比列。
 - **OP3 正例**：每个部门新增一条 `Average Salary` 统计记录、为实验组插入一条 `+TNF minus -TNF` 差值行。
-- **反例**：生成汇总行用了 AVG 计算，就额外标 OP2；没有独立新增的属性目标时仅标 OP3。
+- **反例**：生成汇总行或独立统计表用了 AVG 计算，就额外标 OP2；没有独立新增的属性目标时仅标 OP3。若先生成独立要求的学生成绩等级，再按等级统计，可标 OP2 + OP3，并审核语义依赖。
 - **边界提醒**：同一个统计函数可以出现在 OP2 或 OP3；取决于派生结果附着的**逻辑记录身份**，不是公式名称。
 
 ### C. OP4、OP5 与 OP2-D3：拆组成、规范化、派生新属性
@@ -59,6 +72,13 @@
 - **反例**：只因为某脚本用了 `concat` 就标 OP6；只因 `merge` 了 pandas 表就推断是 OP6 的某种 Join；一条业务目标不能从实际代码中倒推多个标签。
 - **J 子类粒度**：J1–J4 为 Join（匹配键/基数），J5 为 Append（字段对齐/重复保留），J6 为 Partition（路由/覆盖），J7 为 Split Columns（共享身份/可重建）。**统计时必须分别报告四组覆盖与成功率**，OP6 总平均只能作为补充。
 - **路径非唯一**：J 子型表达标注的关系契约和目标，而非对 Agent 参考脚本的执行步骤约束。不同合法实现不影响输出 Hard Task Success。
+
+### D.1 OP3 与 OP6：派生记录 vs 关系组织
+
+- 学生明细按学习模式和学习时间组生成 Count、Mean CGPA 等统计副表：OP3-G1；即使新建 Sheet 也不增加 OP6。
+- 按 Gender 将源记录分配至 Female / Male 两张逻辑表：OP6-J6；单纯拆分不计 OP3。
+- 多对多 Join 产生新的匹配组合、Unpivot 产生新的维度键：分别按 OP6 / OP1 判定，不因键或行数改变就计 OP3。
+- 如果拆分后的每个分区还必须产生独立年度统计记录，则有 OP6 + OP3；分别检查记录覆盖和聚合正确性。直接从原表按联合键统计也可能合法，不强制先物化分区。
 
 ### E. OP7：语义层级变化 vs 纯样式/输入结构
 
@@ -89,7 +109,7 @@
 |---|---|---|
 | OP1 | 事实多重集合、维度→值映射与单位 | 错误地交换年份/指标值 |
 | OP2 | 既有记录键、源值与派生公式语义 | 将归一比例误当作百分点 |
-| OP3 | 新记录身份、分组、数量、生成数值 | 漏新增一组统计行 |
+| OP3 | 新记录 grain、Schema、身份、分组范围、数量、生成数值及声明的输出区块契约 | 漏掉统计副表、分组错配、统计值错误 |
 | OP4 | 复合字段组件、关联和覆盖 | 拆字段时把两个组件错配 |
 | OP5 | 同一属性的目标类型/单位/编码、缺失 | 把 `N/A` 或缺失改成零 |
 | OP6 | 键/基数/路由/覆盖/可重建性 | Join 错键或 Partition 漏行 |
