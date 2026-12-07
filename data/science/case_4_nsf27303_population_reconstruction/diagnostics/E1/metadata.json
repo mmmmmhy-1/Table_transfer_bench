@@ -1,0 +1,14 @@
+{
+  "role": "stage_diagnostic",
+  "table_blocks": [
+    {
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 130,
+      "cols": 5,
+      "evaluation_mode": "fixed_template"
+    }
+  ]
+}

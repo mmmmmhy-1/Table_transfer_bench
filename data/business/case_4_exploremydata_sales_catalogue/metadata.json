@@ -1,0 +1,239 @@
+{
+  "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_CATALOGUE_004",
+  "benchmark_version": "2.2",
+  "case_number": 4,
+  "case_slug": "case_4_exploremydata_sales_catalogue",
+  "domain": "business",
+  "source_family_id": "ExploreMyData_Sales_100",
+  "source": {
+    "source_dataset": "ExploreMyData Sales Transactions",
+    "source_instance": "100-row synthetic source",
+    "source_filename": "sales-transactions-100.xlsx",
+    "source_url": "https://exploremydata.com/datasets/sales-transactions",
+    "license": "CC0 1.0",
+    "source_type": "Public synthetic",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Publisher declares a CC0 synthetic dataset. The supplied transform files are local derivatives; original publisher bytes were not compared.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "join",
+      "operation": "OP6",
+      "subtype": "J2",
+      "target": "Match product catalogue to transactions.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Match product catalogue to transactions.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of join against the declared business rules."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Sales Transactions",
+          "Product Catalogue"
+        ],
+        "output_tables": [
+          "Matched sale records"
+        ],
+        "keys": [
+          {
+            "left": "product",
+            "right": "product"
+          }
+        ],
+        "join_type": "left",
+        "cardinality": "many_to_one",
+        "unmatched_policy": "Each transaction must match exactly one catalogue record.",
+        "duplicate_policy": "Keep all transaction observations and require a unique product in the catalogue.",
+        "null_policy": "Product keys must be present.",
+        "order_policy": "Transaction order is unconstrained after aggregation."
+      }
+    },
+    {
+      "id": "rev",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate revenue using matched price.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Calculate revenue using matched price.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of rev against the declared business rules."
+      }
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate regional summary and grouped product/region totals",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate regional summary and grouped product/region totals",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of agg against the declared business rules."
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "wide",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Reshape product-region metrics.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Reshape product-region metrics.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of wide against the declared business rules."
+      }
+    },
+    {
+      "id": "ratio",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute weighted price and revenue shares.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Compute weighted price and revenue shares.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of ratio against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build merged headers.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Build merged headers.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    },
+    {
+      "id": "grand",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate grand total across products",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate grand total across products",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of grand against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "join",
+      "rev"
+    ],
+    [
+      "rev",
+      "agg"
+    ],
+    [
+      "agg",
+      "wide"
+    ],
+    [
+      "agg",
+      "ratio"
+    ],
+    [
+      "grand",
+      "ratio"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/business/case_4_exploremydata_sales_catalogue",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Product",
+        "reference_row": 1,
+        "height": 11,
+        "width": 14,
+        "fixed": true,
+        "allow_side": false
+      },
+      {
+        "anchor": "Regional Pricing Summary",
+        "reference_row": 14,
+        "height": 7,
+        "width": 4,
+        "fixed": false,
+        "allow_side": true
+      }
+    ]
+  },
+  "integration": {
+    "archive": "sales_transactions_benchmark.zip",
+    "archive_case_path": "sales_transactions_benchmark/data/business/case_exploremydata_sales_catalogue",
+    "package_workbook_sha256": {
+      "input.xlsx": "8eb94f6d7951c017cea1411173ad3091cfe59e7da81be2a1b5c9c5a1e7e44124",
+      "gold_output.xlsx": "2340e18d8eae9a07c9685e434e8ee4a92fceae55b011f83bc9d8954e87a9c5cf"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "join",
+        "to": "rev",
+        "reason": "The downstream result uses the semantic facts or operands produced by join."
+      },
+      {
+        "from": "rev",
+        "to": "agg",
+        "reason": "The downstream result uses the semantic facts or operands produced by rev."
+      },
+      {
+        "from": "agg",
+        "to": "wide",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "agg",
+        "to": "ratio",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "grand",
+        "to": "ratio",
+        "reason": "The downstream result uses the semantic facts or operands produced by grand."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "unavailable",
+      "checkpoints": [],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

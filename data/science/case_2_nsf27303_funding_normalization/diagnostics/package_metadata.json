@@ -1,0 +1,89 @@
+{
+  "domain": "science",
+  "source_file": "nsf27303-tab003-002.xlsx",
+  "source_type": "published_statistical_table",
+  "source_group": "nsf27303_table_3_2",
+  "source_note": "nsf27303-tab003-002.xlsx, Table 3-2 (2025), uploaded source; publication URL and license not independently verified.",
+  "role": "primary",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "parse",
+      "operation": "OP7",
+      "description": "Expose implicit hierarchy as fields and flatten count headers"
+    },
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "description": "Unpivot six funding sources"
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "description": "Group-source and national totals and summary"
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "description": "Three denominator-specific shares"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "parse",
+      "to": "reshape",
+      "type": "data"
+    },
+    {
+      "from": "parse",
+      "to": "agg",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "shares",
+      "type": "data"
+    },
+    {
+      "from": "reshape",
+      "to": "shares",
+      "type": "data"
+    }
+  ],
+  "record_placement": "separate_block",
+  "table_blocks": [
+    {
+      "name": "Funding Normalization",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 127,
+      "cols": 7,
+      "evaluation_mode": "fixed_template"
+    },
+    {
+      "name": "Field Group Funding Summary",
+      "anchor": [
+        130,
+        1
+      ],
+      "rows": 20,
+      "cols": 4,
+      "evaluation_mode": "block_relative",
+      "title": "Field Group Funding Summary"
+    }
+  ],
+  "intermediate_state_verifiable": true,
+  "composition_diagnostic_suitable": true,
+  "diagnostics": [
+    "E1",
+    "E2"
+  ],
+  "notes": "OP5 is not independently counted for percentage display alone; OP7 refers to explicit structural reconstruction. Static gold values for deterministic evaluation."
+}

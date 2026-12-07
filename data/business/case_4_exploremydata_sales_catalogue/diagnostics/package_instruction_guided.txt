@@ -1,0 +1,10 @@
+Create output.xlsx with exactly one worksheet named Product Sales Report. Put the main table at A1. Place the named summary as a separate table block on the same worksheet, separated by at least one blank row or column; its exact position is flexible. Use the specified column order and row order. Use numeric values, not text, for all metrics; display ratios as Excel percentages with two decimal places. Do not add other tables. Colors are not evaluated. Join Sales Transactions to Product Catalogue using product, with exactly one matching price per product. Revenue equals units times matched unit_price. Produce one row per product alphabetically and a final Grand Total. Use two header rows with Product vertically merged, region groups alphabetically merged across Units then Revenue, followed by vertically merged Total Units, Total Revenue, Revenue Share. Sum metrics for each product-region, using zero for no transactions. Revenue Share equals row total revenue divided by grand total revenue. Add Regional Pricing Summary with Region, Total Units, Total Revenue, Weighted Unit Price, regions alphabetically. Weighted Unit Price equals total revenue divided by total units, not the mean of product prices; blank if denominator zero. Retain full precision.
+
+Suggested approach (not mandatory):
+1. Match product catalogue to transactions.
+2. Calculate revenue using matched price.
+3. Aggregate product-region and region totals.
+4. Reshape product-region metrics.
+5. Compute weighted price and revenue shares.
+6. Encode shares as numeric percentages.
+7. Build merged headers.

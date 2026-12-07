@@ -1,0 +1,1 @@
+Create output.xlsx with one sheet named Result, headers at A1. Preserve transaction order and all input fields; append revenue = units * unit_price, year (integer), quarter (integer). Use numeric metrics and full precision.

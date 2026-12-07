@@ -1,0 +1,172 @@
+{
+  "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_HIERARCHICAL_005",
+  "benchmark_version": "2.2",
+  "case_number": 5,
+  "case_slug": "case_5_exploremydata_sales_hierarchical",
+  "domain": "business",
+  "source_family_id": "ExploreMyData_Sales_100",
+  "source": {
+    "source_dataset": "ExploreMyData Sales Transactions",
+    "source_instance": "100-row synthetic source",
+    "source_filename": "sales-transactions-100.xlsx",
+    "source_url": "https://exploremydata.com/datasets/sales-transactions",
+    "license": "CC0 1.0",
+    "source_type": "Public synthetic",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Publisher declares a CC0 synthetic dataset. The supplied transform files are local derivatives; original publisher bytes were not compared.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "parse",
+      "operation": "OP7",
+      "subtype": "T2",
+      "target": "Flatten hierarchical headers and recover merged region labels; exclude subtotal rows.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Flatten hierarchical headers and recover merged region labels; exclude subtotal rows.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of parse against the declared business rules."
+      }
+    },
+    {
+      "id": "long",
+      "operation": "OP1",
+      "subtype": "R1",
+      "target": "Unpivot observed channel metrics into detail records.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Unpivot observed channel metrics into detail records.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of long against the declared business rules."
+      }
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Aggregate detail by region.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Aggregate detail by region.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of agg against the declared business rules."
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "ratio",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate average unit price and regional revenue share.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Calculate average unit price and regional revenue share.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of ratio against the declared business rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "parse",
+      "long"
+    ],
+    [
+      "long",
+      "agg"
+    ],
+    [
+      "long",
+      "ratio"
+    ],
+    [
+      "agg",
+      "ratio"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/business/case_5_exploremydata_sales_hierarchical",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Region",
+        "reference_row": 1,
+        "height": 63,
+        "width": 7,
+        "fixed": true,
+        "allow_side": false
+      },
+      {
+        "anchor": "Regional Sales Summary",
+        "reference_row": 66,
+        "height": 7,
+        "width": 3,
+        "fixed": false,
+        "allow_side": true
+      }
+    ]
+  },
+  "integration": {
+    "archive": "sales_transactions_benchmark.zip",
+    "archive_case_path": "sales_transactions_benchmark/data/business/case_exploremydata_sales_hierarchical",
+    "package_workbook_sha256": {
+      "input.xlsx": "247d8aa62429d8982aa72811faae4bdae97a9a4a24ebbede73b78865bd948d73",
+      "gold_output.xlsx": "3c26f5a67fb208755b4506373d0bba3b20852da3cb26def5394534a810ec541e"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "parse",
+        "to": "long",
+        "reason": "The downstream result uses the semantic facts or operands produced by parse."
+      },
+      {
+        "from": "long",
+        "to": "agg",
+        "reason": "The downstream result uses the semantic facts or operands produced by long."
+      },
+      {
+        "from": "long",
+        "to": "ratio",
+        "reason": "The downstream result uses the semantic facts or operands produced by long."
+      },
+      {
+        "from": "agg",
+        "to": "ratio",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "unavailable",
+      "checkpoints": [],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

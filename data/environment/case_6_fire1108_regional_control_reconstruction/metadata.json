@@ -1,0 +1,175 @@
+{
+  "case_id": "TTB_V2_2_FIRE1108_REGIONAL_CONTROL_RECONSTRUCTION_006",
+  "benchmark_version": "2.2",
+  "case_number": 6,
+  "case_slug": "case_6_fire1108_regional_control_reconstruction",
+  "domain": "environment",
+  "source_family_id": "fire1108_2026",
+  "source": {
+    "source_dataset": "MHCLG Fire statistics",
+    "source_instance": "FIRE1108, Data - population worksheet",
+    "source_filename": "FIRE1108.xlsx",
+    "source_url": "https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables",
+    "license": "Open Government Licence v3.0 (Crown copyright)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Package inputs checked against official workbook data. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "upstream_snapshot_url": "https://assets.publishing.service.gov.uk/media/6b12cbc2ca4cdd1152c697ce/FIRE1108.xlsx"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "restore",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Reconstruct NWFC counts by year and disability category",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Reconstruct NWFC counts by year and disability category",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of restore against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "pivot",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Align counts by area and year",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Align counts by area and year",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of pivot against the declared business rules."
+      }
+    },
+    {
+      "id": "rates",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive yearly totals and disability rates",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive yearly totals and disability rates",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of rates against the declared business rules."
+      }
+    },
+    {
+      "id": "change",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Derive growth and percentage-point difference",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive growth and percentage-point difference",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of change against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build multi-level year and change headers",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Build multi-level year and change headers",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "restore",
+      "pivot"
+    ],
+    [
+      "restore",
+      "rates"
+    ],
+    [
+      "rates",
+      "change"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/environment/case_6_fire1108_regional_control_reconstruction",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Metro Classification",
+        "reference_row": 1,
+        "height": 47,
+        "width": 14,
+        "fixed": false,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "fire1108_benchmark_AC.zip",
+    "archive_case_path": "case_fire1108_regional_control_reconstruction",
+    "package_workbook_sha256": {
+      "input.xlsx": "307b3951b6735cba8f00055fb66609b201ff69e13facc49ccd8bc7f0a9234001",
+      "gold_output.xlsx": "85fb56c59cdecf80c219181f981f1609ea93b8713d39094f515cd34d98c42ce9"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "restore",
+        "to": "pivot",
+        "reason": "The downstream result uses the semantic facts or operands produced by restore."
+      },
+      {
+        "from": "restore",
+        "to": "rates",
+        "reason": "The downstream result uses the semantic facts or operands produced by restore."
+      },
+      {
+        "from": "rates",
+        "to": "change",
+        "reason": "The downstream result uses the semantic facts or operands produced by rates."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "restore"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_reconstructed.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

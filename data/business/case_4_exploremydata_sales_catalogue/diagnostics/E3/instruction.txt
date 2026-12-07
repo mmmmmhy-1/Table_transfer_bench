@@ -1,0 +1,1 @@
+Create output.xlsx with one sheet named Result, headers at A1. Aggregate by product and region, include all combinations sorted alphabetically; output product, region, units, revenue; zero for no transactions. Use numeric metrics and full precision.

@@ -1,0 +1,183 @@
+{
+  "case_id": "TTB_V2_2_NSF27303_FUNDING_NORMALIZATION_002",
+  "benchmark_version": "2.2",
+  "case_number": 2,
+  "case_slug": "case_2_nsf27303_funding_normalization",
+  "domain": "science",
+  "source_family_id": "NSF27303_Table_3_2",
+  "source": {
+    "source_dataset": "NSF NCSES GSS 2025",
+    "source_instance": "NSF 27-303 Table 3-2",
+    "source_filename": "nsf27303-tab003-002.xlsx",
+    "source_url": "https://ncses.nsf.gov/surveys/graduate-students-postdoctorates-s-e/2025",
+    "license": "NCSES free-use policy (unless copyright specifically noted)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Input observations checked against the official source workbook. No specific copyright notice found in these tables.",
+    "license_url": "https://ncses.nsf.gov/about/contact",
+    "upstream_snapshot_url": "https://ncses.nsf.gov/pubs/nsf27303/assets/data-tables/tables/nsf27303-tab003-002.xlsx"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "parse",
+      "operation": "OP7",
+      "subtype": "T2",
+      "target": "Expose implicit hierarchy as fields and flatten count headers",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Expose implicit hierarchy as fields and flatten count headers",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of parse against the declared business rules."
+      }
+    },
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "subtype": "R1",
+      "target": "Unpivot six funding sources",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Unpivot six funding sources",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of reshape against the declared business rules."
+      }
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Group-source and national totals and summary",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Group-source and national totals and summary",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of agg against the declared business rules."
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Three denominator-specific shares",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Three denominator-specific shares",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of shares against the declared business rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "parse",
+      "reshape"
+    ],
+    [
+      "parse",
+      "agg"
+    ],
+    [
+      "agg",
+      "shares"
+    ],
+    [
+      "reshape",
+      "shares"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/science/case_2_nsf27303_funding_normalization",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Field Group",
+        "reference_row": 1,
+        "height": 127,
+        "width": 7,
+        "fixed": true,
+        "allow_side": false
+      },
+      {
+        "anchor": "Field Group Funding Summary",
+        "reference_row": 130,
+        "height": 20,
+        "width": 4,
+        "fixed": false,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "nsf_funding_benchmark_two_cases.zip",
+    "archive_case_path": "nsf_funding_benchmark/data/science/case_nsf27303_funding_normalization",
+    "package_workbook_sha256": {
+      "input.xlsx": "e26616cf8e0011df358dedaf153ed6023c94e60514299663f38fb4bfe14f2777",
+      "gold_output.xlsx": "7cca9c8b10f3cab92a2c59894a494331895da2a2633077a7ad8542ec78180183"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "parse",
+        "to": "reshape",
+        "reason": "The downstream result uses the semantic facts or operands produced by parse."
+      },
+      {
+        "from": "parse",
+        "to": "agg",
+        "reason": "The downstream result uses the semantic facts or operands produced by parse."
+      },
+      {
+        "from": "agg",
+        "to": "shares",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "reshape",
+        "to": "shares",
+        "reason": "The downstream result uses the semantic facts or operands produced by reshape."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "parse"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_discipline_counts.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

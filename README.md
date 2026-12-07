@@ -4,7 +4,7 @@
 
 This repository develops a benchmark for **instruction-driven XLSX transformations by tool-using LLM agents**. Agents inspect a workbook and a natural-language instruction, and deliver a completed workbook for deterministic evaluation.
 
-**Status:** research preview with 20 public examples across 15 source families. Three examples in [Education](data/education/README.md) use independently generated AP-style and GCSE-style values. All 20 examples provide both Discovery and Guided prompts.
+**Status:** research preview with 30 public examples across 20 source families. Three examples in [Education](data/education/README.md) use independently generated AP-style and GCSE-style values. All 30 examples provide both Discovery and Guided prompts.
 
 ## Benchmark construction and annotation standards
 

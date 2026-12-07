@@ -422,6 +422,220 @@
       "path": "data/industry/case_2_mmo_ukfleet2025_table14",
       "source_dataset": "UK Sea Fisheries Statistics 2025",
       "source_table_id": "Table 1.4, Age of UK vessels by country of administration: 2025"
+    },
+    {
+      "case_id": "TTB_V2_2_FIRE1002_ANNUAL_COMPARISON_003",
+      "case_slug": "case_3_fire1002_annual_comparison",
+      "case_number": 3,
+      "domain": "environment",
+      "source_family_id": "fire1002_2026",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP5"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/environment/case_3_fire1002_annual_comparison",
+      "source_dataset": "MHCLG Fire statistics",
+      "source_table_id": "FIRE1002, dwelling fires in England"
+    },
+    {
+      "case_id": "TTB_V2_2_FIRE1002_WEIGHTED_RECONSTRUCTION_004",
+      "case_slug": "case_4_fire1002_weighted_reconstruction",
+      "case_number": 4,
+      "domain": "environment",
+      "source_family_id": "fire1002_2026",
+      "operations": [
+        "OP1",
+        "OP3",
+        "OP5",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/environment/case_4_fire1002_weighted_reconstruction",
+      "source_dataset": "MHCLG Fire statistics",
+      "source_table_id": "FIRE1002, dwelling fires in England"
+    },
+    {
+      "case_id": "TTB_V2_2_FIRE1108_POPULATION_HIERARCHY_005",
+      "case_slug": "case_5_fire1108_population_hierarchy",
+      "case_number": 5,
+      "domain": "environment",
+      "source_family_id": "fire1108_2026",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/environment/case_5_fire1108_population_hierarchy",
+      "source_dataset": "MHCLG Fire statistics",
+      "source_table_id": "FIRE1108, Data - population worksheet"
+    },
+    {
+      "case_id": "TTB_V2_2_FIRE1108_REGIONAL_CONTROL_RECONSTRUCTION_006",
+      "case_slug": "case_6_fire1108_regional_control_reconstruction",
+      "case_number": 6,
+      "domain": "environment",
+      "source_family_id": "fire1108_2026",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/environment/case_6_fire1108_regional_control_reconstruction",
+      "source_dataset": "MHCLG Fire statistics",
+      "source_table_id": "FIRE1108, Data - population worksheet"
+    },
+    {
+      "case_id": "TTB_V2_2_NSF27303_FUNDING_NORMALIZATION_002",
+      "case_slug": "case_2_nsf27303_funding_normalization",
+      "case_number": 2,
+      "domain": "science",
+      "source_family_id": "NSF27303_Table_3_2",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/science/case_2_nsf27303_funding_normalization",
+      "source_dataset": "NSF NCSES GSS 2025",
+      "source_table_id": "NSF 27-303 Table 3-2"
+    },
+    {
+      "case_id": "TTB_V2_2_NSF27303_FUNDING_RECONSTRUCTION_003",
+      "case_slug": "case_3_nsf27303_funding_reconstruction",
+      "case_number": 3,
+      "domain": "science",
+      "source_family_id": "NSF27303_Table_3_2",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/science/case_3_nsf27303_funding_reconstruction",
+      "source_dataset": "NSF NCSES GSS 2025",
+      "source_table_id": "NSF 27-303 Table 3-2"
+    },
+    {
+      "case_id": "TTB_V2_2_NSF27303_POPULATION_RECONSTRUCTION_004",
+      "case_slug": "case_4_nsf27303_population_reconstruction",
+      "case_number": 4,
+      "domain": "science",
+      "source_family_id": "NSF27303_Table_2_1",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/science/case_4_nsf27303_population_reconstruction",
+      "source_dataset": "NSF NCSES GSS 2025",
+      "source_table_id": "NSF 27-303 Table 2-1"
+    },
+    {
+      "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_CATALOGUE_004",
+      "case_slug": "case_4_exploremydata_sales_catalogue",
+      "case_number": 4,
+      "domain": "business",
+      "source_family_id": "ExploreMyData_Sales_100",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/business/case_4_exploremydata_sales_catalogue",
+      "source_dataset": "ExploreMyData Sales Transactions",
+      "source_table_id": "100-row synthetic source"
+    },
+    {
+      "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_HIERARCHICAL_005",
+      "case_slug": "case_5_exploremydata_sales_hierarchical",
+      "case_number": 5,
+      "domain": "business",
+      "source_family_id": "ExploreMyData_Sales_100",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/business/case_5_exploremydata_sales_hierarchical",
+      "source_dataset": "ExploreMyData Sales Transactions",
+      "source_table_id": "100-row synthetic source"
+    },
+    {
+      "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_QUARTERLY_006",
+      "case_slug": "case_6_exploremydata_sales_quarterly",
+      "case_number": 6,
+      "domain": "business",
+      "source_family_id": "ExploreMyData_Sales_100",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/business/case_6_exploremydata_sales_quarterly",
+      "source_dataset": "ExploreMyData Sales Transactions",
+      "source_table_id": "100-row synthetic source"
     }
   ]
 }

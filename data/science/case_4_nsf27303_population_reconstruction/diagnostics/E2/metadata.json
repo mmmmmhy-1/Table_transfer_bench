@@ -1,0 +1,87 @@
+{
+  "domain": "science",
+  "source_file": "nsf27303-tab002-001.xlsx",
+  "source_type": "published_statistical_table",
+  "source_group": "nsf27303_table_2_1",
+  "source_note": "Uploaded nsf27303-tab002-001.xlsx, Table 2-1 (2025). A68 indentation 4 -> 3, supported by exact parent sums in every count column. No numeric source edits. Publication URL, license and official symbol definitions unverified.",
+  "role": "stage_diagnostic",
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "groups",
+      "operation": "OP3",
+      "description": "Restore intermediate group counts"
+    },
+    {
+      "id": "broad",
+      "operation": "OP3",
+      "description": "Restore broad field counts"
+    },
+    {
+      "id": "root",
+      "operation": "OP3",
+      "description": "Restore root counts"
+    },
+    {
+      "id": "metrics",
+      "operation": "OP2",
+      "description": "Graduate totals and ratios"
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "description": "Rebuild three-level headers"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "groups",
+      "to": "broad",
+      "type": "data"
+    },
+    {
+      "from": "broad",
+      "to": "root",
+      "type": "data"
+    },
+    {
+      "from": "root",
+      "to": "metrics",
+      "type": "data"
+    },
+    {
+      "from": "metrics",
+      "to": "headers",
+      "type": "layout"
+    }
+  ],
+  "record_placement": "inline_rows",
+  "table_blocks": [
+    {
+      "name": "Population Reconstruction",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 132,
+      "cols": 14,
+      "evaluation_mode": "fixed_template"
+    }
+  ],
+  "intermediate_state_verifiable": true,
+  "composition_diagnostic_suitable": false,
+  "diagnostics": [],
+  "notes": "OP5 is not independently counted for percentage display alone; OP7 refers to explicit structural reconstruction. Static gold values for deterministic evaluation.",
+  "source_correction": {
+    "cell": "A68",
+    "original_indent": 4,
+    "corrected_indent": 3,
+    "basis": "all five count measures reconcile exactly; not publisher-confirmed"
+  },
+  "symbol_policy": "ne retained; numeric applicable counts summed; no applicable counts -> ne; ratios unavailable -> blank; original published * percentages not used for recomputed ratios",
+  "gold_value_policy": "static reference values for deterministic benchmark evaluation"
+}

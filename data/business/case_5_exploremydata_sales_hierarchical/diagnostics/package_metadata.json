@@ -1,0 +1,99 @@
+{
+  "domain": "business",
+  "source_url": "https://exploremydata.com/datasets/sales-transactions",
+  "source_file": "sales-transactions-100.xlsx",
+  "source_type": "public_synthetic",
+  "source_group": "exploremydata_sales_transactions_100",
+  "role": "primary",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP5",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "parse",
+      "operation": "OP7",
+      "description": "Flatten hierarchical headers and recover merged region labels; exclude subtotal rows."
+    },
+    {
+      "id": "long",
+      "operation": "OP1",
+      "description": "Unpivot observed channel metrics into detail records."
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "description": "Aggregate detail by region."
+    },
+    {
+      "id": "ratio",
+      "operation": "OP2",
+      "description": "Calculate average unit price and regional revenue share."
+    },
+    {
+      "id": "pct",
+      "operation": "OP5",
+      "description": "Encode revenue shares as numeric percentages."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "parse",
+      "to": "long",
+      "type": "data"
+    },
+    {
+      "from": "long",
+      "to": "agg",
+      "type": "data"
+    },
+    {
+      "from": "long",
+      "to": "ratio",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "ratio",
+      "type": "data"
+    },
+    {
+      "from": "ratio",
+      "to": "pct",
+      "type": "representation"
+    }
+  ],
+  "record_placement": "separate_block",
+  "operation_subtypes": [
+    "OP3-G1"
+  ],
+  "table_blocks": [
+    {
+      "name": "Normalized Sales",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 63,
+      "cols": 7,
+      "evaluation_mode": "fixed_template"
+    },
+    {
+      "name": "Regional Sales Summary",
+      "anchor": [
+        66,
+        1
+      ],
+      "rows": 7,
+      "cols": 3,
+      "evaluation_mode": "block_relative"
+    }
+  ],
+  "intermediate_verifiable": false,
+  "composition_diagnostic": false,
+  "gold_representation": "Static reference values, computed with decimal arithmetic; formulas not required.",
+  "notes": "Input is a derived report, not native complex source; no original transaction-level recovery required."
+}

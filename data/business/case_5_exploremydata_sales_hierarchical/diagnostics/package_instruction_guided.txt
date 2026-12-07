@@ -1,0 +1,8 @@
+Create output.xlsx with exactly one worksheet named Normalized Sales. Put the main table at A1. Place the named summary as a separate table block on the same worksheet, separated by at least one blank row or column; its exact position is flexible. Use the specified column order and row order. Use numeric values, not text, for all metrics; display ratios as Excel percentages with two decimal places. Do not add other tables. Colors are not evaluated. Convert the merged hierarchical sales report to a flat detail table with columns Region, Product, Channel, Units, Revenue, Average Unit Price, Regional Revenue Share. Recover region labels from merged cells and channel labels from the two-level header. Exclude Subtotal rows. Keep only product-channel combinations with observed metrics (blank pairs mean no transaction; do not fabricate them). Sort by Region, Product, Channel alphabetically. Average Unit Price = Revenue / Units; Regional Revenue Share = Revenue / sum of detail revenue in that region. Leave ratios blank if denominator zero. Add Regional Sales Summary with Region, Total Units, Total Revenue, alphabetically, calculated from detail rows only. Keep full precision. Do not reconstruct individual transactions.
+
+Suggested approach (not mandatory):
+1. Flatten hierarchical headers and recover merged region labels; exclude subtotal rows.
+2. Unpivot observed channel metrics into detail records.
+3. Aggregate detail by region.
+4. Calculate average unit price and regional revenue share.
+5. Encode revenue shares as numeric percentages.

@@ -1,0 +1,121 @@
+{
+  "domain": "business",
+  "source_url": "https://exploremydata.com/datasets/sales-transactions",
+  "source_file": "sales-transactions-100.xlsx",
+  "source_type": "public_synthetic",
+  "source_group": "exploremydata_sales_transactions_100",
+  "role": "primary",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP5",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "join",
+      "operation": "OP6",
+      "description": "Match product catalogue to transactions."
+    },
+    {
+      "id": "rev",
+      "operation": "OP2",
+      "description": "Calculate revenue using matched price."
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "description": "Aggregate product-region and region totals."
+    },
+    {
+      "id": "wide",
+      "operation": "OP1",
+      "description": "Reshape product-region metrics."
+    },
+    {
+      "id": "ratio",
+      "operation": "OP2",
+      "description": "Compute weighted price and revenue shares."
+    },
+    {
+      "id": "pct",
+      "operation": "OP5",
+      "description": "Encode shares as numeric percentages."
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "description": "Build merged headers."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "join",
+      "to": "rev",
+      "type": "data"
+    },
+    {
+      "from": "rev",
+      "to": "agg",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "wide",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "ratio",
+      "type": "data"
+    },
+    {
+      "from": "ratio",
+      "to": "pct",
+      "type": "representation"
+    },
+    {
+      "from": "wide",
+      "to": "headers",
+      "type": "layout"
+    }
+  ],
+  "record_placement": "separate_block",
+  "operation_subtypes": [
+    "OP3-G1"
+  ],
+  "table_blocks": [
+    {
+      "name": "Product Sales Report",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 11,
+      "cols": 14,
+      "evaluation_mode": "fixed_template"
+    },
+    {
+      "name": "Regional Pricing Summary",
+      "anchor": [
+        14,
+        1
+      ],
+      "rows": 7,
+      "cols": 4,
+      "evaluation_mode": "block_relative"
+    }
+  ],
+  "intermediate_verifiable": true,
+  "composition_diagnostic": true,
+  "gold_representation": "Static reference values, computed with decimal arithmetic; formulas not required.",
+  "notes": "Catalogue extracted from source; not independently supplied by site.",
+  "diagnostic_stages": [
+    "diagnostics/E1",
+    "diagnostics/E2",
+    "diagnostics/E3",
+    "diagnostics/E4"
+  ]
+}

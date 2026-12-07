@@ -1,0 +1,1 @@
+Extract only discipline-level counts into one sheet named Discipline Counts at A1, with columns Field Group, Discipline, then the six original funding sources in order. Expand the hierarchy from indentation; retain exact labels, order and zeros. Exclude parent and root rows, published percentages and totals.

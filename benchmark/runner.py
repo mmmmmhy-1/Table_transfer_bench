@@ -442,7 +442,7 @@ def main():
         parser.error('No matching cases')
     jobs,unavailable_tracks=plan_episodes(cfg['models'],cases,cfg['tracks'],cfg['repeats'])
     if not jobs:parser.error('No available case/track combinations')
-    source_files = ['data/catalog.json', 'benchmark/runner.py', 'benchmark/view_xlsx.py', 'benchmark/Dockerfile', 'benchmark/requirements-docker.lock', 'scripts/formula_eval.py', 'scripts/incoming_case_support.py']
+    source_files = ['data/catalog.json', 'benchmark/runner.py', 'benchmark/view_xlsx.py', 'benchmark/Dockerfile', 'benchmark/requirements-docker.lock', 'scripts/formula_eval.py', 'scripts/incoming_case_support.py', 'scripts/table_block_eval.py', 'scripts/december_block_eval.py']
     for case in cases:
         source_files.extend(case['path']+'/'+f for f in ('input.xlsx','instruction.txt','evaluate.py','gold_output.xlsx','metadata.json'))
         source_files.extend(case['path']+'/'+f for f in ('instruction_guided.txt','gold_canonical.json','source_reference.py') if (ROOT/case['path']/f).is_file())

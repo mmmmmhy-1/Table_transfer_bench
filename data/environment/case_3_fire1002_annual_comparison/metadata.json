@@ -1,0 +1,181 @@
+{
+  "case_id": "TTB_V2_2_FIRE1002_ANNUAL_COMPARISON_003",
+  "benchmark_version": "2.2",
+  "case_number": 3,
+  "case_slug": "case_3_fire1002_annual_comparison",
+  "domain": "environment",
+  "source_family_id": "fire1002_2026",
+  "source": {
+    "source_dataset": "MHCLG Fire statistics",
+    "source_instance": "FIRE1002, dwelling fires in England",
+    "source_filename": "FIRE1002.xlsx",
+    "source_url": "https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables",
+    "license": "Open Government Licence v3.0 (Crown copyright)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Package inputs checked against official workbook data. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "upstream_snapshot_url": "https://assets.publishing.service.gov.uk/media/6a7c50eb783bd442d7805c96/FIRE1002.xlsx"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP5"
+  ],
+  "operation_nodes": [
+    {
+      "id": "align",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Align category facts by financial year",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Align category facts by financial year",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of align against the declared business rules."
+      }
+    },
+    {
+      "id": "seconds",
+      "operation": "OP5",
+      "subtype": "N3",
+      "target": "Convert observed durations from day fractions to seconds",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Convert observed durations from day fractions to seconds",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of seconds against the declared business rules."
+      }
+    },
+    {
+      "id": "annual",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive annual incident share, response gap and changes",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive annual incident share, response gap and changes",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of annual against the declared business rules."
+      }
+    },
+    {
+      "id": "period",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Create four-year pooled statistics",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Create four-year pooled statistics",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of period against the declared business rules."
+      },
+      "record_placement": "separate_block"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "align",
+      "annual"
+    ],
+    [
+      "seconds",
+      "annual"
+    ],
+    [
+      "align",
+      "period"
+    ],
+    [
+      "seconds",
+      "period"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/environment/case_3_fire1002_annual_comparison",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Financial Year",
+        "reference_row": 1,
+        "height": 17,
+        "width": 11,
+        "fixed": false,
+        "allow_side": false
+      },
+      {
+        "anchor": "Period Summary",
+        "reference_row": 19,
+        "height": 6,
+        "width": 5,
+        "fixed": false,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "fire1002_benchmark_AC.zip",
+    "archive_case_path": "case_fire1002_annual_comparison",
+    "package_workbook_sha256": {
+      "input.xlsx": "1375236665173ad2362d7589d0cd96ec02b92922fa98b942df13122bb8b5a4e7",
+      "gold_output.xlsx": "4a612bda7308d47545de8eb3338bc6fc6e1f3cc80cc461171d52f50feeb60b0e"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "align",
+        "to": "annual",
+        "reason": "The downstream result uses the semantic facts or operands produced by align."
+      },
+      {
+        "from": "seconds",
+        "to": "annual",
+        "reason": "The downstream result uses the semantic facts or operands produced by seconds."
+      },
+      {
+        "from": "align",
+        "to": "period",
+        "reason": "The downstream result uses the semantic facts or operands produced by align."
+      },
+      {
+        "from": "seconds",
+        "to": "period",
+        "reason": "The downstream result uses the semantic facts or operands produced by seconds."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "align",
+            "seconds"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_annual_alignment.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

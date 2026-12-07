@@ -1,0 +1,155 @@
+{
+  "case_id": "TTB_V2_2_FIRE1002_WEIGHTED_RECONSTRUCTION_004",
+  "benchmark_version": "2.2",
+  "case_number": 4,
+  "case_slug": "case_4_fire1002_weighted_reconstruction",
+  "domain": "environment",
+  "source_family_id": "fire1002_2026",
+  "source": {
+    "source_dataset": "MHCLG Fire statistics",
+    "source_instance": "FIRE1002, dwelling fires in England",
+    "source_filename": "FIRE1002.xlsx",
+    "source_url": "https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables",
+    "license": "Open Government Licence v3.0 (Crown copyright)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Package inputs checked against official workbook data. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "upstream_snapshot_url": "https://assets.publishing.service.gov.uk/media/6a7c50eb783bd442d7805c96/FIRE1002.xlsx"
+  },
+  "operations": [
+    "OP1",
+    "OP3",
+    "OP5",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "rebuild",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Build a weighted All dwellings record for each year",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Build a weighted All dwellings record for each year",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of rebuild against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "seconds",
+      "operation": "OP5",
+      "subtype": "N3",
+      "target": "Express the durations in seconds",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Express the durations in seconds",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of seconds against the declared business rules."
+      }
+    },
+    {
+      "id": "matrix",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Represent years as columns and component metrics as rows",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Represent years as columns and component metrics as rows",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of matrix against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Merge and group the component labels",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Merge and group the component labels",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "rebuild",
+      "matrix"
+    ],
+    [
+      "seconds",
+      "matrix"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/environment/case_4_fire1002_weighted_reconstruction",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Response Component",
+        "reference_row": 1,
+        "height": 16,
+        "width": 18,
+        "fixed": false,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "fire1002_benchmark_AC.zip",
+    "archive_case_path": "case_fire1002_weighted_reconstruction",
+    "package_workbook_sha256": {
+      "input.xlsx": "6f2dbd91e86ae5cde788374dffe2bbd18e9166d379226cd5fd9543c9f74062d7",
+      "gold_output.xlsx": "50b8e06c9124f68ae98e93f76881a8a0ce3c09c462219b31fe7f7d7e14dfa679"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "rebuild",
+        "to": "matrix",
+        "reason": "The downstream result uses the semantic facts or operands produced by rebuild."
+      },
+      {
+        "from": "seconds",
+        "to": "matrix",
+        "reason": "The downstream result uses the semantic facts or operands produced by seconds."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "rebuild",
+            "seconds"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_reconstructed.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

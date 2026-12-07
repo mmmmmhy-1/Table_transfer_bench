@@ -1,0 +1,5 @@
+# Regional Control Reconstruction
+
+Source: FIRE1108.xlsx, Data - population worksheet, Census 2011 and 2021. Publication date in workbook: 25 November 2026. Only this worksheet supplies data. NWFC equals the sum of Greater Manchester, Lancashire, Cumbria and Cheshire independently for both years and statuses (verified against source).
+
+Input 176 × 7, withholding exactly four source records; gold 45 × 14 (data rows). OP3 reconstruct NWFC, OP1 reshape, OP2 derive yearly totals/rates and cross-year indicators, OP7 merged year headers. Intermediate reconstructed raw 180 × 7 is independently verifiable against source; OP3 → OP1 (true data dependency for NWFC), OP1 → OP2 (aligned operands; reshape can be fused), OP2 yearly indicators → cross-year indicators (true data dependency), OP7 structural constraint. Diagnostic intermediate isolates reconstruction from subsequent reporting. Evaluate exact counts, identities, header merges, rates and growth at two-decimal percent display precision, and pp at two decimals. Static gold; no formula requirement.

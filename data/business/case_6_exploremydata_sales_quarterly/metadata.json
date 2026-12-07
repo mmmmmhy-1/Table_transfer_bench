@@ -1,0 +1,225 @@
+{
+  "case_id": "TTB_V2_2_EXPLOREMYDATA_SALES_QUARTERLY_006",
+  "benchmark_version": "2.2",
+  "case_number": 6,
+  "case_slug": "case_6_exploremydata_sales_quarterly",
+  "domain": "business",
+  "source_family_id": "ExploreMyData_Sales_100",
+  "source": {
+    "source_dataset": "ExploreMyData Sales Transactions",
+    "source_instance": "100-row synthetic source",
+    "source_filename": "sales-transactions-100.xlsx",
+    "source_url": "https://exploremydata.com/datasets/sales-transactions",
+    "license": "CC0 1.0",
+    "source_type": "Public synthetic",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Publisher declares a CC0 synthetic dataset. The supplied transform files are local derivatives; original publisher bytes were not compared.",
+    "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "rev",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive transaction revenue from units and price.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive transaction revenue from units and price.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of rev against the declared business rules."
+      }
+    },
+    {
+      "id": "date",
+      "operation": "OP2",
+      "subtype": "D3",
+      "target": "Extract year and calendar quarter.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Extract year and calendar quarter.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of date against the declared business rules."
+      }
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate regional subtotals and quarterly summary records",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate regional subtotals and quarterly summary records",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of agg against the declared business rules."
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "wide",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Reshape quarterly metrics.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Reshape quarterly metrics.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of wide against the declared business rules."
+      }
+    },
+    {
+      "id": "growth",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Compute shares and quarter growth from aggregates.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Compute shares and quarter growth from aggregates.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of growth against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct merged hierarchical headers and region labels.",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Construct merged hierarchical headers and region labels.",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    },
+    {
+      "id": "grand",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate grand total across all regions",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate grand total across all regions",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of grand against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "rev",
+      "agg"
+    ],
+    [
+      "date",
+      "agg"
+    ],
+    [
+      "agg",
+      "wide"
+    ],
+    [
+      "agg",
+      "growth"
+    ],
+    [
+      "rev",
+      "grand"
+    ],
+    [
+      "grand",
+      "growth"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/business/case_6_exploremydata_sales_quarterly",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Region",
+        "reference_row": 1,
+        "height": 24,
+        "width": 21,
+        "fixed": true,
+        "allow_side": false
+      },
+      {
+        "anchor": "Quarterly Revenue Summary",
+        "reference_row": 27,
+        "height": 10,
+        "width": 6,
+        "fixed": false,
+        "allow_side": true
+      }
+    ]
+  },
+  "integration": {
+    "archive": "sales_transactions_benchmark.zip",
+    "archive_case_path": "sales_transactions_benchmark/data/business/case_exploremydata_sales_quarterly",
+    "package_workbook_sha256": {
+      "input.xlsx": "4b2283e2e2f96813168d06fed26d12f4c1d407ff06b5ad9e118081510db8faab",
+      "gold_output.xlsx": "1f641b2ac1f425b7a76c92a8a5a9b7d3ad4ae2b7c14e17cdff5dc424dc3b0105"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "rev",
+        "to": "agg",
+        "reason": "The downstream result uses the semantic facts or operands produced by rev."
+      },
+      {
+        "from": "date",
+        "to": "agg",
+        "reason": "The downstream result uses the semantic facts or operands produced by date."
+      },
+      {
+        "from": "agg",
+        "to": "wide",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "agg",
+        "to": "growth",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "rev",
+        "to": "grand",
+        "reason": "The downstream result uses the semantic facts or operands produced by rev."
+      },
+      {
+        "from": "grand",
+        "to": "growth",
+        "reason": "The downstream result uses the semantic facts or operands produced by grand."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "unavailable",
+      "checkpoints": [],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

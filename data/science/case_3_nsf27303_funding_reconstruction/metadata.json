@@ -1,0 +1,155 @@
+{
+  "case_id": "TTB_V2_2_NSF27303_FUNDING_RECONSTRUCTION_003",
+  "benchmark_version": "2.2",
+  "case_number": 3,
+  "case_slug": "case_3_nsf27303_funding_reconstruction",
+  "domain": "science",
+  "source_family_id": "NSF27303_Table_3_2",
+  "source": {
+    "source_dataset": "NSF NCSES GSS 2025",
+    "source_instance": "NSF 27-303 Table 3-2",
+    "source_filename": "nsf27303-tab003-002.xlsx",
+    "source_url": "https://ncses.nsf.gov/surveys/graduate-students-postdoctorates-s-e/2025",
+    "license": "NCSES free-use policy (unless copyright specifically noted)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Input observations checked against the official source workbook. No specific copyright notice found in these tables.",
+    "license_url": "https://ncses.nsf.gov/about/contact",
+    "upstream_snapshot_url": "https://ncses.nsf.gov/pubs/nsf27303/assets/data-tables/tables/nsf27303-tab003-002.xlsx"
+  },
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Reconstruct broad-field counts",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Reconstruct broad-field counts",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of agg against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "metrics",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive totals, combined categories and ratios",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive totals, combined categories and ratios",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of metrics against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build two-level headers",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Build two-level headers",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    },
+    {
+      "id": "root",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Reconstruct national root counts",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Reconstruct national root counts",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of root against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "agg",
+      "metrics"
+    ],
+    [
+      "root",
+      "metrics"
+    ]
+  ],
+  "structure_tags": [
+    "S2"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/science/case_3_nsf27303_funding_reconstruction",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Broad field",
+        "reference_row": 1,
+        "height": 27,
+        "width": 18,
+        "fixed": true,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "nsf_funding_benchmark_two_cases.zip",
+    "archive_case_path": "nsf_funding_benchmark/data/science/case_nsf27303_funding_reconstruction",
+    "package_workbook_sha256": {
+      "input.xlsx": "75c5d32eeace85a193dbcd84a13d4d39f0f67da8d5be8f818e8611d6b3e2dc5f",
+      "gold_output.xlsx": "4c1660d0ee89ca01ff1202d3f0035dbaf40059a318263dc3d978cce6b01da167"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "agg",
+        "to": "metrics",
+        "reason": "The downstream result uses the semantic facts or operands produced by agg."
+      },
+      {
+        "from": "root",
+        "to": "metrics",
+        "reason": "The downstream result uses the semantic facts or operands produced by root."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "agg",
+            "root"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_counts.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

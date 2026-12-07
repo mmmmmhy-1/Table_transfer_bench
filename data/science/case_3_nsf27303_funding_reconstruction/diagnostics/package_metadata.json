@@ -1,0 +1,62 @@
+{
+  "domain": "science",
+  "source_file": "nsf27303-tab003-002.xlsx",
+  "source_type": "published_statistical_table",
+  "source_group": "nsf27303_table_3_2",
+  "source_note": "nsf27303-tab003-002.xlsx, Table 3-2 (2025), uploaded source; publication URL and license not independently verified.",
+  "role": "primary",
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "description": "Reconstruct parent and root counts"
+    },
+    {
+      "id": "metrics",
+      "operation": "OP2",
+      "description": "Derive totals, combined categories and ratios"
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "description": "Build two-level headers"
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "agg",
+      "to": "metrics",
+      "type": "data"
+    },
+    {
+      "from": "metrics",
+      "to": "headers",
+      "type": "layout"
+    }
+  ],
+  "record_placement": "inline_rows",
+  "table_blocks": [
+    {
+      "name": "Funding Reconstruction",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 27,
+      "cols": 18,
+      "evaluation_mode": "fixed_template"
+    }
+  ],
+  "intermediate_state_verifiable": true,
+  "composition_diagnostic_suitable": true,
+  "diagnostics": [
+    "E1",
+    "E2"
+  ],
+  "notes": "OP5 is not independently counted for percentage display alone; OP7 refers to explicit structural reconstruction. Static gold values for deterministic evaluation."
+}

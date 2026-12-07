@@ -1,0 +1,120 @@
+{
+  "domain": "business",
+  "source_url": "https://exploremydata.com/datasets/sales-transactions",
+  "source_file": "sales-transactions-100.xlsx",
+  "source_type": "public_synthetic",
+  "source_group": "exploremydata_sales_transactions_100",
+  "role": "primary",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP4",
+    "OP5",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "rev",
+      "operation": "OP2",
+      "description": "Derive transaction revenue from units and price."
+    },
+    {
+      "id": "date",
+      "operation": "OP4",
+      "description": "Extract year and calendar quarter."
+    },
+    {
+      "id": "agg",
+      "operation": "OP3",
+      "description": "Aggregate revenue and units by region, channel, quarter; derive subtotals and overall quarter totals."
+    },
+    {
+      "id": "wide",
+      "operation": "OP1",
+      "description": "Reshape quarterly metrics."
+    },
+    {
+      "id": "growth",
+      "operation": "OP2",
+      "description": "Compute shares and quarter growth from aggregates."
+    },
+    {
+      "id": "pct",
+      "operation": "OP5",
+      "description": "Represent ratios as numeric Excel percentages."
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "description": "Construct merged hierarchical headers and region labels."
+    }
+  ],
+  "dependency_edges": [
+    {
+      "from": "rev",
+      "to": "agg",
+      "type": "data"
+    },
+    {
+      "from": "date",
+      "to": "agg",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "wide",
+      "type": "data"
+    },
+    {
+      "from": "agg",
+      "to": "growth",
+      "type": "data"
+    },
+    {
+      "from": "growth",
+      "to": "pct",
+      "type": "representation"
+    },
+    {
+      "from": "wide",
+      "to": "headers",
+      "type": "layout"
+    }
+  ],
+  "record_placement": "separate_block",
+  "operation_subtypes": [
+    "OP3-G1"
+  ],
+  "table_blocks": [
+    {
+      "name": "Quarterly Sales Report",
+      "anchor": [
+        1,
+        1
+      ],
+      "rows": 24,
+      "cols": 21,
+      "evaluation_mode": "fixed_template"
+    },
+    {
+      "name": "Quarterly Revenue Summary",
+      "anchor": [
+        27,
+        1
+      ],
+      "rows": 10,
+      "cols": 6,
+      "evaluation_mode": "block_relative"
+    }
+  ],
+  "intermediate_verifiable": true,
+  "composition_diagnostic": true,
+  "gold_representation": "Static reference values, computed with decimal arithmetic; formulas not required.",
+  "notes": "Date extraction treated as OP4 candidate; percentage encoding as OP5 candidate; verify against repository taxonomy. Layout edges are not execution requirements.",
+  "diagnostic_stages": [
+    "diagnostics/E1",
+    "diagnostics/E2",
+    "diagnostics/E3"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "case_id": "TTB_V2_2_FIRE1108_POPULATION_HIERARCHY_005",
+  "benchmark_version": "2.2",
+  "case_number": 5,
+  "case_slug": "case_5_fire1108_population_hierarchy",
+  "domain": "environment",
+  "source_family_id": "fire1108_2026",
+  "source": {
+    "source_dataset": "MHCLG Fire statistics",
+    "source_instance": "FIRE1108, Data - population worksheet",
+    "source_filename": "FIRE1108.xlsx",
+    "source_url": "https://www.gov.uk/government/statistical-data-sets/fire-statistics-data-tables",
+    "license": "Open Government Licence v3.0 (Crown copyright)",
+    "source_type": "Published table",
+    "modifications": [
+      "Retained packaged Input and Gold bytes; reference scoring and instructions harmonized locally."
+    ],
+    "verification_note": "Package inputs checked against official workbook data. Contains public sector information licensed under the Open Government Licence v3.0.",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "upstream_snapshot_url": "https://assets.publishing.service.gov.uk/media/6b12cbc2ca4cdd1152c697ce/FIRE1108.xlsx"
+  },
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "pivot",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Align disability counts by area and census year",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Align disability counts by area and census year",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of pivot against the declared business rules."
+      }
+    },
+    {
+      "id": "subtotals",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate category and metro subtotals without NWFC",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate category and metro subtotals without NWFC",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of subtotals against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "grand",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate the nonoverlapping grand total",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Generate the nonoverlapping grand total",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of grand against the declared business rules."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "rates",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive totals and rates from the corresponding counts",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Derive totals and rates from the corresponding counts",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of rates against the declared business rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Encode grouped rows and two-level year headers",
+      "semantic_contract": {
+        "precondition": "Required source facts or derived operands are available.",
+        "semantic_effect": "Encode grouped rows and two-level year headers",
+        "invariant": "Preserve the source facts, grain and declared missing values needed by this task.",
+        "postcondition": "Validate the result of headers against the declared business rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "subtotals",
+      "rates"
+    ],
+    [
+      "grand",
+      "rates"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "case_relative_path": "data/environment/case_5_fire1108_population_hierarchy",
+  "difficulty": "L4",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "rules": {
+    "output_table_blocks": [
+      {
+        "anchor": "Metro Classification",
+        "reference_row": 1,
+        "height": 55,
+        "width": 12,
+        "fixed": false,
+        "allow_side": false
+      }
+    ]
+  },
+  "integration": {
+    "archive": "fire1108_benchmark_AC.zip",
+    "archive_case_path": "case_fire1108_population_hierarchy",
+    "package_workbook_sha256": {
+      "input.xlsx": "cfa06429bf54d6629f7ecf500c498b061a564ea63677d7a5d8c352e11cc49c82",
+      "gold_output.xlsx": "1178b2fa4af727db115af12576b3338477fae3be445e7f4fca06ff71e2d11c3a"
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "subtotals",
+        "to": "rates",
+        "reason": "The downstream result uses the semantic facts or operands produced by subtotals."
+      },
+      {
+        "from": "grand",
+        "to": "rates",
+        "reason": "The downstream result uses the semantic facts or operands produced by grand."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "pivot",
+            "subtotals",
+            "grand"
+          ],
+          "reference_xlsx": "diagnostics/intermediate_counts.xlsx",
+          "semantic_result": "Packaged intermediate workbook for the indicated operations.",
+          "verification_contract": "Retained for case-level diagnostic review."
+        }
+      ],
+      "rationale": "Original intermediate workbooks are retained as research assets where supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
+    }
+  }
+}

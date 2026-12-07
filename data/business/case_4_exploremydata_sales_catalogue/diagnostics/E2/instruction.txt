@@ -1,0 +1,1 @@
+Create output.xlsx with one sheet named Result, headers at A1. Preserve transaction order and fields; append revenue = units * unit_price. Use numeric metrics and full precision.

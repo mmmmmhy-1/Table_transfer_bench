@@ -1,0 +1,1 @@
+Create output.xlsx with one sheet named Result, headers at A1. Aggregate by region, channel, year, quarter; include all Cartesian combinations, sorted by those keys, filling no-transaction groups with zero. Output region, channel, year, quarter, units, revenue. Use numeric metrics and full precision.
