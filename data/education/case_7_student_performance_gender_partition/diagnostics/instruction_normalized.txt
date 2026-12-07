@@ -1,0 +1,2 @@
+From input.xlsx, output Data sheet with original headers and row order. Normalize Admission Year, Completed Credits and Daily Study Hours to numbers; preserve every other value. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

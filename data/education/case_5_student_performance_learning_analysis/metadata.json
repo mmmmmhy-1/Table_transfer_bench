@@ -1,0 +1,452 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_005",
+  "case_number": 5,
+  "case_slug": "case_5_student_performance_learning_analysis",
+  "case_relative_path": "data/education/case_5_student_performance_learning_analysis",
+  "domain": "education",
+  "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+  "source": {
+    "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+    "source_instance": "Uploaded 1194 data rows; 31 source columns; header excluded",
+    "source_filename": "Students_Performance_data_set.xlsx",
+    "source_url": "https://data.mendeley.com/datasets/dc3797vf3t/1",
+    "dataset_url": "https://doi.org/10.17632/dc3797vf3t.1",
+    "license": "CC BY 4.0 (published dataset; uploaded copy not byte-verified against repository)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_type": "public_dataset_derived",
+    "source_sha256": "04ebaf9f3a047afe96d9bff22dbe65b2a320e6395f230032735495e7e58277cf",
+    "attribution": "Rahman, Arifa Tur; Lamia, Suhala; Shishir, Arafat Hossain; Barsa, Maria Misty (2024), Students_Academic_ Performance_Evaluation_Dataset, Mendeley Data, V1, doi:10.17632/dc3797vf3t.1",
+    "modifications": [
+      "Project only task-relevant fields; retain all 1194 source records. Rename selected headers, add deterministic R0001...R1194 IDs in source order. Preserve source value types in Input.",
+      "Exclude health, disability, family income and other unnecessary background data."
+    ],
+    "selected_source_columns": {
+      "Learning Mode": "What is your preferable learning mode?",
+      "Daily Study Hours": "How many hour do you study daily?",
+      "Daily Social Media Hours": "How many hour do you spent daily in social media?",
+      "Attendance (%)": "Average attendance on class",
+      "Previous SGPA": "What was your previous SGPA?",
+      "Current CGPA": "What is your current CGPA?"
+    },
+    "verification_note": "Publisher landing page confirms CC BY 4.0. Case workbooks preserve the supplied research copy; publisher byte identity was not verified."
+  },
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP5",
+    "OP7"
+  ],
+  "primary_operation": "OP5",
+  "operation_nodes": [
+    {
+      "id": "normalize_numeric",
+      "operation": "OP5",
+      "subtype": "N2",
+      "target": "Normalize hours and attendance",
+      "preconditions": "Selected original values",
+      "semantic_effect": "Normalize hours and attendance",
+      "invariants": "Keep zero and ID",
+      "postconditions": "Numeric hours and attendance midpoint",
+      "semantic_contract": {
+        "precondition": "Original source values and the task-defined representation or mapping.",
+        "semantic_effect": "Normalize hours and attendance",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Normalize hours and attendance against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "derive_gap",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Study-social gap",
+      "preconditions": "Normalized hours",
+      "semantic_effect": "Study-social gap",
+      "invariants": "No source score alteration",
+      "postconditions": "Difference",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Study-social gap",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Study-social gap against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "study_band",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Study time band",
+      "preconditions": "Normalized study hours",
+      "semantic_effect": "Study time band",
+      "invariants": "Each student has exactly one band",
+      "postconditions": "Specified thresholds",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Study time band",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Study time band against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "allocation_status",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Classify time allocation",
+      "preconditions": "Gap semantics",
+      "semantic_effect": "Classify time allocation",
+      "invariants": "One status per ID",
+      "postconditions": "Sign-based classification",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Classify time allocation",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Classify time allocation against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "cgpa_band",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Classify CGPA",
+      "preconditions": "Original CGPA",
+      "semantic_effect": "Classify CGPA",
+      "invariants": "Keep original grades",
+      "postconditions": "Specified thresholds",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Classify CGPA",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Classify CGPA against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "mode_summary",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Mode and study-band summaries",
+      "preconditions": "Normalized attendance, study band and allocation status",
+      "semantic_effect": "Mode and study-band summaries",
+      "invariants": "Count each ID once",
+      "postconditions": "Group counts and means",
+      "record_placement": "separate_block",
+      "output_block_ids": [
+        "mode_summary"
+      ],
+      "semantic_contract": {
+        "precondition": "Eligible source records, group keys, and the task’s aggregation or generation rules.",
+        "semantic_effect": "Mode and study-band summaries",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Mode and study-band summaries against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild grouped headers",
+      "preconditions": "Field semantics",
+      "semantic_effect": "Rebuild grouped headers",
+      "invariants": "No changes to facts",
+      "postconditions": "Two-level semantic headers",
+      "semantic_contract": {
+        "precondition": "Source or required target hierarchy and the applicable child fields or records.",
+        "semantic_effect": "Rebuild grouped headers",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Rebuild grouped headers against the declared fields, keys, values and output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "normalize_numeric",
+      "derive_gap"
+    ],
+    [
+      "normalize_numeric",
+      "study_band"
+    ],
+    [
+      "derive_gap",
+      "allocation_status"
+    ],
+    [
+      "normalize_numeric",
+      "mode_summary"
+    ],
+    [
+      "study_band",
+      "mode_summary"
+    ],
+    [
+      "allocation_status",
+      "mode_summary"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "local_candidate",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 1194,
+    "columns": 7
+  },
+  "gold_table_stats": {
+    "detail_rows": 1194,
+    "detail_columns": 11,
+    "summary_rows": 6,
+    "formula_count": 4806
+  },
+  "rules": {
+    "rounding": "Full precision; formatting only",
+    "zero_policy": "Preserve original zeros",
+    "color_evaluated": false,
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Learning Analysis",
+          "blocks": [
+            {
+              "block_id": "student_profile",
+              "title": "Student Learning Profile",
+              "header_depth": 2,
+              "key_columns": [
+                "Record ID"
+              ],
+              "grain": "one student",
+              "row_order": "as instructed",
+              "reference_start_row": 1,
+              "height": 1197,
+              "width": 11,
+              "expected_rows": 1194,
+              "header_paths": [
+                [
+                  "Identity",
+                  "Record ID"
+                ],
+                [
+                  "Identity",
+                  "Learning Mode"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Study Hours"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Social Media Hours"
+                ],
+                [
+                  "Learning behavior",
+                  "Attendance (%)"
+                ],
+                [
+                  "Academic results",
+                  "Previous SGPA"
+                ],
+                [
+                  "Academic results",
+                  "Current CGPA"
+                ],
+                [
+                  "Derived indicators",
+                  "Study-Social Gap"
+                ],
+                [
+                  "Derived indicators",
+                  "Study Time Band"
+                ],
+                [
+                  "Derived indicators",
+                  "Time Allocation Status"
+                ],
+                [
+                  "Derived indicators",
+                  "CGPA Band"
+                ]
+              ],
+              "display_formats": {}
+            },
+            {
+              "block_id": "mode_summary",
+              "title": "Learning Mode Performance Summary",
+              "header_depth": 2,
+              "key_columns": [
+                "Learning Mode",
+                "Study Time Band"
+              ],
+              "grain": "one observed mode and study-time band",
+              "row_order": "as instructed",
+              "reference_start_row": 1200,
+              "height": 9,
+              "width": 7,
+              "expected_rows": 6,
+              "header_paths": [
+                [
+                  "Group",
+                  "Learning Mode"
+                ],
+                [
+                  "Group",
+                  "Study Time Band"
+                ],
+                [
+                  "Students",
+                  "Student Count"
+                ],
+                [
+                  "Academic performance",
+                  "Mean CGPA"
+                ],
+                [
+                  "Academic performance",
+                  "Mean Attendance (%)"
+                ],
+                [
+                  "Time allocation",
+                  "Study More Count"
+                ],
+                [
+                  "Time allocation",
+                  "Social More Count"
+                ]
+              ],
+              "display_formats": {
+                "4": "0.0000",
+                "5": "0.00"
+              },
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "student_profile",
+                "min_blank_rows": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "normalize_numeric",
+        "to": "derive_gap",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "normalize_numeric",
+        "to": "study_band",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "derive_gap",
+        "to": "allocation_status",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "normalize_numeric",
+        "to": "mode_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "study_band",
+        "to": "mode_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "allocation_status",
+        "to": "mode_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      }
+    ],
+    "parallel_operations": [
+      [
+        "normalize_numeric",
+        "cgpa_band",
+        "headers"
+      ],
+      [
+        "derive_gap",
+        "study_band",
+        "cgpa_band",
+        "headers"
+      ]
+    ],
+    "ordering_constraints": [
+      "Output order follows instructions; not execution edges."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Intermediate tables contain independently checkable record-level or group-level semantic results.",
+      "checkpoints": [
+        {
+          "after_node": "normalize_numeric",
+          "semantic_result": "normalized",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/normalized_gold.xlsx"
+        },
+        {
+          "after_node": "allocation_status",
+          "semantic_result": "classified",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/classified_gold.xlsx"
+        },
+        {
+          "after_node": "mode_summary",
+          "semantic_result": "summary",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/summary_gold.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "Single-stage and oracle tasks are provided; not all possible ablations are implemented.",
+      "tasks": [
+        "normalized",
+        "classified",
+        "summary"
+      ],
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "numeric_abs_tol": 1e-08,
+    "numeric_rel_tol": 1e-09,
+    "formula_support": "Compare numeric/string cached results or literal values; uncached formulas must be recalculated before evaluation. Strict required layout and merge ranges; no style scoring.",
+    "reference_gold_success": 1,
+    "regression_tests_passed": 6,
+    "diagnostic_reference_checks_passed": 3
+  },
+  "publication_policy": "Public reproducibility example with disclosed Gold. Use as a development example. Keep this source family in one split.",
+  "integration": {
+    "archive": "Student_Performance_Three_Cases_V2_2.zip",
+    "archive_case_path": "data/education/case_5_student_performance_learning_analysis",
+    "package_workbook_sha256": {
+      "input.xlsx": "d42b3bb57301e7034bf37fa37e1e68de984b1940152da8366bfc8571027e463a",
+      "gold_output.xlsx": "a42806e087830fbd1ce5148c66510e8a7e0b7dab2f917cee23bfec9f85528bae"
+    },
+    "standards_revision": "2026-12-02 Table Blocks / OP3"
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "At least three distinct OP classes."
+}

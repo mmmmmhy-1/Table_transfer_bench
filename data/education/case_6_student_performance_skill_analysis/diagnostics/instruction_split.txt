@@ -1,0 +1,2 @@
+From input.xlsx, output Data sheet: Record ID, Raw Skill Tokens. Split at commas, trim, join tokens with semicolon and space. Keep input order. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

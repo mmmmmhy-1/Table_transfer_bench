@@ -1,0 +1,20 @@
+{
+  "partition": {
+    "gold": "partition_gold.xlsx",
+    "instruction": "instruction_partition.txt",
+    "canonical": "partition_canonical.json",
+    "input": "../input.xlsx"
+  },
+  "normalized": {
+    "gold": "normalized_gold.xlsx",
+    "instruction": "instruction_normalized.txt",
+    "canonical": "normalized_canonical.json",
+    "input": "../input.xlsx"
+  },
+  "summary": {
+    "gold": "summary_gold.xlsx",
+    "instruction": "instruction_summary.txt",
+    "canonical": "summary_canonical.json",
+    "input": "normalized_gold.xlsx"
+  }
+}

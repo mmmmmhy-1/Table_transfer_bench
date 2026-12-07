@@ -1,0 +1,2 @@
+From input.xlsx, output a single Data sheet with the input headers in the same order and all records in input order, converting study/social hours to numbers and attendance 94-98 to 96, preserving other values. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

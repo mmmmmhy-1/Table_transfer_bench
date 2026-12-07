@@ -1,0 +1,2689 @@
+student_id,field,input_cell,output_cell,value
+F01,ClassTime,Gradebook!E2,Grade Audit!A4,0
+F01,StudentID,Gradebook!A2,Grade Audit!B4,F01
+F01,Gender,Gradebook!B2,Grade Audit!C4,1
+F01,Program,Gradebook!C2,Grade Audit!D4,1
+F01,YearLevel,Gradebook!D2,Grade Audit!E4,3
+F01,QuizTotal,Gradebook!F2,Grade Audit!F4,24
+F01,Project,Gradebook!G2,Grade Audit!G4,15
+F01,Midterm,Gradebook!H2,Grade Audit!H4,21.189285714285713
+F01,Final,Gradebook!I2,Grade Audit!I4,22.68
+F01,Attendance,Gradebook!J2,Grade Audit!J4,10
+F01,Participation,Gradebook!K2,Grade Audit!K4,0.7647058823529411
+F01,Assignment on time percent,Gradebook!M2,Grade Audit!L4,100
+F01,Page Views,Gradebook!N2,Grade Audit!M4,1088
+F01,FinalGrade,Gradebook!L2,Grade Audit!N4,92.86928571428572
+F02,ClassTime,Gradebook!E3,Grade Audit!A4,0
+F02,StudentID,Gradebook!A3,Grade Audit!B5,F02
+F02,Gender,Gradebook!B3,Grade Audit!C5,0
+F02,Program,Gradebook!C3,Grade Audit!D5,1
+F02,YearLevel,Gradebook!D3,Grade Audit!E5,3
+F02,QuizTotal,Gradebook!F3,Grade Audit!F5,22.413999999999998
+F02,Project,Gradebook!G3,Grade Audit!G5,14.2
+F02,Midterm,Gradebook!H3,Grade Audit!H5,18.21428571428571
+F02,Final,Gradebook!I3,Grade Audit!I5,19.822499999999998
+F02,Attendance,Gradebook!J3,Grade Audit!J5,10
+F02,Participation,Gradebook!K3,Grade Audit!K5,0.35294117647058826
+F02,Assignment on time percent,Gradebook!M3,Grade Audit!L5,50
+F02,Page Views,Gradebook!N3,Grade Audit!M5,998
+F02,FinalGrade,Gradebook!L3,Grade Audit!N5,84.65078571428572
+F03,ClassTime,Gradebook!E4,Grade Audit!A4,0
+F03,StudentID,Gradebook!A4,Grade Audit!B6,F03
+F03,Gender,Gradebook!B4,Grade Audit!C6,0
+F03,Program,Gradebook!C4,Grade Audit!D6,2
+F03,YearLevel,Gradebook!D4,Grade Audit!E6,4
+F03,QuizTotal,Gradebook!F4,Grade Audit!F6,23.207
+F03,Project,Gradebook!G4,Grade Audit!G6,15
+F03,Midterm,Gradebook!H4,Grade Audit!H6,22.142857142857142
+F03,Final,Gradebook!I4,Grade Audit!I6,24.25
+F03,Attendance,Gradebook!J4,Grade Audit!J6,10
+F03,Participation,Gradebook!K4,Grade Audit!K6,0.6470588235294118
+F03,Assignment on time percent,Gradebook!M4,Grade Audit!L6,100
+F03,Page Views,Gradebook!N4,Grade Audit!M6,581
+F03,FinalGrade,Gradebook!L4,Grade Audit!N6,94.59985714285715
+F04,ClassTime,Gradebook!E5,Grade Audit!A4,0
+F04,StudentID,Gradebook!A5,Grade Audit!B7,F04
+F04,Gender,Gradebook!B5,Grade Audit!C7,1
+F04,Program,Gradebook!C5,Grade Audit!D7,1
+F04,YearLevel,Gradebook!D5,Grade Audit!E7,2
+F04,QuizTotal,Gradebook!F5,Grade Audit!F7,18.68
+F04,Project,Gradebook!G5,Grade Audit!G7,14.9
+F04,Midterm,Gradebook!H5,Grade Audit!H7,15.239285714285714
+F04,Final,Gradebook!I5,Grade Audit!I7,17.65
+F04,Attendance,Gradebook!J5,Grade Audit!J7,10
+F04,Participation,Gradebook!K5,Grade Audit!K7,0.23529411764705882
+F04,Assignment on time percent,Gradebook!M5,Grade Audit!L7,100
+F04,Page Views,Gradebook!N5,Grade Audit!M7,401
+F04,FinalGrade,Gradebook!L5,Grade Audit!N7,76.46928571428572
+F05,ClassTime,Gradebook!E6,Grade Audit!A4,0
+F05,StudentID,Gradebook!A6,Grade Audit!B8,F05
+F05,Gender,Gradebook!B6,Grade Audit!C8,0
+F05,Program,Gradebook!C6,Grade Audit!D8,1
+F05,YearLevel,Gradebook!D6,Grade Audit!E8,4
+F05,QuizTotal,Gradebook!F6,Grade Audit!F8,22.499999999999996
+F05,Project,Gradebook!G6,Grade Audit!G8,15.3
+F05,Midterm,Gradebook!H6,Grade Audit!H8,17.617857142857144
+F05,Final,Gradebook!I6,Grade Audit!I8,23.395
+F05,Attendance,Gradebook!J6,Grade Audit!J8,10
+F05,Participation,Gradebook!K6,Grade Audit!K8,0.058823529411764705
+F05,Assignment on time percent,Gradebook!M6,Grade Audit!L8,100
+F05,Page Views,Gradebook!N6,Grade Audit!M8,771
+F05,FinalGrade,Gradebook!L6,Grade Audit!N8,88.81285714285714
+F06,ClassTime,Gradebook!E7,Grade Audit!A4,0
+F06,StudentID,Gradebook!A7,Grade Audit!B9,F06
+F06,Gender,Gradebook!B7,Grade Audit!C9,1
+F06,Program,Gradebook!C7,Grade Audit!D9,1
+F06,YearLevel,Gradebook!D7,Grade Audit!E9,4
+F06,QuizTotal,Gradebook!F7,Grade Audit!F9,19.342
+F06,Project,Gradebook!G7,Grade Audit!G9,14.4
+F06,Midterm,Gradebook!H7,Grade Audit!H9,16.457142857142856
+F06,Final,Gradebook!I7,Grade Audit!I9,13.4825
+F06,Attendance,Gradebook!J7,Grade Audit!J9,8.200000000000001
+F06,Participation,Gradebook!K7,Grade Audit!K9,0.058823529411764705
+F06,Assignment on time percent,Gradebook!M7,Grade Audit!L9,100
+F06,Page Views,Gradebook!N7,Grade Audit!M9,591
+F06,FinalGrade,Gradebook!L7,Grade Audit!N9,71.88164285714285
+F07,ClassTime,Gradebook!E8,Grade Audit!A4,0
+F07,StudentID,Gradebook!A8,Grade Audit!B10,F07
+F07,Gender,Gradebook!B8,Grade Audit!C10,0
+F07,Program,Gradebook!C8,Grade Audit!D10,1
+F07,YearLevel,Gradebook!D8,Grade Audit!E10,3
+F07,QuizTotal,Gradebook!F8,Grade Audit!F10,21.947
+F07,Project,Gradebook!G8,Grade Audit!G10,14.9
+F07,Midterm,Gradebook!H8,Grade Audit!H10,16.310714285714287
+F07,Final,Gradebook!I8,Grade Audit!I10,17.7425
+F07,Attendance,Gradebook!J8,Grade Audit!J10,8.600000000000001
+F07,Participation,Gradebook!K8,Grade Audit!K10,0.11764705882352941
+F07,Assignment on time percent,Gradebook!M8,Grade Audit!L10,100
+F07,Page Views,Gradebook!N8,Grade Audit!M10,772
+F07,FinalGrade,Gradebook!L8,Grade Audit!N10,79.50021428571429
+F08,ClassTime,Gradebook!E9,Grade Audit!A4,0
+F08,StudentID,Gradebook!A9,Grade Audit!B11,F08
+F08,Gender,Gradebook!B9,Grade Audit!C11,0
+F08,Program,Gradebook!C9,Grade Audit!D11,1
+F08,YearLevel,Gradebook!D9,Grade Audit!E11,3
+F08,QuizTotal,Gradebook!F9,Grade Audit!F11,17.987
+F08,Project,Gradebook!G9,Grade Audit!G11,14.9
+F08,Midterm,Gradebook!H9,Grade Audit!H11,12.142857142857142
+F08,Final,Gradebook!I9,Grade Audit!I11,15.992499999999998
+F08,Attendance,Gradebook!J9,Grade Audit!J11,6.8999999999999995
+F08,Participation,Gradebook!K9,Grade Audit!K11,0.058823529411764705
+F08,Assignment on time percent,Gradebook!M9,Grade Audit!L11,100
+F08,Page Views,Gradebook!N9,Grade Audit!M11,364
+F08,FinalGrade,Gradebook!L9,Grade Audit!N11,67.92235714285714
+F09,ClassTime,Gradebook!E10,Grade Audit!A4,0
+F09,StudentID,Gradebook!A10,Grade Audit!B12,F09
+F09,Gender,Gradebook!B10,Grade Audit!C12,1
+F09,Program,Gradebook!C10,Grade Audit!D12,1
+F09,YearLevel,Gradebook!D10,Grade Audit!E12,3
+F09,QuizTotal,Gradebook!F10,Grade Audit!F12,23.11
+F09,Project,Gradebook!G10,Grade Audit!G12,15
+F09,Midterm,Gradebook!H10,Grade Audit!H12,17.142857142857142
+F09,Final,Gradebook!I10,Grade Audit!I12,18.345
+F09,Attendance,Gradebook!J10,Grade Audit!J12,10
+F09,Participation,Gradebook!K10,Grade Audit!K12,0.9411764705882353
+F09,Assignment on time percent,Gradebook!M10,Grade Audit!L12,100
+F09,Page Views,Gradebook!N10,Grade Audit!M12,538
+F09,FinalGrade,Gradebook!L10,Grade Audit!N12,88.59785714285714
+F10,ClassTime,Gradebook!E11,Grade Audit!A4,0
+F10,StudentID,Gradebook!A11,Grade Audit!B13,F10
+F10,Gender,Gradebook!B11,Grade Audit!C13,0
+F10,Program,Gradebook!C11,Grade Audit!D13,1
+F10,YearLevel,Gradebook!D11,Grade Audit!E13,3
+F10,QuizTotal,Gradebook!F11,Grade Audit!F13,20.759999999999998
+F10,Project,Gradebook!G11,Grade Audit!G13,14.9
+F10,Midterm,Gradebook!H11,Grade Audit!H13,19.642857142857142
+F10,Final,Gradebook!I11,Grade Audit!I13,21.23
+F10,Attendance,Gradebook!J11,Grade Audit!J13,10
+F10,Participation,Gradebook!K11,Grade Audit!K13,0.17647058823529413
+F10,Assignment on time percent,Gradebook!M11,Grade Audit!L13,100
+F10,Page Views,Gradebook!N11,Grade Audit!M13,911
+F10,FinalGrade,Gradebook!L11,Grade Audit!N13,86.53285714285714
+F11,ClassTime,Gradebook!E12,Grade Audit!A4,0
+F11,StudentID,Gradebook!A12,Grade Audit!B14,F11
+F11,Gender,Gradebook!B12,Grade Audit!C14,1
+F11,Program,Gradebook!C12,Grade Audit!D14,1
+F11,YearLevel,Gradebook!D12,Grade Audit!E14,3
+F11,QuizTotal,Gradebook!F12,Grade Audit!F14,20.886
+F11,Project,Gradebook!G12,Grade Audit!G14,14.2
+F11,Midterm,Gradebook!H12,Grade Audit!H14,19.882142857142856
+F11,Final,Gradebook!I12,Grade Audit!I14,18.64
+F11,Attendance,Gradebook!J12,Grade Audit!J14,10
+F11,Participation,Gradebook!K12,Grade Audit!K14,0.47058823529411764
+F11,Assignment on time percent,Gradebook!M12,Grade Audit!L14,50
+F11,Page Views,Gradebook!N12,Grade Audit!M14,576
+F11,FinalGrade,Gradebook!L12,Grade Audit!N14,83.60814285714285
+F12,ClassTime,Gradebook!E13,Grade Audit!A4,0
+F12,StudentID,Gradebook!A13,Grade Audit!B15,F12
+F12,Gender,Gradebook!B13,Grade Audit!C15,1
+F12,Program,Gradebook!C13,Grade Audit!D15,1
+F12,YearLevel,Gradebook!D13,Grade Audit!E15,3
+F12,QuizTotal,Gradebook!F13,Grade Audit!F15,18.342999999999996
+F12,Project,Gradebook!G13,Grade Audit!G15,15.3
+F12,Midterm,Gradebook!H13,Grade Audit!H15,23.57142857142857
+F12,Final,Gradebook!I13,Grade Audit!I15,18.985
+F12,Attendance,Gradebook!J13,Grade Audit!J15,10
+F12,Participation,Gradebook!K13,Grade Audit!K15,0.8235294117647058
+F12,Assignment on time percent,Gradebook!M13,Grade Audit!L15,100
+F12,Page Views,Gradebook!N13,Grade Audit!M15,589
+F12,FinalGrade,Gradebook!L13,Grade Audit!N15,86.19942857142857
+F13,ClassTime,Gradebook!E14,Grade Audit!A4,0
+F13,StudentID,Gradebook!A14,Grade Audit!B16,F13
+F13,Gender,Gradebook!B14,Grade Audit!C16,1
+F13,Program,Gradebook!C14,Grade Audit!D16,2
+F13,YearLevel,Gradebook!D14,Grade Audit!E16,3
+F13,QuizTotal,Gradebook!F14,Grade Audit!F16,21.150000000000002
+F13,Project,Gradebook!G14,Grade Audit!G16,15
+F13,Midterm,Gradebook!H14,Grade Audit!H16,26.071428571428573
+F13,Final,Gradebook!I14,Grade Audit!I16,22.5075
+F13,Attendance,Gradebook!J14,Grade Audit!J16,10
+F13,Participation,Gradebook!K14,Grade Audit!K16,1
+F13,Assignment on time percent,Gradebook!M14,Grade Audit!L16,100
+F13,Page Views,Gradebook!N14,Grade Audit!M16,512
+F13,FinalGrade,Gradebook!L14,Grade Audit!N16,99.72892857142858
+F14,ClassTime,Gradebook!E15,Grade Audit!A4,0
+F14,StudentID,Gradebook!A15,Grade Audit!B17,F14
+F14,Gender,Gradebook!B15,Grade Audit!C17,0
+F14,Program,Gradebook!C15,Grade Audit!D17,1
+F14,YearLevel,Gradebook!D15,Grade Audit!E17,3
+F14,QuizTotal,Gradebook!F15,Grade Audit!F17,22.290999999999997
+F14,Project,Gradebook!G15,Grade Audit!G17,14.2
+F14,Midterm,Gradebook!H15,Grade Audit!H17,15.775
+F14,Final,Gradebook!I15,Grade Audit!I17,19.8825
+F14,Attendance,Gradebook!J15,Grade Audit!J17,8.200000000000001
+F14,Participation,Gradebook!K15,Grade Audit!K17,0.5294117647058824
+F14,Assignment on time percent,Gradebook!M15,Grade Audit!L17,17
+F14,Page Views,Gradebook!N15,Grade Audit!M17,1759
+F14,FinalGrade,Gradebook!L15,Grade Audit!N17,80.34849999999999
+F15,ClassTime,Gradebook!E16,Grade Audit!A4,0
+F15,StudentID,Gradebook!A16,Grade Audit!B18,F15
+F15,Gender,Gradebook!B16,Grade Audit!C18,1
+F15,Program,Gradebook!C16,Grade Audit!D18,1
+F15,YearLevel,Gradebook!D16,Grade Audit!E18,3
+F15,QuizTotal,Gradebook!F16,Grade Audit!F18,18.331999999999997
+F15,Project,Gradebook!G16,Grade Audit!G18,14.2
+F15,Midterm,Gradebook!H16,Grade Audit!H18,20.775000000000002
+F15,Final,Gradebook!I16,Grade Audit!I18,22.6175
+F15,Attendance,Gradebook!J16,Grade Audit!J18,10
+F15,Participation,Gradebook!K16,Grade Audit!K18,0.17647058823529413
+F15,Assignment on time percent,Gradebook!M16,Grade Audit!L18,50
+F15,Page Views,Gradebook!N16,Grade Audit!M18,612
+F15,FinalGrade,Gradebook!L16,Grade Audit!N18,85.9245
+F16,ClassTime,Gradebook!E17,Grade Audit!A4,0
+F16,StudentID,Gradebook!A17,Grade Audit!B19,F16
+F16,Gender,Gradebook!B17,Grade Audit!C19,1
+F16,Program,Gradebook!C17,Grade Audit!D19,1
+F16,YearLevel,Gradebook!D17,Grade Audit!E19,3
+F16,QuizTotal,Gradebook!F17,Grade Audit!F19,19.756
+F16,Project,Gradebook!G17,Grade Audit!G19,14.4
+F16,Midterm,Gradebook!H17,Grade Audit!H19,20
+F16,Final,Gradebook!I17,Grade Audit!I19,17.8325
+F16,Attendance,Gradebook!J17,Grade Audit!J19,8.700000000000001
+F16,Participation,Gradebook!K17,Grade Audit!K19,0.11764705882352941
+F16,Assignment on time percent,Gradebook!M17,Grade Audit!L19,100
+F16,Page Views,Gradebook!N17,Grade Audit!M19,907
+F16,FinalGrade,Gradebook!L17,Grade Audit!N19,80.6885
+F17,ClassTime,Gradebook!E18,Grade Audit!A4,0
+F17,StudentID,Gradebook!A18,Grade Audit!B20,F17
+F17,Gender,Gradebook!B18,Grade Audit!C20,0
+F17,Program,Gradebook!C18,Grade Audit!D20,1
+F17,YearLevel,Gradebook!D18,Grade Audit!E20,3
+F17,QuizTotal,Gradebook!F18,Grade Audit!F20,21.218999999999998
+F17,Project,Gradebook!G18,Grade Audit!G20,14.9
+F17,Midterm,Gradebook!H18,Grade Audit!H20,12.025
+F17,Final,Gradebook!I18,Grade Audit!I20,16.6525
+F17,Attendance,Gradebook!J18,Grade Audit!J20,8.700000000000001
+F17,Participation,Gradebook!K18,Grade Audit!K20,0.17647058823529413
+F17,Assignment on time percent,Gradebook!M18,Grade Audit!L20,100
+F17,Page Views,Gradebook!N18,Grade Audit!M20,634
+F17,FinalGrade,Gradebook!L18,Grade Audit!N20,73.4965
+F18,ClassTime,Gradebook!E19,Grade Audit!A4,0
+F18,StudentID,Gradebook!A19,Grade Audit!B21,F18
+F18,Gender,Gradebook!B19,Grade Audit!C21,1
+F18,Program,Gradebook!C19,Grade Audit!D21,1
+F18,YearLevel,Gradebook!D19,Grade Audit!E21,3
+F18,QuizTotal,Gradebook!F19,Grade Audit!F21,15.343999999999996
+F18,Project,Gradebook!G19,Grade Audit!G21,14.9
+F18,Midterm,Gradebook!H19,Grade Audit!H21,13.482142857142856
+F18,Final,Gradebook!I19,Grade Audit!I21,14.3275
+F18,Attendance,Gradebook!J19,Grade Audit!J21,7.500000000000001
+F18,Participation,Gradebook!K19,Grade Audit!K21,0.35294117647058826
+F18,Assignment on time percent,Gradebook!M19,Grade Audit!L21,100
+F18,Page Views,Gradebook!N19,Grade Audit!M21,2000
+F18,FinalGrade,Gradebook!L19,Grade Audit!N21,65.55364285714286
+F19,ClassTime,Gradebook!E20,Grade Audit!A4,0
+F19,StudentID,Gradebook!A20,Grade Audit!B22,F19
+F19,Gender,Gradebook!B20,Grade Audit!C22,0
+F19,Program,Gradebook!C20,Grade Audit!D22,1
+F19,YearLevel,Gradebook!D20,Grade Audit!E22,3
+F19,QuizTotal,Gradebook!F20,Grade Audit!F22,19.237
+F19,Project,Gradebook!G20,Grade Audit!G22,14.2
+F19,Midterm,Gradebook!H20,Grade Audit!H22,18.364285714285714
+F19,Final,Gradebook!I20,Grade Audit!I22,14.3675
+F19,Attendance,Gradebook!J20,Grade Audit!J22,3.900000000000001
+F19,Participation,Gradebook!K20,Grade Audit!K22,0.35294117647058826
+F19,Assignment on time percent,Gradebook!M20,Grade Audit!L22,100
+F19,Page Views,Gradebook!N20,Grade Audit!M22,1823
+F19,FinalGrade,Gradebook!L20,Grade Audit!N22,70.06878571428572
+F20,ClassTime,Gradebook!E21,Grade Audit!A4,0
+F20,StudentID,Gradebook!A21,Grade Audit!B23,F20
+F20,Gender,Gradebook!B21,Grade Audit!C23,0
+F20,Program,Gradebook!C21,Grade Audit!D23,1
+F20,YearLevel,Gradebook!D21,Grade Audit!E23,4
+F20,QuizTotal,Gradebook!F21,Grade Audit!F23,19.342
+F20,Project,Gradebook!G21,Grade Audit!G23,15.3
+F20,Midterm,Gradebook!H21,Grade Audit!H23,12.5
+F20,Final,Gradebook!I21,Grade Audit!I23,11.4375
+F20,Attendance,Gradebook!J21,Grade Audit!J23,10
+F20,Participation,Gradebook!K21,Grade Audit!K23,0.058823529411764705
+F20,Assignment on time percent,Gradebook!M21,Grade Audit!L23,50
+F20,Page Views,Gradebook!N21,Grade Audit!M23,463
+F20,FinalGrade,Gradebook!L21,Grade Audit!N23,68.5795
+F21,ClassTime,Gradebook!E22,Grade Audit!A4,0
+F21,StudentID,Gradebook!A22,Grade Audit!B24,F21
+F21,Gender,Gradebook!B22,Grade Audit!C24,0
+F21,Program,Gradebook!C22,Grade Audit!D24,1
+F21,YearLevel,Gradebook!D22,Grade Audit!E24,3
+F21,QuizTotal,Gradebook!F22,Grade Audit!F24,20.241999999999997
+F21,Project,Gradebook!G22,Grade Audit!G24,15.3
+F21,Midterm,Gradebook!H22,Grade Audit!H24,22.5
+F21,Final,Gradebook!I22,Grade Audit!I24,24.3675
+F21,Attendance,Gradebook!J22,Grade Audit!J24,10
+F21,Participation,Gradebook!K22,Grade Audit!K24,0.23529411764705882
+F21,Assignment on time percent,Gradebook!M22,Grade Audit!L24,100
+F21,Page Views,Gradebook!N22,Grade Audit!M24,601
+F21,FinalGrade,Gradebook!L22,Grade Audit!N24,92.40950000000001
+F22,ClassTime,Gradebook!E23,Grade Audit!A4,0
+F22,StudentID,Gradebook!A23,Grade Audit!B25,F22
+F22,Gender,Gradebook!B23,Grade Audit!C25,0
+F22,Program,Gradebook!C23,Grade Audit!D25,1
+F22,YearLevel,Gradebook!D23,Grade Audit!E25,3
+F22,QuizTotal,Gradebook!F23,Grade Audit!F25,18.507999999999996
+F22,Project,Gradebook!G23,Grade Audit!G25,14.4
+F22,Midterm,Gradebook!H23,Grade Audit!H25,14.882142857142858
+F22,Final,Gradebook!I23,Grade Audit!I25,16.9825
+F22,Attendance,Gradebook!J23,Grade Audit!J25,5.699999999999999
+F22,Participation,Gradebook!K23,Grade Audit!K25,0.11764705882352941
+F22,Assignment on time percent,Gradebook!M23,Grade Audit!L25,100
+F22,Page Views,Gradebook!N23,Grade Audit!M25,1347
+F22,FinalGrade,Gradebook!L23,Grade Audit!N25,70.47264285714286
+F23,ClassTime,Gradebook!E24,Grade Audit!A4,0
+F23,StudentID,Gradebook!A24,Grade Audit!B26,F23
+F23,Gender,Gradebook!B24,Grade Audit!C26,0
+F23,Program,Gradebook!C24,Grade Audit!D26,1
+F23,YearLevel,Gradebook!D24,Grade Audit!E26,3
+F23,QuizTotal,Gradebook!F24,Grade Audit!F26,8.554999999999998
+F23,Project,Gradebook!G24,Grade Audit!G26,0
+F23,Midterm,Gradebook!H24,Grade Audit!H26,11.310714285714287
+F23,Final,Gradebook!I24,Grade Audit!I26,0.75
+F23,Attendance,Gradebook!J24,Grade Audit!J26,6.800000000000001
+F23,Participation,Gradebook!K24,Grade Audit!K26,0.17647058823529413
+F23,Assignment on time percent,Gradebook!M24,Grade Audit!L26,100
+F23,Page Views,Gradebook!N24,Grade Audit!M26,423
+F23,FinalGrade,Gradebook!L24,Grade Audit!N26,27.415714285714284
+F24,ClassTime,Gradebook!E25,Grade Audit!A4,0
+F24,StudentID,Gradebook!A25,Grade Audit!B27,F24
+F24,Gender,Gradebook!B25,Grade Audit!C27,0
+F24,Program,Gradebook!C25,Grade Audit!D27,1
+F24,YearLevel,Gradebook!D25,Grade Audit!E27,4
+F24,QuizTotal,Gradebook!F25,Grade Audit!F27,18.070999999999998
+F24,Project,Gradebook!G25,Grade Audit!G27,15
+F24,Midterm,Gradebook!H25,Grade Audit!H27,21.310714285714287
+F24,Final,Gradebook!I25,Grade Audit!I27,18.465
+F24,Attendance,Gradebook!J25,Grade Audit!J27,10
+F24,Participation,Gradebook!K25,Grade Audit!K27,0.8823529411764706
+F24,Assignment on time percent,Gradebook!M25,Grade Audit!L27,100
+F24,Page Views,Gradebook!N25,Grade Audit!M27,159
+F24,FinalGrade,Gradebook!L25,Grade Audit!N27,82.84671428571428
+F25,ClassTime,Gradebook!E26,Grade Audit!A4,0
+F25,StudentID,Gradebook!A26,Grade Audit!B28,F25
+F25,Gender,Gradebook!B26,Grade Audit!C28,0
+F25,Program,Gradebook!C26,Grade Audit!D28,1
+F25,YearLevel,Gradebook!D26,Grade Audit!E28,3
+F25,QuizTotal,Gradebook!F26,Grade Audit!F28,10.283000000000001
+F25,Project,Gradebook!G26,Grade Audit!G28,0
+F25,Midterm,Gradebook!H26,Grade Audit!H28,15.239285714285714
+F25,Final,Gradebook!I26,Grade Audit!I28,0.75
+F25,Attendance,Gradebook!J26,Grade Audit!J28,4.8
+F25,Participation,Gradebook!K26,Grade Audit!K28,0.17647058823529413
+F25,Assignment on time percent,Gradebook!M26,Grade Audit!L28,100
+F25,Page Views,Gradebook!N26,Grade Audit!M28,395
+F25,FinalGrade,Gradebook!L26,Grade Audit!N28,31.072285714285716
+F26,ClassTime,Gradebook!E27,Grade Audit!A4,0
+F26,StudentID,Gradebook!A27,Grade Audit!B29,F26
+F26,Gender,Gradebook!B27,Grade Audit!C29,1
+F26,Program,Gradebook!C27,Grade Audit!D29,1
+F26,YearLevel,Gradebook!D27,Grade Audit!E29,3
+F26,QuizTotal,Gradebook!F27,Grade Audit!F29,21.63
+F26,Project,Gradebook!G27,Grade Audit!G29,14.4
+F26,Midterm,Gradebook!H27,Grade Audit!H29,18.72142857142857
+F26,Final,Gradebook!I27,Grade Audit!I29,21.9275
+F26,Attendance,Gradebook!J27,Grade Audit!J29,10
+F26,Participation,Gradebook!K27,Grade Audit!K29,0.35294117647058826
+F26,Assignment on time percent,Gradebook!M27,Grade Audit!L29,100
+F26,Page Views,Gradebook!N27,Grade Audit!M29,231
+F26,FinalGrade,Gradebook!L27,Grade Audit!N29,86.67892857142857
+F27,ClassTime,Gradebook!E28,Grade Audit!A4,0
+F27,StudentID,Gradebook!A28,Grade Audit!B30,F27
+F27,Gender,Gradebook!B28,Grade Audit!C30,0
+F27,Program,Gradebook!C28,Grade Audit!D30,1
+F27,YearLevel,Gradebook!D28,Grade Audit!E30,4
+F27,QuizTotal,Gradebook!F28,Grade Audit!F30,21.954
+F27,Project,Gradebook!G28,Grade Audit!G30,14.9
+F27,Midterm,Gradebook!H28,Grade Audit!H30,15.328571428571431
+F27,Final,Gradebook!I28,Grade Audit!I30,23.07
+F27,Attendance,Gradebook!J28,Grade Audit!J30,7.800000000000002
+F27,Participation,Gradebook!K28,Grade Audit!K30,0.23529411764705882
+F27,Assignment on time percent,Gradebook!M28,Grade Audit!L30,100
+F27,Page Views,Gradebook!N28,Grade Audit!M30,934
+F27,FinalGrade,Gradebook!L28,Grade Audit!N30,83.05257142857143
+F28,ClassTime,Gradebook!E29,Grade Audit!A4,0
+F28,StudentID,Gradebook!A29,Grade Audit!B31,F28
+F28,Gender,Gradebook!B29,Grade Audit!C31,0
+F28,Program,Gradebook!C29,Grade Audit!D31,1
+F28,YearLevel,Gradebook!D29,Grade Audit!E31,3
+F28,QuizTotal,Gradebook!F29,Grade Audit!F31,21.346999999999998
+F28,Project,Gradebook!G29,Grade Audit!G31,15.1
+F28,Midterm,Gradebook!H29,Grade Audit!H31,15.357142857142858
+F28,Final,Gradebook!I29,Grade Audit!I31,16.105
+F28,Attendance,Gradebook!J29,Grade Audit!J31,10
+F28,Participation,Gradebook!K29,Grade Audit!K31,0.5882352941176471
+F28,Assignment on time percent,Gradebook!M29,Grade Audit!L31,100
+F28,Page Views,Gradebook!N29,Grade Audit!M31,1053
+F28,FinalGrade,Gradebook!L29,Grade Audit!N31,77.90914285714285
+F29,ClassTime,Gradebook!E30,Grade Audit!A4,0
+F29,StudentID,Gradebook!A30,Grade Audit!B32,F29
+F29,Gender,Gradebook!B30,Grade Audit!C32,1
+F29,Program,Gradebook!C30,Grade Audit!D32,1
+F29,YearLevel,Gradebook!D30,Grade Audit!E32,4
+F29,QuizTotal,Gradebook!F30,Grade Audit!F32,18.596999999999998
+F29,Project,Gradebook!G30,Grade Audit!G32,15.1
+F29,Midterm,Gradebook!H30,Grade Audit!H32,15.417857142857144
+F29,Final,Gradebook!I30,Grade Audit!I32,14.485000000000001
+F29,Attendance,Gradebook!J30,Grade Audit!J32,8.8
+F29,Participation,Gradebook!K30,Grade Audit!K32,0.29411764705882354
+F29,Assignment on time percent,Gradebook!M30,Grade Audit!L32,100
+F29,Page Views,Gradebook!N30,Grade Audit!M32,407
+F29,FinalGrade,Gradebook!L30,Grade Audit!N32,72.39985714285714
+F30,ClassTime,Gradebook!E31,Grade Audit!A4,0
+F30,StudentID,Gradebook!A31,Grade Audit!B33,F30
+F30,Gender,Gradebook!B31,Grade Audit!C33,1
+F30,Program,Gradebook!C31,Grade Audit!D33,1
+F30,YearLevel,Gradebook!D31,Grade Audit!E33,4
+F30,QuizTotal,Gradebook!F31,Grade Audit!F33,18.628999999999998
+F30,Project,Gradebook!G31,Grade Audit!G33,15.1
+F30,Midterm,Gradebook!H31,Grade Audit!H33,12.442857142857145
+F30,Final,Gradebook!I31,Grade Audit!I33,16.322499999999998
+F30,Attendance,Gradebook!J31,Grade Audit!J33,8.4
+F30,Participation,Gradebook!K31,Grade Audit!K33,0.5882352941176471
+F30,Assignment on time percent,Gradebook!M31,Grade Audit!L33,100
+F30,Page Views,Gradebook!N31,Grade Audit!M33,1354
+F30,FinalGrade,Gradebook!L31,Grade Audit!N33,70.89435714285713
+F31,ClassTime,Gradebook!E32,Grade Audit!A4,0
+F31,StudentID,Gradebook!A32,Grade Audit!B34,F31
+F31,Gender,Gradebook!B32,Grade Audit!C34,0
+F31,Program,Gradebook!C32,Grade Audit!D34,1
+F31,YearLevel,Gradebook!D32,Grade Audit!E34,3
+F31,QuizTotal,Gradebook!F32,Grade Audit!F34,24
+F31,Project,Gradebook!G32,Grade Audit!G34,14.8
+F31,Midterm,Gradebook!H32,Grade Audit!H34,18.09642857142857
+F31,Final,Gradebook!I32,Grade Audit!I34,19.18
+F31,Attendance,Gradebook!J32,Grade Audit!J34,8.8
+F31,Participation,Gradebook!K32,Grade Audit!K34,0.6470588235294118
+F31,Assignment on time percent,Gradebook!M32,Grade Audit!L34,50
+F31,Page Views,Gradebook!N32,Grade Audit!M34,393
+F31,FinalGrade,Gradebook!L32,Grade Audit!N34,84.87642857142856
+F32,ClassTime,Gradebook!E33,Grade Audit!A4,0
+F32,StudentID,Gradebook!A33,Grade Audit!B35,F32
+F32,Gender,Gradebook!B33,Grade Audit!C35,0
+F32,Program,Gradebook!C33,Grade Audit!D35,1
+F32,YearLevel,Gradebook!D33,Grade Audit!E35,4
+F32,QuizTotal,Gradebook!F33,Grade Audit!F35,21.924
+F32,Project,Gradebook!G33,Grade Audit!G35,14.6
+F32,Midterm,Gradebook!H33,Grade Audit!H35,10.864285714285716
+F32,Final,Gradebook!I33,Grade Audit!I35,16.82
+F32,Attendance,Gradebook!J33,Grade Audit!J35,10
+F32,Participation,Gradebook!K33,Grade Audit!K35,0.29411764705882354
+F32,Assignment on time percent,Gradebook!M33,Grade Audit!L35,100
+F32,Page Views,Gradebook!N33,Grade Audit!M35,526
+F32,FinalGrade,Gradebook!L33,Grade Audit!N35,74.20828571428572
+F33,ClassTime,Gradebook!E34,Grade Audit!A4,0
+F33,StudentID,Gradebook!A34,Grade Audit!B36,F33
+F33,Gender,Gradebook!B34,Grade Audit!C36,1
+F33,Program,Gradebook!C34,Grade Audit!D36,1
+F33,YearLevel,Gradebook!D34,Grade Audit!E36,3
+F33,QuizTotal,Gradebook!F34,Grade Audit!F36,5.2330000000000005
+F33,Project,Gradebook!G34,Grade Audit!G36,0
+F33,Midterm,Gradebook!H34,Grade Audit!H36,0
+F33,Final,Gradebook!I34,Grade Audit!I36,0.75
+F33,Attendance,Gradebook!J34,Grade Audit!J36,1.5
+F33,Participation,Gradebook!K34,Grade Audit!K36,0.058823529411764705
+F33,Assignment on time percent,Gradebook!M34,Grade Audit!L36,100
+F33,Page Views,Gradebook!N34,Grade Audit!M36,1241
+F33,FinalGrade,Gradebook!L34,Grade Audit!N36,7.4830000000000005
+F34,ClassTime,Gradebook!E35,Grade Audit!A4,0
+F34,StudentID,Gradebook!A35,Grade Audit!B37,F34
+F34,Gender,Gradebook!B35,Grade Audit!C37,0
+F34,Program,Gradebook!C35,Grade Audit!D37,1
+F34,YearLevel,Gradebook!D35,Grade Audit!E37,3
+F34,QuizTotal,Gradebook!F35,Grade Audit!F37,22.166
+F34,Project,Gradebook!G35,Grade Audit!G37,14.8
+F34,Midterm,Gradebook!H35,Grade Audit!H37,13.750000000000002
+F34,Final,Gradebook!I35,Grade Audit!I37,21.7325
+F34,Attendance,Gradebook!J35,Grade Audit!J37,10
+F34,Participation,Gradebook!K35,Grade Audit!K37,0.058823529411764705
+F34,Assignment on time percent,Gradebook!M35,Grade Audit!L37,20
+F34,Page Views,Gradebook!N35,Grade Audit!M37,216
+F34,FinalGrade,Gradebook!L35,Grade Audit!N37,82.44850000000001
+F35,ClassTime,Gradebook!E36,Grade Audit!A4,0
+F35,StudentID,Gradebook!A36,Grade Audit!B38,F35
+F35,Gender,Gradebook!B36,Grade Audit!C38,1
+F35,Program,Gradebook!C36,Grade Audit!D38,1
+F35,YearLevel,Gradebook!D36,Grade Audit!E38,4
+F35,QuizTotal,Gradebook!F36,Grade Audit!F38,18.830999999999996
+F35,Project,Gradebook!G36,Grade Audit!G38,12.1
+F35,Midterm,Gradebook!H36,Grade Audit!H38,16.428571428571427
+F35,Final,Gradebook!I36,Grade Audit!I38,16.43
+F35,Attendance,Gradebook!J36,Grade Audit!J38,6.9
+F35,Participation,Gradebook!K36,Grade Audit!K38,0.5294117647058824
+F35,Assignment on time percent,Gradebook!M36,Grade Audit!L38,100
+F35,Page Views,Gradebook!N36,Grade Audit!M38,419
+F35,FinalGrade,Gradebook!L36,Grade Audit!N38,70.68957142857141
+F36,ClassTime,Gradebook!E37,Grade Audit!A4,0
+F36,StudentID,Gradebook!A37,Grade Audit!B39,F36
+F36,Gender,Gradebook!B37,Grade Audit!C39,0
+F36,Program,Gradebook!C37,Grade Audit!D39,2
+F36,YearLevel,Gradebook!D37,Grade Audit!E39,4
+F36,QuizTotal,Gradebook!F37,Grade Audit!F39,20.406000000000002
+F36,Project,Gradebook!G37,Grade Audit!G39,15.1
+F36,Midterm,Gradebook!H37,Grade Audit!H39,18.392857142857146
+F36,Final,Gradebook!I37,Grade Audit!I39,21.4925
+F36,Attendance,Gradebook!J37,Grade Audit!J39,10
+F36,Participation,Gradebook!K37,Grade Audit!K39,0.9411764705882353
+F36,Assignment on time percent,Gradebook!M37,Grade Audit!L39,33
+F36,Page Views,Gradebook!N37,Grade Audit!M39,419
+F36,FinalGrade,Gradebook!L37,Grade Audit!N39,85.39135714285715
+F37,ClassTime,Gradebook!E38,Grade Audit!A4,0
+F37,StudentID,Gradebook!A38,Grade Audit!B40,F37
+F37,Gender,Gradebook!B38,Grade Audit!C40,0
+F37,Program,Gradebook!C38,Grade Audit!D40,3
+F37,YearLevel,Gradebook!D38,Grade Audit!E40,3
+F37,QuizTotal,Gradebook!F38,Grade Audit!F40,18.711
+F37,Project,Gradebook!G38,Grade Audit!G40,14.6
+F37,Midterm,Gradebook!H38,Grade Audit!H40,25
+F37,Final,Gradebook!I38,Grade Audit!I40,25.429999999999996
+F37,Attendance,Gradebook!J38,Grade Audit!J40,10
+F37,Participation,Gradebook!K38,Grade Audit!K40,1
+F37,Assignment on time percent,Gradebook!M38,Grade Audit!L40,100
+F37,Page Views,Gradebook!N38,Grade Audit!M40,1244
+F37,FinalGrade,Gradebook!L38,Grade Audit!N40,93.74099999999999
+F38,ClassTime,Gradebook!E39,Grade Audit!A4,0
+F38,StudentID,Gradebook!A39,Grade Audit!B41,F38
+F38,Gender,Gradebook!B39,Grade Audit!C41,0
+F38,Program,Gradebook!C39,Grade Audit!D41,1
+F38,YearLevel,Gradebook!D39,Grade Audit!E41,3
+F38,QuizTotal,Gradebook!F39,Grade Audit!F41,19.935
+F38,Project,Gradebook!G39,Grade Audit!G41,15.1
+F38,Midterm,Gradebook!H39,Grade Audit!H41,21.192857142857143
+F38,Final,Gradebook!I39,Grade Audit!I41,17.91
+F38,Attendance,Gradebook!J39,Grade Audit!J41,8.5
+F38,Participation,Gradebook!K39,Grade Audit!K41,0.5294117647058824
+F38,Assignment on time percent,Gradebook!M39,Grade Audit!L41,100
+F38,Page Views,Gradebook!N39,Grade Audit!M41,549
+F38,FinalGrade,Gradebook!L39,Grade Audit!N41,82.63785714285713
+F39,ClassTime,Gradebook!E40,Grade Audit!A4,0
+F39,StudentID,Gradebook!A40,Grade Audit!B42,F39
+F39,Gender,Gradebook!B40,Grade Audit!C42,1
+F39,Program,Gradebook!C40,Grade Audit!D42,1
+F39,YearLevel,Gradebook!D40,Grade Audit!E42,4
+F39,QuizTotal,Gradebook!F40,Grade Audit!F42,15.22
+F39,Project,Gradebook!G40,Grade Audit!G42,15.1
+F39,Midterm,Gradebook!H40,Grade Audit!H42,15.478571428571431
+F39,Final,Gradebook!I40,Grade Audit!I42,18.6325
+F39,Attendance,Gradebook!J40,Grade Audit!J42,10
+F39,Participation,Gradebook!K40,Grade Audit!K42,0.11764705882352941
+F39,Assignment on time percent,Gradebook!M40,Grade Audit!L42,100
+F39,Page Views,Gradebook!N40,Grade Audit!M42,618
+F39,FinalGrade,Gradebook!L40,Grade Audit!N42,74.43107142857144
+F40,ClassTime,Gradebook!E41,Grade Audit!A4,0
+F40,StudentID,Gradebook!A41,Grade Audit!B43,F40
+F40,Gender,Gradebook!B41,Grade Audit!C43,0
+F40,Program,Gradebook!C41,Grade Audit!D43,1
+F40,YearLevel,Gradebook!D41,Grade Audit!E43,3
+F40,QuizTotal,Gradebook!F41,Grade Audit!F43,22.276999999999997
+F40,Project,Gradebook!G41,Grade Audit!G43,14.8
+F40,Midterm,Gradebook!H41,Grade Audit!H43,20
+F40,Final,Gradebook!I41,Grade Audit!I43,18.0825
+F40,Attendance,Gradebook!J41,Grade Audit!J43,8.9
+F40,Participation,Gradebook!K41,Grade Audit!K43,0.23529411764705882
+F40,Assignment on time percent,Gradebook!M41,Grade Audit!L43,100
+F40,Page Views,Gradebook!N41,Grade Audit!M43,766
+F40,FinalGrade,Gradebook!L41,Grade Audit!N43,84.0595
+F41,ClassTime,Gradebook!E42,Grade Audit!A4,0
+F41,StudentID,Gradebook!A42,Grade Audit!B44,F41
+F41,Gender,Gradebook!B42,Grade Audit!C44,0
+F41,Program,Gradebook!C42,Grade Audit!D44,1
+F41,YearLevel,Gradebook!D42,Grade Audit!E44,3
+F41,QuizTotal,Gradebook!F42,Grade Audit!F44,17.348999999999997
+F41,Project,Gradebook!G42,Grade Audit!G44,14.6
+F41,Midterm,Gradebook!H42,Grade Audit!H44,16.071428571428573
+F41,Final,Gradebook!I42,Grade Audit!I44,16.8475
+F41,Attendance,Gradebook!J42,Grade Audit!J44,7.2
+F41,Participation,Gradebook!K42,Grade Audit!K44,0.058823529411764705
+F41,Assignment on time percent,Gradebook!M42,Grade Audit!L44,100
+F41,Page Views,Gradebook!N42,Grade Audit!M44,366
+F41,FinalGrade,Gradebook!L42,Grade Audit!N44,72.06792857142858
+F42,ClassTime,Gradebook!E43,Grade Audit!A4,0
+F42,StudentID,Gradebook!A43,Grade Audit!B45,F42
+F42,Gender,Gradebook!B43,Grade Audit!C45,1
+F42,Program,Gradebook!C43,Grade Audit!D45,1
+F42,YearLevel,Gradebook!D43,Grade Audit!E45,3
+F42,QuizTotal,Gradebook!F43,Grade Audit!F45,21.179000000000002
+F42,Project,Gradebook!G43,Grade Audit!G45,15.1
+F42,Midterm,Gradebook!H43,Grade Audit!H45,18.63214285714286
+F42,Final,Gradebook!I43,Grade Audit!I45,16.9225
+F42,Attendance,Gradebook!J43,Grade Audit!J45,10
+F42,Participation,Gradebook!K43,Grade Audit!K45,0.47058823529411764
+F42,Assignment on time percent,Gradebook!M43,Grade Audit!L45,100
+F42,Page Views,Gradebook!N43,Grade Audit!M45,487
+F42,FinalGrade,Gradebook!L43,Grade Audit!N45,81.83364285714286
+F43,ClassTime,Gradebook!E44,Grade Audit!A4,0
+F43,StudentID,Gradebook!A44,Grade Audit!B46,F43
+F43,Gender,Gradebook!B44,Grade Audit!C46,0
+F43,Program,Gradebook!C44,Grade Audit!D46,1
+F43,YearLevel,Gradebook!D44,Grade Audit!E46,4
+F43,QuizTotal,Gradebook!F44,Grade Audit!F46,21.333999999999996
+F43,Project,Gradebook!G44,Grade Audit!G46,14.4
+F43,Midterm,Gradebook!H44,Grade Audit!H46,20.121428571428574
+F43,Final,Gradebook!I44,Grade Audit!I46,13.972499999999998
+F43,Attendance,Gradebook!J44,Grade Audit!J46,6.2
+F43,Participation,Gradebook!K44,Grade Audit!K46,0.11764705882352941
+F43,Assignment on time percent,Gradebook!M44,Grade Audit!L46,100
+F43,Page Views,Gradebook!N44,Grade Audit!M46,1266
+F43,FinalGrade,Gradebook!L44,Grade Audit!N46,76.02792857142857
+F44,ClassTime,Gradebook!E45,Grade Audit!A4,0
+F44,StudentID,Gradebook!A45,Grade Audit!B47,F44
+F44,Gender,Gradebook!B45,Grade Audit!C47,0
+F44,Program,Gradebook!C45,Grade Audit!D47,3
+F44,YearLevel,Gradebook!D45,Grade Audit!E47,3
+F44,QuizTotal,Gradebook!F45,Grade Audit!F47,17.116999999999997
+F44,Project,Gradebook!G45,Grade Audit!G47,14.6
+F44,Midterm,Gradebook!H45,Grade Audit!H47,18.45357142857143
+F44,Final,Gradebook!I45,Grade Audit!I47,19.39
+F44,Attendance,Gradebook!J45,Grade Audit!J47,10
+F44,Participation,Gradebook!K45,Grade Audit!K47,0.5882352941176471
+F44,Assignment on time percent,Gradebook!M45,Grade Audit!L47,50
+F44,Page Views,Gradebook!N45,Grade Audit!M47,441
+F44,FinalGrade,Gradebook!L45,Grade Audit!N47,79.56057142857142
+F45,ClassTime,Gradebook!E46,Grade Audit!A4,0
+F45,StudentID,Gradebook!A46,Grade Audit!B48,F45
+F45,Gender,Gradebook!B46,Grade Audit!C48,1
+F45,Program,Gradebook!C46,Grade Audit!D48,1
+F45,YearLevel,Gradebook!D46,Grade Audit!E48,4
+F45,QuizTotal,Gradebook!F46,Grade Audit!F48,20.028
+F45,Project,Gradebook!G46,Grade Audit!G48,15.1
+F45,Midterm,Gradebook!H46,Grade Audit!H48,19.642857142857142
+F45,Final,Gradebook!I46,Grade Audit!I48,17.75
+F45,Attendance,Gradebook!J46,Grade Audit!J48,7.3
+F45,Participation,Gradebook!K46,Grade Audit!K48,0.29411764705882354
+F45,Assignment on time percent,Gradebook!M46,Grade Audit!L48,100
+F45,Page Views,Gradebook!N46,Grade Audit!M48,707
+F45,FinalGrade,Gradebook!L46,Grade Audit!N48,79.82085714285714
+F46,ClassTime,Gradebook!E47,Grade Audit!A4,0
+F46,StudentID,Gradebook!A47,Grade Audit!B49,F46
+F46,Gender,Gradebook!B47,Grade Audit!C49,0
+F46,Program,Gradebook!C47,Grade Audit!D49,1
+F46,YearLevel,Gradebook!D47,Grade Audit!E49,4
+F46,QuizTotal,Gradebook!F47,Grade Audit!F49,24
+F46,Project,Gradebook!G47,Grade Audit!G49,14.8
+F46,Midterm,Gradebook!H47,Grade Audit!H49,18.571428571428573
+F46,Final,Gradebook!I47,Grade Audit!I49,18.5625
+F46,Attendance,Gradebook!J47,Grade Audit!J49,8.5
+F46,Participation,Gradebook!K47,Grade Audit!K49,0
+F46,Assignment on time percent,Gradebook!M47,Grade Audit!L49,100
+F46,Page Views,Gradebook!N47,Grade Audit!M49,900
+F46,FinalGrade,Gradebook!L47,Grade Audit!N49,84.43392857142857
+F47,ClassTime,Gradebook!E48,Grade Audit!A4,0
+F47,StudentID,Gradebook!A48,Grade Audit!B50,F47
+F47,Gender,Gradebook!B48,Grade Audit!C50,1
+F47,Program,Gradebook!C48,Grade Audit!D50,1
+F47,YearLevel,Gradebook!D48,Grade Audit!E50,4
+F47,QuizTotal,Gradebook!F48,Grade Audit!F50,23.232999999999997
+F47,Project,Gradebook!G48,Grade Audit!G50,14.4
+F47,Midterm,Gradebook!H48,Grade Audit!H50,23.92857142857143
+F47,Final,Gradebook!I48,Grade Audit!I50,25.25
+F47,Attendance,Gradebook!J48,Grade Audit!J50,10
+F47,Participation,Gradebook!K48,Grade Audit!K50,1.1176470588235294
+F47,Assignment on time percent,Gradebook!M48,Grade Audit!L50,100
+F47,Page Views,Gradebook!N48,Grade Audit!M50,907
+F47,FinalGrade,Gradebook!L48,Grade Audit!N50,96.81157142857143
+F48,ClassTime,Gradebook!E49,Grade Audit!A4,0
+F48,StudentID,Gradebook!A49,Grade Audit!B51,F48
+F48,Gender,Gradebook!B49,Grade Audit!C51,1
+F48,Program,Gradebook!C49,Grade Audit!D51,1
+F48,YearLevel,Gradebook!D49,Grade Audit!E51,4
+F48,QuizTotal,Gradebook!F49,Grade Audit!F51,20.682999999999996
+F48,Project,Gradebook!G49,Grade Audit!G51,15.1
+F48,Midterm,Gradebook!H49,Grade Audit!H51,19.525000000000002
+F48,Final,Gradebook!I49,Grade Audit!I51,19.9025
+F48,Attendance,Gradebook!J49,Grade Audit!J51,10
+F48,Participation,Gradebook!K49,Grade Audit!K51,0.058823529411764705
+F48,Assignment on time percent,Gradebook!M49,Grade Audit!L51,100
+F48,Page Views,Gradebook!N49,Grade Audit!M51,677
+F48,FinalGrade,Gradebook!L49,Grade Audit!N51,85.2105
+F49,ClassTime,Gradebook!E50,Grade Audit!A4,0
+F49,StudentID,Gradebook!A50,Grade Audit!B52,F49
+F49,Gender,Gradebook!B50,Grade Audit!C52,1
+F49,Program,Gradebook!C50,Grade Audit!D52,2
+F49,YearLevel,Gradebook!D50,Grade Audit!E52,4
+F49,QuizTotal,Gradebook!F50,Grade Audit!F52,18.480999999999998
+F49,Project,Gradebook!G50,Grade Audit!G52,15.1
+F49,Midterm,Gradebook!H50,Grade Audit!H52,18.24642857142857
+F49,Final,Gradebook!I50,Grade Audit!I52,20.91
+F49,Attendance,Gradebook!J50,Grade Audit!J52,10
+F49,Participation,Gradebook!K50,Grade Audit!K52,0.6470588235294118
+F49,Assignment on time percent,Gradebook!M50,Grade Audit!L52,100
+F49,Page Views,Gradebook!N50,Grade Audit!M52,751
+F49,FinalGrade,Gradebook!L50,Grade Audit!N52,82.73742857142857
+F50,ClassTime,Gradebook!E51,Grade Audit!A4,0
+F50,StudentID,Gradebook!A51,Grade Audit!B53,F50
+F50,Gender,Gradebook!B51,Grade Audit!C53,1
+F50,Program,Gradebook!C51,Grade Audit!D53,1
+F50,YearLevel,Gradebook!D51,Grade Audit!E53,4
+F50,QuizTotal,Gradebook!F51,Grade Audit!F53,23.2
+F50,Project,Gradebook!G51,Grade Audit!G53,14.4
+F50,Midterm,Gradebook!H51,Grade Audit!H53,21.132142857142856
+F50,Final,Gradebook!I51,Grade Audit!I53,19.9175
+F50,Attendance,Gradebook!J51,Grade Audit!J53,10
+F50,Participation,Gradebook!K51,Grade Audit!K53,0.35294117647058826
+F50,Assignment on time percent,Gradebook!M51,Grade Audit!L53,100
+F50,Page Views,Gradebook!N51,Grade Audit!M53,1038
+F50,FinalGrade,Gradebook!L51,Grade Audit!N53,88.64964285714287
+F51,ClassTime,Gradebook!E52,Grade Audit!A4,0
+F51,StudentID,Gradebook!A52,Grade Audit!B54,F51
+F51,Gender,Gradebook!B52,Grade Audit!C54,0
+F51,Program,Gradebook!C52,Grade Audit!D54,1
+F51,YearLevel,Gradebook!D52,Grade Audit!E54,2
+F51,QuizTotal,Gradebook!F52,Grade Audit!F54,16.186999999999998
+F51,Project,Gradebook!G52,Grade Audit!G54,13.59
+F51,Midterm,Gradebook!H52,Grade Audit!H54,17.264285714285716
+F51,Final,Gradebook!I52,Grade Audit!I54,14.952500000000002
+F51,Attendance,Gradebook!J52,Grade Audit!J54,4.6
+F51,Participation,Gradebook!K52,Grade Audit!K54,0.29411764705882354
+F51,Assignment on time percent,Gradebook!M52,Grade Audit!L54,100
+F51,Page Views,Gradebook!N52,Grade Audit!M54,1125
+F51,FinalGrade,Gradebook!L52,Grade Audit!N54,66.59378571428572
+F52,ClassTime,Gradebook!E53,Grade Audit!A4,0
+F52,StudentID,Gradebook!A53,Grade Audit!B55,F52
+F52,Gender,Gradebook!B53,Grade Audit!C55,0
+F52,Program,Gradebook!C53,Grade Audit!D55,1
+F52,YearLevel,Gradebook!D53,Grade Audit!E55,4
+F52,QuizTotal,Gradebook!F53,Grade Audit!F55,19.949
+F52,Project,Gradebook!G53,Grade Audit!G55,14.4
+F52,Midterm,Gradebook!H53,Grade Audit!H55,15.746428571428572
+F52,Final,Gradebook!I53,Grade Audit!I55,17.84
+F52,Attendance,Gradebook!J53,Grade Audit!J55,10
+F52,Participation,Gradebook!K53,Grade Audit!K55,0.8823529411764706
+F52,Assignment on time percent,Gradebook!M53,Grade Audit!L55,67
+F52,Page Views,Gradebook!N53,Grade Audit!M55,1450
+F52,FinalGrade,Gradebook!L53,Grade Audit!N55,77.93542857142857
+F53,ClassTime,Gradebook!E54,Grade Audit!A4,0
+F53,StudentID,Gradebook!A54,Grade Audit!B56,F53
+F53,Gender,Gradebook!B54,Grade Audit!C56,1
+F53,Program,Gradebook!C54,Grade Audit!D56,1
+F53,YearLevel,Gradebook!D54,Grade Audit!E56,4
+F53,QuizTotal,Gradebook!F54,Grade Audit!F56,18.692999999999998
+F53,Project,Gradebook!G54,Grade Audit!G56,15.1
+F53,Midterm,Gradebook!H54,Grade Audit!H56,19.167857142857144
+F53,Final,Gradebook!I54,Grade Audit!I56,14.332500000000001
+F53,Attendance,Gradebook!J54,Grade Audit!J56,10
+F53,Participation,Gradebook!K54,Grade Audit!K56,0
+F53,Assignment on time percent,Gradebook!M54,Grade Audit!L56,100
+F53,Page Views,Gradebook!N54,Grade Audit!M56,405
+F53,FinalGrade,Gradebook!L54,Grade Audit!N56,77.29335714285715
+F54,ClassTime,Gradebook!E55,Grade Audit!A4,0
+F54,StudentID,Gradebook!A55,Grade Audit!B57,F54
+F54,Gender,Gradebook!B55,Grade Audit!C57,1
+F54,Program,Gradebook!C55,Grade Audit!D57,1
+F54,YearLevel,Gradebook!D55,Grade Audit!E57,3
+F54,QuizTotal,Gradebook!F55,Grade Audit!F57,17.962
+F54,Project,Gradebook!G55,Grade Audit!G57,15.1
+F54,Midterm,Gradebook!H55,Grade Audit!H57,17.560714285714283
+F54,Final,Gradebook!I55,Grade Audit!I57,18.2775
+F54,Attendance,Gradebook!J55,Grade Audit!J57,10
+F54,Participation,Gradebook!K55,Grade Audit!K57,0.9411764705882353
+F54,Assignment on time percent,Gradebook!M55,Grade Audit!L57,100
+F54,Page Views,Gradebook!N55,Grade Audit!M57,819
+F54,FinalGrade,Gradebook!L55,Grade Audit!N57,78.90021428571428
+F55,ClassTime,Gradebook!E56,Grade Audit!A4,0
+F55,StudentID,Gradebook!A56,Grade Audit!B58,F55
+F55,Gender,Gradebook!B56,Grade Audit!C58,0
+F55,Program,Gradebook!C56,Grade Audit!D58,2
+F55,YearLevel,Gradebook!D56,Grade Audit!E58,4
+F55,QuizTotal,Gradebook!F56,Grade Audit!F58,23.232
+F55,Project,Gradebook!G56,Grade Audit!G58,14.8
+F55,Midterm,Gradebook!H56,Grade Audit!H58,16.192857142857147
+F55,Final,Gradebook!I56,Grade Audit!I58,16.927500000000002
+F55,Attendance,Gradebook!J56,Grade Audit!J58,7.6
+F55,Participation,Gradebook!K56,Grade Audit!K58,0.11764705882352941
+F55,Assignment on time percent,Gradebook!M56,Grade Audit!L58,100
+F55,Page Views,Gradebook!N56,Grade Audit!M58,988
+F55,FinalGrade,Gradebook!L56,Grade Audit!N58,78.75235714285716
+F56,ClassTime,Gradebook!E57,Grade Audit!A4,0
+F56,StudentID,Gradebook!A57,Grade Audit!B59,F56
+F56,Gender,Gradebook!B57,Grade Audit!C59,1
+F56,Program,Gradebook!C57,Grade Audit!D59,1
+F56,YearLevel,Gradebook!D57,Grade Audit!E59,4
+F56,QuizTotal,Gradebook!F57,Grade Audit!F59,20.08
+F56,Project,Gradebook!G57,Grade Audit!G59,15.1
+F56,Midterm,Gradebook!H57,Grade Audit!H59,22.264285714285712
+F56,Final,Gradebook!I57,Grade Audit!I59,23.5825
+F56,Attendance,Gradebook!J57,Grade Audit!J59,10
+F56,Participation,Gradebook!K57,Grade Audit!K59,0.4117647058823529
+F56,Assignment on time percent,Gradebook!M57,Grade Audit!L59,100
+F56,Page Views,Gradebook!N57,Grade Audit!M59,722
+F56,FinalGrade,Gradebook!L57,Grade Audit!N59,91.02678571428571
+F57,ClassTime,Gradebook!E58,Grade Audit!A4,0
+F57,StudentID,Gradebook!A58,Grade Audit!B60,F57
+F57,Gender,Gradebook!B58,Grade Audit!C60,1
+F57,Program,Gradebook!C58,Grade Audit!D60,1
+F57,YearLevel,Gradebook!D58,Grade Audit!E60,4
+F57,QuizTotal,Gradebook!F58,Grade Audit!F60,24
+F57,Project,Gradebook!G58,Grade Audit!G60,13.8
+F57,Midterm,Gradebook!H58,Grade Audit!H60,24.52142857
+F57,Final,Gradebook!I58,Grade Audit!I60,21.645
+F57,Attendance,Gradebook!J58,Grade Audit!J60,10
+F57,Participation,Gradebook!K58,Grade Audit!K60,0.5714285714285714
+F57,Assignment on time percent,Gradebook!M58,Grade Audit!L60,100
+F57,Page Views,Gradebook!N58,Grade Audit!M60,1591
+F57,FinalGrade,Gradebook!L58,Grade Audit!N60,93.96642857
+F58,ClassTime,Gradebook!E59,Grade Audit!A4,0
+F58,StudentID,Gradebook!A59,Grade Audit!B61,F58
+F58,Gender,Gradebook!B59,Grade Audit!C61,0
+F58,Program,Gradebook!C59,Grade Audit!D61,1
+F58,YearLevel,Gradebook!D59,Grade Audit!E61,4
+F58,QuizTotal,Gradebook!F59,Grade Audit!F61,23.259
+F58,Project,Gradebook!G59,Grade Audit!G61,13.8
+F58,Midterm,Gradebook!H59,Grade Audit!H61,23.03571429
+F58,Final,Gradebook!I59,Grade Audit!I61,21.73
+F58,Attendance,Gradebook!J59,Grade Audit!J61,10
+F58,Participation,Gradebook!K59,Grade Audit!K61,0.5714285714285714
+F58,Assignment on time percent,Gradebook!M59,Grade Audit!L61,100
+F58,Page Views,Gradebook!N59,Grade Audit!M61,1130
+F58,FinalGrade,Gradebook!L59,Grade Audit!N61,91.82471429
+F59,ClassTime,Gradebook!E60,Grade Audit!A4,0
+F59,StudentID,Gradebook!A60,Grade Audit!B62,F59
+F59,Gender,Gradebook!B60,Grade Audit!C62,0
+F59,Program,Gradebook!C60,Grade Audit!D62,1
+F59,YearLevel,Gradebook!D60,Grade Audit!E62,3
+F59,QuizTotal,Gradebook!F60,Grade Audit!F62,17.772
+F59,Project,Gradebook!G60,Grade Audit!G62,13.6
+F59,Midterm,Gradebook!H60,Grade Audit!H62,12.52857143
+F59,Final,Gradebook!I60,Grade Audit!I62,14.7025
+F59,Attendance,Gradebook!J60,Grade Audit!J62,10
+F59,Participation,Gradebook!K60,Grade Audit!K62,0.42857142857142855
+F59,Assignment on time percent,Gradebook!M60,Grade Audit!L62,100
+F59,Page Views,Gradebook!N60,Grade Audit!M62,620
+F59,FinalGrade,Gradebook!L60,Grade Audit!N62,68.60307143
+F60,ClassTime,Gradebook!E61,Grade Audit!A4,0
+F60,StudentID,Gradebook!A61,Grade Audit!B63,F60
+F60,Gender,Gradebook!B61,Grade Audit!C63,0
+F60,Program,Gradebook!C61,Grade Audit!D63,4
+F60,YearLevel,Gradebook!D61,Grade Audit!E63,1
+F60,QuizTotal,Gradebook!F61,Grade Audit!F63,21.53
+F60,Project,Gradebook!G61,Grade Audit!G63,11.4
+F60,Midterm,Gradebook!H61,Grade Audit!H63,26.07142857
+F60,Final,Gradebook!I61,Grade Audit!I63,17.4
+F60,Attendance,Gradebook!J61,Grade Audit!J63,6.7
+F60,Participation,Gradebook!K61,Grade Audit!K63,0.2857142857142857
+F60,Assignment on time percent,Gradebook!M61,Grade Audit!L63,100
+F60,Page Views,Gradebook!N61,Grade Audit!M63,790
+F60,FinalGrade,Gradebook!L61,Grade Audit!N63,83.10142857
+F61,ClassTime,Gradebook!E62,Grade Audit!A4,0
+F61,StudentID,Gradebook!A62,Grade Audit!B64,F61
+F61,Gender,Gradebook!B62,Grade Audit!C64,0
+F61,Program,Gradebook!C62,Grade Audit!D64,1
+F61,YearLevel,Gradebook!D62,Grade Audit!E64,1
+F61,QuizTotal,Gradebook!F62,Grade Audit!F64,21.319
+F61,Project,Gradebook!G62,Grade Audit!G64,14.1
+F61,Midterm,Gradebook!H62,Grade Audit!H64,17.975
+F61,Final,Gradebook!I62,Grade Audit!I64,12.715
+F61,Attendance,Gradebook!J62,Grade Audit!J64,6.8
+F61,Participation,Gradebook!K62,Grade Audit!K64,0.7142857142857143
+F61,Assignment on time percent,Gradebook!M62,Grade Audit!L64,50
+F61,Page Views,Gradebook!N62,Grade Audit!M64,562
+F61,FinalGrade,Gradebook!L62,Grade Audit!N64,72.909
+F62,ClassTime,Gradebook!E63,Grade Audit!A4,0
+F62,StudentID,Gradebook!A63,Grade Audit!B65,F62
+F62,Gender,Gradebook!B63,Grade Audit!C65,1
+F62,Program,Gradebook!C63,Grade Audit!D65,2
+F62,YearLevel,Gradebook!D63,Grade Audit!E65,4
+F62,QuizTotal,Gradebook!F63,Grade Audit!F65,21.373
+F62,Project,Gradebook!G63,Grade Audit!G65,14.1
+F62,Midterm,Gradebook!H63,Grade Audit!H65,19.34285714
+F62,Final,Gradebook!I63,Grade Audit!I65,18.32
+F62,Attendance,Gradebook!J63,Grade Audit!J65,5.4
+F62,Participation,Gradebook!K63,Grade Audit!K65,0.21428571428571427
+F62,Assignment on time percent,Gradebook!M63,Grade Audit!L65,100
+F62,Page Views,Gradebook!N63,Grade Audit!M65,384
+F62,FinalGrade,Gradebook!L63,Grade Audit!N65,78.53585714
+F63,ClassTime,Gradebook!E64,Grade Audit!A4,0
+F63,StudentID,Gradebook!A64,Grade Audit!B66,F63
+F63,Gender,Gradebook!B64,Grade Audit!C66,0
+F63,Program,Gradebook!C64,Grade Audit!D66,1
+F63,YearLevel,Gradebook!D64,Grade Audit!E66,4
+F63,QuizTotal,Gradebook!F64,Grade Audit!F66,19.082
+F63,Project,Gradebook!G64,Grade Audit!G66,14.1
+F63,Midterm,Gradebook!H64,Grade Audit!H66,15.59285714
+F63,Final,Gradebook!I64,Grade Audit!I66,21.0775
+F63,Attendance,Gradebook!J64,Grade Audit!J66,10
+F63,Participation,Gradebook!K64,Grade Audit!K66,1
+F63,Assignment on time percent,Gradebook!M64,Grade Audit!L66,100
+F63,Page Views,Gradebook!N64,Grade Audit!M66,750
+F63,FinalGrade,Gradebook!L64,Grade Audit!N66,79.85235714
+F64,ClassTime,Gradebook!E65,Grade Audit!A4,0
+F64,StudentID,Gradebook!A65,Grade Audit!B67,F64
+F64,Gender,Gradebook!B65,Grade Audit!C67,0
+F64,Program,Gradebook!C65,Grade Audit!D67,1
+F64,YearLevel,Gradebook!D65,Grade Audit!E67,4
+F64,QuizTotal,Gradebook!F65,Grade Audit!F67,24
+F64,Project,Gradebook!G65,Grade Audit!G67,13.8
+F64,Midterm,Gradebook!H65,Grade Audit!H67,23.57142857
+F64,Final,Gradebook!I65,Grade Audit!I67,19.865
+F64,Attendance,Gradebook!J65,Grade Audit!J67,10
+F64,Participation,Gradebook!K65,Grade Audit!K67,0.9285714285714286
+F64,Assignment on time percent,Gradebook!M65,Grade Audit!L67,100
+F64,Page Views,Gradebook!N65,Grade Audit!M67,780
+F64,FinalGrade,Gradebook!L65,Grade Audit!N67,91.23642857
+F65,ClassTime,Gradebook!E66,Grade Audit!A4,0
+F65,StudentID,Gradebook!A66,Grade Audit!B68,F65
+F65,Gender,Gradebook!B66,Grade Audit!C68,0
+F65,Program,Gradebook!C66,Grade Audit!D68,2
+F65,YearLevel,Gradebook!D66,Grade Audit!E68,3
+F65,QuizTotal,Gradebook!F66,Grade Audit!F68,23.213
+F65,Project,Gradebook!G66,Grade Audit!G68,14.5
+F65,Midterm,Gradebook!H66,Grade Audit!H68,13.80714286
+F65,Final,Gradebook!I66,Grade Audit!I68,14.9225
+F65,Attendance,Gradebook!J66,Grade Audit!J68,10
+F65,Participation,Gradebook!K66,Grade Audit!K68,0.7142857142857143
+F65,Assignment on time percent,Gradebook!M66,Grade Audit!L68,100
+F65,Page Views,Gradebook!N66,Grade Audit!M68,1711
+F65,FinalGrade,Gradebook!L66,Grade Audit!N68,76.44264286
+F66,ClassTime,Gradebook!E67,Grade Audit!A4,0
+F66,StudentID,Gradebook!A67,Grade Audit!B69,F66
+F66,Gender,Gradebook!B67,Grade Audit!C69,0
+F66,Program,Gradebook!C67,Grade Audit!D69,1
+F66,YearLevel,Gradebook!D67,Grade Audit!E69,3
+F66,QuizTotal,Gradebook!F67,Grade Audit!F69,7.767
+F66,Project,Gradebook!G67,Grade Audit!G69,13.6
+F66,Midterm,Gradebook!H67,Grade Audit!H69,12.67857143
+F66,Final,Gradebook!I67,Grade Audit!I69,0
+F66,Attendance,Gradebook!J67,Grade Audit!J69,6.4
+F66,Participation,Gradebook!K67,Grade Audit!K69,0.07142857142857142
+F66,Assignment on time percent,Gradebook!M67,Grade Audit!L69,100
+F66,Page Views,Gradebook!N67,Grade Audit!M69,777
+F66,FinalGrade,Gradebook!L67,Grade Audit!N69,40.44557143
+F67,ClassTime,Gradebook!E68,Grade Audit!A4,0
+F67,StudentID,Gradebook!A68,Grade Audit!B70,F67
+F67,Gender,Gradebook!B68,Grade Audit!C70,1
+F67,Program,Gradebook!C68,Grade Audit!D70,1
+F67,YearLevel,Gradebook!D68,Grade Audit!E70,3
+F67,QuizTotal,Gradebook!F68,Grade Audit!F70,19.616
+F67,Project,Gradebook!G68,Grade Audit!G70,13.8
+F67,Midterm,Gradebook!H68,Grade Audit!H70,23.57142857
+F67,Final,Gradebook!I68,Grade Audit!I70,22.215
+F67,Attendance,Gradebook!J68,Grade Audit!J70,10
+F67,Participation,Gradebook!K68,Grade Audit!K70,0.07142857142857142
+F67,Assignment on time percent,Gradebook!M68,Grade Audit!L70,100
+F67,Page Views,Gradebook!N68,Grade Audit!M70,80
+F67,FinalGrade,Gradebook!L68,Grade Audit!N70,89.20242857
+F68,ClassTime,Gradebook!E69,Grade Audit!A4,0
+F68,StudentID,Gradebook!A69,Grade Audit!B71,F68
+F68,Gender,Gradebook!B69,Grade Audit!C71,1
+F68,Program,Gradebook!C69,Grade Audit!D71,1
+F68,YearLevel,Gradebook!D69,Grade Audit!E71,4
+F68,QuizTotal,Gradebook!F69,Grade Audit!F71,22.387
+F68,Project,Gradebook!G69,Grade Audit!G71,13.6
+F68,Midterm,Gradebook!H69,Grade Audit!H71,24.40357143
+F68,Final,Gradebook!I69,Grade Audit!I71,21.68
+F68,Attendance,Gradebook!J69,Grade Audit!J71,8.8
+F68,Participation,Gradebook!K69,Grade Audit!K71,0.2857142857142857
+F68,Assignment on time percent,Gradebook!M69,Grade Audit!L71,100
+F68,Page Views,Gradebook!N69,Grade Audit!M71,577
+F68,FinalGrade,Gradebook!L69,Grade Audit!N71,90.87057143
+F69,ClassTime,Gradebook!E70,Grade Audit!A4,0
+F69,StudentID,Gradebook!A70,Grade Audit!B72,F69
+F69,Gender,Gradebook!B70,Grade Audit!C72,1
+F69,Program,Gradebook!C70,Grade Audit!D72,1
+F69,YearLevel,Gradebook!D70,Grade Audit!E72,2
+F69,QuizTotal,Gradebook!F70,Grade Audit!F72,18.698
+F69,Project,Gradebook!G70,Grade Audit!G72,14.5
+F69,Midterm,Gradebook!H70,Grade Audit!H72,23.45
+F69,Final,Gradebook!I70,Grade Audit!I72,17.1975
+F69,Attendance,Gradebook!J70,Grade Audit!J72,10
+F69,Participation,Gradebook!K70,Grade Audit!K72,1
+F69,Assignment on time percent,Gradebook!M70,Grade Audit!L72,100
+F69,Page Views,Gradebook!N70,Grade Audit!M72,619
+F69,FinalGrade,Gradebook!L70,Grade Audit!N72,83.8455
+F70,ClassTime,Gradebook!E71,Grade Audit!A4,0
+F70,StudentID,Gradebook!A71,Grade Audit!B73,F70
+F70,Gender,Gradebook!B71,Grade Audit!C73,0
+F70,Program,Gradebook!C71,Grade Audit!D73,1
+F70,YearLevel,Gradebook!D71,Grade Audit!E73,4
+F70,QuizTotal,Gradebook!F71,Grade Audit!F73,18.509
+F70,Project,Gradebook!G71,Grade Audit!G73,14.6
+F70,Midterm,Gradebook!H71,Grade Audit!H73,18.86785714
+F70,Final,Gradebook!I71,Grade Audit!I73,18.605
+F70,Attendance,Gradebook!J71,Grade Audit!J73,10
+F70,Participation,Gradebook!K71,Grade Audit!K73,0.5
+F70,Assignment on time percent,Gradebook!M71,Grade Audit!L73,100
+F70,Page Views,Gradebook!N71,Grade Audit!M73,450
+F70,FinalGrade,Gradebook!L71,Grade Audit!N73,80.58185714
+F71,ClassTime,Gradebook!E72,Grade Audit!A4,0
+F71,StudentID,Gradebook!A72,Grade Audit!B74,F71
+F71,Gender,Gradebook!B72,Grade Audit!C74,0
+F71,Program,Gradebook!C72,Grade Audit!D74,1
+F71,YearLevel,Gradebook!D72,Grade Audit!E74,4
+F71,QuizTotal,Gradebook!F72,Grade Audit!F74,18.224
+F71,Project,Gradebook!G72,Grade Audit!G74,14.6
+F71,Midterm,Gradebook!H72,Grade Audit!H74,21.48571429
+F71,Final,Gradebook!I72,Grade Audit!I74,18.965
+F71,Attendance,Gradebook!J72,Grade Audit!J74,7.5
+F71,Participation,Gradebook!K72,Grade Audit!K74,0.21428571428571427
+F71,Assignment on time percent,Gradebook!M72,Grade Audit!L74,100
+F71,Page Views,Gradebook!N72,Grade Audit!M74,1967
+F71,FinalGrade,Gradebook!L72,Grade Audit!N74,80.77471429
+F72,ClassTime,Gradebook!E73,Grade Audit!A4,0
+F72,StudentID,Gradebook!A73,Grade Audit!B75,F72
+F72,Gender,Gradebook!B73,Grade Audit!C75,1
+F72,Program,Gradebook!C73,Grade Audit!D75,3
+F72,YearLevel,Gradebook!D73,Grade Audit!E75,2
+F72,QuizTotal,Gradebook!F73,Grade Audit!F75,16.972
+F72,Project,Gradebook!G73,Grade Audit!G75,14.6
+F72,Midterm,Gradebook!H73,Grade Audit!H75,25
+F72,Final,Gradebook!I73,Grade Audit!I75,19.4975
+F72,Attendance,Gradebook!J73,Grade Audit!J75,10
+F72,Participation,Gradebook!K73,Grade Audit!K75,0.2857142857142857
+F72,Assignment on time percent,Gradebook!M73,Grade Audit!L75,100
+F72,Page Views,Gradebook!N73,Grade Audit!M75,806
+F72,FinalGrade,Gradebook!L73,Grade Audit!N75,86.0695
+F73,ClassTime,Gradebook!E74,Grade Audit!A4,0
+F73,StudentID,Gradebook!A74,Grade Audit!B76,F73
+F73,Gender,Gradebook!B74,Grade Audit!C76,0
+F73,Program,Gradebook!C74,Grade Audit!D76,2
+F73,YearLevel,Gradebook!D74,Grade Audit!E76,3
+F73,QuizTotal,Gradebook!F74,Grade Audit!F76,18.593
+F73,Project,Gradebook!G74,Grade Audit!G76,13.8
+F73,Midterm,Gradebook!H74,Grade Audit!H76,16.99285714
+F73,Final,Gradebook!I74,Grade Audit!I76,21.2775
+F73,Attendance,Gradebook!J74,Grade Audit!J76,7.7
+F73,Participation,Gradebook!K74,Grade Audit!K76,0.5714285714285714
+F73,Assignment on time percent,Gradebook!M74,Grade Audit!L76,100
+F73,Page Views,Gradebook!N74,Grade Audit!M76,895
+F73,FinalGrade,Gradebook!L74,Grade Audit!N76,78.36335714
+F74,ClassTime,Gradebook!E75,Grade Audit!A4,0
+F74,StudentID,Gradebook!A75,Grade Audit!B77,F74
+F74,Gender,Gradebook!B75,Grade Audit!C77,0
+F74,Program,Gradebook!C75,Grade Audit!D77,1
+F74,YearLevel,Gradebook!D75,Grade Audit!E77,3
+F74,QuizTotal,Gradebook!F75,Grade Audit!F77,18.874
+F74,Project,Gradebook!G75,Grade Audit!G77,0
+F74,Midterm,Gradebook!H75,Grade Audit!H77,14.76071429
+F74,Final,Gradebook!I75,Grade Audit!I77,0.75
+F74,Attendance,Gradebook!J75,Grade Audit!J77,3.8
+F74,Participation,Gradebook!K75,Grade Audit!K77,0
+F74,Assignment on time percent,Gradebook!M75,Grade Audit!L77,100
+F74,Page Views,Gradebook!N75,Grade Audit!M77,550
+F74,FinalGrade,Gradebook!L75,Grade Audit!N77,38.18471429
+F75,ClassTime,Gradebook!E76,Grade Audit!A4,0
+F75,StudentID,Gradebook!A76,Grade Audit!B78,F75
+F75,Gender,Gradebook!B76,Grade Audit!C78,0
+F75,Program,Gradebook!C76,Grade Audit!D78,1
+F75,YearLevel,Gradebook!D76,Grade Audit!E78,4
+F75,QuizTotal,Gradebook!F76,Grade Audit!F78,17.418
+F75,Project,Gradebook!G76,Grade Audit!G78,13.8
+F75,Midterm,Gradebook!H76,Grade Audit!H78,21.66428571
+F75,Final,Gradebook!I76,Grade Audit!I78,16.5475
+F75,Attendance,Gradebook!J76,Grade Audit!J78,10
+F75,Participation,Gradebook!K76,Grade Audit!K78,0.6428571428571429
+F75,Assignment on time percent,Gradebook!M76,Grade Audit!L78,100
+F75,Page Views,Gradebook!N76,Grade Audit!M78,320
+F75,FinalGrade,Gradebook!L76,Grade Audit!N78,79.42978571
+F76,ClassTime,Gradebook!E77,Grade Audit!A4,0
+F76,StudentID,Gradebook!A77,Grade Audit!B79,F76
+F76,Gender,Gradebook!B77,Grade Audit!C79,0
+F76,Program,Gradebook!C77,Grade Audit!D79,1
+F76,YearLevel,Gradebook!D77,Grade Audit!E79,4
+F76,QuizTotal,Gradebook!F77,Grade Audit!F79,10.402
+F76,Project,Gradebook!G77,Grade Audit!G79,0
+F76,Midterm,Gradebook!H77,Grade Audit!H79,1.071428571
+F76,Final,Gradebook!I77,Grade Audit!I79,0
+F76,Attendance,Gradebook!J77,Grade Audit!J79,2.3
+F76,Participation,Gradebook!K77,Grade Audit!K79,0.21428571428571427
+F76,Assignment on time percent,Gradebook!M77,Grade Audit!L79,67
+F76,Page Views,Gradebook!N77,Grade Audit!M79,361
+F76,FinalGrade,Gradebook!L77,Grade Audit!N79,13.77342857
+F77,ClassTime,Gradebook!E78,Grade Audit!A4,0
+F77,StudentID,Gradebook!A78,Grade Audit!B80,F77
+F77,Gender,Gradebook!B78,Grade Audit!C80,1
+F77,Program,Gradebook!C78,Grade Audit!D80,1
+F77,YearLevel,Gradebook!D78,Grade Audit!E80,4
+F77,QuizTotal,Gradebook!F78,Grade Audit!F80,19.55
+F77,Project,Gradebook!G78,Grade Audit!G80,13.8
+F77,Midterm,Gradebook!H78,Grade Audit!H80,16.07142857
+F77,Final,Gradebook!I78,Grade Audit!I80,13.7225
+F77,Attendance,Gradebook!J78,Grade Audit!J80,10
+F77,Participation,Gradebook!K78,Grade Audit!K80,0.6428571428571429
+F77,Assignment on time percent,Gradebook!M78,Grade Audit!L80,100
+F77,Page Views,Gradebook!N78,Grade Audit!M80,657
+F77,FinalGrade,Gradebook!L78,Grade Audit!N80,73.14392857
+F78,ClassTime,Gradebook!E79,Grade Audit!A4,0
+F78,StudentID,Gradebook!A79,Grade Audit!B81,F78
+F78,Gender,Gradebook!B79,Grade Audit!C81,0
+F78,Program,Gradebook!C79,Grade Audit!D81,1
+F78,YearLevel,Gradebook!D79,Grade Audit!E81,2
+F78,QuizTotal,Gradebook!F79,Grade Audit!F81,19.889
+F78,Project,Gradebook!G79,Grade Audit!G81,13.8
+F78,Midterm,Gradebook!H79,Grade Audit!H81,21.42857143
+F78,Final,Gradebook!I79,Grade Audit!I81,17.355
+F78,Attendance,Gradebook!J79,Grade Audit!J81,10
+F78,Participation,Gradebook!K79,Grade Audit!K81,0.2857142857142857
+F78,Assignment on time percent,Gradebook!M79,Grade Audit!L81,100
+F78,Page Views,Gradebook!N79,Grade Audit!M81,188
+F78,FinalGrade,Gradebook!L79,Grade Audit!N81,82.47257143
+F79,ClassTime,Gradebook!E80,Grade Audit!A4,0
+F79,StudentID,Gradebook!A80,Grade Audit!B82,F79
+F79,Gender,Gradebook!B80,Grade Audit!C82,0
+F79,Program,Gradebook!C80,Grade Audit!D82,1
+F79,YearLevel,Gradebook!D80,Grade Audit!E82,3
+F79,QuizTotal,Gradebook!F80,Grade Audit!F82,19.878
+F79,Project,Gradebook!G80,Grade Audit!G82,14.5
+F79,Midterm,Gradebook!H80,Grade Audit!H82,23.21428571
+F79,Final,Gradebook!I80,Grade Audit!I82,17.615
+F79,Attendance,Gradebook!J80,Grade Audit!J82,10
+F79,Participation,Gradebook!K80,Grade Audit!K82,0.8571428571428571
+F79,Assignment on time percent,Gradebook!M80,Grade Audit!L82,100
+F79,Page Views,Gradebook!N80,Grade Audit!M82,652
+F79,FinalGrade,Gradebook!L80,Grade Audit!N82,85.20728571
+F80,ClassTime,Gradebook!E81,Grade Audit!A4,0
+F80,StudentID,Gradebook!A81,Grade Audit!B83,F80
+F80,Gender,Gradebook!B81,Grade Audit!C83,0
+F80,Program,Gradebook!C81,Grade Audit!D83,1
+F80,YearLevel,Gradebook!D81,Grade Audit!E83,3
+F80,QuizTotal,Gradebook!F81,Grade Audit!F83,21.912
+F80,Project,Gradebook!G81,Grade Audit!G83,14.5
+F80,Midterm,Gradebook!H81,Grade Audit!H83,23.15357143
+F80,Final,Gradebook!I81,Grade Audit!I83,17.735
+F80,Attendance,Gradebook!J81,Grade Audit!J83,10
+F80,Participation,Gradebook!K81,Grade Audit!K83,1.2857142857142858
+F80,Assignment on time percent,Gradebook!M81,Grade Audit!L83,100
+F80,Page Views,Gradebook!N81,Grade Audit!M83,851
+F80,FinalGrade,Gradebook!L81,Grade Audit!N83,92.30057143
+F81,ClassTime,Gradebook!E82,Grade Audit!A4,0
+F81,StudentID,Gradebook!A82,Grade Audit!B84,F81
+F81,Gender,Gradebook!B82,Grade Audit!C84,0
+F81,Program,Gradebook!C82,Grade Audit!D84,1
+F81,YearLevel,Gradebook!D82,Grade Audit!E84,4
+F81,QuizTotal,Gradebook!F82,Grade Audit!F84,22.676
+F81,Project,Gradebook!G82,Grade Audit!G84,13.8
+F81,Midterm,Gradebook!H82,Grade Audit!H84,22.64642857
+F81,Final,Gradebook!I82,Grade Audit!I84,9.855
+F81,Attendance,Gradebook!J82,Grade Audit!J84,10
+F81,Participation,Gradebook!K82,Grade Audit!K84,0.42857142857142855
+F81,Assignment on time percent,Gradebook!M82,Grade Audit!L84,100
+F81,Page Views,Gradebook!N82,Grade Audit!M84,397
+F81,FinalGrade,Gradebook!L82,Grade Audit!N84,78.97742857
+F105,ClassTime,Gradebook!E106,Grade Audit!A4,0
+F105,StudentID,Gradebook!A106,Grade Audit!B85,F105
+F105,Gender,Gradebook!B106,Grade Audit!C85,1
+F105,Program,Gradebook!C106,Grade Audit!D85,2
+F105,YearLevel,Gradebook!D106,Grade Audit!E85,4
+F105,QuizTotal,Gradebook!F106,Grade Audit!F85,24
+F105,Project,Gradebook!G106,Grade Audit!G85,14.4
+F105,Midterm,Gradebook!H106,Grade Audit!H85,24.88214285714286
+F105,Final,Gradebook!I106,Grade Audit!I85,23.8125
+F105,Attendance,Gradebook!J106,Grade Audit!J85,10
+F105,Participation,Gradebook!K106,Grade Audit!K85,0.5625
+F105,Assignment on time percent,Gradebook!M106,Grade Audit!L85,100
+F105,Page Views,Gradebook!N106,Grade Audit!M85,236
+F105,FinalGrade,Gradebook!L106,Grade Audit!N85,97.09464285714286
+F106,ClassTime,Gradebook!E107,Grade Audit!A4,0
+F106,StudentID,Gradebook!A107,Grade Audit!B86,F106
+F106,Gender,Gradebook!B107,Grade Audit!C86,1
+F106,Program,Gradebook!C107,Grade Audit!D86,1
+F106,YearLevel,Gradebook!D107,Grade Audit!E86,4
+F106,QuizTotal,Gradebook!F107,Grade Audit!F86,21.270999999999997
+F106,Project,Gradebook!G107,Grade Audit!G86,14.4
+F106,Midterm,Gradebook!H107,Grade Audit!H86,13.810714285714287
+F106,Final,Gradebook!I107,Grade Audit!I86,14.872499999999999
+F106,Attendance,Gradebook!J107,Grade Audit!J86,10
+F106,Participation,Gradebook!K107,Grade Audit!K86,0.125
+F106,Assignment on time percent,Gradebook!M107,Grade Audit!L86,100
+F106,Page Views,Gradebook!N107,Grade Audit!M86,1743
+F106,FinalGrade,Gradebook!L107,Grade Audit!N86,74.35421428571428
+F107,ClassTime,Gradebook!E108,Grade Audit!A4,0
+F107,StudentID,Gradebook!A108,Grade Audit!B87,F107
+F107,Gender,Gradebook!B108,Grade Audit!C87,0
+F107,Program,Gradebook!C108,Grade Audit!D87,1
+F107,YearLevel,Gradebook!D108,Grade Audit!E87,3
+F107,QuizTotal,Gradebook!F108,Grade Audit!F87,23.04
+F107,Project,Gradebook!G108,Grade Audit!G87,14.7
+F107,Midterm,Gradebook!H108,Grade Audit!H87,19.525000000000002
+F107,Final,Gradebook!I108,Grade Audit!I87,22.145
+F107,Attendance,Gradebook!J108,Grade Audit!J87,10
+F107,Participation,Gradebook!K108,Grade Audit!K87,0.5
+F107,Assignment on time percent,Gradebook!M108,Grade Audit!L87,67
+F107,Page Views,Gradebook!N108,Grade Audit!M87,493
+F107,FinalGrade,Gradebook!L108,Grade Audit!N87,89.41
+F108,ClassTime,Gradebook!E109,Grade Audit!A4,0
+F108,StudentID,Gradebook!A109,Grade Audit!B88,F108
+F108,Gender,Gradebook!B109,Grade Audit!C88,0
+F108,Program,Gradebook!C109,Grade Audit!D88,1
+F108,YearLevel,Gradebook!D109,Grade Audit!E88,4
+F108,QuizTotal,Gradebook!F109,Grade Audit!F88,24
+F108,Project,Gradebook!G109,Grade Audit!G88,14.7
+F108,Midterm,Gradebook!H109,Grade Audit!H88,21.071428571428573
+F108,Final,Gradebook!I109,Grade Audit!I88,19.9925
+F108,Attendance,Gradebook!J109,Grade Audit!J88,7.6
+F108,Participation,Gradebook!K109,Grade Audit!K88,0
+F108,Assignment on time percent,Gradebook!M109,Grade Audit!L88,100
+F108,Page Views,Gradebook!N109,Grade Audit!M88,616
+F108,FinalGrade,Gradebook!L109,Grade Audit!N88,87.36392857142857
+F109,ClassTime,Gradebook!E110,Grade Audit!A4,0
+F109,StudentID,Gradebook!A110,Grade Audit!B89,F109
+F109,Gender,Gradebook!B110,Grade Audit!C89,0
+F109,Program,Gradebook!C110,Grade Audit!D89,2
+F109,YearLevel,Gradebook!D110,Grade Audit!E89,4
+F109,QuizTotal,Gradebook!F110,Grade Audit!F89,22.432999999999996
+F109,Project,Gradebook!G110,Grade Audit!G89,15.2
+F109,Midterm,Gradebook!H110,Grade Audit!H89,22.617857142857144
+F109,Final,Gradebook!I110,Grade Audit!I89,23.3225
+F109,Attendance,Gradebook!J110,Grade Audit!J89,10
+F109,Participation,Gradebook!K110,Grade Audit!K89,0.875
+F109,Assignment on time percent,Gradebook!M110,Grade Audit!L89,100
+F109,Page Views,Gradebook!N110,Grade Audit!M89,1172
+F109,FinalGrade,Gradebook!L110,Grade Audit!N89,93.57335714285715
+F110,ClassTime,Gradebook!E111,Grade Audit!A4,0
+F110,StudentID,Gradebook!A111,Grade Audit!B90,F110
+F110,Gender,Gradebook!B111,Grade Audit!C90,1
+F110,Program,Gradebook!C111,Grade Audit!D90,1
+F110,YearLevel,Gradebook!D111,Grade Audit!E90,4
+F110,QuizTotal,Gradebook!F111,Grade Audit!F90,22.243
+F110,Project,Gradebook!G111,Grade Audit!G90,15.2
+F110,Midterm,Gradebook!H111,Grade Audit!H90,16.367857142857144
+F110,Final,Gradebook!I111,Grade Audit!I90,17.14
+F110,Attendance,Gradebook!J111,Grade Audit!J90,10
+F110,Participation,Gradebook!K111,Grade Audit!K90,0.75
+F110,Assignment on time percent,Gradebook!M111,Grade Audit!L90,100
+F110,Page Views,Gradebook!N111,Grade Audit!M90,734
+F110,FinalGrade,Gradebook!L111,Grade Audit!N90,80.95085714285715
+F111,ClassTime,Gradebook!E112,Grade Audit!A4,0
+F111,StudentID,Gradebook!A112,Grade Audit!B91,F111
+F111,Gender,Gradebook!B112,Grade Audit!C91,1
+F111,Program,Gradebook!C112,Grade Audit!D91,1
+F111,YearLevel,Gradebook!D112,Grade Audit!E91,4
+F111,QuizTotal,Gradebook!F112,Grade Audit!F91,21.29
+F111,Project,Gradebook!G112,Grade Audit!G91,14.6
+F111,Midterm,Gradebook!H112,Grade Audit!H91,17.917857142857144
+F111,Final,Gradebook!I112,Grade Audit!I91,17.035
+F111,Attendance,Gradebook!J112,Grade Audit!J91,10
+F111,Participation,Gradebook!K112,Grade Audit!K91,0
+F111,Assignment on time percent,Gradebook!M112,Grade Audit!L91,67
+F111,Page Views,Gradebook!N112,Grade Audit!M91,1000
+F111,FinalGrade,Gradebook!L112,Grade Audit!N91,80.84285714285714
+F112,ClassTime,Gradebook!E113,Grade Audit!A4,0
+F112,StudentID,Gradebook!A113,Grade Audit!B92,F112
+F112,Gender,Gradebook!B113,Grade Audit!C92,1
+F112,Program,Gradebook!C113,Grade Audit!D92,1
+F112,YearLevel,Gradebook!D113,Grade Audit!E92,4
+F112,QuizTotal,Gradebook!F113,Grade Audit!F92,18.145999999999997
+F112,Project,Gradebook!G113,Grade Audit!G92,14.6
+F112,Midterm,Gradebook!H113,Grade Audit!H92,12.767857142857142
+F112,Final,Gradebook!I113,Grade Audit!I92,18.18
+F112,Attendance,Gradebook!J113,Grade Audit!J92,10
+F112,Participation,Gradebook!K113,Grade Audit!K92,0.875
+F112,Assignment on time percent,Gradebook!M113,Grade Audit!L92,67
+F112,Page Views,Gradebook!N113,Grade Audit!M92,3662
+F112,FinalGrade,Gradebook!L113,Grade Audit!N92,73.69385714285714
+F113,ClassTime,Gradebook!E114,Grade Audit!A4,0
+F113,StudentID,Gradebook!A114,Grade Audit!B93,F113
+F113,Gender,Gradebook!B114,Grade Audit!C93,0
+F113,Program,Gradebook!C114,Grade Audit!D93,2
+F113,YearLevel,Gradebook!D114,Grade Audit!E93,3
+F113,QuizTotal,Gradebook!F114,Grade Audit!F93,20.872999999999998
+F113,Project,Gradebook!G114,Grade Audit!G93,15.1
+F113,Midterm,Gradebook!H114,Grade Audit!H93,23.45357142857143
+F113,Final,Gradebook!I114,Grade Audit!I93,23.98
+F113,Attendance,Gradebook!J114,Grade Audit!J93,10
+F113,Participation,Gradebook!K114,Grade Audit!K93,0.0625
+F113,Assignment on time percent,Gradebook!M114,Grade Audit!L93,67
+F113,Page Views,Gradebook!N114,Grade Audit!M93,700
+F113,FinalGrade,Gradebook!L114,Grade Audit!N93,93.40657142857143
+F114,ClassTime,Gradebook!E115,Grade Audit!A4,0
+F114,StudentID,Gradebook!A115,Grade Audit!B94,F114
+F114,Gender,Gradebook!B115,Grade Audit!C94,1
+F114,Program,Gradebook!C115,Grade Audit!D94,1
+F114,YearLevel,Gradebook!D115,Grade Audit!E94,3
+F114,QuizTotal,Gradebook!F115,Grade Audit!F94,18.586
+F114,Project,Gradebook!G115,Grade Audit!G94,14.2
+F114,Midterm,Gradebook!H115,Grade Audit!H94,10.892857142857142
+F114,Final,Gradebook!I115,Grade Audit!I94,13.167500000000002
+F114,Attendance,Gradebook!J115,Grade Audit!J94,8.2
+F114,Participation,Gradebook!K115,Grade Audit!K94,0.4375
+F114,Assignment on time percent,Gradebook!M115,Grade Audit!L94,67
+F114,Page Views,Gradebook!N115,Grade Audit!M94,1085
+F114,FinalGrade,Gradebook!L115,Grade Audit!N94,65.04635714285715
+F115,ClassTime,Gradebook!E116,Grade Audit!A4,0
+F115,StudentID,Gradebook!A116,Grade Audit!B95,F115
+F115,Gender,Gradebook!B116,Grade Audit!C95,1
+F115,Program,Gradebook!C116,Grade Audit!D95,1
+F115,YearLevel,Gradebook!D116,Grade Audit!E95,3
+F115,QuizTotal,Gradebook!F116,Grade Audit!F95,23.31
+F115,Project,Gradebook!G116,Grade Audit!G95,14.2
+F115,Midterm,Gradebook!H116,Grade Audit!H95,21.310714285714287
+F115,Final,Gradebook!I116,Grade Audit!I95,20.8275
+F115,Attendance,Gradebook!J116,Grade Audit!J95,10
+F115,Participation,Gradebook!K116,Grade Audit!K95,0.75
+F115,Assignment on time percent,Gradebook!M116,Grade Audit!L95,100
+F115,Page Views,Gradebook!N116,Grade Audit!M95,1083
+F115,FinalGrade,Gradebook!L116,Grade Audit!N95,89.64821428571429
+F116,ClassTime,Gradebook!E117,Grade Audit!A4,0
+F116,StudentID,Gradebook!A117,Grade Audit!B96,F116
+F116,Gender,Gradebook!B117,Grade Audit!C96,1
+F116,Program,Gradebook!C117,Grade Audit!D96,1
+F116,YearLevel,Gradebook!D117,Grade Audit!E96,4
+F116,QuizTotal,Gradebook!F117,Grade Audit!F96,24
+F116,Project,Gradebook!G117,Grade Audit!G96,14.6
+F116,Midterm,Gradebook!H117,Grade Audit!H96,23.689285714285713
+F116,Final,Gradebook!I117,Grade Audit!I96,24.215
+F116,Attendance,Gradebook!J117,Grade Audit!J96,10
+F116,Participation,Gradebook!K117,Grade Audit!K96,0
+F116,Assignment on time percent,Gradebook!M117,Grade Audit!L96,67
+F116,Page Views,Gradebook!N117,Grade Audit!M96,849
+F116,FinalGrade,Gradebook!L117,Grade Audit!N96,96.50428571428571
+F117,ClassTime,Gradebook!E118,Grade Audit!A4,0
+F117,StudentID,Gradebook!A118,Grade Audit!B97,F117
+F117,Gender,Gradebook!B118,Grade Audit!C97,1
+F117,Program,Gradebook!C118,Grade Audit!D97,1
+F117,YearLevel,Gradebook!D118,Grade Audit!E97,3
+F117,QuizTotal,Gradebook!F118,Grade Audit!F97,19.964
+F117,Project,Gradebook!G118,Grade Audit!G97,14.2
+F117,Midterm,Gradebook!H118,Grade Audit!H97,10.95357142857143
+F117,Final,Gradebook!I118,Grade Audit!I97,14.145
+F117,Attendance,Gradebook!J118,Grade Audit!J97,8.7
+F117,Participation,Gradebook!K118,Grade Audit!K97,0.125
+F117,Assignment on time percent,Gradebook!M118,Grade Audit!L97,67
+F117,Page Views,Gradebook!N118,Grade Audit!M97,1014
+F117,FinalGrade,Gradebook!L118,Grade Audit!N97,67.96257142857142
+F118,ClassTime,Gradebook!E119,Grade Audit!A4,0
+F118,StudentID,Gradebook!A119,Grade Audit!B98,F118
+F118,Gender,Gradebook!B119,Grade Audit!C98,0
+F118,Program,Gradebook!C119,Grade Audit!D98,1
+F118,YearLevel,Gradebook!D119,Grade Audit!E98,3
+F118,QuizTotal,Gradebook!F119,Grade Audit!F98,20.995
+F118,Project,Gradebook!G119,Grade Audit!G98,14.2
+F118,Midterm,Gradebook!H119,Grade Audit!H98,10.864285714285716
+F118,Final,Gradebook!I119,Grade Audit!I98,14.097499999999998
+F118,Attendance,Gradebook!J119,Grade Audit!J98,10
+F118,Participation,Gradebook!K119,Grade Audit!K98,0.0625
+F118,Assignment on time percent,Gradebook!M119,Grade Audit!L98,67
+F118,Page Views,Gradebook!N119,Grade Audit!M98,1912
+F118,FinalGrade,Gradebook!L119,Grade Audit!N98,70.15678571428572
+F119,ClassTime,Gradebook!E120,Grade Audit!A4,0
+F119,StudentID,Gradebook!A120,Grade Audit!B99,F119
+F119,Gender,Gradebook!B120,Grade Audit!C99,1
+F119,Program,Gradebook!C120,Grade Audit!D99,1
+F119,YearLevel,Gradebook!D120,Grade Audit!E99,4
+F119,QuizTotal,Gradebook!F120,Grade Audit!F99,19.788
+F119,Project,Gradebook!G120,Grade Audit!G99,15.2
+F119,Midterm,Gradebook!H120,Grade Audit!H99,18.45357142857143
+F119,Final,Gradebook!I120,Grade Audit!I99,21.0525
+F119,Attendance,Gradebook!J120,Grade Audit!J99,8.4
+F119,Participation,Gradebook!K120,Grade Audit!K99,0.1875
+F119,Assignment on time percent,Gradebook!M120,Grade Audit!L99,67
+F119,Page Views,Gradebook!N120,Grade Audit!M99,1117
+F119,FinalGrade,Gradebook!L120,Grade Audit!N99,82.89407142857144
+F120,ClassTime,Gradebook!E121,Grade Audit!A4,0
+F120,StudentID,Gradebook!A121,Grade Audit!B100,F120
+F120,Gender,Gradebook!B121,Grade Audit!C100,1
+F120,Program,Gradebook!C121,Grade Audit!D100,1
+F120,YearLevel,Gradebook!D121,Grade Audit!E100,3
+F120,QuizTotal,Gradebook!F121,Grade Audit!F100,20.284
+F120,Project,Gradebook!G121,Grade Audit!G100,14.6
+F120,Midterm,Gradebook!H121,Grade Audit!H100,20.417857142857144
+F120,Final,Gradebook!I121,Grade Audit!I100,20.8025
+F120,Attendance,Gradebook!J121,Grade Audit!J100,10
+F120,Participation,Gradebook!K121,Grade Audit!K100,0.1875
+F120,Assignment on time percent,Gradebook!M121,Grade Audit!L100,67
+F120,Page Views,Gradebook!N121,Grade Audit!M100,402
+F120,FinalGrade,Gradebook!L121,Grade Audit!N100,86.10435714285714
+F121,ClassTime,Gradebook!E122,Grade Audit!A4,0
+F121,StudentID,Gradebook!A122,Grade Audit!B101,F121
+F121,Gender,Gradebook!B122,Grade Audit!C101,0
+F121,Program,Gradebook!C122,Grade Audit!D101,1
+F121,YearLevel,Gradebook!D122,Grade Audit!E101,3
+F121,QuizTotal,Gradebook!F122,Grade Audit!F101,22.163999999999998
+F121,Project,Gradebook!G122,Grade Audit!G101,14.7
+F121,Midterm,Gradebook!H122,Grade Audit!H101,21.071428571428573
+F121,Final,Gradebook!I122,Grade Audit!I101,18.5375
+F121,Attendance,Gradebook!J122,Grade Audit!J101,10
+F121,Participation,Gradebook!K122,Grade Audit!K101,0
+F121,Assignment on time percent,Gradebook!M122,Grade Audit!L101,67
+F121,Page Views,Gradebook!N122,Grade Audit!M101,1087
+F121,FinalGrade,Gradebook!L122,Grade Audit!N101,86.47292857142858
+F122,ClassTime,Gradebook!E123,Grade Audit!A4,0
+F122,StudentID,Gradebook!A123,Grade Audit!B102,F122
+F122,Gender,Gradebook!B123,Grade Audit!C102,0
+F122,Program,Gradebook!C123,Grade Audit!D102,1
+F122,YearLevel,Gradebook!D123,Grade Audit!E102,4
+F122,QuizTotal,Gradebook!F123,Grade Audit!F102,22.52
+F122,Project,Gradebook!G123,Grade Audit!G102,14.7
+F122,Midterm,Gradebook!H123,Grade Audit!H102,17.617857142857144
+F122,Final,Gradebook!I123,Grade Audit!I102,18.2425
+F122,Attendance,Gradebook!J123,Grade Audit!J102,8.8
+F122,Participation,Gradebook!K123,Grade Audit!K102,0
+F122,Assignment on time percent,Gradebook!M123,Grade Audit!L102,67
+F122,Page Views,Gradebook!N123,Grade Audit!M102,668
+F122,FinalGrade,Gradebook!L123,Grade Audit!N102,81.88035714285714
+F123,ClassTime,Gradebook!E124,Grade Audit!A4,0
+F123,StudentID,Gradebook!A124,Grade Audit!B103,F123
+F123,Gender,Gradebook!B124,Grade Audit!C103,1
+F123,Program,Gradebook!C124,Grade Audit!D103,1
+F123,YearLevel,Gradebook!D124,Grade Audit!E103,3
+F123,QuizTotal,Gradebook!F124,Grade Audit!F103,24
+F123,Project,Gradebook!G124,Grade Audit!G103,14.6
+F123,Midterm,Gradebook!H124,Grade Audit!H103,14.642857142857144
+F123,Final,Gradebook!I124,Grade Audit!I103,20.4625
+F123,Attendance,Gradebook!J124,Grade Audit!J103,10
+F123,Participation,Gradebook!K124,Grade Audit!K103,0.1875
+F123,Assignment on time percent,Gradebook!M124,Grade Audit!L103,100
+F123,Page Views,Gradebook!N124,Grade Audit!M103,673
+F123,FinalGrade,Gradebook!L124,Grade Audit!N103,83.70535714285714
+F124,ClassTime,Gradebook!E125,Grade Audit!A4,0
+F124,StudentID,Gradebook!A125,Grade Audit!B104,F124
+F124,Gender,Gradebook!B125,Grade Audit!C104,0
+F124,Program,Gradebook!C125,Grade Audit!D104,1
+F124,YearLevel,Gradebook!D125,Grade Audit!E104,4
+F124,QuizTotal,Gradebook!F125,Grade Audit!F104,23.391000000000002
+F124,Project,Gradebook!G125,Grade Audit!G104,15.2
+F124,Midterm,Gradebook!H125,Grade Audit!H104,21.189285714285713
+F124,Final,Gradebook!I125,Grade Audit!I104,17.9525
+F124,Attendance,Gradebook!J125,Grade Audit!J104,10
+F124,Participation,Gradebook!K125,Grade Audit!K104,0
+F124,Assignment on time percent,Gradebook!M125,Grade Audit!L104,100
+F124,Page Views,Gradebook!N125,Grade Audit!M104,982
+F124,FinalGrade,Gradebook!L125,Grade Audit!N104,87.73278571428571
+F125,ClassTime,Gradebook!E126,Grade Audit!A4,0
+F125,StudentID,Gradebook!A126,Grade Audit!B105,F125
+F125,Gender,Gradebook!B126,Grade Audit!C105,0
+F125,Program,Gradebook!C126,Grade Audit!D105,1
+F125,YearLevel,Gradebook!D126,Grade Audit!E105,4
+F125,QuizTotal,Gradebook!F126,Grade Audit!F105,22.99
+F125,Project,Gradebook!G126,Grade Audit!G105,15.1
+F125,Midterm,Gradebook!H126,Grade Audit!H105,17.142857142857142
+F125,Final,Gradebook!I126,Grade Audit!I105,20
+F125,Attendance,Gradebook!J126,Grade Audit!J105,7
+F125,Participation,Gradebook!K126,Grade Audit!K105,0
+F125,Assignment on time percent,Gradebook!M126,Grade Audit!L105,67
+F125,Page Views,Gradebook!N126,Grade Audit!M105,954
+F125,FinalGrade,Gradebook!L126,Grade Audit!N105,82.23285714285714
+F126,ClassTime,Gradebook!E127,Grade Audit!A4,0
+F126,StudentID,Gradebook!A127,Grade Audit!B106,F126
+F126,Gender,Gradebook!B127,Grade Audit!C106,0
+F126,Program,Gradebook!C127,Grade Audit!D106,1
+F126,YearLevel,Gradebook!D127,Grade Audit!E106,4
+F126,QuizTotal,Gradebook!F127,Grade Audit!F106,6.88
+F126,Project,Gradebook!G127,Grade Audit!G106,14.7
+F126,Midterm,Gradebook!H127,Grade Audit!H106,17.292857142857144
+F126,Final,Gradebook!I127,Grade Audit!I106,0.75
+F126,Attendance,Gradebook!J127,Grade Audit!J106,3.1
+F126,Participation,Gradebook!K127,Grade Audit!K106,0.1875
+F126,Assignment on time percent,Gradebook!M127,Grade Audit!L106,67
+F126,Page Views,Gradebook!N127,Grade Audit!M106,971
+F126,FinalGrade,Gradebook!L127,Grade Audit!N106,42.722857142857144
+F127,ClassTime,Gradebook!E128,Grade Audit!A4,0
+F127,StudentID,Gradebook!A128,Grade Audit!B107,F127
+F127,Gender,Gradebook!B128,Grade Audit!C107,1
+F127,Program,Gradebook!C128,Grade Audit!D107,1
+F127,YearLevel,Gradebook!D128,Grade Audit!E107,4
+F127,QuizTotal,Gradebook!F128,Grade Audit!F107,22.999
+F127,Project,Gradebook!G128,Grade Audit!G107,15.2
+F127,Midterm,Gradebook!H128,Grade Audit!H107,17.857142857142858
+F127,Final,Gradebook!I128,Grade Audit!I107,19.0375
+F127,Attendance,Gradebook!J128,Grade Audit!J107,10
+F127,Participation,Gradebook!K128,Grade Audit!K107,1
+F127,Assignment on time percent,Gradebook!M128,Grade Audit!L107,100
+F127,Page Views,Gradebook!N128,Grade Audit!M107,1368
+F127,FinalGrade,Gradebook!L128,Grade Audit!N107,85.09364285714287
+F128,ClassTime,Gradebook!E129,Grade Audit!A4,0
+F128,StudentID,Gradebook!A129,Grade Audit!B108,F128
+F128,Gender,Gradebook!B129,Grade Audit!C108,1
+F128,Program,Gradebook!C129,Grade Audit!D108,2
+F128,YearLevel,Gradebook!D129,Grade Audit!E108,3
+F128,QuizTotal,Gradebook!F129,Grade Audit!F108,23.34
+F128,Project,Gradebook!G129,Grade Audit!G108,14.4
+F128,Midterm,Gradebook!H129,Grade Audit!H108,19.642857142857142
+F128,Final,Gradebook!I129,Grade Audit!I108,26.277499999999996
+F128,Attendance,Gradebook!J129,Grade Audit!J108,10
+F128,Participation,Gradebook!K129,Grade Audit!K108,0.3125
+F128,Assignment on time percent,Gradebook!M129,Grade Audit!L108,100
+F128,Page Views,Gradebook!N129,Grade Audit!M108,334
+F128,FinalGrade,Gradebook!L129,Grade Audit!N108,93.66035714285714
+F129,ClassTime,Gradebook!E130,Grade Audit!A4,0
+F129,StudentID,Gradebook!A130,Grade Audit!B109,F129
+F129,Gender,Gradebook!B130,Grade Audit!C109,0
+F129,Program,Gradebook!C130,Grade Audit!D109,1
+F129,YearLevel,Gradebook!D130,Grade Audit!E109,4
+F129,QuizTotal,Gradebook!F130,Grade Audit!F109,23.336
+F129,Project,Gradebook!G130,Grade Audit!G109,14.7
+F129,Midterm,Gradebook!H130,Grade Audit!H109,19.167857142857144
+F129,Final,Gradebook!I130,Grade Audit!I109,18.945
+F129,Attendance,Gradebook!J130,Grade Audit!J109,8.5
+F129,Participation,Gradebook!K130,Grade Audit!K109,0.25
+F129,Assignment on time percent,Gradebook!M130,Grade Audit!L109,67
+F129,Page Views,Gradebook!N130,Grade Audit!M109,909
+F129,FinalGrade,Gradebook!L130,Grade Audit!N109,84.64885714285714
+F130,ClassTime,Gradebook!E131,Grade Audit!A4,0
+F130,StudentID,Gradebook!A131,Grade Audit!B110,F130
+F130,Gender,Gradebook!B131,Grade Audit!C110,0
+F130,Program,Gradebook!C131,Grade Audit!D110,1
+F130,YearLevel,Gradebook!D131,Grade Audit!E110,3
+F130,QuizTotal,Gradebook!F131,Grade Audit!F110,23.258
+F130,Project,Gradebook!G131,Grade Audit!G110,14.2
+F130,Midterm,Gradebook!H131,Grade Audit!H110,16.814285714285717
+F130,Final,Gradebook!I131,Grade Audit!I110,14.8925
+F130,Attendance,Gradebook!J131,Grade Audit!J110,10
+F130,Participation,Gradebook!K131,Grade Audit!K110,0
+F130,Assignment on time percent,Gradebook!M131,Grade Audit!L110,100
+F130,Page Views,Gradebook!N131,Grade Audit!M110,951
+F130,FinalGrade,Gradebook!L131,Grade Audit!N110,79.16478571428571
+F131,ClassTime,Gradebook!E132,Grade Audit!A4,0
+F131,StudentID,Gradebook!A132,Grade Audit!B111,F131
+F131,Gender,Gradebook!B132,Grade Audit!C111,0
+F131,Program,Gradebook!C132,Grade Audit!D111,1
+F131,YearLevel,Gradebook!D132,Grade Audit!E111,3
+F131,QuizTotal,Gradebook!F132,Grade Audit!F111,22.358
+F131,Project,Gradebook!G132,Grade Audit!G111,15.1
+F131,Midterm,Gradebook!H132,Grade Audit!H111,19.642857142857142
+F131,Final,Gradebook!I132,Grade Audit!I111,17.197499999999998
+F131,Attendance,Gradebook!J132,Grade Audit!J111,10
+F131,Participation,Gradebook!K132,Grade Audit!K111,0.625
+F131,Assignment on time percent,Gradebook!M132,Grade Audit!L111,100
+F131,Page Views,Gradebook!N132,Grade Audit!M111,500
+F131,FinalGrade,Gradebook!L132,Grade Audit!N111,84.29835714285714
+F132,ClassTime,Gradebook!E133,Grade Audit!A4,0
+F132,StudentID,Gradebook!A133,Grade Audit!B112,F132
+F132,Gender,Gradebook!B133,Grade Audit!C112,1
+F132,Program,Gradebook!C133,Grade Audit!D112,1
+F132,YearLevel,Gradebook!D133,Grade Audit!E112,4
+F132,QuizTotal,Gradebook!F133,Grade Audit!F112,21.262999999999998
+F132,Project,Gradebook!G133,Grade Audit!G112,14.4
+F132,Midterm,Gradebook!H133,Grade Audit!H112,15.714285714285714
+F132,Final,Gradebook!I133,Grade Audit!I112,13.542500000000002
+F132,Attendance,Gradebook!J133,Grade Audit!J112,10
+F132,Participation,Gradebook!K133,Grade Audit!K112,0.0625
+F132,Assignment on time percent,Gradebook!M133,Grade Audit!L112,67
+F132,Page Views,Gradebook!N133,Grade Audit!M112,1189
+F132,FinalGrade,Gradebook!L133,Grade Audit!N112,74.91978571428571
+F133,ClassTime,Gradebook!E134,Grade Audit!A4,0
+F133,StudentID,Gradebook!A134,Grade Audit!B113,F133
+F133,Gender,Gradebook!B134,Grade Audit!C113,1
+F133,Program,Gradebook!C134,Grade Audit!D113,1
+F133,YearLevel,Gradebook!D134,Grade Audit!E113,4
+F133,QuizTotal,Gradebook!F134,Grade Audit!F113,22.451999999999998
+F133,Project,Gradebook!G134,Grade Audit!G113,15.1
+F133,Midterm,Gradebook!H134,Grade Audit!H113,10.864285714285716
+F133,Final,Gradebook!I134,Grade Audit!I113,14.832499999999998
+F133,Attendance,Gradebook!J134,Grade Audit!J113,10
+F133,Participation,Gradebook!K134,Grade Audit!K113,0
+F133,Assignment on time percent,Gradebook!M134,Grade Audit!L113,100
+F133,Page Views,Gradebook!N134,Grade Audit!M113,1023
+F133,FinalGrade,Gradebook!L134,Grade Audit!N113,73.2487857142857
+F134,ClassTime,Gradebook!E135,Grade Audit!A4,0
+F134,StudentID,Gradebook!A135,Grade Audit!B114,F134
+F134,Gender,Gradebook!B135,Grade Audit!C114,1
+F134,Program,Gradebook!C135,Grade Audit!D114,2
+F134,YearLevel,Gradebook!D135,Grade Audit!E114,2
+F134,QuizTotal,Gradebook!F135,Grade Audit!F114,24
+F134,Project,Gradebook!G135,Grade Audit!G114,14.4
+F134,Midterm,Gradebook!H135,Grade Audit!H114,20.357142857142858
+F134,Final,Gradebook!I135,Grade Audit!I114,19.0175
+F134,Attendance,Gradebook!J135,Grade Audit!J114,10
+F134,Participation,Gradebook!K135,Grade Audit!K114,0
+F134,Assignment on time percent,Gradebook!M135,Grade Audit!L114,100
+F134,Page Views,Gradebook!N135,Grade Audit!M114,648
+F134,FinalGrade,Gradebook!L135,Grade Audit!N114,87.77464285714285
+F135,ClassTime,Gradebook!E136,Grade Audit!A4,0
+F135,StudentID,Gradebook!A136,Grade Audit!B115,F135
+F135,Gender,Gradebook!B136,Grade Audit!C115,1
+F135,Program,Gradebook!C136,Grade Audit!D115,1
+F135,YearLevel,Gradebook!D136,Grade Audit!E115,3
+F135,QuizTotal,Gradebook!F136,Grade Audit!F115,16.118999999999996
+F135,Project,Gradebook!G136,Grade Audit!G115,15.1
+F135,Midterm,Gradebook!H136,Grade Audit!H115,11.785714285714285
+F135,Final,Gradebook!I136,Grade Audit!I115,13.2025
+F135,Attendance,Gradebook!J136,Grade Audit!J115,8.4
+F135,Participation,Gradebook!K136,Grade Audit!K115,0
+F135,Assignment on time percent,Gradebook!M136,Grade Audit!L115,100
+F135,Page Views,Gradebook!N136,Grade Audit!M115,462
+F135,FinalGrade,Gradebook!L136,Grade Audit!N115,64.60721428571428
+F136,ClassTime,Gradebook!E137,Grade Audit!A4,0
+F136,StudentID,Gradebook!A137,Grade Audit!B116,F136
+F136,Gender,Gradebook!B137,Grade Audit!C116,1
+F136,Program,Gradebook!C137,Grade Audit!D116,1
+F136,YearLevel,Gradebook!D137,Grade Audit!E116,4
+F136,QuizTotal,Gradebook!F137,Grade Audit!F116,23.013
+F136,Project,Gradebook!G137,Grade Audit!G116,14.7
+F136,Midterm,Gradebook!H137,Grade Audit!H116,14.167857142857143
+F136,Final,Gradebook!I137,Grade Audit!I116,19.2225
+F136,Attendance,Gradebook!J137,Grade Audit!J116,10
+F136,Participation,Gradebook!K137,Grade Audit!K116,0.25
+F136,Assignment on time percent,Gradebook!M137,Grade Audit!L116,100
+F136,Page Views,Gradebook!N137,Grade Audit!M116,1234
+F136,FinalGrade,Gradebook!L137,Grade Audit!N116,81.10335714285713
+F137,ClassTime,Gradebook!E138,Grade Audit!A4,0
+F137,StudentID,Gradebook!A138,Grade Audit!B117,F137
+F137,Gender,Gradebook!B138,Grade Audit!C117,1
+F137,Program,Gradebook!C138,Grade Audit!D117,2
+F137,YearLevel,Gradebook!D138,Grade Audit!E117,3
+F137,QuizTotal,Gradebook!F138,Grade Audit!F117,24
+F137,Project,Gradebook!G138,Grade Audit!G117,15.5
+F137,Midterm,Gradebook!H138,Grade Audit!H117,21.54642857142857
+F137,Final,Gradebook!I138,Grade Audit!I117,24.0625
+F137,Attendance,Gradebook!J138,Grade Audit!J117,10
+F137,Participation,Gradebook!K138,Grade Audit!K117,0.8125
+F137,Assignment on time percent,Gradebook!M138,Grade Audit!L117,67
+F137,Page Views,Gradebook!N138,Grade Audit!M117,608
+F137,FinalGrade,Gradebook!L138,Grade Audit!N117,95.10892857142858
+F138,ClassTime,Gradebook!E139,Grade Audit!A4,0
+F138,StudentID,Gradebook!A139,Grade Audit!B118,F138
+F138,Gender,Gradebook!B139,Grade Audit!C118,1
+F138,Program,Gradebook!C139,Grade Audit!D118,1
+F138,YearLevel,Gradebook!D139,Grade Audit!E118,3
+F138,QuizTotal,Gradebook!F139,Grade Audit!F118,18.978
+F138,Project,Gradebook!G139,Grade Audit!G118,14
+F138,Midterm,Gradebook!H139,Grade Audit!H118,15.417857142857144
+F138,Final,Gradebook!I139,Grade Audit!I118,15.4975
+F138,Attendance,Gradebook!J139,Grade Audit!J118,8.8
+F138,Participation,Gradebook!K139,Grade Audit!K118,0.0625
+F138,Assignment on time percent,Gradebook!M139,Grade Audit!L118,100
+F138,Page Views,Gradebook!N139,Grade Audit!M118,872
+F138,FinalGrade,Gradebook!L139,Grade Audit!N118,72.69335714285715
+F139,ClassTime,Gradebook!E140,Grade Audit!A4,0
+F139,StudentID,Gradebook!A140,Grade Audit!B119,F139
+F139,Gender,Gradebook!B140,Grade Audit!C119,0
+F139,Program,Gradebook!C140,Grade Audit!D119,1
+F139,YearLevel,Gradebook!D140,Grade Audit!E119,3
+F139,QuizTotal,Gradebook!F140,Grade Audit!F119,23.009
+F139,Project,Gradebook!G140,Grade Audit!G119,14
+F139,Midterm,Gradebook!H140,Grade Audit!H119,18.45
+F139,Final,Gradebook!I140,Grade Audit!I119,14.6175
+F139,Attendance,Gradebook!J140,Grade Audit!J119,10
+F139,Participation,Gradebook!K140,Grade Audit!K119,0
+F139,Assignment on time percent,Gradebook!M140,Grade Audit!L119,100
+F139,Page Views,Gradebook!N140,Grade Audit!M119,831
+F139,FinalGrade,Gradebook!L140,Grade Audit!N119,80.07650000000001
+F140,ClassTime,Gradebook!E141,Grade Audit!A4,0
+F140,StudentID,Gradebook!A141,Grade Audit!B120,F140
+F140,Gender,Gradebook!B141,Grade Audit!C120,1
+F140,Program,Gradebook!C141,Grade Audit!D120,1
+F140,YearLevel,Gradebook!D141,Grade Audit!E120,3
+F140,QuizTotal,Gradebook!F141,Grade Audit!F120,22.164
+F140,Project,Gradebook!G141,Grade Audit!G120,14.7
+F140,Midterm,Gradebook!H141,Grade Audit!H120,19.525000000000002
+F140,Final,Gradebook!I141,Grade Audit!I120,16.990000000000002
+F140,Attendance,Gradebook!J141,Grade Audit!J120,10
+F140,Participation,Gradebook!K141,Grade Audit!K120,0.6875
+F140,Assignment on time percent,Gradebook!M141,Grade Audit!L120,100
+F140,Page Views,Gradebook!N141,Grade Audit!M120,489
+F140,FinalGrade,Gradebook!L141,Grade Audit!N120,83.37900000000002
+F141,ClassTime,Gradebook!E142,Grade Audit!A4,0
+F141,StudentID,Gradebook!A142,Grade Audit!B121,F141
+F141,Gender,Gradebook!B142,Grade Audit!C121,0
+F141,Program,Gradebook!C142,Grade Audit!D121,1
+F141,YearLevel,Gradebook!D142,Grade Audit!E121,4
+F141,QuizTotal,Gradebook!F142,Grade Audit!F121,22.846999999999998
+F141,Project,Gradebook!G142,Grade Audit!G121,14
+F141,Midterm,Gradebook!H142,Grade Audit!H121,20
+F141,Final,Gradebook!I142,Grade Audit!I121,16.52
+F141,Attendance,Gradebook!J142,Grade Audit!J121,10
+F141,Participation,Gradebook!K142,Grade Audit!K121,0.625
+F141,Assignment on time percent,Gradebook!M142,Grade Audit!L121,100
+F141,Page Views,Gradebook!N142,Grade Audit!M121,990
+F141,FinalGrade,Gradebook!L142,Grade Audit!N121,83.36699999999999
+F142,ClassTime,Gradebook!E143,Grade Audit!A4,0
+F142,StudentID,Gradebook!A143,Grade Audit!B122,F142
+F142,Gender,Gradebook!B143,Grade Audit!C122,0
+F142,Program,Gradebook!C143,Grade Audit!D122,1
+F142,YearLevel,Gradebook!D143,Grade Audit!E122,3
+F142,QuizTotal,Gradebook!F143,Grade Audit!F122,24
+F142,Project,Gradebook!G143,Grade Audit!G122,14.6
+F142,Midterm,Gradebook!H143,Grade Audit!H122,17.917857142857144
+F142,Final,Gradebook!I143,Grade Audit!I122,21.1575
+F142,Attendance,Gradebook!J143,Grade Audit!J122,10
+F142,Participation,Gradebook!K143,Grade Audit!K122,0.125
+F142,Assignment on time percent,Gradebook!M143,Grade Audit!L122,100
+F142,Page Views,Gradebook!N143,Grade Audit!M122,1216
+F142,FinalGrade,Gradebook!L143,Grade Audit!N122,87.67535714285714
+F143,ClassTime,Gradebook!E144,Grade Audit!A4,0
+F143,StudentID,Gradebook!A144,Grade Audit!B123,F143
+F143,Gender,Gradebook!B144,Grade Audit!C123,0
+F143,Program,Gradebook!C144,Grade Audit!D123,1
+F143,YearLevel,Gradebook!D144,Grade Audit!E123,2
+F143,QuizTotal,Gradebook!F144,Grade Audit!F123,23.258
+F143,Project,Gradebook!G144,Grade Audit!G123,14
+F143,Midterm,Gradebook!H144,Grade Audit!H123,14.04642857142857
+F143,Final,Gradebook!I144,Grade Audit!I123,10.775
+F143,Attendance,Gradebook!J144,Grade Audit!J123,10
+F143,Participation,Gradebook!K144,Grade Audit!K123,0.1875
+F143,Assignment on time percent,Gradebook!M144,Grade Audit!L123,100
+F143,Page Views,Gradebook!N144,Grade Audit!M123,698
+F143,FinalGrade,Gradebook!L144,Grade Audit!N123,72.07942857142856
+F144,ClassTime,Gradebook!E145,Grade Audit!A4,0
+F144,StudentID,Gradebook!A145,Grade Audit!B124,F144
+F144,Gender,Gradebook!B145,Grade Audit!C124,0
+F144,Program,Gradebook!C145,Grade Audit!D124,1
+F144,YearLevel,Gradebook!D145,Grade Audit!E124,3
+F144,QuizTotal,Gradebook!F145,Grade Audit!F124,21.464999999999996
+F144,Project,Gradebook!G145,Grade Audit!G124,15.5
+F144,Midterm,Gradebook!H145,Grade Audit!H124,21.667857142857144
+F144,Final,Gradebook!I145,Grade Audit!I124,22.9225
+F144,Attendance,Gradebook!J145,Grade Audit!J124,10
+F144,Participation,Gradebook!K145,Grade Audit!K124,0.375
+F144,Assignment on time percent,Gradebook!M145,Grade Audit!L124,100
+F144,Page Views,Gradebook!N145,Grade Audit!M124,697
+F144,FinalGrade,Gradebook!L145,Grade Audit!N124,91.55535714285713
+F145,ClassTime,Gradebook!E146,Grade Audit!A4,0
+F145,StudentID,Gradebook!A146,Grade Audit!B125,F145
+F145,Gender,Gradebook!B146,Grade Audit!C125,1
+F145,Program,Gradebook!C146,Grade Audit!D125,2
+F145,YearLevel,Gradebook!D146,Grade Audit!E125,4
+F145,QuizTotal,Gradebook!F146,Grade Audit!F125,18.209999999999997
+F145,Project,Gradebook!G146,Grade Audit!G125,15.3
+F145,Midterm,Gradebook!H146,Grade Audit!H125,19.882142857142856
+F145,Final,Gradebook!I146,Grade Audit!I125,22.895
+F145,Attendance,Gradebook!J146,Grade Audit!J125,4.3
+F145,Participation,Gradebook!K146,Grade Audit!K125,0.0625
+F145,Assignment on time percent,Gradebook!M146,Grade Audit!L125,100
+F145,Page Views,Gradebook!N146,Grade Audit!M125,441
+F145,FinalGrade,Gradebook!L146,Grade Audit!N125,80.58714285714285
+F146,ClassTime,Gradebook!E147,Grade Audit!A4,0
+F146,StudentID,Gradebook!A147,Grade Audit!B126,F146
+F146,Gender,Gradebook!B147,Grade Audit!C126,1
+F146,Program,Gradebook!C147,Grade Audit!D126,1
+F146,YearLevel,Gradebook!D147,Grade Audit!E126,3
+F146,QuizTotal,Gradebook!F147,Grade Audit!F126,24
+F146,Project,Gradebook!G147,Grade Audit!G126,14.7
+F146,Midterm,Gradebook!H147,Grade Audit!H126,23.214285714285715
+F146,Final,Gradebook!I147,Grade Audit!I126,21.61
+F146,Attendance,Gradebook!J147,Grade Audit!J126,10
+F146,Participation,Gradebook!K147,Grade Audit!K126,0
+F146,Assignment on time percent,Gradebook!M147,Grade Audit!L126,100
+F146,Page Views,Gradebook!N147,Grade Audit!M126,516
+F146,FinalGrade,Gradebook!L147,Grade Audit!N126,93.52428571428571
+F147,ClassTime,Gradebook!E148,Grade Audit!A4,0
+F147,StudentID,Gradebook!A148,Grade Audit!B127,F147
+F147,Gender,Gradebook!B148,Grade Audit!C127,1
+F147,Program,Gradebook!C148,Grade Audit!D127,1
+F147,YearLevel,Gradebook!D148,Grade Audit!E127,3
+F147,QuizTotal,Gradebook!F148,Grade Audit!F127,23.224999999999998
+F147,Project,Gradebook!G148,Grade Audit!G127,14.6
+F147,Midterm,Gradebook!H148,Grade Audit!H127,16.13214285714286
+F147,Final,Gradebook!I148,Grade Audit!I127,21.0625
+F147,Attendance,Gradebook!J148,Grade Audit!J127,10
+F147,Participation,Gradebook!K148,Grade Audit!K127,0.9375
+F147,Assignment on time percent,Gradebook!M148,Grade Audit!L127,100
+F147,Page Views,Gradebook!N148,Grade Audit!M127,725
+F147,FinalGrade,Gradebook!L148,Grade Audit!N127,85.01964285714286
+F148,ClassTime,Gradebook!E149,Grade Audit!A4,0
+F148,StudentID,Gradebook!A149,Grade Audit!B128,F148
+F148,Gender,Gradebook!B149,Grade Audit!C128,0
+F148,Program,Gradebook!C149,Grade Audit!D128,2
+F148,YearLevel,Gradebook!D149,Grade Audit!E128,4
+F148,QuizTotal,Gradebook!F149,Grade Audit!F128,21.459999999999997
+F148,Project,Gradebook!G149,Grade Audit!G128,14.4
+F148,Midterm,Gradebook!H149,Grade Audit!H128,21.310714285714287
+F148,Final,Gradebook!I149,Grade Audit!I128,18.3575
+F148,Attendance,Gradebook!J149,Grade Audit!J128,10
+F148,Participation,Gradebook!K149,Grade Audit!K128,0
+F148,Assignment on time percent,Gradebook!M149,Grade Audit!L128,100
+F148,Page Views,Gradebook!N149,Grade Audit!M128,1381
+F148,FinalGrade,Gradebook!L149,Grade Audit!N128,85.52821428571428
+F149,ClassTime,Gradebook!E150,Grade Audit!A4,0
+F149,StudentID,Gradebook!A150,Grade Audit!B129,F149
+F149,Gender,Gradebook!B150,Grade Audit!C129,1
+F149,Program,Gradebook!C150,Grade Audit!D129,1
+F149,YearLevel,Gradebook!D150,Grade Audit!E129,3
+F149,QuizTotal,Gradebook!F150,Grade Audit!F129,23.279999999999998
+F149,Project,Gradebook!G150,Grade Audit!G129,14.7
+F149,Midterm,Gradebook!H150,Grade Audit!H129,24.760714285714286
+F149,Final,Gradebook!I150,Grade Audit!I129,25.7975
+F149,Attendance,Gradebook!J150,Grade Audit!J129,10
+F149,Participation,Gradebook!K150,Grade Audit!K129,1
+F149,Assignment on time percent,Gradebook!M150,Grade Audit!L129,100
+F149,Page Views,Gradebook!N150,Grade Audit!M129,506
+F149,FinalGrade,Gradebook!L150,Grade Audit!N129,98.53821428571429
+F150,ClassTime,Gradebook!E151,Grade Audit!A4,0
+F150,StudentID,Gradebook!A151,Grade Audit!B130,F150
+F150,Gender,Gradebook!B151,Grade Audit!C130,1
+F150,Program,Gradebook!C151,Grade Audit!D130,1
+F150,YearLevel,Gradebook!D151,Grade Audit!E130,3
+F150,QuizTotal,Gradebook!F151,Grade Audit!F130,24
+F150,Project,Gradebook!G151,Grade Audit!G130,15.5
+F150,Midterm,Gradebook!H151,Grade Audit!H130,21.310714285714287
+F150,Final,Gradebook!I151,Grade Audit!I130,23.7975
+F150,Attendance,Gradebook!J151,Grade Audit!J130,10
+F150,Participation,Gradebook!K151,Grade Audit!K130,0
+F150,Assignment on time percent,Gradebook!M151,Grade Audit!L130,67
+F150,Page Views,Gradebook!N151,Grade Audit!M130,804
+F150,FinalGrade,Gradebook!L151,Grade Audit!N130,94.60821428571428
+F151,ClassTime,Gradebook!E152,Grade Audit!A4,0
+F151,StudentID,Gradebook!A152,Grade Audit!B131,F151
+F151,Gender,Gradebook!B152,Grade Audit!C131,0
+F151,Program,Gradebook!C152,Grade Audit!D131,1
+F151,YearLevel,Gradebook!D152,Grade Audit!E131,3
+F151,QuizTotal,Gradebook!F152,Grade Audit!F131,22.403
+F151,Project,Gradebook!G152,Grade Audit!G131,13.7
+F151,Midterm,Gradebook!H152,Grade Audit!H131,19.225
+F151,Final,Gradebook!I152,Grade Audit!I131,17.75
+F151,Attendance,Gradebook!J152,Grade Audit!J131,10
+F151,Participation,Gradebook!K152,Grade Audit!K131,0.0625
+F151,Assignment on time percent,Gradebook!M152,Grade Audit!L131,100
+F151,Page Views,Gradebook!N152,Grade Audit!M131,1456
+F151,FinalGrade,Gradebook!L152,Grade Audit!N131,83.078
+F152,ClassTime,Gradebook!E153,Grade Audit!A4,0
+F152,StudentID,Gradebook!A153,Grade Audit!B132,F152
+F152,Gender,Gradebook!B153,Grade Audit!C132,0
+F152,Program,Gradebook!C153,Grade Audit!D132,1
+F152,YearLevel,Gradebook!D153,Grade Audit!E132,3
+F152,QuizTotal,Gradebook!F153,Grade Audit!F132,23.2
+F152,Project,Gradebook!G153,Grade Audit!G132,14.6
+F152,Midterm,Gradebook!H153,Grade Audit!H132,17.382142857142856
+F152,Final,Gradebook!I153,Grade Audit!I132,18
+F152,Attendance,Gradebook!J153,Grade Audit!J132,10
+F152,Participation,Gradebook!K153,Grade Audit!K132,0
+F152,Assignment on time percent,Gradebook!M153,Grade Audit!L132,100
+F152,Page Views,Gradebook!N153,Grade Audit!M132,1452
+F152,FinalGrade,Gradebook!L153,Grade Audit!N132,83.18214285714285
+F153,ClassTime,Gradebook!E154,Grade Audit!A4,0
+F153,StudentID,Gradebook!A154,Grade Audit!B133,F153
+F153,Gender,Gradebook!B154,Grade Audit!C133,1
+F153,Program,Gradebook!C154,Grade Audit!D133,1
+F153,YearLevel,Gradebook!D154,Grade Audit!E133,4
+F153,QuizTotal,Gradebook!F154,Grade Audit!F133,23.349999999999998
+F153,Project,Gradebook!G154,Grade Audit!G133,14.1
+F153,Midterm,Gradebook!H154,Grade Audit!H133,20.83214285714286
+F153,Final,Gradebook!I154,Grade Audit!I133,24.145
+F153,Attendance,Gradebook!J154,Grade Audit!J133,10
+F153,Participation,Gradebook!K154,Grade Audit!K133,0
+F153,Assignment on time percent,Gradebook!M154,Grade Audit!L133,100
+F153,Page Views,Gradebook!N154,Grade Audit!M133,891
+F153,FinalGrade,Gradebook!L154,Grade Audit!N133,92.42714285714285
+F154,ClassTime,Gradebook!E155,Grade Audit!A4,0
+F154,StudentID,Gradebook!A155,Grade Audit!B134,F154
+F154,Gender,Gradebook!B155,Grade Audit!C134,0
+F154,Program,Gradebook!C155,Grade Audit!D134,1
+F154,YearLevel,Gradebook!D155,Grade Audit!E134,4
+F154,QuizTotal,Gradebook!F155,Grade Audit!F134,20.451999999999998
+F154,Project,Gradebook!G155,Grade Audit!G134,13.6
+F154,Midterm,Gradebook!H155,Grade Audit!H134,16.22142857142857
+F154,Final,Gradebook!I155,Grade Audit!I134,18.75
+F154,Attendance,Gradebook!J155,Grade Audit!J134,10
+F154,Participation,Gradebook!K155,Grade Audit!K134,0.125
+F154,Assignment on time percent,Gradebook!M155,Grade Audit!L134,100
+F154,Page Views,Gradebook!N155,Grade Audit!M134,1209
+F154,FinalGrade,Gradebook!L155,Grade Audit!N134,79.02342857142858
+F155,ClassTime,Gradebook!E156,Grade Audit!A4,0
+F155,StudentID,Gradebook!A156,Grade Audit!B135,F155
+F155,Gender,Gradebook!B156,Grade Audit!C135,1
+F155,Program,Gradebook!C156,Grade Audit!D135,2
+F155,YearLevel,Gradebook!D156,Grade Audit!E135,3
+F155,QuizTotal,Gradebook!F156,Grade Audit!F135,22.4
+F155,Project,Gradebook!G156,Grade Audit!G135,14.7
+F155,Midterm,Gradebook!H156,Grade Audit!H135,17.739285714285717
+F155,Final,Gradebook!I156,Grade Audit!I135,19.7925
+F155,Attendance,Gradebook!J156,Grade Audit!J135,10
+F155,Participation,Gradebook!K156,Grade Audit!K135,0.875
+F155,Assignment on time percent,Gradebook!M156,Grade Audit!L135,67
+F155,Page Views,Gradebook!N156,Grade Audit!M135,573
+F155,FinalGrade,Gradebook!L156,Grade Audit!N135,84.63178571428573
+F156,ClassTime,Gradebook!E157,Grade Audit!A4,0
+F156,StudentID,Gradebook!A157,Grade Audit!B136,F156
+F156,Gender,Gradebook!B157,Grade Audit!C136,0
+F156,Program,Gradebook!C157,Grade Audit!D136,1
+F156,YearLevel,Gradebook!D157,Grade Audit!E136,3
+F156,QuizTotal,Gradebook!F157,Grade Audit!F136,22.91
+F156,Project,Gradebook!G157,Grade Audit!G136,14.6
+F156,Midterm,Gradebook!H157,Grade Audit!H136,13.332142857142856
+F156,Final,Gradebook!I157,Grade Audit!I136,12.055
+F156,Attendance,Gradebook!J157,Grade Audit!J136,10
+F156,Participation,Gradebook!K157,Grade Audit!K136,0.0625
+F156,Assignment on time percent,Gradebook!M157,Grade Audit!L136,100
+F156,Page Views,Gradebook!N157,Grade Audit!M136,660
+F156,FinalGrade,Gradebook!L157,Grade Audit!N136,72.89714285714285
+F157,ClassTime,Gradebook!E158,Grade Audit!A4,0
+F157,StudentID,Gradebook!A158,Grade Audit!B137,F157
+F157,Gender,Gradebook!B158,Grade Audit!C137,1
+F157,Program,Gradebook!C158,Grade Audit!D137,1
+F157,YearLevel,Gradebook!D158,Grade Audit!E137,3
+F157,QuizTotal,Gradebook!F158,Grade Audit!F137,21.442
+F157,Project,Gradebook!G158,Grade Audit!G137,13.7
+F157,Midterm,Gradebook!H158,Grade Audit!H137,20.357142857142858
+F157,Final,Gradebook!I158,Grade Audit!I137,16.2875
+F157,Attendance,Gradebook!J158,Grade Audit!J137,6.8
+F157,Participation,Gradebook!K158,Grade Audit!K137,0.1875
+F157,Assignment on time percent,Gradebook!M158,Grade Audit!L137,100
+F157,Page Views,Gradebook!N158,Grade Audit!M137,799
+F157,FinalGrade,Gradebook!L158,Grade Audit!N137,78.58664285714285
+F158,ClassTime,Gradebook!E159,Grade Audit!A4,0
+F158,StudentID,Gradebook!A159,Grade Audit!B138,F158
+F158,Gender,Gradebook!B159,Grade Audit!C138,1
+F158,Program,Gradebook!C159,Grade Audit!D138,1
+F158,YearLevel,Gradebook!D159,Grade Audit!E138,2
+F158,QuizTotal,Gradebook!F159,Grade Audit!F138,22.019
+F158,Project,Gradebook!G159,Grade Audit!G138,13.7
+F158,Midterm,Gradebook!H159,Grade Audit!H138,14.04642857142857
+F158,Final,Gradebook!I159,Grade Audit!I138,0.75
+F158,Attendance,Gradebook!J159,Grade Audit!J138,6.9
+F158,Participation,Gradebook!K159,Grade Audit!K138,0
+F158,Assignment on time percent,Gradebook!M159,Grade Audit!L138,100
+F158,Page Views,Gradebook!N159,Grade Audit!M138,769
+F158,FinalGrade,Gradebook!L159,Grade Audit!N138,57.41542857142857
+F159,ClassTime,Gradebook!E160,Grade Audit!A4,0
+F159,StudentID,Gradebook!A160,Grade Audit!B139,F159
+F159,Gender,Gradebook!B160,Grade Audit!C139,0
+F159,Program,Gradebook!C160,Grade Audit!D139,1
+F159,YearLevel,Gradebook!D160,Grade Audit!E139,4
+F159,QuizTotal,Gradebook!F160,Grade Audit!F139,19.854
+F159,Project,Gradebook!G160,Grade Audit!G139,13.7
+F159,Midterm,Gradebook!H160,Grade Audit!H139,13.810714285714287
+F159,Final,Gradebook!I160,Grade Audit!I139,0.75
+F159,Attendance,Gradebook!J160,Grade Audit!J139,6.5
+F159,Participation,Gradebook!K160,Grade Audit!K139,0.125
+F159,Assignment on time percent,Gradebook!M160,Grade Audit!L139,100
+F159,Page Views,Gradebook!N160,Grade Audit!M139,646
+F159,FinalGrade,Gradebook!L160,Grade Audit!N139,54.614714285714285
+F160,ClassTime,Gradebook!E161,Grade Audit!A4,0
+F160,StudentID,Gradebook!A161,Grade Audit!B140,F160
+F160,Gender,Gradebook!B161,Grade Audit!C140,0
+F160,Program,Gradebook!C161,Grade Audit!D140,1
+F160,YearLevel,Gradebook!D161,Grade Audit!E140,3
+F160,QuizTotal,Gradebook!F161,Grade Audit!F140,18.468
+F160,Project,Gradebook!G161,Grade Audit!G140,13.9
+F160,Midterm,Gradebook!H161,Grade Audit!H140,13.482142857142856
+F160,Final,Gradebook!I161,Grade Audit!I140,12.5
+F160,Attendance,Gradebook!J161,Grade Audit!J140,7.8
+F160,Participation,Gradebook!K161,Grade Audit!K140,0.0625
+F160,Assignment on time percent,Gradebook!M161,Grade Audit!L140,100
+F160,Page Views,Gradebook!N161,Grade Audit!M140,378
+F160,FinalGrade,Gradebook!L161,Grade Audit!N140,66.15014285714285
+F161,ClassTime,Gradebook!E162,Grade Audit!A4,0
+F161,StudentID,Gradebook!A162,Grade Audit!B141,F161
+F161,Gender,Gradebook!B162,Grade Audit!C141,0
+F161,Program,Gradebook!C162,Grade Audit!D141,1
+F161,YearLevel,Gradebook!D162,Grade Audit!E141,3
+F161,QuizTotal,Gradebook!F162,Grade Audit!F141,22.198
+F161,Project,Gradebook!G162,Grade Audit!G141,13.7
+F161,Midterm,Gradebook!H162,Grade Audit!H141,17.974999999999998
+F161,Final,Gradebook!I162,Grade Audit!I141,17.5375
+F161,Attendance,Gradebook!J162,Grade Audit!J141,4.6
+F161,Participation,Gradebook!K162,Grade Audit!K141,0.1875
+F161,Assignment on time percent,Gradebook!M162,Grade Audit!L141,100
+F161,Page Views,Gradebook!N162,Grade Audit!M141,633
+F161,FinalGrade,Gradebook!L162,Grade Audit!N141,76.01050000000001
+F162,ClassTime,Gradebook!E163,Grade Audit!A4,0
+F162,StudentID,Gradebook!A163,Grade Audit!B142,F162
+F162,Gender,Gradebook!B163,Grade Audit!C142,0
+F162,Program,Gradebook!C163,Grade Audit!D142,1
+F162,YearLevel,Gradebook!D163,Grade Audit!E142,3
+F162,QuizTotal,Gradebook!F163,Grade Audit!F142,22.52
+F162,Project,Gradebook!G163,Grade Audit!G142,13.6
+F162,Midterm,Gradebook!H163,Grade Audit!H142,21.189285714285713
+F162,Final,Gradebook!I163,Grade Audit!I142,23.98
+F162,Attendance,Gradebook!J163,Grade Audit!J142,8.8
+F162,Participation,Gradebook!K163,Grade Audit!K142,0.375
+F162,Assignment on time percent,Gradebook!M163,Grade Audit!L142,100
+F162,Page Views,Gradebook!N163,Grade Audit!M142,638
+F162,FinalGrade,Gradebook!L163,Grade Audit!N142,90.08928571428571
+F163,ClassTime,Gradebook!E164,Grade Audit!A4,0
+F163,StudentID,Gradebook!A164,Grade Audit!B143,F163
+F163,Gender,Gradebook!B164,Grade Audit!C143,1
+F163,Program,Gradebook!C164,Grade Audit!D143,1
+F163,YearLevel,Gradebook!D164,Grade Audit!E143,4
+F163,QuizTotal,Gradebook!F164,Grade Audit!F143,24
+F163,Project,Gradebook!G164,Grade Audit!G143,14
+F163,Midterm,Gradebook!H164,Grade Audit!H143,20
+F163,Final,Gradebook!I164,Grade Audit!I143,27.860000000000003
+F163,Attendance,Gradebook!J164,Grade Audit!J143,10
+F163,Participation,Gradebook!K164,Grade Audit!K143,0.875
+F163,Assignment on time percent,Gradebook!M164,Grade Audit!L143,100
+F163,Page Views,Gradebook!N164,Grade Audit!M143,1184
+F163,FinalGrade,Gradebook!L164,Grade Audit!N143,95.86
+F164,ClassTime,Gradebook!E165,Grade Audit!A4,0
+F164,StudentID,Gradebook!A165,Grade Audit!B144,F164
+F164,Gender,Gradebook!B165,Grade Audit!C144,1
+F164,Program,Gradebook!C165,Grade Audit!D144,1
+F164,YearLevel,Gradebook!D165,Grade Audit!E144,3
+F164,QuizTotal,Gradebook!F165,Grade Audit!F144,23.38
+F164,Project,Gradebook!G165,Grade Audit!G144,14.1
+F164,Midterm,Gradebook!H165,Grade Audit!H144,16.010714285714286
+F164,Final,Gradebook!I165,Grade Audit!I144,19.2925
+F164,Attendance,Gradebook!J165,Grade Audit!J144,10
+F164,Participation,Gradebook!K165,Grade Audit!K144,0
+F164,Assignment on time percent,Gradebook!M165,Grade Audit!L144,100
+F164,Page Views,Gradebook!N165,Grade Audit!M144,697
+F164,FinalGrade,Gradebook!L165,Grade Audit!N144,82.78321428571428
+F165,ClassTime,Gradebook!E166,Grade Audit!A4,0
+F165,StudentID,Gradebook!A166,Grade Audit!B145,F165
+F165,Gender,Gradebook!B166,Grade Audit!C145,0
+F165,Program,Gradebook!C166,Grade Audit!D145,2
+F165,YearLevel,Gradebook!D166,Grade Audit!E145,2
+F165,QuizTotal,Gradebook!F166,Grade Audit!F145,22.935
+F165,Project,Gradebook!G166,Grade Audit!G145,15.5
+F165,Midterm,Gradebook!H166,Grade Audit!H145,13.542857142857143
+F165,Final,Gradebook!I166,Grade Audit!I145,14.82
+F165,Attendance,Gradebook!J166,Grade Audit!J145,10
+F165,Participation,Gradebook!K166,Grade Audit!K145,0.625
+F165,Assignment on time percent,Gradebook!M166,Grade Audit!L145,100
+F165,Page Views,Gradebook!N166,Grade Audit!M145,1051
+F165,FinalGrade,Gradebook!L166,Grade Audit!N145,76.79785714285714
+F82,ClassTime,Gradebook!E83,Grade Audit!A146,1
+F82,StudentID,Gradebook!A83,Grade Audit!B146,F82
+F82,Gender,Gradebook!B83,Grade Audit!C146,1
+F82,Program,Gradebook!C83,Grade Audit!D146,1
+F82,YearLevel,Gradebook!D83,Grade Audit!E146,4
+F82,QuizTotal,Gradebook!F83,Grade Audit!F146,19.608
+F82,Project,Gradebook!G83,Grade Audit!G146,14.9
+F82,Midterm,Gradebook!H83,Grade Audit!H146,17.88685714
+F82,Final,Gradebook!I83,Grade Audit!I146,16.69
+F82,Attendance,Gradebook!J83,Grade Audit!J146,10
+F82,Participation,Gradebook!K83,Grade Audit!K146,0.5454545454545454
+F82,Assignment on time percent,Gradebook!M83,Grade Audit!L146,100
+F82,Page Views,Gradebook!N83,Grade Audit!M146,1068
+F82,FinalGrade,Gradebook!L83,Grade Audit!N146,79.08485714
+F83,ClassTime,Gradebook!E84,Grade Audit!A146,1
+F83,StudentID,Gradebook!A84,Grade Audit!B147,F83
+F83,Gender,Gradebook!B84,Grade Audit!C147,0
+F83,Program,Gradebook!C84,Grade Audit!D147,1
+F83,YearLevel,Gradebook!D84,Grade Audit!E147,4
+F83,QuizTotal,Gradebook!F84,Grade Audit!F147,19.081
+F83,Project,Gradebook!G84,Grade Audit!G147,14.6
+F83,Midterm,Gradebook!H84,Grade Audit!H147,15.57257143
+F83,Final,Gradebook!I84,Grade Audit!I147,11.82
+F83,Attendance,Gradebook!J84,Grade Audit!J147,10
+F83,Participation,Gradebook!K84,Grade Audit!K147,0.18181818181818182
+F83,Assignment on time percent,Gradebook!M84,Grade Audit!L147,67
+F83,Page Views,Gradebook!N84,Grade Audit!M147,1560
+F83,FinalGrade,Gradebook!L84,Grade Audit!N147,71.07357143
+F84,ClassTime,Gradebook!E85,Grade Audit!A146,1
+F84,StudentID,Gradebook!A85,Grade Audit!B148,F84
+F84,Gender,Gradebook!B85,Grade Audit!C148,1
+F84,Program,Gradebook!C85,Grade Audit!D148,1
+F84,YearLevel,Gradebook!D85,Grade Audit!E148,3
+F84,QuizTotal,Gradebook!F85,Grade Audit!F148,19.237
+F84,Project,Gradebook!G85,Grade Audit!G148,14.6
+F84,Midterm,Gradebook!H85,Grade Audit!H148,17.60228571
+F84,Final,Gradebook!I85,Grade Audit!I148,17.9825
+F84,Attendance,Gradebook!J85,Grade Audit!J148,7.1
+F84,Participation,Gradebook!K85,Grade Audit!K148,0.18181818181818182
+F84,Assignment on time percent,Gradebook!M85,Grade Audit!L148,100
+F84,Page Views,Gradebook!N85,Grade Audit!M148,628
+F84,FinalGrade,Gradebook!L85,Grade Audit!N148,76.52178571
+F85,ClassTime,Gradebook!E86,Grade Audit!A146,1
+F85,StudentID,Gradebook!A86,Grade Audit!B149,F85
+F85,Gender,Gradebook!B86,Grade Audit!C149,1
+F85,Program,Gradebook!C86,Grade Audit!D149,1
+F85,YearLevel,Gradebook!D86,Grade Audit!E149,4
+F85,QuizTotal,Gradebook!F86,Grade Audit!F149,19.787
+F85,Project,Gradebook!G86,Grade Audit!G149,15.1
+F85,Midterm,Gradebook!H86,Grade Audit!H149,21.25714286
+F85,Final,Gradebook!I86,Grade Audit!I149,16.7975
+F85,Attendance,Gradebook!J86,Grade Audit!J149,8.6
+F85,Participation,Gradebook!K86,Grade Audit!K149,0.7272727272727273
+F85,Assignment on time percent,Gradebook!M86,Grade Audit!L149,100
+F85,Page Views,Gradebook!N86,Grade Audit!M149,337
+F85,FinalGrade,Gradebook!L86,Grade Audit!N149,81.54164286
+F86,ClassTime,Gradebook!E87,Grade Audit!A146,1
+F86,StudentID,Gradebook!A87,Grade Audit!B150,F86
+F86,Gender,Gradebook!B87,Grade Audit!C150,1
+F86,Program,Gradebook!C87,Grade Audit!D150,1
+F86,YearLevel,Gradebook!D87,Grade Audit!E150,4
+F86,QuizTotal,Gradebook!F87,Grade Audit!F150,24
+F86,Project,Gradebook!G87,Grade Audit!G150,15.1
+F86,Midterm,Gradebook!H87,Grade Audit!H150,18.57257143
+F86,Final,Gradebook!I87,Grade Audit!I150,20.5825
+F86,Attendance,Gradebook!J87,Grade Audit!J150,10
+F86,Participation,Gradebook!K87,Grade Audit!K150,1
+F86,Assignment on time percent,Gradebook!M87,Grade Audit!L150,100
+F86,Page Views,Gradebook!N87,Grade Audit!M150,508
+F86,FinalGrade,Gradebook!L87,Grade Audit!N150,93.25507143
+F87,ClassTime,Gradebook!E88,Grade Audit!A146,1
+F87,StudentID,Gradebook!A88,Grade Audit!B151,F87
+F87,Gender,Gradebook!B88,Grade Audit!C151,1
+F87,Program,Gradebook!C88,Grade Audit!D151,1
+F87,YearLevel,Gradebook!D88,Grade Audit!E151,3
+F87,QuizTotal,Gradebook!F88,Grade Audit!F151,16.847
+F87,Project,Gradebook!G88,Grade Audit!G151,15.1
+F87,Midterm,Gradebook!H88,Grade Audit!H151,17.14285714
+F87,Final,Gradebook!I88,Grade Audit!I151,20.235
+F87,Attendance,Gradebook!J88,Grade Audit!J151,8.7
+F87,Participation,Gradebook!K88,Grade Audit!K151,0.6363636363636364
+F87,Assignment on time percent,Gradebook!M88,Grade Audit!L151,50
+F87,Page Views,Gradebook!N88,Grade Audit!M151,742
+F87,FinalGrade,Gradebook!L88,Grade Audit!N151,78.02485714
+F88,ClassTime,Gradebook!E89,Grade Audit!A146,1
+F88,StudentID,Gradebook!A89,Grade Audit!B152,F88
+F88,Gender,Gradebook!B89,Grade Audit!C152,1
+F88,Program,Gradebook!C89,Grade Audit!D152,1
+F88,YearLevel,Gradebook!D89,Grade Audit!E152,3
+F88,QuizTotal,Gradebook!F89,Grade Audit!F152,19.987
+F88,Project,Gradebook!G89,Grade Audit!G152,13.7
+F88,Midterm,Gradebook!H89,Grade Audit!H152,25.02857143
+F88,Final,Gradebook!I89,Grade Audit!I152,20.5375
+F88,Attendance,Gradebook!J89,Grade Audit!J152,10
+F88,Participation,Gradebook!K89,Grade Audit!K152,1
+F88,Assignment on time percent,Gradebook!M89,Grade Audit!L152,50
+F88,Page Views,Gradebook!N89,Grade Audit!M152,689
+F88,FinalGrade,Gradebook!L89,Grade Audit!N152,94.25307143
+F89,ClassTime,Gradebook!E90,Grade Audit!A146,1
+F89,StudentID,Gradebook!A90,Grade Audit!B153,F89
+F89,Gender,Gradebook!B90,Grade Audit!C153,1
+F89,Program,Gradebook!C90,Grade Audit!D153,1
+F89,YearLevel,Gradebook!D90,Grade Audit!E153,4
+F89,QuizTotal,Gradebook!F90,Grade Audit!F153,20.653
+F89,Project,Gradebook!G90,Grade Audit!G153,13.7
+F89,Midterm,Gradebook!H90,Grade Audit!H153,19.14514286
+F89,Final,Gradebook!I90,Grade Audit!I153,16.4075
+F89,Attendance,Gradebook!J90,Grade Audit!J153,7.8
+F89,Participation,Gradebook!K90,Grade Audit!K153,0
+F89,Assignment on time percent,Gradebook!M90,Grade Audit!L153,50
+F89,Page Views,Gradebook!N90,Grade Audit!M153,591
+F89,FinalGrade,Gradebook!L90,Grade Audit!N153,77.70564286
+F90,ClassTime,Gradebook!E91,Grade Audit!A146,1
+F90,StudentID,Gradebook!A91,Grade Audit!B154,F90
+F90,Gender,Gradebook!B91,Grade Audit!C154,0
+F90,Program,Gradebook!C91,Grade Audit!D154,1
+F90,YearLevel,Gradebook!D91,Grade Audit!E154,3
+F90,QuizTotal,Gradebook!F91,Grade Audit!F154,23.155
+F90,Project,Gradebook!G91,Grade Audit!G154,14.9
+F90,Midterm,Gradebook!H91,Grade Audit!H154,24.80228571
+F90,Final,Gradebook!I91,Grade Audit!I154,20.75
+F90,Attendance,Gradebook!J91,Grade Audit!J154,10
+F90,Participation,Gradebook!K91,Grade Audit!K154,0.9090909090909091
+F90,Assignment on time percent,Gradebook!M91,Grade Audit!L154,50
+F90,Page Views,Gradebook!N91,Grade Audit!M154,648
+F90,FinalGrade,Gradebook!L91,Grade Audit!N154,98.60728571
+F91,ClassTime,Gradebook!E92,Grade Audit!A146,1
+F91,StudentID,Gradebook!A92,Grade Audit!B155,F91
+F91,Gender,Gradebook!B92,Grade Audit!C155,0
+F91,Program,Gradebook!C92,Grade Audit!D155,1
+F91,YearLevel,Gradebook!D92,Grade Audit!E155,4
+F91,QuizTotal,Gradebook!F92,Grade Audit!F155,20.159
+F91,Project,Gradebook!G92,Grade Audit!G155,14.9
+F91,Midterm,Gradebook!H92,Grade Audit!H155,20.11542857
+F91,Final,Gradebook!I92,Grade Audit!I155,16.0625
+F91,Attendance,Gradebook!J92,Grade Audit!J155,10
+F91,Participation,Gradebook!K92,Grade Audit!K155,0.09090909090909091
+F91,Assignment on time percent,Gradebook!M92,Grade Audit!L155,50
+F91,Page Views,Gradebook!N92,Grade Audit!M155,1256
+F91,FinalGrade,Gradebook!L92,Grade Audit!N155,81.23692857
+F92,ClassTime,Gradebook!E93,Grade Audit!A146,1
+F92,StudentID,Gradebook!A93,Grade Audit!B156,F92
+F92,Gender,Gradebook!B93,Grade Audit!C156,0
+F92,Program,Gradebook!C93,Grade Audit!D156,2
+F92,YearLevel,Gradebook!D93,Grade Audit!E156,4
+F92,QuizTotal,Gradebook!F93,Grade Audit!F156,20.802
+F92,Project,Gradebook!G93,Grade Audit!G156,13.7
+F92,Midterm,Gradebook!H93,Grade Audit!H156,24.80228571
+F92,Final,Gradebook!I93,Grade Audit!I156,21.7225
+F92,Attendance,Gradebook!J93,Grade Audit!J156,10
+F92,Participation,Gradebook!K93,Grade Audit!K156,0.18181818181818182
+F92,Assignment on time percent,Gradebook!M93,Grade Audit!L156,100
+F92,Page Views,Gradebook!N93,Grade Audit!M156,1533
+F92,FinalGrade,Gradebook!L93,Grade Audit!N156,91.02678571
+F93,ClassTime,Gradebook!E94,Grade Audit!A146,1
+F93,StudentID,Gradebook!A94,Grade Audit!B157,F93
+F93,Gender,Gradebook!B94,Grade Audit!C157,1
+F93,Program,Gradebook!C94,Grade Audit!D157,1
+F93,YearLevel,Gradebook!D94,Grade Audit!E157,4
+F93,QuizTotal,Gradebook!F94,Grade Audit!F157,19.686
+F93,Project,Gradebook!G94,Grade Audit!G157,14.9
+F93,Midterm,Gradebook!H94,Grade Audit!H157,20.22857143
+F93,Final,Gradebook!I94,Grade Audit!I157,16.7775
+F93,Attendance,Gradebook!J94,Grade Audit!J157,10
+F93,Participation,Gradebook!K94,Grade Audit!K157,0.5454545454545454
+F93,Assignment on time percent,Gradebook!M94,Grade Audit!L157,100
+F93,Page Views,Gradebook!N94,Grade Audit!M157,449
+F93,FinalGrade,Gradebook!L94,Grade Audit!N157,81.59207143
+F94,ClassTime,Gradebook!E95,Grade Audit!A146,1
+F94,StudentID,Gradebook!A95,Grade Audit!B158,F94
+F94,Gender,Gradebook!B95,Grade Audit!C158,1
+F94,Program,Gradebook!C95,Grade Audit!D158,1
+F94,YearLevel,Gradebook!D95,Grade Audit!E158,3
+F94,QuizTotal,Gradebook!F95,Grade Audit!F158,17.274
+F94,Project,Gradebook!G95,Grade Audit!G158,14.6
+F94,Midterm,Gradebook!H95,Grade Audit!H158,20.34514286
+F94,Final,Gradebook!I95,Grade Audit!I158,19.8575
+F94,Attendance,Gradebook!J95,Grade Audit!J158,10
+F94,Participation,Gradebook!K95,Grade Audit!K158,0.09090909090909091
+F94,Assignment on time percent,Gradebook!M95,Grade Audit!L158,50
+F94,Page Views,Gradebook!N95,Grade Audit!M158,649
+F94,FinalGrade,Gradebook!L95,Grade Audit!N158,82.07664286
+F95,ClassTime,Gradebook!E96,Grade Audit!A146,1
+F95,StudentID,Gradebook!A96,Grade Audit!B159,F95
+F95,Gender,Gradebook!B96,Grade Audit!C159,1
+F95,Program,Gradebook!C96,Grade Audit!D159,1
+F95,YearLevel,Gradebook!D96,Grade Audit!E159,3
+F95,QuizTotal,Gradebook!F96,Grade Audit!F159,21.25
+F95,Project,Gradebook!G96,Grade Audit!G159,14.9
+F95,Midterm,Gradebook!H96,Grade Audit!H159,24.05828571
+F95,Final,Gradebook!I96,Grade Audit!I159,20.485
+F95,Attendance,Gradebook!J96,Grade Audit!J159,10
+F95,Participation,Gradebook!K96,Grade Audit!K159,1
+F95,Assignment on time percent,Gradebook!M96,Grade Audit!L159,100
+F95,Page Views,Gradebook!N96,Grade Audit!M159,845
+F95,FinalGrade,Gradebook!L96,Grade Audit!N159,95.69328571
+F96,ClassTime,Gradebook!E97,Grade Audit!A146,1
+F96,StudentID,Gradebook!A97,Grade Audit!B160,F96
+F96,Gender,Gradebook!B97,Grade Audit!C160,1
+F96,Program,Gradebook!C97,Grade Audit!D160,1
+F96,YearLevel,Gradebook!D97,Grade Audit!E160,4
+F96,QuizTotal,Gradebook!F97,Grade Audit!F160,23.153
+F96,Project,Gradebook!G97,Grade Audit!G160,15.1
+F96,Midterm,Gradebook!H97,Grade Audit!H160,24.11657143
+F96,Final,Gradebook!I97,Grade Audit!I160,19.895
+F96,Attendance,Gradebook!J97,Grade Audit!J160,10
+F96,Participation,Gradebook!K97,Grade Audit!K160,0.8181818181818182
+F96,Assignment on time percent,Gradebook!M97,Grade Audit!L160,100
+F96,Page Views,Gradebook!N97,Grade Audit!M160,1172
+F96,FinalGrade,Gradebook!L97,Grade Audit!N160,92.26457143
+F97,ClassTime,Gradebook!E98,Grade Audit!A146,1
+F97,StudentID,Gradebook!A98,Grade Audit!B161,F97
+F97,Gender,Gradebook!B98,Grade Audit!C161,0
+F97,Program,Gradebook!C98,Grade Audit!D161,1
+F97,YearLevel,Gradebook!D98,Grade Audit!E161,3
+F97,QuizTotal,Gradebook!F98,Grade Audit!F161,23.3
+F97,Project,Gradebook!G98,Grade Audit!G161,14.9
+F97,Midterm,Gradebook!H98,Grade Audit!H161,20.28685714
+F97,Final,Gradebook!I98,Grade Audit!I161,18.545
+F97,Attendance,Gradebook!J98,Grade Audit!J161,10
+F97,Participation,Gradebook!K98,Grade Audit!K161,0.8181818181818182
+F97,Assignment on time percent,Gradebook!M98,Grade Audit!L161,100
+F97,Page Views,Gradebook!N98,Grade Audit!M161,1128
+F97,FinalGrade,Gradebook!L98,Grade Audit!N161,87.03185714
+F98,ClassTime,Gradebook!E99,Grade Audit!A146,1
+F98,StudentID,Gradebook!A99,Grade Audit!B162,F98
+F98,Gender,Gradebook!B99,Grade Audit!C162,0
+F98,Program,Gradebook!C99,Grade Audit!D162,1
+F98,YearLevel,Gradebook!D99,Grade Audit!E162,4
+F98,QuizTotal,Gradebook!F99,Grade Audit!F162,20.148
+F98,Project,Gradebook!G99,Grade Audit!G162,13.7
+F98,Midterm,Gradebook!H99,Grade Audit!H162,23.544
+F98,Final,Gradebook!I99,Grade Audit!I162,19.4175
+F98,Attendance,Gradebook!J99,Grade Audit!J162,7.8
+F98,Participation,Gradebook!K99,Grade Audit!K162,0.45454545454545453
+F98,Assignment on time percent,Gradebook!M99,Grade Audit!L162,50
+F98,Page Views,Gradebook!N99,Grade Audit!M162,852
+F98,FinalGrade,Gradebook!L99,Grade Audit!N162,84.6095
+F99,ClassTime,Gradebook!E100,Grade Audit!A146,1
+F99,StudentID,Gradebook!A100,Grade Audit!B163,F99
+F99,Gender,Gradebook!B100,Grade Audit!C163,0
+F99,Program,Gradebook!C100,Grade Audit!D163,1
+F99,YearLevel,Gradebook!D100,Grade Audit!E163,4
+F99,QuizTotal,Gradebook!F100,Grade Audit!F163,17.21
+F99,Project,Gradebook!G100,Grade Audit!G163,14.6
+F99,Midterm,Gradebook!H100,Grade Audit!H163,15.82971429
+F99,Final,Gradebook!I100,Grade Audit!I163,18.9525
+F99,Attendance,Gradebook!J100,Grade Audit!J163,10
+F99,Participation,Gradebook!K100,Grade Audit!K163,0.36363636363636365
+F99,Assignment on time percent,Gradebook!M100,Grade Audit!L163,100
+F99,Page Views,Gradebook!N100,Grade Audit!M163,452
+F99,FinalGrade,Gradebook!L100,Grade Audit!N163,76.59221429
+F100,ClassTime,Gradebook!E101,Grade Audit!A146,1
+F100,StudentID,Gradebook!A101,Grade Audit!B164,F100
+F100,Gender,Gradebook!B101,Grade Audit!C164,0
+F100,Program,Gradebook!C101,Grade Audit!D164,1
+F100,YearLevel,Gradebook!D101,Grade Audit!E164,3
+F100,QuizTotal,Gradebook!F101,Grade Audit!F164,22.734
+F100,Project,Gradebook!G101,Grade Audit!G164,15.1
+F100,Midterm,Gradebook!H101,Grade Audit!H164,23.57142857
+F100,Final,Gradebook!I101,Grade Audit!I164,20.695
+F100,Attendance,Gradebook!J101,Grade Audit!J164,10
+F100,Participation,Gradebook!K101,Grade Audit!K164,1
+F100,Assignment on time percent,Gradebook!M101,Grade Audit!L164,50
+F100,Page Views,Gradebook!N101,Grade Audit!M164,918
+F100,FinalGrade,Gradebook!L101,Grade Audit!N164,97.10042857
+F101,ClassTime,Gradebook!E102,Grade Audit!A146,1
+F101,StudentID,Gradebook!A102,Grade Audit!B165,F101
+F101,Gender,Gradebook!B102,Grade Audit!C165,0
+F101,Program,Gradebook!C102,Grade Audit!D165,1
+F101,YearLevel,Gradebook!D102,Grade Audit!E165,4
+F101,QuizTotal,Gradebook!F102,Grade Audit!F165,23.374
+F101,Project,Gradebook!G102,Grade Audit!G165,14.9
+F101,Midterm,Gradebook!H102,Grade Audit!H165,24.85714286
+F101,Final,Gradebook!I102,Grade Audit!I165,23.375
+F101,Attendance,Gradebook!J102,Grade Audit!J165,10
+F101,Participation,Gradebook!K102,Grade Audit!K165,0.36363636363636365
+F101,Assignment on time percent,Gradebook!M102,Grade Audit!L165,100
+F101,Page Views,Gradebook!N102,Grade Audit!M165,909
+F101,FinalGrade,Gradebook!L102,Grade Audit!N165,96.50614286
+F102,ClassTime,Gradebook!E103,Grade Audit!A146,1
+F102,StudentID,Gradebook!A103,Grade Audit!B166,F102
+F102,Gender,Gradebook!B103,Grade Audit!C166,1
+F102,Program,Gradebook!C103,Grade Audit!D166,1
+F102,YearLevel,Gradebook!D103,Grade Audit!E166,4
+F102,QuizTotal,Gradebook!F103,Grade Audit!F166,21.248
+F102,Project,Gradebook!G103,Grade Audit!G166,14.9
+F102,Midterm,Gradebook!H103,Grade Audit!H166,22.65942857
+F102,Final,Gradebook!I103,Grade Audit!I166,19.75
+F102,Attendance,Gradebook!J103,Grade Audit!J166,7.7
+F102,Participation,Gradebook!K103,Grade Audit!K166,0.45454545454545453
+F102,Assignment on time percent,Gradebook!M103,Grade Audit!L166,50
+F102,Page Views,Gradebook!N103,Grade Audit!M166,617
+F102,FinalGrade,Gradebook!L103,Grade Audit!N166,86.25742857
+F103,ClassTime,Gradebook!E104,Grade Audit!A146,1
+F103,StudentID,Gradebook!A104,Grade Audit!B167,F103
+F103,Gender,Gradebook!B104,Grade Audit!C167,0
+F103,Program,Gradebook!C104,Grade Audit!D167,1
+F103,YearLevel,Gradebook!D104,Grade Audit!E167,4
+F103,QuizTotal,Gradebook!F104,Grade Audit!F167,20.054
+F103,Project,Gradebook!G104,Grade Audit!G167,14.6
+F103,Midterm,Gradebook!H104,Grade Audit!H167,24.57257143
+F103,Final,Gradebook!I104,Grade Audit!I167,16.6225
+F103,Attendance,Gradebook!J104,Grade Audit!J167,8.2
+F103,Participation,Gradebook!K104,Grade Audit!K167,0.2727272727272727
+F103,Assignment on time percent,Gradebook!M104,Grade Audit!L167,100
+F103,Page Views,Gradebook!N104,Grade Audit!M167,1971
+F103,FinalGrade,Gradebook!L104,Grade Audit!N167,84.04907143
+F104,ClassTime,Gradebook!E105,Grade Audit!A146,1
+F104,StudentID,Gradebook!A105,Grade Audit!B168,F104
+F104,Gender,Gradebook!B105,Grade Audit!C168,1
+F104,Program,Gradebook!C105,Grade Audit!D168,1
+F104,YearLevel,Gradebook!D105,Grade Audit!E168,3
+F104,QuizTotal,Gradebook!F105,Grade Audit!F168,19.193
+F104,Project,Gradebook!G105,Grade Audit!G168,14.9
+F104,Midterm,Gradebook!H105,Grade Audit!H168,21.144
+F104,Final,Gradebook!I105,Grade Audit!I168,20.02
+F104,Attendance,Gradebook!J105,Grade Audit!J168,10
+F104,Participation,Gradebook!K105,Grade Audit!K168,0.6363636363636364
+F104,Assignment on time percent,Gradebook!M105,Grade Audit!L168,100
+F104,Page Views,Gradebook!N105,Grade Audit!M168,227
+F104,FinalGrade,Gradebook!L105,Grade Audit!N168,85.257
+F166,ClassTime,Gradebook!E167,Grade Audit!A146,1
+F166,StudentID,Gradebook!A167,Grade Audit!B169,F166
+F166,Gender,Gradebook!B167,Grade Audit!C169,0
+F166,Program,Gradebook!C167,Grade Audit!D169,1
+F166,YearLevel,Gradebook!D167,Grade Audit!E169,3
+F166,QuizTotal,Gradebook!F167,Grade Audit!F169,23.384999999999998
+F166,Project,Gradebook!G167,Grade Audit!G169,14.4
+F166,Midterm,Gradebook!H167,Grade Audit!H169,20.742857142857144
+F166,Final,Gradebook!I167,Grade Audit!I169,20.197499999999998
+F166,Attendance,Gradebook!J167,Grade Audit!J169,10
+F166,Participation,Gradebook!K167,Grade Audit!K169,0.5625
+F166,Assignment on time percent,Gradebook!M167,Grade Audit!L169,100
+F166,Page Views,Gradebook!N167,Grade Audit!M169,886
+F166,FinalGrade,Gradebook!L167,Grade Audit!N169,88.72535714285713
+F167,ClassTime,Gradebook!E168,Grade Audit!A146,1
+F167,StudentID,Gradebook!A168,Grade Audit!B170,F167
+F167,Gender,Gradebook!B168,Grade Audit!C170,1
+F167,Program,Gradebook!C168,Grade Audit!D170,1
+F167,YearLevel,Gradebook!D168,Grade Audit!E170,3
+F167,QuizTotal,Gradebook!F168,Grade Audit!F170,24
+F167,Project,Gradebook!G168,Grade Audit!G170,14.6
+F167,Midterm,Gradebook!H168,Grade Audit!H170,17.617857142857144
+F167,Final,Gradebook!I168,Grade Audit!I170,17.2775
+F167,Attendance,Gradebook!J168,Grade Audit!J170,10
+F167,Participation,Gradebook!K168,Grade Audit!K170,0
+F167,Assignment on time percent,Gradebook!M168,Grade Audit!L170,100
+F167,Page Views,Gradebook!N168,Grade Audit!M170,2050
+F167,FinalGrade,Gradebook!L168,Grade Audit!N170,83.49535714285715
+F168,ClassTime,Gradebook!E169,Grade Audit!A146,1
+F168,StudentID,Gradebook!A169,Grade Audit!B171,F168
+F168,Gender,Gradebook!B169,Grade Audit!C171,1
+F168,Program,Gradebook!C169,Grade Audit!D171,2
+F168,YearLevel,Gradebook!D169,Grade Audit!E171,4
+F168,QuizTotal,Gradebook!F169,Grade Audit!F171,21.33
+F168,Project,Gradebook!G169,Grade Audit!G171,14
+F168,Midterm,Gradebook!H169,Grade Audit!H171,16.66785714285714
+F168,Final,Gradebook!I169,Grade Audit!I171,21.32
+F168,Attendance,Gradebook!J169,Grade Audit!J171,10
+F168,Participation,Gradebook!K169,Grade Audit!K171,0.6875
+F168,Assignment on time percent,Gradebook!M169,Grade Audit!L171,100
+F168,Page Views,Gradebook!N169,Grade Audit!M171,1193
+F168,FinalGrade,Gradebook!L169,Grade Audit!N171,83.31785714285715
+F169,ClassTime,Gradebook!E170,Grade Audit!A146,1
+F169,StudentID,Gradebook!A170,Grade Audit!B172,F169
+F169,Gender,Gradebook!B170,Grade Audit!C172,0
+F169,Program,Gradebook!C170,Grade Audit!D172,1
+F169,YearLevel,Gradebook!D170,Grade Audit!E172,3
+F169,QuizTotal,Gradebook!F170,Grade Audit!F172,22.423
+F169,Project,Gradebook!G170,Grade Audit!G172,14.4
+F169,Midterm,Gradebook!H170,Grade Audit!H172,12.857142857142856
+F169,Final,Gradebook!I170,Grade Audit!I172,16.5275
+F169,Attendance,Gradebook!J170,Grade Audit!J172,10
+F169,Participation,Gradebook!K170,Grade Audit!K172,0
+F169,Assignment on time percent,Gradebook!M170,Grade Audit!L172,67
+F169,Page Views,Gradebook!N170,Grade Audit!M172,985
+F169,FinalGrade,Gradebook!L170,Grade Audit!N172,76.20764285714286
+F170,ClassTime,Gradebook!E171,Grade Audit!A146,1
+F170,StudentID,Gradebook!A171,Grade Audit!B173,F170
+F170,Gender,Gradebook!B171,Grade Audit!C173,1
+F170,Program,Gradebook!C171,Grade Audit!D173,1
+F170,YearLevel,Gradebook!D171,Grade Audit!E173,3
+F170,QuizTotal,Gradebook!F171,Grade Audit!F173,22.03
+F170,Project,Gradebook!G171,Grade Audit!G173,14.4
+F170,Midterm,Gradebook!H171,Grade Audit!H173,14.07857142857143
+F170,Final,Gradebook!I171,Grade Audit!I173,14.2425
+F170,Attendance,Gradebook!J171,Grade Audit!J173,10
+F170,Participation,Gradebook!K171,Grade Audit!K173,0.0625
+F170,Assignment on time percent,Gradebook!M171,Grade Audit!L173,33
+F170,Page Views,Gradebook!N171,Grade Audit!M173,816
+F170,FinalGrade,Gradebook!L171,Grade Audit!N173,74.75107142857144
+F171,ClassTime,Gradebook!E172,Grade Audit!A146,1
+F171,StudentID,Gradebook!A172,Grade Audit!B174,F171
+F171,Gender,Gradebook!B172,Grade Audit!C174,1
+F171,Program,Gradebook!C172,Grade Audit!D174,1
+F171,YearLevel,Gradebook!D172,Grade Audit!E174,3
+F171,QuizTotal,Gradebook!F172,Grade Audit!F174,18.546999999999997
+F171,Project,Gradebook!G172,Grade Audit!G174,14
+F171,Midterm,Gradebook!H172,Grade Audit!H174,14.614285714285716
+F171,Final,Gradebook!I172,Grade Audit!I174,18.5475
+F171,Attendance,Gradebook!J172,Grade Audit!J174,10
+F171,Participation,Gradebook!K172,Grade Audit!K174,0.125
+F171,Assignment on time percent,Gradebook!M172,Grade Audit!L174,100
+F171,Page Views,Gradebook!N172,Grade Audit!M174,1113
+F171,FinalGrade,Gradebook!L172,Grade Audit!N174,75.70878571428571
+F172,ClassTime,Gradebook!E173,Grade Audit!A146,1
+F172,StudentID,Gradebook!A173,Grade Audit!B175,F172
+F172,Gender,Gradebook!B173,Grade Audit!C175,1
+F172,Program,Gradebook!C173,Grade Audit!D175,1
+F172,YearLevel,Gradebook!D173,Grade Audit!E175,3
+F172,QuizTotal,Gradebook!F173,Grade Audit!F175,20.657999999999998
+F172,Project,Gradebook!G173,Grade Audit!G175,14.6
+F172,Midterm,Gradebook!H173,Grade Audit!H175,13.332142857142856
+F172,Final,Gradebook!I173,Grade Audit!I175,16.627499999999998
+F172,Attendance,Gradebook!J173,Grade Audit!J175,10
+F172,Participation,Gradebook!K173,Grade Audit!K175,0
+F172,Assignment on time percent,Gradebook!M173,Grade Audit!L175,67
+F172,Page Views,Gradebook!N173,Grade Audit!M175,1557
+F172,FinalGrade,Gradebook!L173,Grade Audit!N175,75.21764285714286
+F173,ClassTime,Gradebook!E174,Grade Audit!A146,1
+F173,StudentID,Gradebook!A174,Grade Audit!B176,F173
+F173,Gender,Gradebook!B174,Grade Audit!C176,0
+F173,Program,Gradebook!C174,Grade Audit!D176,1
+F173,YearLevel,Gradebook!D174,Grade Audit!E176,4
+F173,QuizTotal,Gradebook!F174,Grade Audit!F176,18.485
+F173,Project,Gradebook!G174,Grade Audit!G176,14.4
+F173,Midterm,Gradebook!H174,Grade Audit!H176,19.70357142857143
+F173,Final,Gradebook!I174,Grade Audit!I176,18.535
+F173,Attendance,Gradebook!J174,Grade Audit!J176,10
+F173,Participation,Gradebook!K174,Grade Audit!K176,0.0625
+F173,Assignment on time percent,Gradebook!M174,Grade Audit!L176,100
+F173,Page Views,Gradebook!N174,Grade Audit!M176,1109
+F173,FinalGrade,Gradebook!L174,Grade Audit!N176,81.12357142857142
+F174,ClassTime,Gradebook!E175,Grade Audit!A146,1
+F174,StudentID,Gradebook!A175,Grade Audit!B177,F174
+F174,Gender,Gradebook!B175,Grade Audit!C177,1
+F174,Program,Gradebook!C175,Grade Audit!D177,1
+F174,YearLevel,Gradebook!D175,Grade Audit!E177,4
+F174,QuizTotal,Gradebook!F175,Grade Audit!F177,19.163
+F174,Project,Gradebook!G175,Grade Audit!G177,14.6
+F174,Midterm,Gradebook!H175,Grade Audit!H177,25
+F174,Final,Gradebook!I175,Grade Audit!I177,20.25
+F174,Attendance,Gradebook!J175,Grade Audit!J177,10
+F174,Participation,Gradebook!K175,Grade Audit!K177,0
+F174,Assignment on time percent,Gradebook!M175,Grade Audit!L177,67
+F174,Page Views,Gradebook!N175,Grade Audit!M177,370
+F174,FinalGrade,Gradebook!L175,Grade Audit!N177,89.013
+F175,ClassTime,Gradebook!E176,Grade Audit!A146,1
+F175,StudentID,Gradebook!A176,Grade Audit!B178,F175
+F175,Gender,Gradebook!B176,Grade Audit!C178,0
+F175,Program,Gradebook!C176,Grade Audit!D178,1
+F175,YearLevel,Gradebook!D176,Grade Audit!E178,4
+F175,QuizTotal,Gradebook!F176,Grade Audit!F178,21.616
+F175,Project,Gradebook!G176,Grade Audit!G178,14.2
+F175,Midterm,Gradebook!H176,Grade Audit!H178,19.642857142857142
+F175,Final,Gradebook!I176,Grade Audit!I178,18.8475
+F175,Attendance,Gradebook!J176,Grade Audit!J178,5.2
+F175,Participation,Gradebook!K176,Grade Audit!K178,0.0625
+F175,Assignment on time percent,Gradebook!M176,Grade Audit!L178,100
+F175,Page Views,Gradebook!N176,Grade Audit!M178,1076
+F175,FinalGrade,Gradebook!L176,Grade Audit!N178,79.50635714285714
+F176,ClassTime,Gradebook!E177,Grade Audit!A146,1
+F176,StudentID,Gradebook!A177,Grade Audit!B179,F176
+F176,Gender,Gradebook!B177,Grade Audit!C179,0
+F176,Program,Gradebook!C177,Grade Audit!D179,1
+F176,YearLevel,Gradebook!D177,Grade Audit!E179,3
+F176,QuizTotal,Gradebook!F177,Grade Audit!F179,21.021
+F176,Project,Gradebook!G177,Grade Audit!G179,14.2
+F176,Midterm,Gradebook!H177,Grade Audit!H179,15.535714285714286
+F176,Final,Gradebook!I177,Grade Audit!I179,17.5775
+F176,Attendance,Gradebook!J177,Grade Audit!J179,10
+F176,Participation,Gradebook!K177,Grade Audit!K179,0
+F176,Assignment on time percent,Gradebook!M177,Grade Audit!L179,100
+F176,Page Views,Gradebook!N177,Grade Audit!M179,405
+F176,FinalGrade,Gradebook!L177,Grade Audit!N179,78.33421428571428
+F177,ClassTime,Gradebook!E178,Grade Audit!A146,1
+F177,StudentID,Gradebook!A178,Grade Audit!B180,F177
+F177,Gender,Gradebook!B178,Grade Audit!C180,1
+F177,Program,Gradebook!C178,Grade Audit!D180,1
+F177,YearLevel,Gradebook!D178,Grade Audit!E180,4
+F177,QuizTotal,Gradebook!F178,Grade Audit!F180,21.894
+F177,Project,Gradebook!G178,Grade Audit!G180,14.6
+F177,Midterm,Gradebook!H178,Grade Audit!H180,17.5
+F177,Final,Gradebook!I178,Grade Audit!I180,16.1525
+F177,Attendance,Gradebook!J178,Grade Audit!J180,10
+F177,Participation,Gradebook!K178,Grade Audit!K180,0.25
+F177,Assignment on time percent,Gradebook!M178,Grade Audit!L180,100
+F177,Page Views,Gradebook!N178,Grade Audit!M180,1140
+F177,FinalGrade,Gradebook!L178,Grade Audit!N180,80.1465
+F178,ClassTime,Gradebook!E179,Grade Audit!A146,1
+F178,StudentID,Gradebook!A179,Grade Audit!B181,F178
+F178,Gender,Gradebook!B179,Grade Audit!C181,1
+F178,Program,Gradebook!C179,Grade Audit!D181,1
+F178,YearLevel,Gradebook!D179,Grade Audit!E181,3
+F178,QuizTotal,Gradebook!F179,Grade Audit!F181,23.299999999999997
+F178,Project,Gradebook!G179,Grade Audit!G181,14.4
+F178,Midterm,Gradebook!H179,Grade Audit!H181,14.403571428571427
+F178,Final,Gradebook!I179,Grade Audit!I181,18.5275
+F178,Attendance,Gradebook!J179,Grade Audit!J181,10
+F178,Participation,Gradebook!K179,Grade Audit!K181,0.0625
+F178,Assignment on time percent,Gradebook!M179,Grade Audit!L181,100
+F178,Page Views,Gradebook!N179,Grade Audit!M181,983
+F178,FinalGrade,Gradebook!L179,Grade Audit!N181,80.63107142857142
+F179,ClassTime,Gradebook!E180,Grade Audit!A146,1
+F179,StudentID,Gradebook!A180,Grade Audit!B182,F179
+F179,Gender,Gradebook!B180,Grade Audit!C182,0
+F179,Program,Gradebook!C180,Grade Audit!D182,1
+F179,YearLevel,Gradebook!D180,Grade Audit!E182,3
+F179,QuizTotal,Gradebook!F180,Grade Audit!F182,21.473
+F179,Project,Gradebook!G180,Grade Audit!G182,14.6
+F179,Midterm,Gradebook!H180,Grade Audit!H182,17.5
+F179,Final,Gradebook!I180,Grade Audit!I182,17.265
+F179,Attendance,Gradebook!J180,Grade Audit!J182,10
+F179,Participation,Gradebook!K180,Grade Audit!K182,0.4375
+F179,Assignment on time percent,Gradebook!M180,Grade Audit!L182,67
+F179,Page Views,Gradebook!N180,Grade Audit!M182,693
+F179,FinalGrade,Gradebook!L180,Grade Audit!N182,80.838
+F180,ClassTime,Gradebook!E181,Grade Audit!A146,1
+F180,StudentID,Gradebook!A181,Grade Audit!B183,F180
+F180,Gender,Gradebook!B181,Grade Audit!C183,0
+F180,Program,Gradebook!C181,Grade Audit!D183,1
+F180,YearLevel,Gradebook!D181,Grade Audit!E183,4
+F180,QuizTotal,Gradebook!F181,Grade Audit!F183,21.473
+F180,Project,Gradebook!G181,Grade Audit!G183,14.2
+F180,Midterm,Gradebook!H181,Grade Audit!H183,14.374999999999998
+F180,Final,Gradebook!I181,Grade Audit!I183,18.785
+F180,Attendance,Gradebook!J181,Grade Audit!J183,8.1
+F180,Participation,Gradebook!K181,Grade Audit!K183,0
+F180,Assignment on time percent,Gradebook!M181,Grade Audit!L183,67
+F180,Page Views,Gradebook!N181,Grade Audit!M183,870
+F180,FinalGrade,Gradebook!L181,Grade Audit!N183,76.93299999999999
+F181,ClassTime,Gradebook!E182,Grade Audit!A146,1
+F181,StudentID,Gradebook!A182,Grade Audit!B184,F181
+F181,Gender,Gradebook!B182,Grade Audit!C184,1
+F181,Program,Gradebook!C182,Grade Audit!D184,1
+F181,YearLevel,Gradebook!D182,Grade Audit!E184,3
+F181,QuizTotal,Gradebook!F182,Grade Audit!F184,19.48
+F181,Project,Gradebook!G182,Grade Audit!G184,14.6
+F181,Midterm,Gradebook!H182,Grade Audit!H184,12.678571428571427
+F181,Final,Gradebook!I182,Grade Audit!I184,10.6675
+F181,Attendance,Gradebook!J182,Grade Audit!J184,8.2
+F181,Participation,Gradebook!K182,Grade Audit!K184,0.1875
+F181,Assignment on time percent,Gradebook!M182,Grade Audit!L184,100
+F181,Page Views,Gradebook!N182,Grade Audit!M184,1189
+F181,FinalGrade,Gradebook!L182,Grade Audit!N184,65.62607142857144
+F182,ClassTime,Gradebook!E183,Grade Audit!A146,1
+F182,StudentID,Gradebook!A183,Grade Audit!B185,F182
+F182,Gender,Gradebook!B183,Grade Audit!C185,1
+F182,Program,Gradebook!C183,Grade Audit!D185,1
+F182,YearLevel,Gradebook!D183,Grade Audit!E185,3
+F182,QuizTotal,Gradebook!F183,Grade Audit!F185,22.656
+F182,Project,Gradebook!G183,Grade Audit!G185,14.4
+F182,Midterm,Gradebook!H183,Grade Audit!H185,21.189285714285713
+F182,Final,Gradebook!I183,Grade Audit!I185,19.052500000000002
+F182,Attendance,Gradebook!J183,Grade Audit!J185,8.8
+F182,Participation,Gradebook!K183,Grade Audit!K185,0
+F182,Assignment on time percent,Gradebook!M183,Grade Audit!L185,67
+F182,Page Views,Gradebook!N183,Grade Audit!M185,471
+F182,FinalGrade,Gradebook!L183,Grade Audit!N185,86.0977857142857
+F183,ClassTime,Gradebook!E184,Grade Audit!A146,1
+F183,StudentID,Gradebook!A184,Grade Audit!B186,F183
+F183,Gender,Gradebook!B184,Grade Audit!C186,1
+F183,Program,Gradebook!C184,Grade Audit!D186,1
+F183,YearLevel,Gradebook!D184,Grade Audit!E186,3
+F183,QuizTotal,Gradebook!F184,Grade Audit!F186,23.294999999999998
+F183,Project,Gradebook!G184,Grade Audit!G186,14.6
+F183,Midterm,Gradebook!H184,Grade Audit!H186,21.071428571428573
+F183,Final,Gradebook!I184,Grade Audit!I186,16.490000000000002
+F183,Attendance,Gradebook!J184,Grade Audit!J186,10
+F183,Participation,Gradebook!K184,Grade Audit!K186,0
+F183,Assignment on time percent,Gradebook!M184,Grade Audit!L186,100
+F183,Page Views,Gradebook!N184,Grade Audit!M186,1157
+F183,FinalGrade,Gradebook!L184,Grade Audit!N186,85.45642857142857
+F184,ClassTime,Gradebook!E185,Grade Audit!A146,1
+F184,StudentID,Gradebook!A185,Grade Audit!B187,F184
+F184,Gender,Gradebook!B185,Grade Audit!C187,1
+F184,Program,Gradebook!C185,Grade Audit!D187,3
+F184,YearLevel,Gradebook!D185,Grade Audit!E187,3
+F184,QuizTotal,Gradebook!F185,Grade Audit!F187,22.473
+F184,Project,Gradebook!G185,Grade Audit!G187,10.3
+F184,Midterm,Gradebook!H185,Grade Audit!H187,14.732142857142858
+F184,Final,Gradebook!I185,Grade Audit!I187,14.957499999999998
+F184,Attendance,Gradebook!J185,Grade Audit!J187,6.6
+F184,Participation,Gradebook!K185,Grade Audit!K187,0
+F184,Assignment on time percent,Gradebook!M185,Grade Audit!L187,67
+F184,Page Views,Gradebook!N185,Grade Audit!M187,663
+F184,FinalGrade,Gradebook!L185,Grade Audit!N187,69.06264285714285
+F185,ClassTime,Gradebook!E186,Grade Audit!A146,1
+F185,StudentID,Gradebook!A186,Grade Audit!B188,F185
+F185,Gender,Gradebook!B186,Grade Audit!C188,0
+F185,Program,Gradebook!C186,Grade Audit!D188,1
+F185,YearLevel,Gradebook!D186,Grade Audit!E188,3
+F185,QuizTotal,Gradebook!F186,Grade Audit!F188,21.118
+F185,Project,Gradebook!G186,Grade Audit!G188,14.4
+F185,Midterm,Gradebook!H186,Grade Audit!H188,22.617857142857144
+F185,Final,Gradebook!I186,Grade Audit!I188,18.805
+F185,Attendance,Gradebook!J186,Grade Audit!J188,10
+F185,Participation,Gradebook!K186,Grade Audit!K188,0.5625
+F185,Assignment on time percent,Gradebook!M186,Grade Audit!L188,50
+F185,Page Views,Gradebook!N186,Grade Audit!M188,851
+F185,FinalGrade,Gradebook!L186,Grade Audit!N188,86.94085714285714
+F186,ClassTime,Gradebook!E187,Grade Audit!A146,1
+F186,StudentID,Gradebook!A187,Grade Audit!B189,F186
+F186,Gender,Gradebook!B187,Grade Audit!C189,0
+F186,Program,Gradebook!C187,Grade Audit!D189,1
+F186,YearLevel,Gradebook!D187,Grade Audit!E189,3
+F186,QuizTotal,Gradebook!F187,Grade Audit!F189,22.155
+F186,Project,Gradebook!G187,Grade Audit!G189,14.2
+F186,Midterm,Gradebook!H187,Grade Audit!H189,16.875
+F186,Final,Gradebook!I187,Grade Audit!I189,22.35
+F186,Attendance,Gradebook!J187,Grade Audit!J189,8.4
+F186,Participation,Gradebook!K187,Grade Audit!K189,0
+F186,Assignment on time percent,Gradebook!M187,Grade Audit!L189,100
+F186,Page Views,Gradebook!N187,Grade Audit!M189,921
+F186,FinalGrade,Gradebook!L187,Grade Audit!N189,83.98000000000002
+F187,ClassTime,Gradebook!E188,Grade Audit!A146,1
+F187,StudentID,Gradebook!A188,Grade Audit!B190,F187
+F187,Gender,Gradebook!B188,Grade Audit!C190,1
+F187,Program,Gradebook!C188,Grade Audit!D190,1
+F187,YearLevel,Gradebook!D188,Grade Audit!E190,3
+F187,QuizTotal,Gradebook!F188,Grade Audit!F190,21.770999999999997
+F187,Project,Gradebook!G188,Grade Audit!G190,14.6
+F187,Midterm,Gradebook!H188,Grade Audit!H190,20.44642857142857
+F187,Final,Gradebook!I188,Grade Audit!I190,22.3275
+F187,Attendance,Gradebook!J188,Grade Audit!J190,10
+F187,Participation,Gradebook!K188,Grade Audit!K190,0.5625
+F187,Assignment on time percent,Gradebook!M188,Grade Audit!L190,100
+F187,Page Views,Gradebook!N188,Grade Audit!M190,1080
+F187,FinalGrade,Gradebook!L188,Grade Audit!N190,89.14492857142858
+F188,ClassTime,Gradebook!E189,Grade Audit!A146,1
+F188,StudentID,Gradebook!A189,Grade Audit!B191,F188
+F188,Gender,Gradebook!B189,Grade Audit!C191,0
+F188,Program,Gradebook!C189,Grade Audit!D191,1
+F188,YearLevel,Gradebook!D189,Grade Audit!E191,4
+F188,QuizTotal,Gradebook!F189,Grade Audit!F191,24
+F188,Project,Gradebook!G189,Grade Audit!G191,14.4
+F188,Midterm,Gradebook!H189,Grade Audit!H191,24.642857142857146
+F188,Final,Gradebook!I189,Grade Audit!I191,26.082499999999996
+F188,Attendance,Gradebook!J189,Grade Audit!J191,10
+F188,Participation,Gradebook!K189,Grade Audit!K191,0
+F188,Assignment on time percent,Gradebook!M189,Grade Audit!L191,100
+F188,Page Views,Gradebook!N189,Grade Audit!M191,2172
+F188,FinalGrade,Gradebook!L189,Grade Audit!N191,99.12535714285714
+F189,ClassTime,Gradebook!E190,Grade Audit!A146,1
+F189,StudentID,Gradebook!A190,Grade Audit!B192,F189
+F189,Gender,Gradebook!B190,Grade Audit!C192,0
+F189,Program,Gradebook!C190,Grade Audit!D192,1
+F189,YearLevel,Gradebook!D190,Grade Audit!E192,3
+F189,QuizTotal,Gradebook!F190,Grade Audit!F192,22.544999999999998
+F189,Project,Gradebook!G190,Grade Audit!G192,14.4
+F189,Midterm,Gradebook!H190,Grade Audit!H192,18.571428571428573
+F189,Final,Gradebook!I190,Grade Audit!I192,16.86
+F189,Attendance,Gradebook!J190,Grade Audit!J192,7.3
+F189,Participation,Gradebook!K190,Grade Audit!K192,0
+F189,Assignment on time percent,Gradebook!M190,Grade Audit!L192,75
+F189,Page Views,Gradebook!N190,Grade Audit!M192,728
+F189,FinalGrade,Gradebook!L190,Grade Audit!N192,79.67642857142856
+F190,ClassTime,Gradebook!E191,Grade Audit!A146,1
+F190,StudentID,Gradebook!A191,Grade Audit!B193,F190
+F190,Gender,Gradebook!B191,Grade Audit!C193,0
+F190,Program,Gradebook!C191,Grade Audit!D193,1
+F190,YearLevel,Gradebook!D191,Grade Audit!E193,3
+F190,QuizTotal,Gradebook!F191,Grade Audit!F193,22.02
+F190,Project,Gradebook!G191,Grade Audit!G193,14
+F190,Midterm,Gradebook!H191,Grade Audit!H193,20.83214285714286
+F190,Final,Gradebook!I191,Grade Audit!I193,20.302500000000002
+F190,Attendance,Gradebook!J191,Grade Audit!J193,10
+F190,Participation,Gradebook!K191,Grade Audit!K193,0.6875
+F190,Assignment on time percent,Gradebook!M191,Grade Audit!L193,33
+F190,Page Views,Gradebook!N191,Grade Audit!M193,583
+F190,FinalGrade,Gradebook!L191,Grade Audit!N193,87.15464285714286
+F191,ClassTime,Gradebook!E192,Grade Audit!A146,1
+F191,StudentID,Gradebook!A192,Grade Audit!B194,F191
+F191,Gender,Gradebook!B192,Grade Audit!C194,0
+F191,Program,Gradebook!C192,Grade Audit!D194,1
+F191,YearLevel,Gradebook!D192,Grade Audit!E194,3
+F191,QuizTotal,Gradebook!F192,Grade Audit!F194,22.759
+F191,Project,Gradebook!G192,Grade Audit!G194,14.2
+F191,Midterm,Gradebook!H192,Grade Audit!H194,14.792857142857144
+F191,Final,Gradebook!I192,Grade Audit!I194,19.875
+F191,Attendance,Gradebook!J192,Grade Audit!J194,10
+F191,Participation,Gradebook!K192,Grade Audit!K194,0.125
+F191,Assignment on time percent,Gradebook!M192,Grade Audit!L194,100
+F191,Page Views,Gradebook!N192,Grade Audit!M194,1246
+F191,FinalGrade,Gradebook!L192,Grade Audit!N194,81.62685714285715
+F192,ClassTime,Gradebook!E193,Grade Audit!A146,1
+F192,StudentID,Gradebook!A193,Grade Audit!B195,F192
+F192,Gender,Gradebook!B193,Grade Audit!C195,1
+F192,Program,Gradebook!C193,Grade Audit!D195,2
+F192,YearLevel,Gradebook!D193,Grade Audit!E195,3
+F192,QuizTotal,Gradebook!F193,Grade Audit!F195,18.759999999999998
+F192,Project,Gradebook!G193,Grade Audit!G195,14.6
+F192,Midterm,Gradebook!H193,Grade Audit!H195,17.857142857142858
+F192,Final,Gradebook!I193,Grade Audit!I195,19.09
+F192,Attendance,Gradebook!J193,Grade Audit!J195,10
+F192,Participation,Gradebook!K193,Grade Audit!K195,0
+F192,Assignment on time percent,Gradebook!M193,Grade Audit!L195,100
+F192,Page Views,Gradebook!N193,Grade Audit!M195,828
+F192,FinalGrade,Gradebook!L193,Grade Audit!N195,80.30714285714285

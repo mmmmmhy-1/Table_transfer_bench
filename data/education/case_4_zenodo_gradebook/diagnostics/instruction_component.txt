@@ -1,0 +1,1 @@
+From input.xlsx, output one sheet with StudentID and Component Score. Calculate Component Score = QuizTotal + Project + Midterm + Final + Attendance. Keep each StudentID exactly once; preserve full precision. Order by ClassTime then original row order.

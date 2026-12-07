@@ -1,0 +1,15 @@
+[INPUT-STRUCTURE LOCATOR ONLY]
+The Gradebook worksheet has one header row (row 1), with student records below it. Student identifiers and coded attributes are in columns A:E. Assessment and engagement fields occupy F:K and M:N. The original FinalGrade is in column L. The input contains no merged cells or separate summary block.
+
+Create submission.xlsx with exactly one worksheet named Grade Audit, containing a student-level grade reconciliation table and a class performance summary beneath it. Keep every student and all 14 original fields, preserving the original values and numeric precision. Do not infer meanings of coded demographic or class variables. Do not change FinalGrade or treat a difference as a proven grading error.
+
+Student Grade Audit: use the title Student Grade Audit, followed by two semantic header rows and one detail record per student. Arrange the records by ClassTime (0, then 1), retaining original source order within each group. Vertically merge the ClassTime cells for each contiguous group. Use the following exact column labels and top-level groups in order; merge each multi-column group in the top header row:
+- Student Information: ClassTime, StudentID, Gender, Program, YearLevel
+- Assessment Scores: QuizTotal, Project, Midterm, Final
+- Learning Engagement: Attendance, Participation, Assignment on time percent, Page Views
+- Grade Reconciliation: FinalGrade, Component Score, Grade Difference, Reconciliation Status
+- Grade Classification: Grade Band
+
+Component Score = QuizTotal + Project + Midterm + Final + Attendance. Grade Difference = FinalGrade minus Component Score. Reconciliation Status is Match if the absolute difference is at most 1e-8, otherwise Different. Use original FinalGrade (not Component Score) to assign Grade Band: A if >=90, B if >=80 and <90, C if >=70 and <80, D if <70. These bands are analytical categories, not official grading standards. Keep all calculations at full available precision; score and difference display may use two decimals. Retain the original numeric representations of Participation and Assignment on time percent.
+
+Below the detail table, leave at least one blank worksheet row. Then place the title Class Performance Summary, a single header row and its contiguous summary records. Absolute cell positions are flexible. The nine headers are: ClassTime, Student Count, Mean FinalGrade, A, B, C, D, Difference Count, Difference Share. For ClassTime 0, 1, and Overall (in that order), count all students, compute the arithmetic mean of original FinalGrade, count each Grade Band, count Different statuses, and divide the difference count by student count. Store Difference Share as a numeric fraction with percentage formatting; do not round before calculation. Overall covers all students exactly once. Formulas or equivalent numeric/text results are acceptable. Colors and decorative styling are not graded. Optional source attribution and explanatory notes may follow the summary aligned with its left edge; no additional data tables or worksheets.

@@ -1,0 +1,2 @@
+Using expanded_gold.xlsx, compute one Data sheet with Skill, Student Count, Coverage (%), Mean Skill Development Hours, Mean Study Hours, Mean CGPA. Count distinct students per Skill; denominator distinct Record IDs in the entire expanded input. Coverage stored as fraction. Sort by Skill. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

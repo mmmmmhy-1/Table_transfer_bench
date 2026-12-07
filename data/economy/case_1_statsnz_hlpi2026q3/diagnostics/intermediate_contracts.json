@@ -1,0 +1,13 @@
+{
+  "status": "available",
+  "rationale": "The corrected source-shaped table isolates quarter representation without changing facts.",
+  "checkpoints": [
+    {
+      "after_node": "normalize_quarters",
+      "semantic_result": "Original workbook with corrected statistical-quarter labels",
+      "verification_contract": "Only 13 date anchors change, all other values, sheets and merged ranges unchanged.",
+      "reference_xlsx": "diagnostics/intermediate_normalize_quarters.xlsx",
+      "verified": true
+    }
+  ]
+}

@@ -1,0 +1,447 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_006",
+  "case_number": 6,
+  "case_slug": "case_6_student_performance_skill_analysis",
+  "case_relative_path": "data/education/case_6_student_performance_skill_analysis",
+  "domain": "education",
+  "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+  "source": {
+    "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+    "source_instance": "Uploaded 1194 data rows; 31 source columns; header excluded",
+    "source_filename": "Students_Performance_data_set.xlsx",
+    "source_url": "https://data.mendeley.com/datasets/dc3797vf3t/1",
+    "dataset_url": "https://doi.org/10.17632/dc3797vf3t.1",
+    "license": "CC BY 4.0 (published dataset; uploaded copy not byte-verified against repository)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_type": "public_dataset_derived",
+    "source_sha256": "04ebaf9f3a047afe96d9bff22dbe65b2a320e6395f230032735495e7e58277cf",
+    "attribution": "Rahman, Arifa Tur; Lamia, Suhala; Shishir, Arafat Hossain; Barsa, Maria Misty (2024), Students_Academic_ Performance_Evaluation_Dataset, Mendeley Data, V1, doi:10.17632/dc3797vf3t.1",
+    "modifications": [
+      "Project only task-relevant fields; retain all 1194 source records. Rename selected headers, add deterministic R0001...R1194 IDs in source order. Preserve source value types in Input.",
+      "Exclude health, disability, family income and other unnecessary background data."
+    ],
+    "selected_source_columns": {
+      "Skills": "What are the skills do you have ?",
+      "Interest Area": "What is you interested area?",
+      "Daily Skill Development Hours": "How many hour do you spent daily on your skill development?",
+      "Daily Study Hours": "How many hour do you study daily?",
+      "Current CGPA": "What is your current CGPA?"
+    },
+    "verification_note": "Publisher landing page confirms CC BY 4.0. Case workbooks preserve the supplied research copy; publisher byte identity was not verified."
+  },
+  "operations": [
+    "OP1",
+    "OP3",
+    "OP4",
+    "OP5",
+    "OP7"
+  ],
+  "primary_operation": "OP4",
+  "operation_nodes": [
+    {
+      "id": "split_skills",
+      "operation": "OP4",
+      "subtype": "F1",
+      "target": "Extract skill tokens",
+      "preconditions": "Comma-separated skills",
+      "semantic_effect": "Extract skill tokens",
+      "invariants": "Preserve tokens and record ID",
+      "postconditions": "Token list",
+      "semantic_contract": {
+        "precondition": "Original composite-field values, including declared blank or sentinel cases.",
+        "semantic_effect": "Extract skill tokens",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Extract skill tokens against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "normalize_categories",
+      "operation": "OP5",
+      "subtype": "N4",
+      "target": "Canonicalize skill and interest categories",
+      "preconditions": "Raw skill tokens and interest",
+      "semantic_effect": "Canonicalize skill and interest categories",
+      "invariants": "Explicit mapping; no inferred skills",
+      "postconditions": "Canonical lists and labels",
+      "semantic_contract": {
+        "precondition": "Original source values and the task-defined representation or mapping.",
+        "semantic_effect": "Canonicalize skill and interest categories",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Canonicalize skill and interest categories against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "normalize_hours",
+      "operation": "OP5",
+      "subtype": "N2",
+      "target": "Normalize numeric hours",
+      "preconditions": "Original text/number hours",
+      "semantic_effect": "Normalize numeric hours",
+      "invariants": "Preserve values",
+      "postconditions": "Numeric hours",
+      "semantic_contract": {
+        "precondition": "Original source values and the task-defined representation or mapping.",
+        "semantic_effect": "Normalize numeric hours",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Normalize numeric hours against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "expand_skills",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Expand student-skill relation",
+      "preconditions": "Canonical skill lists",
+      "semantic_effect": "Expand student-skill relation",
+      "invariants": "Unique (ID, skill); retain every student",
+      "postconditions": "One record per association",
+      "semantic_contract": {
+        "precondition": "Source keys, dimensions, and values declared by the task.",
+        "semantic_effect": "Expand student-skill relation",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Expand student-skill relation against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "skill_summary",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate skill coverage and observed interest counts",
+      "preconditions": "Canonical associations and normalized hours",
+      "semantic_effect": "Generate skill coverage and observed interest counts",
+      "invariants": "Distinct student counts within group",
+      "postconditions": "Correct counts, means and denominator",
+      "record_placement": "separate_block",
+      "output_block_ids": [
+        "skill_coverage",
+        "skill_interest"
+      ],
+      "semantic_contract": {
+        "precondition": "Eligible source records, group keys, and the task’s aggregation or generation rules.",
+        "semantic_effect": "Generate skill coverage and observed interest counts",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Generate skill coverage and observed interest counts against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild semantic grouped headers",
+      "preconditions": "Field semantics",
+      "semantic_effect": "Rebuild semantic grouped headers",
+      "invariants": "Preserve facts",
+      "postconditions": "Two-level headers",
+      "semantic_contract": {
+        "precondition": "Source or required target hierarchy and the applicable child fields or records.",
+        "semantic_effect": "Rebuild semantic grouped headers",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Rebuild semantic grouped headers against the declared fields, keys, values and output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "split_skills",
+      "normalize_categories"
+    ],
+    [
+      "normalize_categories",
+      "expand_skills"
+    ],
+    [
+      "expand_skills",
+      "skill_summary"
+    ],
+    [
+      "normalize_hours",
+      "skill_summary"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "local_candidate",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 1194,
+    "columns": 6
+  },
+  "gold_table_stats": {
+    "detail_rows": 1198,
+    "detail_columns": 6,
+    "summary_rows": 29,
+    "interest_rows": 83,
+    "unique_students": 1194,
+    "formula_count": 228
+  },
+  "rules": {
+    "rounding": "Full precision; formatting only",
+    "zero_policy": "Preserve original zeros",
+    "color_evaluated": false,
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Skill Analysis",
+          "blocks": [
+            {
+              "block_id": "skill_associations",
+              "title": "Student Skill Associations",
+              "header_depth": 2,
+              "key_columns": [
+                "Record ID",
+                "Skill"
+              ],
+              "grain": "one student-skill association",
+              "row_order": "as instructed",
+              "reference_start_row": 1,
+              "height": 1201,
+              "width": 6,
+              "expected_rows": 1198,
+              "header_paths": [
+                [
+                  "Identity",
+                  "Record ID"
+                ],
+                [
+                  "Skill and interest",
+                  "Skill"
+                ],
+                [
+                  "Skill and interest",
+                  "Interest Area"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Skill Development Hours"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Study Hours"
+                ],
+                [
+                  "Academic results",
+                  "Current CGPA"
+                ]
+              ],
+              "display_formats": {}
+            },
+            {
+              "block_id": "skill_coverage",
+              "title": "Skill Coverage and Performance",
+              "header_depth": 2,
+              "key_columns": [
+                "Skill"
+              ],
+              "grain": "one observed skill",
+              "row_order": "as instructed",
+              "reference_start_row": 1204,
+              "height": 32,
+              "width": 6,
+              "expected_rows": 29,
+              "header_paths": [
+                [
+                  "Skill",
+                  "Skill"
+                ],
+                [
+                  "Coverage",
+                  "Student Count"
+                ],
+                [
+                  "Coverage",
+                  "Coverage (%)"
+                ],
+                [
+                  "Learning behavior",
+                  "Mean Skill Development Hours"
+                ],
+                [
+                  "Learning behavior",
+                  "Mean Study Hours"
+                ],
+                [
+                  "Academic results",
+                  "Mean CGPA"
+                ]
+              ],
+              "display_formats": {
+                "3": "0.00%",
+                "4": "0.00",
+                "5": "0.00",
+                "6": "0.0000"
+              },
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "skill_associations",
+                "min_blank_rows": 1
+              }
+            },
+            {
+              "block_id": "skill_interest",
+              "title": "Skill and Interest Distribution (observed pairs)",
+              "header_depth": 2,
+              "key_columns": [
+                "Skill",
+                "Interest Area"
+              ],
+              "grain": "one observed skill and interest pair",
+              "row_order": "as instructed",
+              "reference_start_row": 1238,
+              "height": 86,
+              "width": 3,
+              "expected_rows": 83,
+              "header_paths": [
+                [
+                  "Association",
+                  "Skill"
+                ],
+                [
+                  "Association",
+                  "Interest Area"
+                ],
+                [
+                  "Coverage",
+                  "Student Count"
+                ]
+              ],
+              "display_formats": {},
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "skill_coverage",
+                "min_blank_rows": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "split_skills",
+        "to": "normalize_categories",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "normalize_categories",
+        "to": "expand_skills",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "expand_skills",
+        "to": "skill_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "normalize_hours",
+        "to": "skill_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      }
+    ],
+    "parallel_operations": [
+      [
+        "split_skills",
+        "normalize_hours",
+        "headers"
+      ],
+      [
+        "normalize_categories",
+        "normalize_hours",
+        "headers"
+      ]
+    ],
+    "ordering_constraints": [
+      "Output order follows instructions; not execution edges."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Intermediate tables contain independently checkable record-level or group-level semantic results.",
+      "checkpoints": [
+        {
+          "after_node": "split_skills",
+          "semantic_result": "split",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/split_gold.xlsx"
+        },
+        {
+          "after_node": "normalize_categories",
+          "semantic_result": "normalized",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/normalized_gold.xlsx"
+        },
+        {
+          "after_node": "expand_skills",
+          "semantic_result": "expanded",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/expanded_gold.xlsx"
+        },
+        {
+          "after_node": "skill_summary",
+          "semantic_result": "summary",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/summary_gold.xlsx"
+        },
+        {
+          "after_node": "skill_summary",
+          "semantic_result": "interest",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/interest_gold.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "Single-stage and oracle tasks are provided; not all possible ablations are implemented.",
+      "tasks": [
+        "split",
+        "normalized",
+        "expanded",
+        "summary",
+        "interest"
+      ],
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "numeric_abs_tol": 1e-08,
+    "numeric_rel_tol": 1e-09,
+    "formula_support": "Compare numeric/string cached results or literal values; uncached formulas must be recalculated before evaluation. Strict required layout and merge ranges; no style scoring.",
+    "reference_gold_success": 1,
+    "regression_tests_passed": 6,
+    "diagnostic_reference_checks_passed": 5
+  },
+  "publication_policy": "Public reproducibility example with disclosed Gold. Use as a development example. Keep this source family in one split.",
+  "integration": {
+    "archive": "Student_Performance_Three_Cases_V2_2.zip",
+    "archive_case_path": "data/education/case_6_student_performance_skill_analysis",
+    "package_workbook_sha256": {
+      "input.xlsx": "214c39d3585a841a2bc5855e6c0575ab2f79211a3c6503949cb1621d9ce6cae5",
+      "gold_output.xlsx": "49ee4156d9c725b9494a2b30ff725e14297350b2622ed3e6c3a729cd72d4bea9"
+    },
+    "standards_revision": "2026-12-02 Table Blocks / OP3"
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "At least three distinct OP classes."
+}

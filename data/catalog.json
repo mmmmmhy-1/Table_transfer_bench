@@ -636,6 +636,134 @@
       "path": "data/business/case_6_exploremydata_sales_quarterly",
       "source_dataset": "ExploreMyData Sales Transactions",
       "source_table_id": "100-row synthetic source"
+    },
+    {
+      "case_id": "TTB_V2_2_STATSNZ_HLPI2026Q3_OP1_OP2_OP5_OP7_001",
+      "case_slug": "case_1_statsnz_hlpi2026q3",
+      "case_number": 1,
+      "domain": "economy",
+      "source_family_id": "StatsNZ_HLPI_2026Q3",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP5",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/economy/case_1_statsnz_hlpi2026q3",
+      "source_dataset": "Stats NZ Household living-costs price indexes: September 2026 quarter",
+      "source_table_id": "Table 1.03, All groups, percentage change from same quarter of previous year"
+    },
+    {
+      "case_id": "TTB_V2_2_STATSNZ_HLPI2026Q3_TABLE401_OP2_OP5_OP7_002",
+      "case_slug": "case_2_statsnz_hlpi2026q3_table401",
+      "case_number": 2,
+      "domain": "economy",
+      "source_family_id": "StatsNZ_HLPI_2026Q3",
+      "operations": [
+        "OP2",
+        "OP5",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/economy/case_2_statsnz_hlpi2026q3_table401",
+      "source_dataset": "Stats NZ Household living-costs price indexes: September 2026 quarter",
+      "source_table_id": "Table 4.01, Māori Households Group, groups and subgroups, index numbers"
+    },
+    {
+      "case_id": "TTB_V2_2_ZENODO_GRADEBOOK_OP2_OP3_OP7_004",
+      "case_slug": "case_4_zenodo_gradebook",
+      "case_number": 4,
+      "domain": "education",
+      "source_family_id": "Zenodo_17849927_Gradebook",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_4_zenodo_gradebook",
+      "source_dataset": "Anonymized Dataset for Class Time and Academic Performance Study",
+      "source_table_id": "Gradebook, Version 2, 192 de-identified student records"
+    },
+    {
+      "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_005",
+      "case_slug": "case_5_student_performance_learning_analysis",
+      "case_number": 5,
+      "domain": "education",
+      "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP5",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_5_student_performance_learning_analysis",
+      "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+      "source_table_id": "Uploaded 1194 data rows; 31 source columns; header excluded"
+    },
+    {
+      "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_006",
+      "case_slug": "case_6_student_performance_skill_analysis",
+      "case_number": 6,
+      "domain": "education",
+      "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+      "operations": [
+        "OP1",
+        "OP3",
+        "OP4",
+        "OP5",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_6_student_performance_skill_analysis",
+      "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+      "source_table_id": "Uploaded 1194 data rows; 31 source columns; header excluded"
+    },
+    {
+      "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_007",
+      "case_slug": "case_7_student_performance_gender_partition",
+      "case_number": 7,
+      "domain": "education",
+      "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+      "operations": [
+        "OP3",
+        "OP5",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "public_demo",
+      "path": "data/education/case_7_student_performance_gender_partition",
+      "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+      "source_table_id": "Uploaded 1194 data rows; 31 source columns; header excluded"
     }
   ]
 }

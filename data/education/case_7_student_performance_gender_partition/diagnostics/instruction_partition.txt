@@ -1,0 +1,2 @@
+From input.xlsx, output exactly two sheets Female and Male in that order. Preserve all raw input fields, values, types, header order and within-partition source order. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

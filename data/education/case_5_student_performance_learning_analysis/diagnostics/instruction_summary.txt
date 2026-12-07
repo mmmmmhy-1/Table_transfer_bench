@@ -1,0 +1,2 @@
+Using classified_gold.xlsx, output a single Data sheet with columns Learning Mode, Study Time Band, Student Count, Mean CGPA, Mean Attendance (%), Study More Count, Social More Count. Group as in the main task; alphabetical mode then ascending band. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

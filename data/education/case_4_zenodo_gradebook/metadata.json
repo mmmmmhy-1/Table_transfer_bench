@@ -1,0 +1,503 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_ZENODO_GRADEBOOK_OP2_OP3_OP7_004",
+  "case_number": 4,
+  "case_slug": "case_4_zenodo_gradebook",
+  "case_relative_path": "data/education/case_4_zenodo_gradebook",
+  "domain": "education",
+  "category": "education",
+  "source_family_id": "Zenodo_17849927_Gradebook",
+  "source_id": "Zenodo_17849927",
+  "source": {
+    "source_dataset": "Anonymized Dataset for Class Time and Academic Performance Study",
+    "source_instance": "Gradebook, Version 2, 192 de-identified student records",
+    "source_filename": "Gradbook upload on Zenodo.xlsx",
+    "source_url": "https://zenodo.org/records/17849927",
+    "dataset_url": "https://doi.org/10.5281/zenodo.17849927",
+    "source_type": "public_research_dataset",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_sha256": "743089d8aacc0e13e5e9a801ac02ee0af7912c25583f346ada6a14b420fb1214",
+    "source_md5": "15b2b48ce32a7d14d4a9b9ecaefc7a0b",
+    "modifications": [
+      "Input byte-identical to published source MD5 15b2b48ce32a7d14d4a9b9ecaefc7a0b.",
+      "Preserve all original fields and values; reorder for semantic presentation.",
+      "Add analytical component score, difference, status and band; add three class summary records.",
+      "Rebuild grouped headers and merged class groups."
+    ],
+    "attribution": "Corrine Chen (2025), Zenodo, DOI 10.5281/zenodo.17849927",
+    "verification_note": "Official Zenodo CC BY 4.0 and original Input MD5 match the dataset record."
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "component_score",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute component total",
+      "preconditions": "Five numeric score components",
+      "semantic_effect": "One new attribute per student",
+      "invariants": "All original scores and IDs preserved",
+      "postconditions": "Sum of five components",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Compute component total",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Compute component total against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "grade_difference",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Reconcile original grade",
+      "preconditions": "Component Score and FinalGrade",
+      "semantic_effect": "Signed difference per student",
+      "invariants": "Published FinalGrade unchanged",
+      "postconditions": "Difference equals original minus component total",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Reconcile original grade",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Reconcile original grade against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "reconciliation_status",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Classify reconciliation",
+      "preconditions": "Signed difference",
+      "semantic_effect": "Match/Different status",
+      "invariants": "No assumed cause of discrepancies",
+      "postconditions": "Absolute tolerance 1e-8",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Classify reconciliation",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Classify reconciliation against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "grade_band",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Classify grade band",
+      "preconditions": "Original FinalGrade",
+      "semantic_effect": "Band A/B/C/D per student",
+      "invariants": "Original grade unchanged",
+      "postconditions": "Thresholds 90/80/70",
+      "semantic_contract": {
+        "precondition": "Source records for the existing key, with any declared upstream values available.",
+        "semantic_effect": "Classify grade band",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Classify grade band against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "class_summary",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Aggregate student records separately for ClassTime 0 and 1",
+      "preconditions": "ClassTime, FinalGrade, status and band semantics",
+      "semantic_effect": "Three new summary records",
+      "invariants": "Each student counted once in own group and Overall",
+      "postconditions": "Counts, means, discrepancy shares correct",
+      "record_placement": "separate_block",
+      "output_block_ids": [
+        "class_performance"
+      ],
+      "semantic_contract": {
+        "precondition": "Eligible source records, group keys, and the task’s aggregation or generation rules.",
+        "semantic_effect": "Aggregate student records separately for ClassTime 0 and 1",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Aggregate student records separately for ClassTime 0 and 1 against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "overall_summary",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate the Overall row across all students exactly once",
+      "preconditions": "ClassTime, FinalGrade, status and band semantics",
+      "semantic_effect": "Three new summary records",
+      "invariants": "Each student counted once in own group and Overall",
+      "postconditions": "Counts, means, discrepancy shares correct",
+      "record_placement": "separate_block",
+      "output_block_ids": [
+        "class_performance"
+      ],
+      "semantic_contract": {
+        "precondition": "Eligible source records, group keys, and the task’s aggregation or generation rules.",
+        "semantic_effect": "Generate the Overall row across all students exactly once",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Generate the Overall row across all students exactly once against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "semantic_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild grouped header and ClassTime groups",
+      "preconditions": "Existing field semantics and class codes",
+      "semantic_effect": "Merged multi-column headers and vertical class groups",
+      "invariants": "No change to underlying facts",
+      "postconditions": "Correct hierarchy and group boundaries",
+      "semantic_contract": {
+        "precondition": "Source or required target hierarchy and the applicable child fields or records.",
+        "semantic_effect": "Rebuild grouped header and ClassTime groups",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Rebuild grouped header and ClassTime groups against the declared fields, keys, values and output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "component_score",
+      "grade_difference"
+    ],
+    [
+      "grade_difference",
+      "reconciliation_status"
+    ],
+    [
+      "reconciliation_status",
+      "class_summary"
+    ],
+    [
+      "grade_band",
+      "class_summary"
+    ],
+    [
+      "reconciliation_status",
+      "overall_summary"
+    ],
+    [
+      "grade_band",
+      "overall_summary"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "local_verified_no_agent_trial",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 192,
+    "columns": 14,
+    "source_values": 2688
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "detail_rows": 192,
+    "detail_columns": 18,
+    "summary_rows": 3,
+    "summary_columns": 9,
+    "derived_formula_cells": 792,
+    "column_header_depth": 2
+  },
+  "header_merges_input": [],
+  "header_merges_gold": [
+    "A2:E2",
+    "F2:I2",
+    "J2:M2",
+    "N2:Q2"
+  ],
+  "rules": {
+    "grade_band": "A >=90, B >=80 and <90, C >=70 and <80, D <70; not institutional grading policy",
+    "reconciliation_tolerance": 1e-08,
+    "rounding": "No intermediate rounding; two decimals display only",
+    "color_evaluated": false,
+    "preservation": "Do not infer coded field meanings or alter FinalGrade.",
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Grade Audit",
+          "blocks": [
+            {
+              "block_id": "grade_audit",
+              "title": "Student Grade Audit",
+              "header_depth": 2,
+              "key_columns": [
+                "StudentID"
+              ],
+              "grain": "one student",
+              "row_order": "as instructed",
+              "reference_start_row": 1,
+              "height": 195,
+              "width": 18,
+              "expected_rows": 192,
+              "header_paths": [
+                [
+                  "Student Information",
+                  "ClassTime"
+                ],
+                [
+                  "Student Information",
+                  "StudentID"
+                ],
+                [
+                  "Student Information",
+                  "Gender"
+                ],
+                [
+                  "Student Information",
+                  "Program"
+                ],
+                [
+                  "Student Information",
+                  "YearLevel"
+                ],
+                [
+                  "Assessment Scores",
+                  "QuizTotal"
+                ],
+                [
+                  "Assessment Scores",
+                  "Project"
+                ],
+                [
+                  "Assessment Scores",
+                  "Midterm"
+                ],
+                [
+                  "Assessment Scores",
+                  "Final"
+                ],
+                [
+                  "Learning Engagement",
+                  "Attendance"
+                ],
+                [
+                  "Learning Engagement",
+                  "Participation"
+                ],
+                [
+                  "Learning Engagement",
+                  "Assignment on time percent"
+                ],
+                [
+                  "Learning Engagement",
+                  "Page Views"
+                ],
+                [
+                  "Grade Reconciliation",
+                  "FinalGrade"
+                ],
+                [
+                  "Grade Reconciliation",
+                  "Component Score"
+                ],
+                [
+                  "Grade Reconciliation",
+                  "Grade Difference"
+                ],
+                [
+                  "Grade Reconciliation",
+                  "Reconciliation Status"
+                ],
+                [
+                  "Grade Classification",
+                  "Grade Band"
+                ]
+              ],
+              "display_formats": {},
+              "optional_title_merge": true
+            },
+            {
+              "block_id": "class_performance",
+              "title": "Class Performance Summary",
+              "header_depth": 1,
+              "key_columns": [
+                "ClassTime"
+              ],
+              "grain": "one class or the whole cohort",
+              "row_order": "as instructed",
+              "reference_start_row": 197,
+              "height": 5,
+              "width": 9,
+              "expected_rows": 3,
+              "header_paths": [
+                [
+                  "ClassTime"
+                ],
+                [
+                  "Student Count"
+                ],
+                [
+                  "Mean FinalGrade"
+                ],
+                [
+                  "A"
+                ],
+                [
+                  "B"
+                ],
+                [
+                  "C"
+                ],
+                [
+                  "D"
+                ],
+                [
+                  "Difference Count"
+                ],
+                [
+                  "Difference Share"
+                ]
+              ],
+              "display_formats": {
+                "9": "percent"
+              },
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "grade_audit",
+                "min_blank_rows": 1
+              },
+              "optional_title_merge": true
+            }
+          ],
+          "allowed_note_prefixes": [
+            "Source:",
+            "Analysis bands",
+            "Note:"
+          ]
+        }
+      ]
+    }
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "reference_gold_success": 1,
+    "regression_tests_passed": 21,
+    "diagnostic_reference_checks_passed": 3,
+    "numeric_abs_tol": 1e-08,
+    "numeric_rel_tol": 1e-10,
+    "formula_support": "Independent restricted same-sheet arithmetic, comparison and common function evaluator. Unsupported functions require equivalent calculated values; cached results not blindly trusted."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "component_score",
+        "to": "grade_difference",
+        "reason": "Difference requires the component total, even if calculated inline."
+      },
+      {
+        "from": "grade_difference",
+        "to": "reconciliation_status",
+        "reason": "Match status requires the signed difference or equivalent comparison."
+      },
+      {
+        "from": "reconciliation_status",
+        "to": "class_summary",
+        "reason": "Discrepancy count and share require the defined reconciliation classification, which can be computed inline."
+      },
+      {
+        "from": "grade_band",
+        "to": "class_summary",
+        "reason": "Grade band counts require the benchmark-defined category membership, which can be computed inline."
+      },
+      {
+        "from": "reconciliation_status",
+        "to": "overall_summary",
+        "reason": "The Overall record counts grade bands and reconciliation statuses across all students."
+      },
+      {
+        "from": "grade_band",
+        "to": "overall_summary",
+        "reason": "The Overall record counts grade bands and reconciliation statuses across all students."
+      }
+    ],
+    "parallel_operations": [
+      [
+        "component_score",
+        "grade_band",
+        "semantic_headers"
+      ],
+      [
+        "grade_difference",
+        "grade_band",
+        "semantic_headers"
+      ],
+      [
+        "reconciliation_status",
+        "grade_band",
+        "semantic_headers"
+      ],
+      [
+        "class_summary",
+        "semantic_headers"
+      ]
+    ],
+    "ordering_constraints": [
+      "ClassTime 0 then 1; preserve source order within each group. This is output ordering, not a necessary execution edge."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Component totals and classification records have independent business meanings and can be checked by StudentID.",
+      "checkpoints": [
+        {
+          "after_node": "component_score",
+          "semantic_result": "StudentID and component score",
+          "verification_contract": "192 unique IDs; sum exactly five source components at full precision",
+          "reference_xlsx": "diagnostics/component_gold.xlsx",
+          "verified": true
+        },
+        {
+          "after_node": "reconciliation_status",
+          "semantic_result": "StudentID, difference, status and grade band",
+          "verification_contract": "Correct signed difference and classification; no grade changes",
+          "reference_xlsx": "diagnostics/classification_gold.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "Component calculation, oracle-assisted classification, and oracle-assisted summary are separately verified, preserving the same business semantics. Main track receives only raw input and one prompt.",
+      "tasks": [
+        "component",
+        "classification",
+        "oracle_summary"
+      ],
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "publication_policy": "Public reproducibility example with disclosed Gold. Use as a development example. Keep this source family in one split.",
+  "integration": {
+    "archive": "Zenodo_Gradebook_V2_2_Case.zip",
+    "archive_case_path": "data/education/case_4_zenodo_gradebook",
+    "package_workbook_sha256": {
+      "input.xlsx": "743089d8aacc0e13e5e9a801ac02ee0af7912c25583f346ada6a14b420fb1214",
+      "gold_output.xlsx": "96e7f6fd65ef9ac1858d379c11684f82f7081899ef5b0ceccb434f9894b9a2b5"
+    },
+    "standards_revision": "2026-12-02 Table Blocks / OP3"
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "At least three distinct OP classes.",
+  "composition_notes": " The grouped and Overall records share a summary block. Overall can be computed directly from student records without first materializing the class totals."
+}

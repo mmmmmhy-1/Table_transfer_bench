@@ -1,0 +1,2 @@
+Using normalized_gold.xlsx as input, expand semicolon-delimited canonical skill lists into unique (Record ID, Skill) rows; columns Record ID, Skill, Interest Area, Daily Skill Development Hours, Daily Study Hours, Current CGPA. Sort by Skill and Record ID. One Data sheet, header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

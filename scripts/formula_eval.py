@@ -1,7 +1,8 @@
 """Small, safe formula evaluator for the benchmark's deterministic Excel checks.
 
 Supports literals, same-sheet A1 references/ranges, + - * / ^ %, comparisons,
-SUM, COUNT, COUNTA, ABS, MIN, MAX, IF, IFERROR, scalar ISNUMBER. Rejects external links,
+SUM, COUNT, COUNTA, COUNTIF with plain-text equality, ABS, MIN, MAX, IF, IFERROR,
+and scalar ISNUMBER. Rejects external links,
 unknown functions, circular formulas, unsupported Excel syntax. No Python eval.
 Use as verification fallback when xlsx formula caches are missing.
 """
@@ -192,6 +193,14 @@ class SpreadsheetFormulaEvaluator:
                 if len(node[2])!=2:raise FormulaError('IFERROR arguments')
                 try:return self._value(node[2][0])
                 except (FormulaError,ArithmeticError):return self._value(node[2][1])
+            if name=='COUNTIF' and len(node[2])==2:
+                data,criterion=[self._value(arg) for arg in node[2]]
+                if not isinstance(data,list) or not isinstance(criterion,str) or not criterion:
+                    raise FormulaError('COUNTIF requires a range and a nonempty text criterion')
+                if re.search(r'^[<>=]|[?*~]',criterion):
+                    raise FormulaError('COUNTIF criteria support plain text equality only')
+                text=criterion.casefold()
+                return sum(isinstance(value,str) and value.casefold()==text for value in data)
             vals=list(self._flatten([self._value(arg) for arg in node[2]]))
             numeric=[v for v in vals if isinstance(v,(int,float)) and not isinstance(v,bool)]
             if name=='ISNUMBER' and len(vals)==1:

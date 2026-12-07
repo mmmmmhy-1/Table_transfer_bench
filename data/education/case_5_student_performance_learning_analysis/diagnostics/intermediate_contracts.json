@@ -1,0 +1,20 @@
+{
+  "normalized": {
+    "gold": "normalized_gold.xlsx",
+    "instruction": "instruction_normalized.txt",
+    "canonical": "normalized_canonical.json",
+    "input": "../input.xlsx"
+  },
+  "classified": {
+    "gold": "classified_gold.xlsx",
+    "instruction": "instruction_classified.txt",
+    "canonical": "classified_canonical.json",
+    "input": "normalized_gold.xlsx"
+  },
+  "summary": {
+    "gold": "summary_gold.xlsx",
+    "instruction": "instruction_summary.txt",
+    "canonical": "summary_canonical.json",
+    "input": "classified_gold.xlsx"
+  }
+}

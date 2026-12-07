@@ -1,0 +1,1 @@
+From oracle_input.xlsx, generate one flat table with headers ClassTime, Student Count, Mean FinalGrade, A, B, C, D, Difference Count, Difference Share. Report ClassTime 0, 1, then Overall; count students, average original FinalGrade, counts of bands A-D, count Different statuses, and difference share (numeric fraction formatted as percent). Preserve full precision.

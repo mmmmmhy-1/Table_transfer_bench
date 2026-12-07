@@ -1,0 +1,2 @@
+Using expanded_gold.xlsx, output Data sheet Skill, Interest Area, Student Count for observed pairs only; count distinct students; sort by Skill then Interest Area. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

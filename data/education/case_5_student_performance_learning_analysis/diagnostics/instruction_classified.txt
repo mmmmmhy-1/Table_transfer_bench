@@ -1,0 +1,2 @@
+Using normalized_gold.xlsx as input, output a single Data sheet with all input rows in order and append Study-Social Gap, Study Time Band, Time Allocation Status, CGPA Band. Compute Study-Social Gap as study hours minus social media hours. Study Time Band is 0-1h for hours <=1, 2-3h for >1 and <=3, and 4h+ for >3. Time Allocation Status is Study more, Social more, or Equal according to the sign of the gap. CGPA Band is 0-<2, 2-<3, 3-<3.5, or 3.5-4 according to lower-inclusive boundaries.  Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.

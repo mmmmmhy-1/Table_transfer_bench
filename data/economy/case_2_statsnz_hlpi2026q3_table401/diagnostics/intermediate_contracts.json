@@ -1,0 +1,39 @@
+{
+  "checkpoints": [
+    {
+      "after_node": "recover_hierarchy",
+      "semantic_result": "Explicit immediate-parent series dictionary",
+      "verification_contract": "Exact IDs, category levels, names, order and parent links; no deduplication",
+      "reference_xlsx": "diagnostics/intermediate_hierarchy.xlsx",
+      "verified": true
+    },
+    {
+      "after_node": "derive_growth",
+      "semantic_result": "Latest quarter and annual rates for every series",
+      "verification_contract": "Compute from source indexes at full precision; all IDs retained",
+      "reference_xlsx": "diagnostics/intermediate_growth.xlsx",
+      "verified": true
+    }
+  ],
+  "diagnostic_tasks": [
+    {
+      "mode": "hierarchy",
+      "input": "../input.xlsx",
+      "instruction": "instruction_hierarchy.txt",
+      "gold": "intermediate_hierarchy.xlsx"
+    },
+    {
+      "mode": "growth",
+      "input": "../input.xlsx",
+      "instruction": "instruction_growth.txt",
+      "gold": "intermediate_growth.xlsx"
+    },
+    {
+      "mode": "oracle_gap",
+      "input": "oracle_input.xlsx",
+      "instruction": "instruction_oracle_gap.txt",
+      "gold": "oracle_gap_gold.xlsx"
+    }
+  ],
+  "evaluator": "../evaluate.py --mode MODE SUBMISSION"
+}

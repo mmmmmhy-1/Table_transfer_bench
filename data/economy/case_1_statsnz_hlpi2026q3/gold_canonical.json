@@ -1,0 +1,348 @@
+{
+  "source": "https://www.stats.govt.nz/information-releases/household-living-costs-price-indexes-september-2026-quarter/",
+  "rows": [
+    {
+      "quarter": "2023 Q3",
+      "rates_pct": {
+        "SALLA": 7.4,
+        "SBENA": 6.7,
+        "SMAOA": 7.4,
+        "SSUPA": 6.7,
+        "SIQ1A": 7.1,
+        "SIQ2A": 7,
+        "SIQ3A": 7.5,
+        "SIQ4A": 7.7,
+        "SIQ5A": 7.7,
+        "SEQ1A": 7.2,
+        "SEQ2A": 7.2,
+        "SEQ3A": 7.4,
+        "SEQ4A": 7.5,
+        "SEQ5A": 7.7
+      },
+      "gaps_pp": {
+        "Income Gap": -0.6,
+        "Expenditure Gap": -0.5,
+        "Superannuitant Gap": -0.7,
+        "Beneficiary Gap": -0.7
+      }
+    },
+    {
+      "quarter": "2023 Q4",
+      "rates_pct": {
+        "SALLA": 7,
+        "SBENA": 6.2,
+        "SMAOA": 7.1,
+        "SSUPA": 6.1,
+        "SIQ1A": 6.7,
+        "SIQ2A": 6.4,
+        "SIQ3A": 7.1,
+        "SIQ4A": 7.4,
+        "SIQ5A": 7.3,
+        "SEQ1A": 6.6,
+        "SEQ2A": 6.8,
+        "SEQ3A": 7.1,
+        "SEQ4A": 7.1,
+        "SEQ5A": 7.3
+      },
+      "gaps_pp": {
+        "Income Gap": -0.6,
+        "Expenditure Gap": -0.7,
+        "Superannuitant Gap": -0.9,
+        "Beneficiary Gap": -0.8
+      }
+    },
+    {
+      "quarter": "2024 Q1",
+      "rates_pct": {
+        "SALLA": 6.2,
+        "SBENA": 5.3,
+        "SMAOA": 6.3,
+        "SSUPA": 5.2,
+        "SIQ1A": 5.6,
+        "SIQ2A": 5.6,
+        "SIQ3A": 6.4,
+        "SIQ4A": 6.5,
+        "SIQ5A": 6.6,
+        "SEQ1A": 5.7,
+        "SEQ2A": 6,
+        "SEQ3A": 6.2,
+        "SEQ4A": 6.2,
+        "SEQ5A": 6.6
+      },
+      "gaps_pp": {
+        "Income Gap": -1.0,
+        "Expenditure Gap": -0.9,
+        "Superannuitant Gap": -1.0,
+        "Beneficiary Gap": -0.9
+      }
+    },
+    {
+      "quarter": "2024 Q2",
+      "rates_pct": {
+        "SALLA": 5.4,
+        "SBENA": 4.5,
+        "SMAOA": 5.5,
+        "SSUPA": 4.6,
+        "SIQ1A": 4.9,
+        "SIQ2A": 4.8,
+        "SIQ3A": 5.7,
+        "SIQ4A": 5.7,
+        "SIQ5A": 5.6,
+        "SEQ1A": 5,
+        "SEQ2A": 5.2,
+        "SEQ3A": 5.4,
+        "SEQ4A": 5.4,
+        "SEQ5A": 5.6
+      },
+      "gaps_pp": {
+        "Income Gap": -0.7,
+        "Expenditure Gap": -0.6,
+        "Superannuitant Gap": -0.8,
+        "Beneficiary Gap": -0.9
+      }
+    },
+    {
+      "quarter": "2024 Q3",
+      "rates_pct": {
+        "SALLA": 3.8,
+        "SBENA": 3.8,
+        "SMAOA": 3.9,
+        "SSUPA": 3.9,
+        "SIQ1A": 4,
+        "SIQ2A": 3.8,
+        "SIQ3A": 4,
+        "SIQ4A": 3.7,
+        "SIQ5A": 3.7,
+        "SEQ1A": 4.3,
+        "SEQ2A": 4,
+        "SEQ3A": 3.7,
+        "SEQ4A": 3.5,
+        "SEQ5A": 3.7
+      },
+      "gaps_pp": {
+        "Income Gap": 0.3,
+        "Expenditure Gap": 0.6,
+        "Superannuitant Gap": 0.1,
+        "Beneficiary Gap": 0.0
+      }
+    },
+    {
+      "quarter": "2024 Q4",
+      "rates_pct": {
+        "SALLA": 3,
+        "SBENA": 3.3,
+        "SMAOA": 3.1,
+        "SSUPA": 3.6,
+        "SIQ1A": 3.4,
+        "SIQ2A": 3.4,
+        "SIQ3A": 3.1,
+        "SIQ4A": 2.8,
+        "SIQ5A": 2.8,
+        "SEQ1A": 3.9,
+        "SEQ2A": 3.4,
+        "SEQ3A": 2.8,
+        "SEQ4A": 2.6,
+        "SEQ5A": 2.7
+      },
+      "gaps_pp": {
+        "Income Gap": 0.6,
+        "Expenditure Gap": 1.2,
+        "Superannuitant Gap": 0.6,
+        "Beneficiary Gap": 0.3
+      }
+    },
+    {
+      "quarter": "2025 Q1",
+      "rates_pct": {
+        "SALLA": 2.9,
+        "SBENA": 3.5,
+        "SMAOA": 3,
+        "SSUPA": 3.9,
+        "SIQ1A": 3.7,
+        "SIQ2A": 3.6,
+        "SIQ3A": 2.9,
+        "SIQ4A": 2.5,
+        "SIQ5A": 2.3,
+        "SEQ1A": 4.1,
+        "SEQ2A": 3.5,
+        "SEQ3A": 2.9,
+        "SEQ4A": 2.5,
+        "SEQ5A": 2
+      },
+      "gaps_pp": {
+        "Income Gap": 1.4,
+        "Expenditure Gap": 2.1,
+        "Superannuitant Gap": 1.0,
+        "Beneficiary Gap": 0.6
+      }
+    },
+    {
+      "quarter": "2025 Q2",
+      "rates_pct": {
+        "SALLA": 2.6,
+        "SBENA": 3.6,
+        "SMAOA": 2.6,
+        "SSUPA": 4.1,
+        "SIQ1A": 3.7,
+        "SIQ2A": 3.4,
+        "SIQ3A": 2.5,
+        "SIQ4A": 1.8,
+        "SIQ5A": 1.8,
+        "SEQ1A": 4.2,
+        "SEQ2A": 3.3,
+        "SEQ3A": 2.5,
+        "SEQ4A": 1.9,
+        "SEQ5A": 1.4
+      },
+      "gaps_pp": {
+        "Income Gap": 1.9,
+        "Expenditure Gap": 2.8,
+        "Superannuitant Gap": 1.5,
+        "Beneficiary Gap": 1.0
+      }
+    },
+    {
+      "quarter": "2025 Q3",
+      "rates_pct": {
+        "SALLA": 2.4,
+        "SBENA": 3.4,
+        "SMAOA": 2.4,
+        "SSUPA": 3.9,
+        "SIQ1A": 3.6,
+        "SIQ2A": 3.2,
+        "SIQ3A": 2.2,
+        "SIQ4A": 1.4,
+        "SIQ5A": 1.3,
+        "SEQ1A": 4,
+        "SEQ2A": 3,
+        "SEQ3A": 2.2,
+        "SEQ4A": 1.7,
+        "SEQ5A": 0.8
+      },
+      "gaps_pp": {
+        "Income Gap": 2.3,
+        "Expenditure Gap": 3.2,
+        "Superannuitant Gap": 1.5,
+        "Beneficiary Gap": 1.0
+      }
+    },
+    {
+      "quarter": "2025 Q4",
+      "rates_pct": {
+        "SALLA": 2.2,
+        "SBENA": 3.1,
+        "SMAOA": 2.2,
+        "SSUPA": 3.8,
+        "SIQ1A": 3.4,
+        "SIQ2A": 3,
+        "SIQ3A": 2.1,
+        "SIQ4A": 1.5,
+        "SIQ5A": 1.2,
+        "SEQ1A": 3.7,
+        "SEQ2A": 2.9,
+        "SEQ3A": 2,
+        "SEQ4A": 1.8,
+        "SEQ5A": 0.8
+      },
+      "gaps_pp": {
+        "Income Gap": 2.2,
+        "Expenditure Gap": 2.9,
+        "Superannuitant Gap": 1.6,
+        "Beneficiary Gap": 0.9
+      }
+    },
+    {
+      "quarter": "2026 Q1",
+      "rates_pct": {
+        "SALLA": 2.1,
+        "SBENA": 2.8,
+        "SMAOA": 2.1,
+        "SSUPA": 3.9,
+        "SIQ1A": 3.2,
+        "SIQ2A": 2.8,
+        "SIQ3A": 1.9,
+        "SIQ4A": 1.3,
+        "SIQ5A": 1.1,
+        "SEQ1A": 3.6,
+        "SEQ2A": 2.7,
+        "SEQ3A": 1.8,
+        "SEQ4A": 1.6,
+        "SEQ5A": 0.7
+      },
+      "gaps_pp": {
+        "Income Gap": 2.1,
+        "Expenditure Gap": 2.9,
+        "Superannuitant Gap": 1.8,
+        "Beneficiary Gap": 0.7
+      }
+    },
+    {
+      "quarter": "2026 Q2",
+      "rates_pct": {
+        "SALLA": 3.2,
+        "SBENA": 3.7,
+        "SMAOA": 3.2,
+        "SSUPA": 4.5,
+        "SIQ1A": 4,
+        "SIQ2A": 3.8,
+        "SIQ3A": 3.2,
+        "SIQ4A": 2.7,
+        "SIQ5A": 2.4,
+        "SEQ1A": 4.3,
+        "SEQ2A": 3.8,
+        "SEQ3A": 3,
+        "SEQ4A": 2.9,
+        "SEQ5A": 1.9
+      },
+      "gaps_pp": {
+        "Income Gap": 1.6,
+        "Expenditure Gap": 2.4,
+        "Superannuitant Gap": 1.3,
+        "Beneficiary Gap": 0.5
+      }
+    },
+    {
+      "quarter": "2026 Q3",
+      "rates_pct": {
+        "SALLA": 3,
+        "SBENA": 3.1,
+        "SMAOA": 2.9,
+        "SSUPA": 4,
+        "SIQ1A": 3.4,
+        "SIQ2A": 3.3,
+        "SIQ3A": 3,
+        "SIQ4A": 2.8,
+        "SIQ5A": 2.7,
+        "SEQ1A": 3.6,
+        "SEQ2A": 3.4,
+        "SEQ3A": 2.9,
+        "SEQ4A": 3,
+        "SEQ5A": 2.5
+      },
+      "gaps_pp": {
+        "Income Gap": 0.7,
+        "Expenditure Gap": 1.1,
+        "Superannuitant Gap": 1.0,
+        "Beneficiary Gap": 0.1
+      }
+    }
+  ],
+  "rate_unit": "percentage points (3.0 means 3.0%)",
+  "gap_unit": "percentage points",
+  "series": {
+    "SALLA": "All-households",
+    "SBENA": "Beneficiary",
+    "SMAOA": "Māori",
+    "SSUPA": "Superannuitant",
+    "SIQ1A": "Income Quintile 1 (low)",
+    "SIQ2A": "Income Quintile 2",
+    "SIQ3A": "Income Quintile 3",
+    "SIQ4A": "Income Quintile 4",
+    "SIQ5A": "Income Quintile 5 (high)",
+    "SEQ1A": "Expenditure Quintile 1 (low)",
+    "SEQ2A": "Expenditure Quintile 2",
+    "SEQ3A": "Expenditure Quintile 3",
+    "SEQ4A": "Expenditure Quintile 4",
+    "SEQ5A": "Expenditure Quintile 5 (high)"
+  }
+}

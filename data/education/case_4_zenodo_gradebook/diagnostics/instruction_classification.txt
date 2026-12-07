@@ -1,0 +1,1 @@
+From classification_input.xlsx, output StudentID, Grade Difference, Reconciliation Status, Grade Band. Difference = FinalGrade - Component Score. Match if absolute difference <= 1e-8, otherwise Different. Grade Band A >=90, B >=80 and <90, C >=70 and <80, D <70; use original FinalGrade. Preserve input order and full precision.

@@ -1,0 +1,502 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_MENDELEY_STUDENT_PERFORMANCE_007",
+  "case_number": 7,
+  "case_slug": "case_7_student_performance_gender_partition",
+  "case_relative_path": "data/education/case_7_student_performance_gender_partition",
+  "domain": "education",
+  "source_family_id": "Mendeley_dc3797vf3t_v1_StudentPerformance",
+  "source": {
+    "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
+    "source_instance": "Uploaded 1194 data rows; 31 source columns; header excluded",
+    "source_filename": "Students_Performance_data_set.xlsx",
+    "source_url": "https://data.mendeley.com/datasets/dc3797vf3t/1",
+    "dataset_url": "https://doi.org/10.17632/dc3797vf3t.1",
+    "license": "CC BY 4.0 (published dataset; uploaded copy not byte-verified against repository)",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_type": "public_dataset_derived",
+    "source_sha256": "04ebaf9f3a047afe96d9bff22dbe65b2a320e6395f230032735495e7e58277cf",
+    "attribution": "Rahman, Arifa Tur; Lamia, Suhala; Shishir, Arafat Hossain; Barsa, Maria Misty (2024), Students_Academic_ Performance_Evaluation_Dataset, Mendeley Data, V1, doi:10.17632/dc3797vf3t.1",
+    "modifications": [
+      "Project only task-relevant fields; retain all 1194 source records. Rename selected headers, add deterministic R0001...R1194 IDs in source order. Preserve source value types in Input.",
+      "Exclude health, disability, family income and other unnecessary background data."
+    ],
+    "selected_source_columns": {
+      "Gender": "Gender",
+      "Admission Year": "University Admission year",
+      "Current Semester": "Current Semester",
+      "Previous SGPA": "What was your previous SGPA?",
+      "Current CGPA": "What is your current CGPA?",
+      "Completed Credits": "How many Credit did you have completed?",
+      "Learning Mode": "What is your preferable learning mode?",
+      "Daily Study Hours": "How many hour do you study daily?"
+    },
+    "verification_note": "Publisher landing page confirms CC BY 4.0. Case workbooks preserve the supplied research copy; publisher byte identity was not verified."
+  },
+  "operations": [
+    "OP3",
+    "OP5",
+    "OP6",
+    "OP7"
+  ],
+  "primary_operation": "OP6",
+  "operation_nodes": [
+    {
+      "id": "partition_gender",
+      "operation": "OP6",
+      "subtype": "J6",
+      "target": "Partition students by recorded Gender",
+      "preconditions": "Existing Female/Male values",
+      "semantic_effect": "Partition students by recorded Gender",
+      "invariants": "Each ID assigned exactly once",
+      "postconditions": "Two disjoint complete partitions",
+      "table_contract": {
+        "kind": "partition_rows",
+        "input_tables": [
+          "Students"
+        ],
+        "output_tables": [
+          "Female",
+          "Male"
+        ],
+        "duplicate_policy": "Preserve every distinct Record ID; no duplicate routing.",
+        "null_policy": "No null Gender in this input; reject unroutable records.",
+        "order_policy": "Admission Year ascending then Record ID in final detail.",
+        "partition_keys": [
+          "Gender"
+        ],
+        "routing_policy": "Female -> Female; Male -> Male.",
+        "row_coverage": "exactly_once",
+        "unassigned_policy": "error",
+        "overlap_policy": "none"
+      },
+      "semantic_contract": {
+        "precondition": "Logical source records and the declared membership or relationship keys.",
+        "semantic_effect": "Partition students by recorded Gender",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Partition students by recorded Gender against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "normalize_numeric",
+      "operation": "OP5",
+      "subtype": "N2",
+      "target": "Normalize admission year, credits and study hours",
+      "preconditions": "Raw numeric and text values",
+      "semantic_effect": "Normalize admission year, credits and study hours",
+      "invariants": "No loss of records or zeros",
+      "postconditions": "Numeric year, credits and hours",
+      "semantic_contract": {
+        "precondition": "Original source values and the task-defined representation or mapping.",
+        "semantic_effect": "Normalize admission year, credits and study hours",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Normalize admission year, credits and study hours against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "cohort_summary",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate per-partition admission year summary",
+      "preconditions": "Membership, normalized year and credits",
+      "semantic_effect": "Generate per-partition admission year summary",
+      "invariants": "Each ID counted once in own cohort",
+      "postconditions": "Counts, means and within-partition shares",
+      "record_placement": "separate_block",
+      "output_block_ids": [
+        "female_admission_cohort",
+        "male_admission_cohort"
+      ],
+      "semantic_contract": {
+        "precondition": "Eligible source records, group keys, and the task’s aggregation or generation rules.",
+        "semantic_effect": "Generate per-partition admission year summary",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Generate per-partition admission year summary against the declared fields, keys, values and output rules."
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Grouped headers and year merges",
+      "preconditions": "Field semantics and year groups",
+      "semantic_effect": "Grouped headers and year merges",
+      "invariants": "Preserve records",
+      "postconditions": "Correct header hierarchy and year boundaries",
+      "semantic_contract": {
+        "precondition": "Source or required target hierarchy and the applicable child fields or records.",
+        "semantic_effect": "Grouped headers and year merges",
+        "invariant": "Preserve required source identities, values, coverage and missing states outside the specified transformation.",
+        "postcondition": "Check Grouped headers and year merges against the declared fields, keys, values and output rules."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "partition_gender",
+      "cohort_summary"
+    ],
+    [
+      "normalize_numeric",
+      "cohort_summary"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4",
+    "S2"
+  ],
+  "split": "example",
+  "release_role": "public_demo",
+  "dataset_status": "local_candidate",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 1194,
+    "columns": 9
+  },
+  "gold_table_stats": {
+    "detail_rows": 1194,
+    "detail_columns": 9,
+    "female": 522,
+    "male": 672,
+    "summary_rows": 20,
+    "formula_count": 140
+  },
+  "rules": {
+    "rounding": "Full precision; formatting only",
+    "zero_policy": "Preserve original zeros",
+    "color_evaluated": false,
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Female",
+          "blocks": [
+            {
+              "block_id": "female_profile",
+              "title": "Female - Student Academic Profile",
+              "header_depth": 2,
+              "key_columns": [
+                "Record ID"
+              ],
+              "grain": "one student in the partition",
+              "row_order": "as instructed",
+              "reference_start_row": 1,
+              "height": 525,
+              "width": 9,
+              "expected_rows": 522,
+              "header_paths": [
+                [
+                  "Admission",
+                  "Admission Year"
+                ],
+                [
+                  "Student information",
+                  "Record ID"
+                ],
+                [
+                  "Student information",
+                  "Gender"
+                ],
+                [
+                  "Student information",
+                  "Current Semester"
+                ],
+                [
+                  "Academic results",
+                  "Previous SGPA"
+                ],
+                [
+                  "Academic results",
+                  "Current CGPA"
+                ],
+                [
+                  "Academic results",
+                  "Completed Credits"
+                ],
+                [
+                  "Learning behavior",
+                  "Learning Mode"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Study Hours"
+                ]
+              ],
+              "display_formats": {}
+            },
+            {
+              "block_id": "female_admission_cohort",
+              "title": "Admission Cohort Summary",
+              "header_depth": 2,
+              "key_columns": [
+                "Admission Year"
+              ],
+              "grain": "one observed admission year within the partition",
+              "row_order": "as instructed",
+              "reference_start_row": 528,
+              "height": 13,
+              "width": 8,
+              "expected_rows": 10,
+              "header_paths": [
+                [
+                  "Cohort",
+                  "Admission Year"
+                ],
+                [
+                  "Students",
+                  "Student Count"
+                ],
+                [
+                  "Academic results",
+                  "Mean Previous SGPA"
+                ],
+                [
+                  "Academic results",
+                  "Mean Current CGPA"
+                ],
+                [
+                  "Academic results",
+                  "Mean Completed Credits"
+                ],
+                [
+                  "Learning mode",
+                  "Online Count"
+                ],
+                [
+                  "Learning mode",
+                  "Offline Count"
+                ],
+                [
+                  "Coverage",
+                  "Cohort Share (%)"
+                ]
+              ],
+              "display_formats": {
+                "3": "0.0000",
+                "4": "0.0000",
+                "5": "0.00",
+                "8": "0.00%"
+              },
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "female_profile",
+                "min_blank_rows": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "Male",
+          "blocks": [
+            {
+              "block_id": "male_profile",
+              "title": "Male - Student Academic Profile",
+              "header_depth": 2,
+              "key_columns": [
+                "Record ID"
+              ],
+              "grain": "one student in the partition",
+              "row_order": "as instructed",
+              "reference_start_row": 1,
+              "height": 675,
+              "width": 9,
+              "expected_rows": 672,
+              "header_paths": [
+                [
+                  "Admission",
+                  "Admission Year"
+                ],
+                [
+                  "Student information",
+                  "Record ID"
+                ],
+                [
+                  "Student information",
+                  "Gender"
+                ],
+                [
+                  "Student information",
+                  "Current Semester"
+                ],
+                [
+                  "Academic results",
+                  "Previous SGPA"
+                ],
+                [
+                  "Academic results",
+                  "Current CGPA"
+                ],
+                [
+                  "Academic results",
+                  "Completed Credits"
+                ],
+                [
+                  "Learning behavior",
+                  "Learning Mode"
+                ],
+                [
+                  "Learning behavior",
+                  "Daily Study Hours"
+                ]
+              ],
+              "display_formats": {}
+            },
+            {
+              "block_id": "male_admission_cohort",
+              "title": "Admission Cohort Summary",
+              "header_depth": 2,
+              "key_columns": [
+                "Admission Year"
+              ],
+              "grain": "one observed admission year within the partition",
+              "row_order": "as instructed",
+              "reference_start_row": 678,
+              "height": 13,
+              "width": 8,
+              "expected_rows": 10,
+              "header_paths": [
+                [
+                  "Cohort",
+                  "Admission Year"
+                ],
+                [
+                  "Students",
+                  "Student Count"
+                ],
+                [
+                  "Academic results",
+                  "Mean Previous SGPA"
+                ],
+                [
+                  "Academic results",
+                  "Mean Current CGPA"
+                ],
+                [
+                  "Academic results",
+                  "Mean Completed Credits"
+                ],
+                [
+                  "Learning mode",
+                  "Online Count"
+                ],
+                [
+                  "Learning mode",
+                  "Offline Count"
+                ],
+                [
+                  "Coverage",
+                  "Cohort Share (%)"
+                ]
+              ],
+              "display_formats": {
+                "3": "0.0000",
+                "4": "0.0000",
+                "5": "0.00",
+                "8": "0.00%"
+              },
+              "min_blank_rows": 1,
+              "placement": {
+                "below": "male_profile",
+                "min_blank_rows": 1
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "partition_gender",
+        "to": "cohort_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      },
+      {
+        "from": "normalize_numeric",
+        "to": "cohort_summary",
+        "reason": "Downstream semantic result requires the upstream fact or equivalent inline calculation; physical materialization is not required."
+      }
+    ],
+    "parallel_operations": [
+      [
+        "partition_gender",
+        "normalize_numeric",
+        "headers"
+      ]
+    ],
+    "ordering_constraints": [
+      "Output order follows instructions; not execution edges."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Intermediate tables contain independently checkable record-level or group-level semantic results.",
+      "checkpoints": [
+        {
+          "after_node": "partition_gender",
+          "semantic_result": "partition",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/partition_gold.xlsx"
+        },
+        {
+          "after_node": "normalize_numeric",
+          "semantic_result": "normalized",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/normalized_gold.xlsx"
+        },
+        {
+          "after_node": "cohort_summary",
+          "semantic_result": "summary",
+          "verification_contract": "Check sheet names, headers, all keys, values and coverage against canonical reference.",
+          "reference_xlsx": "diagnostics/summary_gold.xlsx"
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "ready",
+      "rationale": "Single-stage and oracle tasks are provided; not all possible ablations are implemented.",
+      "tasks": [
+        "partition",
+        "normalized",
+        "summary"
+      ],
+      "manifest": "diagnostics/intermediate_contracts.json"
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "numeric_abs_tol": 1e-08,
+    "numeric_rel_tol": 1e-09,
+    "formula_support": "Compare numeric/string cached results or literal values; uncached formulas must be recalculated before evaluation. Strict required layout and merge ranges; no style scoring.",
+    "reference_gold_success": 1,
+    "regression_tests_passed": 6,
+    "diagnostic_reference_checks_passed": 3
+  },
+  "publication_policy": "Public reproducibility example with disclosed Gold. Use as a development example. Keep this source family in one split.",
+  "integration": {
+    "archive": "Student_Performance_Three_Cases_V2_2.zip",
+    "archive_case_path": "data/education/case_7_student_performance_gender_partition",
+    "package_workbook_sha256": {
+      "input.xlsx": "6be4bf247669d6fff8e1d45e44cfc08a8b5cfbd5ed4a3672777c1ba99bbb17f2",
+      "gold_output.xlsx": "b19456637c1ed5d30b055d247885c19b781e7a59af51814281c03170df8e47db"
+    },
+    "standards_revision": "2026-12-02 Table Blocks / OP3"
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "At least three distinct OP classes."
+}

@@ -1,0 +1,32 @@
+{
+  "split": {
+    "gold": "split_gold.xlsx",
+    "instruction": "instruction_split.txt",
+    "canonical": "split_canonical.json",
+    "input": "../input.xlsx"
+  },
+  "normalized": {
+    "gold": "normalized_gold.xlsx",
+    "instruction": "instruction_normalized.txt",
+    "canonical": "normalized_canonical.json",
+    "input": "../input.xlsx"
+  },
+  "expanded": {
+    "gold": "expanded_gold.xlsx",
+    "instruction": "instruction_expanded.txt",
+    "canonical": "expanded_canonical.json",
+    "input": "normalized_gold.xlsx"
+  },
+  "summary": {
+    "gold": "summary_gold.xlsx",
+    "instruction": "instruction_summary.txt",
+    "canonical": "summary_canonical.json",
+    "input": "expanded_gold.xlsx"
+  },
+  "interest": {
+    "gold": "interest_gold.xlsx",
+    "instruction": "instruction_interest.txt",
+    "canonical": "interest_canonical.json",
+    "input": "expanded_gold.xlsx"
+  }
+}

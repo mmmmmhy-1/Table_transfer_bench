@@ -1,0 +1,2 @@
+Using normalized_gold.xlsx, output one Data sheet Gender, Admission Year, Student Count, Mean Previous SGPA, Mean Current CGPA, Mean Completed Credits, Online Count, Offline Count, Cohort Share (%). Group by Gender then year; Female then Male, years ascending. Share denominator is total students of that Gender. Header row 1; no merges.
+Save as submission.xlsx. Use full precision and numeric cells.
