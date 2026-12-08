@@ -38,3 +38,13 @@ The independent evaluator derives expected results from **Input**, not Gold; che
 The **annual price** matrix is an independently verifiable semantic checkpoint. A future diagnostic may provide an oracle-correct price state to test YoY and premium computations separately. The diagnostic is marked **planned**. `gold_canonical.json` records the evaluated values and merge ranges of the final reference workbook.
 
 This is a **review case**, not a held-out benchmark test or a completed agent experiment. Formal independent human review and agent trials are pending. EIA releases its published statistical data for reuse under its [reuse policy](https://www.eia.gov/about/copyrights_reuse.php).
+
+## Independent Gold verification
+
+Run from the repository root:
+
+```bash
+python -m scripts.check_gold --case case_1_eia_usa2024_retail_price_dynamics
+```
+
+The verifier reads the supplied Input and Gold workbooks and recomputes the report values independently of the submission evaluator.

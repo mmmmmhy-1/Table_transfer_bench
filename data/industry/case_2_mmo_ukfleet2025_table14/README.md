@@ -24,3 +24,13 @@ The Discovery instruction describes the task. The Guided instruction adds input 
 ```bash
 python data/industry/case_2_mmo_ukfleet2025_table14/evaluate.py data/industry/case_2_mmo_ukfleet2025_table14/gold_output.xlsx
 ```
+
+## Independent Gold verification
+
+Run from the repository root:
+
+```bash
+python -m scripts.check_gold --case case_2_mmo_ukfleet2025_table14
+```
+
+The verifier reads the supplied Input and Gold workbooks and recomputes the report values independently of the submission evaluator.

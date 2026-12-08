@@ -154,5 +154,10 @@
       "gold_output.xlsx": "5829dc850ea29ec952dbd5f61d4892c5798dbfbe5191ab64b0b5f7f56929fa11"
     },
     "archive_case_id": "case_2_mmo_ukfleet2025_table14"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute 77 cohort and aggregate rows using published fleet counts, known-year denominators and two-decimal shares. Verify 77 genuine blanks."
   }
 }

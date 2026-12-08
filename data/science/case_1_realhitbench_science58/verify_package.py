@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Package audit, source preservation, cached formulas, and annotation consistency."""
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -12,7 +13,7 @@ from evaluate import evaluate, expected_rows
 from verify_source import verify_source
 ROOT=Path(__file__).resolve().parent
 
-def main():
+def main(*, write_report=True):
     upstream_audit=verify_source()
     m=json.loads((ROOT/'metadata.json').read_text(encoding='utf-8'))
     c=json.loads((ROOT/'gold_canonical.json').read_text(encoding='utf-8'))
@@ -88,7 +89,11 @@ def main():
         'numeric_tolerance_abs':1e-9,
         'review_note':'Deterministic source, Gold, prompt parity and evaluator audit; no model/API run and no independent human research review. L4 is heuristic; OP7 is parallel to the OP4 -> OP3 dependency, and source pairs are adjacent.'
     }
-    (ROOT/'audit_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if write_report:
+        (ROOT/'audit_report.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(report,ensure_ascii=False,indent=2))
 
-if __name__=='__main__':main()
+if __name__=='__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--no-write', action='store_true', help='Print the result without replacing audit_report.json.')
+    main(write_report=not parser.parse_args().no_write)

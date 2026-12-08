@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mmmmmhy-1/Table_transfer_bench/blob/main/schemas/catalog.schema.json",
+  "title": "Table Transfer Bench case catalog",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format_version",
+    "benchmark",
+    "benchmark_version",
+    "cases"
+  ],
+  "properties": {
+    "format_version": {
+      "const": "1.0"
+    },
+    "benchmark": {
+      "const": "Table Transformation Benchmark"
+    },
+    "benchmark_version": {
+      "const": "2.2"
+    },
+    "cases": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "case_id",
+          "case_number",
+          "case_slug",
+          "domain",
+          "source_family_id",
+          "source_dataset",
+          "source_table_id",
+          "operations",
+          "structure_tags",
+          "split",
+          "release_role",
+          "path"
+        ],
+        "properties": {
+          "case_id": {
+            "$ref": "#/$defs/text"
+          },
+          "source_family_id": {
+            "$ref": "#/$defs/text"
+          },
+          "source_dataset": {
+            "$ref": "#/$defs/text"
+          },
+          "source_table_id": {
+            "$ref": "#/$defs/text"
+          },
+          "case_number": {
+            "$ref": "case_metadata.schema.json#/properties/case_number"
+          },
+          "case_slug": {
+            "$ref": "case_metadata.schema.json#/properties/case_slug"
+          },
+          "domain": {
+            "$ref": "case_metadata.schema.json#/properties/domain"
+          },
+          "operations": {
+            "$ref": "case_metadata.schema.json#/properties/operations"
+          },
+          "structure_tags": {
+            "$ref": "case_metadata.schema.json#/properties/structure_tags"
+          },
+          "split": {
+            "$ref": "case_metadata.schema.json#/properties/split"
+          },
+          "release_role": {
+            "$ref": "case_metadata.schema.json#/properties/release_role"
+          },
+          "path": {
+            "$ref": "case_metadata.schema.json#/properties/case_relative_path"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

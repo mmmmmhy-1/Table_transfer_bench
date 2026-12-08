@@ -34,11 +34,11 @@ def close(a,b):
     assert isinstance(a,(int,float)) and not isinstance(a,bool) and math.isclose(a,b,rel_tol=1e-12,abs_tol=1e-9),(a,b)
 
 
-def derive(case):
+def derive(case, adapter=None):
     source=load_workbook(case/'input.xlsx',data_only=True)
     gold=load_workbook(case/'gold_output.xlsx',data_only=False)
     s=source.active;g=gold.active;calc=SpreadsheetFormulaEvaluator(g)
-    slug=case.name
+    slug=adapter if adapter is not None else case.name
     payload={};evidence={}
     if 'environment21' in slug:
         totals=[]

@@ -34,6 +34,7 @@ data/
 - **Cross-case isolation:** variants derived from the same original table share the same `source_family_id`, even when they live in separate case folders. Keep that family together for train/dev/test splits.
 - **Public examples:** cases with `split: example` and `release_role: public_demo` may contain public gold. Never score them as held-out test cases. Keep hidden-test answers private.
 - **Index:** append each case to [catalog.json](catalog.json) with its domain, source, source family, operations, split and relative path.
+- **Acceptance:** use the [case acceptance and file checklist](../docs/case_acceptance_zh.md) to declare and run each case's Gold verification.
 
 The current RealHiTBench-derived example is subject to **CC BY-NC 4.0**. Licensing must be checked per source dataset; the benchmark repository does not automatically own the underlying data.
 

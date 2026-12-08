@@ -42,3 +42,13 @@ python test_evaluator.py          # direct OOXML mutations; positive/negative te
 - Human assessment of case taxonomy and real agent trial are **not yet completed**; do not label as benchmark-saturated or agent-validated.
 - Audit history: revision 2.3 changed the national aggregation contract and added the fifth metric, so it is not score-compatible with 2.2. Revision 2.4 repaired evaluator false rejections and clean-room reproducibility. Revision 2.5 strengthens attribution semantics, corrects Excel numeric-section interpretation and makes ZIP creator bytes platform-invariant; revision 2.6 avoids false rejection when valid source attributions are followed by unrelated disclaimers; revisions 2.3–2.6 retain the same output contract.
 - Source-family split isolation must be enforced by dataset-level split scripts, not just declared in metadata.
+
+## Independent Gold verification
+
+Run from the repository root:
+
+```bash
+python -m scripts.check_gold --case case_2_eia_usa2024_consumption_profile
+```
+
+The verifier reads the supplied Input and Gold workbooks and recomputes the report values independently of the submission evaluator.

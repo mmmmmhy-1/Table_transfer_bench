@@ -4,26 +4,13 @@ on:
   push:
     branches: [main]
     paths:
-      - 'benchmark/test_case_standards.py'
-      - 'scripts/build_review_assets.py'
-      - 'data/**/diagnostics/**'
-      - 'data/**/gold_canonical.json'
-      - 'scripts/build_environment21.py'
-      - 'scripts/build_business13.py'
-      - 'scripts/formula_eval.py'
-      - 'scripts/check_public_cases.py'
-      - 'data/**/instruction*.txt'
-      - 'data/**/evaluate.py'
-      - 'scripts/validate_annotations.py'
+      - 'benchmark/**'
+      - 'scripts/**'
+      - 'data/**'
       - 'docs/**'
       - 'schemas/**'
-      - 'data/catalog.json'
-      - 'data/**/metadata.json'
-      - 'data/science/**'
-      - 'data/transport/**'
+      - 'examples/op6_contracts.json'
       - 'requirements.txt'
-      - 'data/environment/case_1_realhitbench_environment21/evaluate.py'
-      - 'data/business/case_1_realhitbench_business13/evaluate.py'
       - '.github/workflows/example-check.yml'
   workflow_dispatch:
 
@@ -39,32 +26,12 @@ jobs:
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements.txt
-      - name: Check annotation schema and catalog
-        run: python scripts/validate_annotations.py
       - name: Generate Excel input and gold
         run: python scripts/build_environment21.py
-      - name: Verify gold result
-        run: python data/environment/case_1_realhitbench_environment21/evaluate.py data/environment/case_1_realhitbench_environment21/gold_output.xlsx
       - name: Generate business13 input and gold
         run: python scripts/build_business13.py
-      - name: Verify business13 example
-        run: python data/business/case_1_realhitbench_business13/evaluate.py data/business/case_1_realhitbench_business13/gold_output.xlsx
-      - name: Verify labor example
-        run: python data/labor/case_1_realhitbench_labor43/evaluate.py data/labor/case_1_realhitbench_labor43/gold_output.xlsx
-      - name: Verify Science58 source, gold and numeric invariants
-        run: python data/science/case_1_realhitbench_science58/verify_package.py
-      - name: Regression checks for Science58 evaluator
-        run: python data/science/case_1_realhitbench_science58/test_case.py
-      - name: Verify DfT JTS0402 OP7+OP2 numeric and structural Gold
-        run: python data/transport/case_1_dft_jts0402_2014/evaluate.py data/transport/case_1_dft_jts0402_2014/gold_output.xlsx
-      - name: Regression checks for JTS0402 evaluator
-        run: python data/transport/case_1_dft_jts0402_2014/test_case.py
-      - name: Verify RealHiTBench environment43 statistical Gold
-        run: python data/environment/case_2_realhitbench_environment43/evaluate.py data/environment/case_2_realhitbench_environment43/gold_output.xlsx
-      - name: Regression checks for public case evaluators
-        run: python scripts/check_public_cases.py
-      - name: Check case contracts and diagnostic assets
-        run: python -m unittest benchmark.test_case_standards benchmark.test_incoming_packages -v
+      - name: Run case acceptance checks
+        run: python scripts/check_cases.py --without-docker
       - name: Commit generated XLSX artifacts if changed
         if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
         run: |

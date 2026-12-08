@@ -259,5 +259,10 @@
       "reason": "Both counts are computed directly from original employee entries, independently of expansion. OP7 encodes the employee/company blocks of the expanded report; count values do not determine membership or merge span. Only reshape -> group reconstruction is retained, not a required execution order.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "source_checkpoints",
+    "scope": "Independent checks of the recorded semantic checkpoints and covered values. The final evaluator checks the remaining output contract.",
+    "adapter": "labor43"
+  }
 }

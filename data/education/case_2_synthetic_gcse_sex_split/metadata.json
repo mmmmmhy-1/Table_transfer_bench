@@ -201,5 +201,10 @@
     "modifications": [
       "Independent synthetic inputs; tasks and evaluation are source-relative."
     ]
+  },
+  "gold_verification": {
+    "method": "reference_rebuild",
+    "builder": "build_gold.py",
+    "scope": "Rebuild the Gold workbook from the published synthetic input and compare its values and semantic structure."
   }
 }

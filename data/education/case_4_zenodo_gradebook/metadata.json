@@ -499,5 +499,9 @@
   },
   "difficulty": "L4",
   "difficulty_rationale": "At least three distinct OP classes.",
-  "composition_notes": " The grouped and Overall records share a summary block. Overall can be computed directly from student records without first materializing the class totals."
+  "composition_notes": " The grouped and Overall records share a summary block. Overall can be computed directly from student records without first materializing the class totals.",
+  "gold_verification": {
+    "method": "reference_rebuild",
+    "builder": "reference_build_gold.py"
+  }
 }

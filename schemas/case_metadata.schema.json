@@ -13,11 +13,152 @@
     "operations",
     "structure_tags",
     "split",
-    "case_relative_path"
+    "case_relative_path",
+    "gold_verification"
   ],
   "properties": {
     "benchmark": {
       "type": "string"
+    },
+    "gold_verification": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "adapter"
+          ],
+          "properties": {
+            "method": {
+              "const": "source_checkpoints"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "adapter": {
+              "enum": [
+                "environment21",
+                "labor43",
+                "business13",
+                "science58",
+                "jts0402",
+                "environment43",
+                "bls_sae_employment",
+                "bls_sae_industry_share",
+                "synthetic_gcse_grade_pivot",
+                "synthetic_gcse_sex_split"
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method"
+          ],
+          "properties": {
+            "method": {
+              "const": "source_reconciliation"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "builder"
+          ],
+          "properties": {
+            "method": {
+              "const": "reference_rebuild"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "builder": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_/-]+\\.py$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "script",
+            "scope"
+          ],
+          "properties": {
+            "method": {
+              "const": "case_verifier"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            },
+            "script": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9_/-]+\\.py$"
+            },
+            "args": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "scope"
+          ],
+          "properties": {
+            "method": {
+              "const": "source_evaluator"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "method",
+            "scope"
+          ],
+          "properties": {
+            "method": {
+              "const": "snapshot_only"
+            },
+            "scope": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
+      ]
     },
     "benchmark_version": {
       "const": "2.2"

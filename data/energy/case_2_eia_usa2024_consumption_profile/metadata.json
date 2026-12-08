@@ -348,5 +348,10 @@
       "input.xlsx": "c990ac09df6f2622697d8068bd33e0bd3ba7bf0589b2d6747055db1d29e6d6df",
       "gold_output.xlsx": "b10a6694e32d50b58b19b8e1d29e64d60180b38cb5e45bde89861aa902711a3e"
     }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute all 35 years of shares, usage, index and YoY with Decimal from applicable sector sums. Verify 181 genuine blanks."
   }
 }

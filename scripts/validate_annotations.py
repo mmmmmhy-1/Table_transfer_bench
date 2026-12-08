@@ -11,10 +11,20 @@ from collections import defaultdict
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
+from referencing import Registry, Resource
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "data" / "catalog.json"
 SCHEMA = ROOT / "schemas" / "case_metadata.schema.json"
+CATALOG_SCHEMA = SCHEMA.with_name("catalog.schema.json")
+
+
+def catalog_errors(catalog, metadata_schema):
+    schema = json.loads(CATALOG_SCHEMA.read_text(encoding="utf-8"))
+    registry = Registry().with_resource(metadata_schema["$id"], Resource.from_contents(metadata_schema))
+    validator = Draft202012Validator(schema, registry=registry)
+    return [f"catalog.json:{'/'.join(map(str, error.absolute_path)) or '(root)'}: {error.message}"
+            for error in validator.iter_errors(catalog)]
 
 
 def validate_table_contract(node):
@@ -50,8 +60,8 @@ def validate_table_contract(node):
 
 
 def validate_composition_review(meta,case_dir):
-    """Optional review-record consistency, not proof of semantic correctness."""
-    errors=[];review=meta.get('composition_review',{})
+    """Check required case review records and referenced files."""
+    errors=[];review=meta.get('composition_review')
     if not isinstance(review,dict):return ['composition_review must be an object']
     edges={tuple(edge) for edge in meta.get('dependency_edges',[])}
     rationales=review.get('dependency_rationales',[])
@@ -69,7 +79,15 @@ def validate_composition_review(meta,case_dir):
         resolved=(case_dir/path).resolve()
         if not resolved.is_relative_to(case_dir.resolve()) or not resolved.is_file():
             errors.append('Missing or out-of-case diagnostic reference: '+str(path))
-    for checkpoint in review.get('checkpoint_review',{}).get('checkpoints',[]):
+    checkpoint_review=review.get('checkpoint_review')
+    checkpoints=checkpoint_review.get('checkpoints') if isinstance(checkpoint_review,dict) else None
+    if not isinstance(checkpoints,list):
+        errors.append('composition_review.checkpoint_review.checkpoints must be an array (use [] if none apply)')
+        checkpoints=[]
+    for checkpoint in checkpoints:
+        if not isinstance(checkpoint,dict):
+            errors.append('Each composition checkpoint must be an object')
+            continue
         checkpoint_nodes=checkpoint.get('after_nodes') or [checkpoint.get('after_node')]
         if any(node not in ids for node in checkpoint_nodes):errors.append('Unknown checkpoint node')
         for key in ('reference_json','reference_xlsx'):
@@ -85,7 +103,16 @@ def validate_composition_review(meta,case_dir):
 def main() -> int:
     schema = json.loads(SCHEMA.read_text(encoding="utf-8"))
     validator = Draft202012Validator(schema)
-    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    try:
+        catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as error:
+        print(f"ERROR: catalog.json: {error}")
+        return 1
+    errors = catalog_errors(catalog, schema)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}")
+        return 1
     errors = []
     seen_case_ids = set()
     seen_paths = set()
@@ -152,8 +179,7 @@ def main() -> int:
             errors.append(f'{path}: OP6 requires an operation node and a table_contract')
         for node in nodes:
             errors.extend(f'{path}: {err}' for err in validate_table_contract(node))
-        if 'composition_review' in meta:
-            errors.extend(f'{path}: {err}' for err in validate_composition_review(meta,case_dir))
+        errors.extend(f'{path}: {err}' for err in validate_composition_review(meta,case_dir))
         if nodes:
             ids = [n["id"] for n in nodes]
             if len(ids) != len(set(ids)):

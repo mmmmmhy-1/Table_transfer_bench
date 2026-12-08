@@ -213,5 +213,10 @@
       "reason": "The OP3 Total-column comparisons concern the newly derived Total attribute. Individual anaesthesia statistics remain source-grounded. No particular materialization or API sequence is required.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "source_checkpoints",
+    "scope": "Independent checks of the recorded semantic checkpoints and covered values. The final evaluator checks the remaining output contract.",
+    "adapter": "environment21"
+  }
 }

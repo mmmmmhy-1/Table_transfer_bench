@@ -4,7 +4,7 @@
 
 ## 一、Core 与 Diagnostic 的不同价值
 
-**Core Benchmark**：真实表格 + 明确可执行的英文业务指令 + 可信最终 Gold + 独立评测器。核心案例不需要能够扁平化为平表，也不必须保存中间 XLSX；不可构造结构对照或中间状态不是拒收理由。它们用于测量真实复杂表格下的端到端成功率、不同结构/规模/领域的覆盖及实际失败情况。
+**Core Benchmark**：真实表格 + 明确可执行的英文业务指令 + 可信最终 Gold + 独立评测器。核心案例的输入或输出至少一端需具有任务相关的语义结构复杂性，见[构建标准](benchmark_standard_v2.2_zh.md#31-输入结构标签可多选)。核心案例不需要能够扁平化为平表，也不必须保存中间 XLSX；不可构造结构对照或中间状态不是拒收理由。它们用于测量真实复杂表格下的端到端成功率、不同结构/规模/领域的覆盖及实际失败情况。
 
 **Diagnostic Subset**：从核心案例中挑选适合的任务，另外提供结构等价输入、单操作对照或中间 Gold，用于解释结构因素、组合能力和错误传播。严格对照和自然复杂表格各有作用；没有控制变量时，不可把跨表性能差异解释成某个结构因素的因果作用。同源变体始终共享 `source_family_id`，不能跨 Train/Dev/Test。
 
@@ -33,7 +33,7 @@
 
 ### 推荐的 Metadata 审核记录
 
-可使用现有 `composition_notes` / `rules` 文字记录，或在新案例写入建议的 `composition_review`：
+登记到当前目录的案例必须提供机器可读的 `composition_review`。可用 `composition_notes` / `rules` 补充说明。
 
 ```json
 {
@@ -72,7 +72,7 @@
 }
 ```
 
-此示例只是**局部说明**，OP6 的 `table_contract` 必须在实际案例中使用符合现行 Schema 的完整字段；不得直接复制占位符。建议 `composition_review` 设为旧案例兼容的可选 Schema 属性，但在**新案例人工 SOP 中强制完成**。只有在中间文件真正创建、验证后，才添加相应 `reference_xlsx` 路径。未升级机器 Schema 前，按本文人工审核，不谎称自动验证已实现。
+这个示例为局部说明。OP6 的 `table_contract` 需使用符合现行 Schema 的完整字段。`validate_annotations.py` 对目录内案例统一检查 `composition_review`。没有适用检查点时，在 `checkpoint_review` 说明原因并提供 `checkpoints: []`。实际创建并验证中间文件后再填 `reference_xlsx`。完整操作见[新案例验收清单](case_acceptance_zh.md)。
 
 ## 三、英语双轨指令和数据案例注意事项
 

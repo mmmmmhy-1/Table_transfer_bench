@@ -243,5 +243,10 @@
       "reason": "Mean, sample SD and SEM are calculated directly from long source cohorts; pivot -> statistics was implementation order. Reconstructed row-section groups include the new statistic record identities, giving generate_statistics -> construct_hierarchy. Header reconstruction itself is parallel.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "source_checkpoints",
+    "scope": "Independent checks of the recorded semantic checkpoints and covered values. The final evaluator checks the remaining output contract.",
+    "adapter": "environment43"
+  }
 }

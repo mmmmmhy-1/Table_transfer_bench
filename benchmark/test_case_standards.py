@@ -15,8 +15,7 @@ from openpyxl.styles import Font, PatternFill
 from openpyxl.worksheet.cell_range import CellRange
 
 from benchmark.runner import ROOT, score, plan_episodes
-from scripts.build_review_assets import derive
-from scripts.validate_annotations import validate_composition_review
+from scripts.validate_annotations import SCHEMA, catalog_errors, validate_composition_review
 
 CATALOG=json.loads((ROOT/'data/catalog.json').read_text(encoding='utf-8'))['cases']
 
@@ -39,18 +38,19 @@ class CaseStandardsTests(unittest.TestCase):
                 book=load_workbook(reference);book.active[address]=value;book.save(path)
                 self.assertEqual(checker.evaluate_factors(path)['hard_task_success'],0,address)
 
-    def test_all_catalog_gold_and_source_evidence(self):
-        for entry in CATALOG:
-            with self.subTest(case=entry['case_id']):
-                case=ROOT/entry['path']
-                self.assertEqual(score(case,case/'gold_output.xlsx')['hard_task_success'],1)
-                if 'synthetic_ap' in case.name or 'archive' in json.loads((case/'metadata.json').read_text(encoding='utf-8')).get('integration',{}):
-                    # Imported packages carry their own reference and diagnostic checks.
-                    continue
-                checkpoints,evidence=derive(case)
-                stored=json.loads((case/'diagnostics/semantic_checkpoints.json').read_text(encoding='utf-8'))
-                self.assertEqual(checkpoints,stored['semantic_checkpoints'])
-                self.assertEqual(evidence,stored['source_to_gold_evidence'])
+    def test_catalog_schema_rejects_misspelled_or_invalid_fields(self):
+        schema = json.loads(SCHEMA.read_text(encoding='utf-8'))
+        catalog = json.loads((ROOT / 'data/catalog.json').read_text(encoding='utf-8'))
+        self.assertEqual(catalog_errors(catalog, schema), [])
+        for key, val in [('structure_tags', None), ('operations', 'OP1'), ('split', 'testing')]:
+            with self.subTest(field=key):
+                broken = deepcopy(catalog)
+                entry = broken['cases'][0]
+                if key == 'structure_tags':
+                    entry['structre_tags'] = entry.pop(key)
+                else:
+                    entry[key] = val
+                self.assertTrue(catalog_errors(broken, schema))
 
     def test_guided_is_identical_contract_or_explained_unavailable(self):
         expected_unavailable=[]
@@ -59,7 +59,9 @@ class CaseStandardsTests(unittest.TestCase):
             guided=case/'instruction_guided.txt'
             if guided.exists():
                 self.assertEqual(meta['prompt_tracks']['guided'],guided.name)
-                self.assertTrue(guided.read_text(encoding='utf-8').endswith((case/'instruction.txt').read_text(encoding='utf-8')))
+                self.assertTrue(
+                    guided.read_text(encoding='utf-8').endswith((case/'instruction.txt').read_text(encoding='utf-8')),
+                    f"{entry['case_id']}: put input hints before the complete Discovery text")
             else:
                 self.assertNotIn('guided',meta['prompt_tracks'])
                 self.assertTrue(meta['guided_diagnostic']['reason'])
@@ -79,6 +81,17 @@ class CaseStandardsTests(unittest.TestCase):
             if meta['dependency_edges']:
                 broken=deepcopy(meta);broken['composition_review']['dependency_rationales']=[]
                 self.assertTrue(validate_composition_review(broken,case))
+
+    def test_review_contract_requires_review_and_checkpoint_list(self):
+        case = ROOT / CATALOG[0]['path']
+        meta = json.loads((case / 'metadata.json').read_text(encoding='utf-8'))
+        missing_review = deepcopy(meta)
+        del missing_review['composition_review']
+        self.assertIn('composition_review must be an object',
+                      validate_composition_review(missing_review, case))
+        del meta['composition_review']['checkpoint_review']['checkpoints']
+        self.assertTrue(any('checkpoint_review.checkpoints' in error
+                            for error in validate_composition_review(meta, case)))
 
     def test_all_cases_accept_uncached_formulas_and_style_only_extents(self):
         with TemporaryDirectory() as temp:

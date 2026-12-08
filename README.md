@@ -21,12 +21,14 @@ The project follows the established **V2.2 Agent-Oriented specification**:
 
 All new cases should carry source attribution and licensing, independently assigned OP1–OP7 and S0–S4 labels, a reproducible Gold and evaluator, and a leak-safe `source_family_id`. Case folders live directly under `data/<domain>/case_<N>_<source-slug>/`.
 
-Validate case metadata and the central catalog:
+Run the same case acceptance checks as GitHub Actions:
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/validate_annotations.py
+python scripts/check_cases.py
 ```
+
+See the [new-case acceptance checklist](docs/case_acceptance_zh.md) for the required files, evaluator contract, and Gold verification. The default command requires Docker.
 
 **Dataset targets in the standard are research goals, not released counts.** The public cases are reproducibility examples, not a hidden test set.
 

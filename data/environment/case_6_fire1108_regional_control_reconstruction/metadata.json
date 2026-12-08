@@ -171,5 +171,9 @@
       "status": "planned",
       "rationale": "Archive diagnostic input and references are retained separately from the main agent conditions."
     }
+  },
+  "gold_verification": {
+    "method": "source_reconciliation",
+    "scope": "Independent reconstruction of main and summary numeric records. Final evaluator checks layout and formatting."
   }
 }

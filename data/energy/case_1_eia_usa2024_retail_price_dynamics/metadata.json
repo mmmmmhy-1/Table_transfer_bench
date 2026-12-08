@@ -265,5 +265,10 @@
       "input.xlsx": "93472c4279396c53503dc12d954970e65dd477c571b7c460f1bae7d4330349f0",
       "gold_output.xlsx": "163efd2f2afe8288322d59dbe7835e2b18a09fe3ac249cc4583b7ada9f353df0"
     }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute all 35 years of prices, YoY changes and premiums with Decimal, using the source's published national totals. Verify 111 genuine blanks."
   }
 }

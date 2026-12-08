@@ -178,5 +178,9 @@
       "input.xlsx": "021d91c483031ef5967f1b942949c6d2d26f45aa6dd5d312f5072b8b76441942",
       "gold_output.xlsx": "25f529b27c482dde7e9d0e487c9aefa3b7006a11d777fa0d320294020f4e3d3e"
     }
+  },
+  "gold_verification": {
+    "method": "reference_rebuild",
+    "builder": "reference_build_gold.py"
   }
 }

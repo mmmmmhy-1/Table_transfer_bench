@@ -330,5 +330,9 @@
     "standards_revision": "2026-12-02 Table Blocks / OP3",
     "archive_difficulty": "L3"
   },
-  "difficulty_rationale": "At least three distinct OP classes."
+  "difficulty_rationale": "At least three distinct OP classes.",
+  "gold_verification": {
+    "method": "reference_rebuild",
+    "builder": "reference_build_gold.py"
+  }
 }

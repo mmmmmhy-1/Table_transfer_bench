@@ -190,5 +190,10 @@
       "reason": "Country/year export pairs and growth are recoverable from the long input before pivoting. A source-keyed calculation matches Gold without performing OP1. Required grouped headers remain part of the existing OP1 output contract; separate OP7 attribution is left as an explicit human classification question, not silently added.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "source_checkpoints",
+    "scope": "Independent checks of the recorded semantic checkpoints and covered values. The final evaluator checks the remaining output contract.",
+    "adapter": "business13"
+  }
 }

@@ -15,13 +15,13 @@
 
 **Note for international collaborators:** labels and file paths use English identifiers, while the normative research-workflow text is currently maintained in Chinese. An English translation may be added later; do not silently diverge from the V2.2 scope.
 
-To validate existing case metadata:
+Run the same case acceptance checks as GitHub Actions:
 
 ```bash
 python -m pip install -r requirements.txt
-python scripts/validate_annotations.py
+python scripts/check_cases.py
 ```
 
-This command checks JSON Schema compatibility, catalog-to-case links and source-family split consistency. It does **not** replace the case's XLSX output evaluator or human quality review.
+See the [new-case acceptance checklist](case_acceptance_zh.md) for requirements and the Docker-free mode.
 
 历史标准留存：[`V2.1 构建规范`](benchmark_standard_v2.1_zh.md)、[`V2.1 标注指南`](annotation_guidelines_v2.1_zh.md) 与 [`V2.1 指令规范`](instruction_authoring_v2.1_zh.md)。V2.2 的 OP7 是语义结构转换，不把纯样式操作或只读结构识别计入原子任务。

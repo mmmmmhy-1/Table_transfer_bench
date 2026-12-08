@@ -176,5 +176,10 @@
       "reason": "The source short codes identify the two travel-time fields. Their signed difference can be computed before reconstructing headers/Region groups. No semantic dependency on OP7 is necessary.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "source_checkpoints",
+    "scope": "Independent checks of the recorded semantic checkpoints and covered values. The final evaluator checks the remaining output contract.",
+    "adapter": "jts0402"
+  }
 }

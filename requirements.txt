@@ -1,3 +1,4 @@
 openpyxl>=3.1,<4
 lxml>=5,<7
 jsonschema>=4.21,<5
+XlsxWriter>=3.2,<4

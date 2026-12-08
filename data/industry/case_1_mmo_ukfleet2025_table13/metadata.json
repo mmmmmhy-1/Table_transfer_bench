@@ -210,5 +210,9 @@
       "gold_output.xlsx": "105592b901b30537940419e53c4498ac417f81f842b1ec19849b7f125d463885"
     }
   },
-  "difficulty": "L4"
+  "difficulty": "L4",
+  "gold_verification": {
+    "method": "reference_rebuild",
+    "builder": "reference_build_gold.py"
+  }
 }

@@ -222,5 +222,13 @@
       "reason": "Parsed TNF/siRNA factors define OP3 grouping and labels; OP7 flattening is independent. Fixed adjacent source pairs limit the difficulty; do not claim a dependent three-node chain.",
       "human_review": "pending"
     }
-  ]
+  ],
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_package.py",
+    "args": [
+      "--no-write"
+    ],
+    "scope": "Independent trace from published source table to input and Gold; full semantic rebuild and evaluator check."
+  }
 }
