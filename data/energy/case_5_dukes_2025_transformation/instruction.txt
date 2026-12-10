@@ -1,0 +1,12 @@
+Prepare one conversion balance for the UK in 2025, using thousand tonnes of oil equivalent (ktoe). Show each transformation process once in source order, followed by “All listed processes”. Use “Petrochemical backflows” for the transformation category identified that way in the notes.
+
+Classify each signed commodity entry on the most detailed available operator or process row before adding across carriers or operators. A negative entry contributes its magnitude to inputs; a positive entry contributes to outputs. Use the workbook's commodity groups. Exclude published totals and operator subtotals. Net equals total outputs less total inputs. Output / input is the unrounded fraction of total inputs represented by total outputs. Leave it empty for zero input; apply the same rule to the total row when its total inputs are zero. Compute the total-row fraction from the two totals.
+
+For each process, show energy industry use only where that account separately identifies the same process. Add its commodity entries for fuels and for power and heat. Leave all three own-use cells genuinely empty for a process without a match, and include only matches in the total row. Keep reported and calculated zeros numeric. The two accounts' “Other” entries cover different activities.
+
+Use exactly one worksheet named “Conversion balance”. Present a single four-tier header with “Process” at left. Under “Transformation”, in order, place these branches:
+• “Inputs (ktoe)” → “Fuels” (“Oil streams”, “Other fuels”), “Power and heat”, “Total inputs”
+• “Outputs (ktoe)” → “Fuels”, “Power and heat”, “Total outputs”
+• “Net (ktoe)”, “Output / input”
+
+The last branch at the top level is “Matched energy industry use (ktoe)”, with “Fuels”, “Power and heat” and “Total own use”. Merge each parent across its children, and extend shorter header paths vertically to the bottom of the header. Use a plain, visible table with all rows and columns visible and no additional content. The table may start anywhere. Save the workbook as submission.xlsx. Enter numeric results or same-sheet arithmetic formulas using cell references, numeric literals, parentheses, arithmetic operators or SUM over one rectangular range. Display rounding may differ from stored precision.

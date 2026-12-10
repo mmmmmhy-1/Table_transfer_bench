@@ -1,0 +1,15 @@
+Use the supplied EIA Electric Power Annual workbook to compare the contribution of renewable electricity to each reporting sector's U.S. net generation in 2024 and 2025. Deliver submission.xlsx with exactly one worksheet. Name it Renewable mix and keep it visible.
+
+Keep the national Total (All Sectors) as its own block, followed by Electric Utilities, Independent Power Producers, Commercial, Industrial and Residential. Use the published national series for the first block. For each sector, use the following generation-source rows in order:
+• Conventional hydro — published conventional hydroelectric generation.
+• Wind — published utility-scale wind generation.
+• All-scale solar — the published all-facilities total for solar thermal and photovoltaic generation together.
+• Other renewables — wood and wood-derived fuels, other biomass and geothermal combined.
+• All renewables — conventional hydro plus the published utility-scale nonhydro renewable subtotal plus estimated small-scale solar photovoltaic generation.
+• All generation — the published utility-scale total for all energy sources plus estimated small-scale solar photovoltaic generation.
+
+Use source amounts at their published precision. Independently rounded figures can differ from the sum of detail rows. One thousand megawatthours equals one GWh. For each year, calculate each row's share of All generation for the same sector and year. Store shares as numeric fractions. Calculate generation change as 2025 less 2024 and mix shift as the difference between the two shares in percentage points. Preserve numeric zero and full precision.
+
+Build one comparison table with a two-level header. Merge Reporting sector and Generation source vertically across the two header rows. Place 2024 and 2025 side by side, each over GWh and Share of sector. Add Change, 2025 vs 2024 over GWh and Mix shift (pp). Merge each parent across its two children and merge each sector name vertically across its source rows. Use the labels given above and keep all rows and columns visible. The table may begin at any cell. Keep it as the only content on the worksheet.
+
+Give numeric results as values or simple same-sheet arithmetic formulas using numeric body cells, numbers, parentheses and the four arithmetic operations. Percentage formatting is recommended for shares. Keep mix shifts in percentage points. Cell styling is optional.

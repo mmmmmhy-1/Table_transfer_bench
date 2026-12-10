@@ -1,0 +1,10 @@
+Prepare a five-year reconciliation of UK public sector capital procurement and expenditure in £ million. Show one row per financial year in the source's order, followed by “Five-year total”. Use exactly one worksheet named “Capital procurement” and save it as submission.xlsx.
+
+Within asset sales, keep the signed fixed and intangible amounts for each institution. Use published all-sector income in Net, even when the rounded details sum differently. Net equals gross procurement plus signed all-sector income. Take grants, expenditure on services, accounting adjustments and expenditure after adjustments from the capital account. Rounding difference equals published capital expenditure on services, minus net procurement, minus grants, evaluated left to right: (Published − Net) − Grants. Sum each column for the five-year row. Preserve a published dash as the text “-” and retain “-” for a column with no observations in any year. Show numeric zero wherever the difference is exactly zero.
+
+Build one five-tier header. Start with “Financial year”, then use these two top-level groups in order.
+
+• “Capital procurement (£m)” contains “Gross”, “Income from asset sales” and “Net”. Within income, show “General government” (first “Central government”, then “Local government”), then “Public corporations”, then “All sectors”. Each of the three institutions has “Fixed assets” and “Intangible assets”, in that order. Let “Public corporations” span both institutional tiers above its two asset columns.
+• “Capital expenditure (£m)” contains “Grants”, “On services” (“Published”, “Rounding difference”), “Accounting adjustments” and “Total after adjustments”.
+
+Merge each parent across its children and extend shorter leaf headings to the bottom of the header. Use a plain table with all rows and columns visible. It may start anywhere. Leave the rest of the worksheet empty. Enter numbers or same-sheet formulas using arithmetic, parentheses, cell references or SUM over one rectangular range.

@@ -1,0 +1,209 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_EIA_NET_GENERATION_MIX_2025_001",
+  "case_number": 4,
+  "case_slug": "case_4_eia_generation_mix_2025",
+  "case_relative_path": "data/energy/case_4_eia_generation_mix_2025",
+  "domain": "energy",
+  "source_family_id": "EIA_EPA2025_Table1_1",
+  "source": {
+    "source_dataset": "U.S. Energy Information Administration Electric Power Annual",
+    "source_instance": "2025 Table 1.1, Net Generation and Consumption of Fuels for January through December: Net Generation",
+    "source_filename": "epa_01_01.xlsx",
+    "source_url": "https://www.eia.gov/electricity/annual/xls/epa_01_01.xlsx",
+    "dataset_url": "https://www.eia.gov/electricity/annual/html/epa_01_01.html",
+    "license": "U.S. government data in the public domain in the United States",
+    "license_url": "https://www.eia.gov/about/copyrights_reuse.php",
+    "source_type": "publisher_xlsx",
+    "source_sha256": "596998227d11af2480e1168b4bbcef356aaf28e466391bfbf904a2a935498297",
+    "modifications": [
+      "The input is the entire publisher workbook, byte-for-byte.",
+      "Select the 19 nonblank fuel/facility rows in the net-generation section. Use generation in thousand MWh, numerically equal to GWh.",
+      "Organize a national total and five sector blocks, retaining published all-scale solar and recomputing the specified totals, annual shares, signed changes and mix shifts."
+    ],
+    "family_note": "Energy case 3 uses the retail sales/revenue/price section of the same source table. Keep both public examples in the same source family."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "public review candidate; maintainer review and independent agent trial pending",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "primary_operation": "OP3",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "sector_rows",
+      "operation": "OP1",
+      "subtype": "R3",
+      "semantic_contract": {
+        "precondition": "Reporting sectors and years are column paths in the generation schedule.",
+        "semantic_effect": "Represent the reporting sector on rows and the two years in chronological columns.",
+        "invariant": "Each field still belongs to its original sector and calendar year.",
+        "postcondition": "Both annual values are available for every selected sector and source."
+      }
+    },
+    {
+      "id": "generation_rollups",
+      "operation": "OP3",
+      "subtype": "G1",
+      "semantic_contract": {
+        "precondition": "Published generation distinguishes facility scope, totals, subtotals and component fuels.",
+        "semantic_effect": "Generate other renewables, all renewables and all-generation records for each sector and year.",
+        "invariant": "Use reported scope totals where required and add estimated small-scale PV only to the specified utility-scale totals.",
+        "postcondition": "Six rows per sector include the three derived totals and three selected generation types."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "mix_metrics",
+      "operation": "OP2",
+      "subtype": "D1",
+      "semantic_contract": {
+        "precondition": "Generation by source and the all-generation denominator for the same sector/year are known.",
+        "semantic_effect": "Derive sector shares, the GWh difference and change in share in percentage points.",
+        "invariant": "Percent shares divide by the same sector's all-generation total. Compare 2025 with 2024.",
+        "postcondition": "Each source row has two annual quantity/share pairs and two change fields."
+      }
+    },
+    {
+      "id": "report_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "semantic_contract": {
+        "precondition": "Sector, generation source, year, annual metrics and comparison metrics have distinct meanings.",
+        "semantic_effect": "Construct sector row groups and year/comparison parent column headers.",
+        "invariant": "An energy source remains paired with its own sector and measure.",
+        "postcondition": "The report has two header levels and six sector groups."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "generation_rollups",
+      "mix_metrics"
+    ]
+  ],
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "generation_rollups",
+        "to": "mix_metrics",
+        "reason": "Sector all-generation totals and the new category totals supply the denominator and numerators of shares and change measures."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "verifiable",
+      "checkpoints": [],
+      "rationale": "National estimates use published national columns; mixed facility scopes and independently rounded published totals remain distinct."
+    },
+    "diagnostic_review": {
+      "status": "not_packaged",
+      "rationale": "The case verifier can recompute the intermediate quantities from the input; the deliverable contains only the final task."
+    }
+  },
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_rationale": "Provisional under the V2.2 rubric. Sector all-generation totals and the new category totals supply the denominator and numerators of shares and change measures.",
+  "rules": {
+    "input_body": "19 net-generation rows, national aggregate plus five sectors, two years; other official tables and notes are retained.",
+    "output_key": [
+      "reporting sector",
+      "generation source"
+    ],
+    "output_data_rows": 36,
+    "output_columns": 8,
+    "order": "Source sector order, six categories within sector; 2024 before 2025.",
+    "check": "National estimates use published national columns; mixed facility scopes and independently rounded published totals remain distinct."
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheets": {
+      "epa_01_01": {
+        "used_range": "A1:O53",
+        "used_rows": 53,
+        "used_columns": 15,
+        "populated_cells": 567,
+        "formula_cells": 0,
+        "merged_region_count": 26
+      }
+    },
+    "file_bytes": 17139,
+    "logical_source_rows": {
+      "net_generation": 19
+    }
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheets": {
+      "Renewable mix": {
+        "used_range": "A1:H38",
+        "used_rows": 38,
+        "used_columns": 8,
+        "populated_cells": 269,
+        "formula_cells": 144,
+        "merged_region_count": 11
+      }
+    },
+    "file_bytes": 7655,
+    "body_rows": 36,
+    "table_width": 8
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "runner_entry": "evaluate.py:evaluate(candidate_path)",
+    "reference_check": "python verify_reference.py",
+    "score_cli": "python evaluate.py gold_output.xlsx",
+    "reference_gold_success": 1,
+    "verification": "Independently reconciled all 216 annual and change values from the official EIA XLSX.",
+    "acceptance_checks": [
+      "Reference workbook",
+      "Equivalent all-literal workbook",
+      "Relocated table",
+      "Different colors and borders"
+    ],
+    "rejection_checks": [
+      "Source workbook submitted as answer",
+      "Incorrect numerical result"
+    ]
+  },
+  "integration": {
+    "repository": "mmmmmhy-1/Table_transfer_bench",
+    "tested_against": "7be9f8a82d302cbb4ae689b363d722b4eb487c05",
+    "sha256": {
+      "README.md": "81386b08da4637e19b95b31c833c80d763eb929db9b837d309ff1e867d47b4ea",
+      "evaluate.py": "f151655b5306ed13af8dbdfcb72302692e69438c801810fb69d9cdc3fd98846c",
+      "gold_output.xlsx": "bac7e6755a764990d9e385e466269a91fac411a9c14ee802f7ab4a63b3611672",
+      "input.xlsx": "596998227d11af2480e1168b4bbcef356aaf28e466391bfbf904a2a935498297",
+      "instruction.txt": "d728e301c96e8f3dd82777bb2ceeec37ff1fddbce6491c8c27568644ad1cb1f4",
+      "instruction_guided.txt": "4cc7a4308482b860209522e07d3f1ca6e264821a93fac3a47a5538e82c3e8efd",
+      "verify_reference.py": "50e363e689a8fdd9a14ec30eebca15312d9e88876108bdc4c562b28c0b863a66"
+    },
+    "archive": "EIA_Renewable_Generation_Mix_V1.zip",
+    "archive_case_path": "data/energy/case_4_eia_generation_mix_2025"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recalculate 36 generation and share records from pinned official table cells."
+  }
+}

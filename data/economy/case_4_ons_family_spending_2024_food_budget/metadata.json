@@ -1,0 +1,179 @@
+{
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_ONS3014_FOOD_BUDGET_OP2_OP7_004",
+  "case_number": 4,
+  "case_slug": "case_4_ons_family_spending_2024_food_budget",
+  "case_relative_path": "data/economy/case_4_ons_family_spending_2024_food_budget",
+  "domain": "economy",
+  "source_family_id": "ONS_FamilySpending_FYE2024_Request3014",
+  "source_id": "3014_Table5_HouseholdComposition",
+  "split": "example",
+  "release_role": "review",
+  "source": {
+    "source_dataset": "ONS Family spending ad hoc tables, UK, financial year ending 2024",
+    "source_instance": "3014_Table5_HouseholdComposition",
+    "source_filename": "familyspendingadhoctablesfye24suppression1.xlsx",
+    "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/adhocs/3014familyspendingadhoctablesukfinancialyearending2024",
+    "download_url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/personalandhouseholdfinances/expenditure/adhocs/3014familyspendingadhoctablesukfinancialyearending2024/familyspendingadhoctablesfye24suppression1.xlsx",
+    "source_sha256": "4ce265ab7b430c198d8957573a635f553684ea2f99f8cec1b94dc07d8961980a",
+    "release_date": "2025-09-10",
+    "revision_date": "2025-09-18",
+    "license": "Open Government Licence v3.0, except where otherwise stated",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Source: Office for National Statistics",
+    "modifications": [
+      "Reuse the exact approved V1 input workbook, a 41-record and 11-household-group extract of ONS Table 5 with native facts and explicit merged household paths.",
+      "Produce one new comparison report selected using four independent subgroup/comparison rankings."
+    ]
+  },
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "primary_operation": "OP7",
+  "operation_nodes": [
+    {
+      "id": "shares_and_signed_gaps",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive subgroup-specific shares and signed pp gaps from published amounts and matched subtotals.",
+      "semantic_contract": {
+        "precondition": "Each household subgroup has published food amounts plus a published subgroup subtotal, and two reporting years are available.",
+        "semantic_effect": "Derive each subgroup's share of its own published subtotal and the signed percentage-point gap between the two years.",
+        "invariant": "A share divides by the same subgroup's subtotal, never the all-household total; published subtotals are used as printed rather than re-derived from components.",
+        "postcondition": "One numeric share per subgroup and year and one signed pp gap per subgroup, with publication markers left blank rather than treated as zero."
+      }
+    },
+    {
+      "id": "comparison_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Regroup the selected household paths under comparison parents, with merged metric and difference headers.",
+      "semantic_contract": {
+        "precondition": "Metric, adult composition, child composition and year are distinct dimensions over the same household-subgroup axis.",
+        "semantic_effect": "Construct the column paths and the merged subgroup labels so every amount carries its full household path.",
+        "invariant": "A value stays paired with its own metric, adult and child path; shorter branches extend vertically to the bottom of the header.",
+        "postcondition": "A single report whose header expresses metric, adult type, child type and year, with each subgroup merged across its rows."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "composition_notes": "Shares consume subgroup-specific published subtotals; differences consume shares; report membership consumes unrounded differences. Ranking/tie breaking/union/filtering are supporting actions under current V2.2. Header grouping can be determined independently of computed shares, so no OP2-to-OP7 DAG edge is claimed. No new statistical records are generated.",
+  "difficulty": "L4",
+  "dataset_status": "offline_verified_pending_human_review_and_agent_pilot",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "entrypoint": "evaluate.py",
+    "reference": "Exact fractions resolved by complete source paths",
+    "reference_verifier": "verify_reference.py"
+  },
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Budget comparison",
+          "blocks": [
+            {
+              "block_id": "budget_differences",
+              "title": "UK household budget differences | FYE 2024",
+              "header_depth": 3,
+              "key_columns": [
+                "Item code"
+              ],
+              "row_order": "input_within_subgroup",
+              "expected_rows": 8
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "construction": {
+    "upstream_commit": "7be9f8a82d302cbb4ae689b363d722b4eb487c05",
+    "file_sha256": {
+      "input.xlsx": "a55d048606763c2a876753c30d001ab90b728fcdd243135186f6f3feb7f20f1f",
+      "gold_output.xlsx": "0fae2d478ee923c089234eea3ec61a280a9a5b5be4c29260aca7888702c8583b",
+      "instruction.txt": "c86ffb0858173696949e19d282d1ad97c03b9537e9010576c91eb1ef522ad3f3",
+      "instruction_guided.txt": "92b7537c2288d3b6b6bf7a77260f037368efae9068bfe46de1f6b410a3fa7f5f",
+      "evaluate.py": "2a0e33990ccf38987076ae9f17243750767e09285f794f71015ac3069adc059b",
+      "verify_reference.py": "df3d0cea5e19303580eb50e41d81038ef7905ea472640314dd41ebb6dc06b4be"
+    }
+  },
+  "case_revision": "V2.1",
+  "input_sha256": "a55d048606763c2a876753c30d001ab90b728fcdd243135186f6f3feb7f20f1f",
+  "difficulty_rationale": "V2.2 multi-operation plus complex-structure clause: variable-depth household paths and independent merged output semantics, plus subgroup-specific ratio/difference calculation and value-dependent row selection; provisional, without agent calibration.",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Household spending",
+    "used_rows": 49,
+    "used_columns": 15,
+    "data_rows": 41,
+    "column_header_depth": 4,
+    "merged_region_count": 20
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Budget comparison",
+    "used_rows": 12,
+    "used_columns": 13,
+    "data_rows": 8,
+    "merged_region_count": 14,
+    "header_depth": 3,
+    "populated_cells": 118,
+    "formula_cells": 0
+  },
+  "composition_review": {
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "ordering_constraints": [
+      {
+        "type": "presentation_only",
+        "reason": "Row and column order follow the source publication; this does not mandate an agent plan."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "The resolved household path per subgroup is checkable against the input before any share arithmetic.",
+      "checkpoints": [
+        {
+          "after_node": "comparison_headers",
+          "semantic_result": "Each registered record resolves to one complete metric/adult/child/year path",
+          "verification_contract": "Compare the registered source coordinate list against the input workbook; no arithmetic involved."
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "status": "not_packaged",
+      "suitable": true,
+      "rationale": "Path resolution can be separated from share and gap arithmetic without changing either business meaning."
+    }
+  },
+  "composition": {
+    "node_count": 2,
+    "edge_count": 0,
+    "longest_path_nodes": 1
+  },
+  "integration": {
+    "archive": "ONS_Family_Spending_Food_Budget_Case_V2_1.zip",
+    "archive_case_path": "data/economy/case_4_ons_family_spending_2024_food_budget"
+  },
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recalculate all subgroup ranks, shares and signed differences from the packaged input."
+  }
+}

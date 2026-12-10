@@ -1,0 +1,254 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_PESA_2026_CAPITAL_PROCUREMENT_001",
+  "case_number": 3,
+  "case_slug": "case_3_pesa_2026_capital_procurement",
+  "case_relative_path": "data/finance/case_3_pesa_2026_capital_procurement",
+  "domain": "finance",
+  "source_family_id": "HMT_PESA_2026_Chapter5",
+  "source": {
+    "source_dataset": "Public Expenditure Statistical Analyses (PESA) 2026",
+    "source_instance": "Chapter 5, Table 5.6 capital procurement and Table 5.3 expenditure by economic category, 2021-22 to 2025-26",
+    "source_filename": "PESA_2026_CP_Chapter_5_tables.xlsx",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6a5772f59e63154454413701/PESA_2026_CP_Chapter_5_tables.xlsx",
+    "dataset_url": "https://www.gov.uk/government/statistics/public-expenditure-statistical-analyses-2026",
+    "source_type": "curated_excerpt_of_publisher_xlsx",
+    "source_sha256": "ccb4539bb837c2b6a7f9509da49bd409eb9e5a910f3332311b494291fbd33107",
+    "publisher": "HM Treasury",
+    "license": "Contains public sector information licensed under the Open Government Licence v3.0.",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "modifications": [
+      "Select the published asset-disposal and procurement lines from Table 5.6 and the relevant account lines and controls from Table 5.3.",
+      "Display the two source schedules in a merged, hierarchical ledger on one worksheet. Retain the published financial years, signs, integer £ million amounts and disclosure markers.",
+      "Reorient years onto rows and build an expenditure reconciliation with institution-by-asset columns and an inline five-year record."
+    ]
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "Review candidate. Maintainer assessment and independent benchmark-agent calibration pending.",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "primary_operation": "OP7",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "align_fiscal_accounts",
+      "operation": "OP6",
+      "subtype": "J1",
+      "semantic_contract": {
+        "precondition": "The procurement schedule and the economic-category account each report distinct facts for the same fiscal years.",
+        "semantic_effect": "Match disposal, procurement and capital-spending controls by fiscal-year identity.",
+        "invariant": "Use like fiscal periods, use the capital account when choosing its adjustments, and retain the published aggregate receipt.",
+        "postcondition": "Each fiscal period has one combined record with the correct asset and capital account scope."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Capital procurement and asset sales",
+          "Economic category capital account"
+        ],
+        "output_tables": [
+          "Capital expenditure reconciliation"
+        ],
+        "keys": [
+          {
+            "left": "Financial year",
+            "right": "Financial year"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "Both schedules cover each included year; a published dash stays distinguishable from numeric zero.",
+        "duplicate_policy": "Use the appropriate account and level of aggregation to form a unique record at the join grain.",
+        "null_policy": "Both schedules cover each included year; a published dash stays distinguishable from numeric zero.",
+        "order_policy": "Keep the requested report order."
+      }
+    },
+    {
+      "id": "rotate_accounts",
+      "operation": "OP1",
+      "subtype": "R3",
+      "semantic_contract": {
+        "precondition": "Asset/institution paths are source row categories and financial years are columns.",
+        "semantic_effect": "Reorient the data so each year identifies a record and the source-line paths determine report measures.",
+        "invariant": "Never exchange asset class, institution, aggregation level or financial year.",
+        "postcondition": "One correctly aligned set of measures is available for each financial year."
+      }
+    },
+    {
+      "id": "capital_bridge",
+      "operation": "OP2",
+      "subtype": "D1",
+      "semantic_contract": {
+        "precondition": "Gross procurement, signed published receipt, grants and the on-services total have been identified for the same fiscal year.",
+        "semantic_effect": "Compute net procurement and the residual against the published capital expenditure on services.",
+        "invariant": "Use published rounded aggregates; independently rounded details are not substitutes for a published control.",
+        "postcondition": "The net and reconciliation difference can be independently reproduced from the published source."
+      }
+    },
+    {
+      "id": "five_year_total",
+      "operation": "OP3",
+      "subtype": "G2",
+      "semantic_contract": {
+        "precondition": "Five financial years and the publication’s disclosure marker are available for each measure.",
+        "semantic_effect": "Generate a single cumulative record over all included years.",
+        "invariant": "Respect disclosure markers, signed amounts, branch membership and the task’s cumulative-value rule.",
+        "postcondition": "The bottom record has a verifiable five-year result for each reported measure."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "asset_header_paths",
+      "operation": "OP7",
+      "subtype": "T3",
+      "semantic_contract": {
+        "precondition": "Sector, institution, asset type and accounting measure have distinct semantic identities.",
+        "semantic_effect": "Construct a five-level hierarchy for the disposal columns within the single procurement and expenditure report.",
+        "invariant": "Maintain general government and public corporations as distinct source scopes. Match parent institutions to their own asset lines.",
+        "postcondition": "Source asset lines with the same short label are identified by their full report path."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "align_fiscal_accounts",
+      "capital_bridge"
+    ],
+    [
+      "capital_bridge",
+      "five_year_total"
+    ]
+  ],
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "align_fiscal_accounts",
+        "to": "capital_bridge",
+        "reason": "The residual and net-spending bridge need controls from the same fiscal period."
+      },
+      {
+        "from": "capital_bridge",
+        "to": "five_year_total",
+        "reason": "The cumulative record includes each year's net procurement and rounding residual."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_node": "align_fiscal_accounts",
+          "semantic_result": "Each fiscal period has one combined record with the correct asset and capital account scope.",
+          "verification_contract": "Verify published totals and signed receipts by fiscal year against Tables 5.3 and 5.6 before calculating the residual."
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "status": "not_packaged",
+      "suitable": true,
+      "rationale": "The case verifier exposes independently checkable source controls. The release contains only the end-to-end report."
+    }
+  },
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_rationale": "Provisional under the V2.2 composition rubric. Recover nested institutional and transaction scopes across two official schedules, align years, distinguish published controls from rounded details and rebuild the asset disposal hierarchy.",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheets": {
+      "Capital source schedules": {
+        "used_range": "A1:J26",
+        "used_rows": 26,
+        "used_columns": 10,
+        "populated_cells": 173,
+        "formula_cells": 0,
+        "merged_region_count": 17
+      }
+    },
+    "file_bytes": 5749
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Capital procurement",
+    "used_rows": 11,
+    "used_columns": 15,
+    "data_rows": 6,
+    "header_depth": 5,
+    "populated_cells": 113,
+    "formula_cells": 22,
+    "merged_region_count": 17
+  },
+  "output_table_blocks": [
+    {
+      "name": "Capital procurement",
+      "placement": "Only report on the single visible worksheet, relative starting cell.",
+      "header_rows": 5,
+      "data_rows": 6,
+      "width": 15,
+      "grain": "financial year; final five-year record",
+      "example_path": [
+        "Capital procurement (£m)",
+        "Income from asset sales",
+        "General government",
+        "Central government",
+        "Intangible assets"
+      ]
+    }
+  ],
+  "rules": {
+    "units": "£ million, current prices; reported amounts rounded to the nearest £ million.",
+    "source_check": "Verify published totals and signed receipts by fiscal year against Tables 5.3 and 5.6 before calculating the residual.",
+    "presentation": "Plain white worksheet cells with black text and monochrome lines; meaningful merges are scored.",
+    "rounding_difference": "Published capital expenditure on services minus net procurement minus grants, evaluated left to right: (Published - Net) - Grants."
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "runner_entry": "evaluate.py:evaluate(candidate_path)",
+    "score_cli": "python evaluate.py submission.xlsx",
+    "reference_check": "python verify_reference.py",
+    "dependencies": [
+      "Python 3.10+",
+      "openpyxl 3.1.x"
+    ],
+    "verification_basis": "Registered original and adapted input hashes, independent recomputation, relative semantic table layout."
+  },
+  "integration": {
+    "repository": "mmmmmhy-1/Table_transfer_bench",
+    "tested_against": "7be9f8a82d302cbb4ae689b363d722b4eb487c05",
+    "sha256": {
+      "input.xlsx": "397231ee144cf02b4d0fd050879df9e24815cbc0a595638500d68aeb181c587e",
+      "instruction.txt": "251f94e7c1f28b84bbcb01df2b9407e2681f3f3c42b3fdf11372c42ba5c8e9f4",
+      "instruction_guided.txt": "e9a4fbfacab95062df6b0596917257014a694a587f2197e1a6579be7a1237deb",
+      "gold_output.xlsx": "ac0060691ff2de8c2e14dc0453133fa916b08692dad46229babd53213d6651b2",
+      "evaluate.py": "3143963ee475dc979de799d7fda12e27fdeb9429258345007ea4433941dd1538",
+      "verify_reference.py": "8c1faf95b949225c0369649e7ce77127c96d5afc46889c9a7ba9742edc664553",
+      "README.md": "9b61245c8824b5f7b1df646765a5f792843b83e01966d19fcf54c4672e4ec702"
+    },
+    "archive": "PESA_2026_Capital_Procurement.zip",
+    "archive_case_path": "data/finance/case_3_pesa_2026_capital_procurement"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Reconcile signed totals, receipt markers and rounding across the pinned source schedules."
+  }
+}

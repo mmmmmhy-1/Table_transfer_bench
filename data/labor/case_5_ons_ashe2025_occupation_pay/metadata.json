@@ -1,0 +1,185 @@
+{
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_ONS_ASHE2025_OCCUPATION_PAY_OP2_OP7_004",
+  "case_number": 5,
+  "case_slug": "case_5_ons_ashe2025_occupation_pay",
+  "case_relative_path": "data/labor/case_5_ons_ashe2025_occupation_pay",
+  "domain": "labor",
+  "source_family_id": "ONS_ASHE_Table14_SOC2020",
+  "source_id": "ASHE_2025R_Table14.6a_Full-Time_SOC2020_Major5and9",
+  "split": "example",
+  "release_role": "review",
+  "source": {
+    "source_dataset": "ONS Annual Survey of Hours and Earnings, 2025 revised",
+    "source_instance": "ASHE_2025R_Table14.6a_Full-Time_SOC2020_Major5and9",
+    "source_filename": "Occupation SOC20 (4) Table 14.6a   Hourly pay - Excluding overtime 2025.xlsx",
+    "source_archive_member": "Occupation SOC20 (4) Table 14.6a   Hourly pay - Excluding overtime 2025.xlsx",
+    "source_url": "https://www.ons.gov.uk/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14",
+    "download_url": "https://www.ons.gov.uk/file?uri=/employmentandlabourmarket/peopleinwork/earningsandworkinghours/datasets/occupation4digitsoc2010ashetable14/2025revised/ashetable142025revised.zip",
+    "edition": "2025 revised",
+    "release_date": "2026-10-22",
+    "license": "Open Government Licence v3.0, except where otherwise stated",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "attribution": "Source: Office for National Statistics",
+    "source_sha256": "f32b6219a6c4e8dc2e557417a00e7e164fb97ae0d0828e05b3545e182d213816",
+    "archive_sha256": "adc021c5e7ded6fb8ca33361b4bf760061431d7de4c3a11e19358afa4277ab6c",
+    "modifications": [
+      "Select official Full-Time rows for SOC 2020 major groups 5 and 9.",
+      "Materialize SOC ancestry as merged row labels. Keep original order, occupation codes, names, published medians, P10 and suppression markers. Retain group estimates as labelled reference rows.",
+      "V2 reuses the exact V1 input; evaluate eligibility against all three official ancestor medians and rebuild the single report.",
+      "V2.1 updates only the workbook legend to define x as CV greater than 20%, suppressed on quality grounds. The data records, merges and V2 Gold remain unchanged."
+    ]
+  },
+  "structure_tags": [
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S2",
+    "S3"
+  ],
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "primary_operation": "OP2",
+  "operation_nodes": [
+    {
+      "id": "compute_minor_gap",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "For each unit, identify the lowest of its three published ancestor medians, take the most specific tied code, and compute the signed hourly gap.",
+      "semantic_contract": {
+        "precondition": "The unit has known occupational ancestry and all four medians are valid published numbers.",
+        "semantic_effect": "Attach the limiting benchmark SOC code, benchmark median and signed gap to the unit occupation.",
+        "invariant": "Keep source values at their correct scope and preserve the P10 publication marker.",
+        "postcondition": "A gap at or below minus £0.50 establishes that the unit is below all three published benchmarks by the required margin."
+      }
+    },
+    {
+      "id": "rebuild_alert_groups",
+      "operation": "OP7",
+      "subtype": "T1",
+      "target": "Rebuild the three vertical parent intervals for eligible four-digit units only.",
+      "semantic_contract": {
+        "precondition": "Eligible units and their SOC ancestry are known.",
+        "semantic_effect": "Re-encode group membership over the compressed set of eligible occupations.",
+        "invariant": "Major, sub-major and minor parentage and relative source order are preserved.",
+        "postcondition": "Each parent label spans exactly its eligible descendants."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "compute_minor_gap",
+      "rebuild_alert_groups"
+    ]
+  ],
+  "composition_review": {
+    "dependency_type": "data_dependency",
+    "dependency_rationales": [
+      {
+        "from": "compute_minor_gap",
+        "to": "rebuild_alert_groups",
+        "reason": "The OP2 gap determines which rows are eligible. OP7 constructs parent intervals from that set, so a changed result can add or remove occupations and change the required spans."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Three ancestor facts, the limiting benchmark and eligibility have observable unit-keyed meanings.",
+      "checkpoints": [
+        {
+          "after_node": "compute_minor_gap",
+          "semantic_result": "Unit-keyed set of resolved published ancestor medians, limiting benchmark, gap and eligibility.",
+          "verification_contract": "Compare SOC codes, all published ancestor medians, lowest-median specificity tie rule and three exact-pence comparisons. No checkpoint workbook is packaged."
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The correct unit-keyed matched gap table can be supplied separately for a group-reconstruction ablation."
+    }
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "Provisional V2.2 L4: resolve three independently meaningful published scopes and rebuild the four-level output hierarchy over the resulting subset.",
+  "case_revision": "V2.1",
+  "dataset_status": "offline_verified_pending_review_and_agent_pilot",
+  "input_sha256": "53e8e429c628ec7b6908aacaf51dedf004b863bde0692816e44803d39e76051c",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "entrypoint": "evaluate.py",
+    "reference_verifier": "verify_reference.py",
+    "formula_regressions": "python verify_reference.py --check-evaluator"
+  },
+  "integration": {
+    "archive": "ONS_ASHE2025_Occupation_Pay_Case_V2_1.zip"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Published earnings",
+    "used_rows": 123,
+    "used_columns": 7,
+    "data_rows": 121,
+    "row_header_depth": 4,
+    "column_header_depth": 1,
+    "merged_region_count": 31
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Occupation alerts",
+    "used_rows": 18,
+    "used_columns": 10,
+    "data_rows": 17,
+    "row_header_depth": 4,
+    "column_header_depth": 1,
+    "merged_region_count": 8
+  },
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Occupation alerts",
+          "blocks": [
+            {
+              "block_id": "occupation_alerts",
+              "header_depth": 1,
+              "key_columns": [
+                "SOC code"
+              ],
+              "row_order": "source_order",
+              "expected_rows": 17
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "construction": {
+    "upstream_commit": "7be9f8a82d302cbb4ae689b363d722b4eb487c05",
+    "file_sha256": {
+      "input.xlsx": "53e8e429c628ec7b6908aacaf51dedf004b863bde0692816e44803d39e76051c",
+      "gold_output.xlsx": "9d3c50d66d6cb924123d5d73303f4a8dd0cfabb66063227801c5ede064c89926",
+      "instruction.txt": "92c52c8e108f59c1f9c2472257590118042aee35477b0dc2b2a754cca464375e",
+      "instruction_guided.txt": "13519000bba25b5843d3b4df7f48fd113901003fa78953f82133e5b5aea78ef2",
+      "evaluate.py": "c263abcb65c8e76ef5fc5d4610fb9f6f61fb653f4bc0521f6bb08a21631cd449",
+      "verify_reference.py": "4b7b30b78a60478e282782c6c61dd6f5d3a4157fd8e0b27265b64e9e5d2fda66",
+      "README.md": "78a1a7f63fc1d4d1d7dab814f68db827dfb59ac0ec119de791444be09a5d0109"
+    },
+    "parent_revision": "V2",
+    "previous_case_relative_path": "data/labor/case_4_ons_ashe2025_occupation_pay"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recalculate selection and complete Gold from the packaged input using SOC ancestry and integer pence.",
+    "args": [
+      "--check-evaluator"
+    ]
+  }
+}

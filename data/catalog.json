@@ -764,6 +764,120 @@
       "path": "data/education/case_7_student_performance_gender_partition",
       "source_dataset": "Students_Academic_ Performance_Evaluation_Dataset",
       "source_table_id": "Uploaded 1194 data rows; 31 source columns; header excluded"
+    },
+    {
+      "case_id": "TTB_V2_2_EIA_NET_GENERATION_MIX_2025_001",
+      "case_number": 4,
+      "case_slug": "case_4_eia_generation_mix_2025",
+      "domain": "energy",
+      "source_family_id": "EIA_EPA2025_Table1_1",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/energy/case_4_eia_generation_mix_2025",
+      "source_dataset": "U.S. Energy Information Administration Electric Power Annual",
+      "source_table_id": "2025 Table 1.1, Net Generation and Consumption of Fuels for January through December: Net Generation"
+    },
+    {
+      "case_id": "TTB_V2_2_DUKES_2025_TRANSFORMATION_001",
+      "case_number": 5,
+      "case_slug": "case_5_dukes_2025_transformation",
+      "domain": "energy",
+      "source_family_id": "DESNZ_DUKES_1_1_Aggregate_Balance",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/energy/case_5_dukes_2025_transformation",
+      "source_dataset": "Digest of UK Energy Statistics (DUKES) 2026",
+      "source_table_id": "Table 1.1, Aggregate energy commodity balance, 2025, gross calorific values"
+    },
+    {
+      "case_id": "TTB_V2_2_PESA_2026_CAPITAL_PROCUREMENT_001",
+      "case_number": 3,
+      "case_slug": "case_3_pesa_2026_capital_procurement",
+      "domain": "finance",
+      "source_family_id": "HMT_PESA_2026_Chapter5",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/finance/case_3_pesa_2026_capital_procurement",
+      "source_dataset": "Public Expenditure Statistical Analyses (PESA) 2026",
+      "source_table_id": "Chapter 5, Table 5.6 capital procurement and Table 5.3 expenditure by economic category, 2021-22 to 2025-26"
+    },
+    {
+      "case_id": "TTB_V2_2_ONS3014_FOOD_BUDGET_OP2_OP7_004",
+      "case_number": 4,
+      "case_slug": "case_4_ons_family_spending_2024_food_budget",
+      "domain": "economy",
+      "source_family_id": "ONS_FamilySpending_FYE2024_Request3014",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/economy/case_4_ons_family_spending_2024_food_budget",
+      "source_dataset": "ONS Family spending ad hoc tables, UK, financial year ending 2024",
+      "source_table_id": "3014_Table5_HouseholdComposition"
+    },
+    {
+      "case_id": "TTB_V2_2_ONS_ASHE2025_OCCUPATION_PAY_OP2_OP7_004",
+      "case_number": 5,
+      "case_slug": "case_5_ons_ashe2025_occupation_pay",
+      "domain": "labor",
+      "source_family_id": "ONS_ASHE_Table14_SOC2020",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/labor/case_5_ons_ashe2025_occupation_pay",
+      "source_dataset": "ONS Annual Survey of Hours and Earnings, 2025 revised",
+      "source_table_id": "ASHE_2025R_Table14.6a_Full-Time_SOC2020_Major5and9"
     }
   ]
 }
