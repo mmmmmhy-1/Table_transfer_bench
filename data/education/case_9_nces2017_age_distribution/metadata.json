@@ -1,0 +1,296 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_NCES2017_AGE_DISTRIBUTION_009",
+  "case_number": 9,
+  "case_slug": "case_9_nces2017_age_distribution",
+  "case_relative_path": "data/education/case_9_nces2017_age_distribution",
+  "domain": "education",
+  "source_family_id": "NCES_IPEDS_Digest30350_EnrollmentAge",
+  "source": {
+    "source_dataset": "NCES Digest of Education Statistics 2018 / IPEDS Fall Enrollment",
+    "source_table_id": "Table 303.50, fall 2017, known-age percentage distribution panel",
+    "source_instance": "Table 303.50, fall 2017, known-age percentage distribution panel",
+    "source_filename": "ED601992.pdf",
+    "source_url": "https://files.eric.ed.gov/fulltext/ED601992.pdf",
+    "dataset_url": "https://nces.ed.gov/programs/digest/d18/tables/dt18_303.50.asp",
+    "source_domain": "files.eric.ed.gov",
+    "source_type": "official_report_reverse_constructed_input",
+    "source_sha256": "4187519c38bcc85ab0016cd4d8aae7111a66bd256873b261401feeab352001eb",
+    "official_source_byte_identity_verified": true,
+    "license": "Public domain; NCES report page iv states information is in the public domain unless specifically noted; Table 303.50 is NCES/IPEDS data.",
+    "license_url": "https://files.eric.ed.gov/fulltext/ED601992.pdf#page=4",
+    "attribution": "Snyder, T.D., de Brey, C., and Dillow, S.A. (2019). Digest of Education Statistics 2018 (NCES 2020-009). NCES, U.S. Department of Education. Table 303.50, prepared October 2018.",
+    "modifications": [
+      "Use the original published percentage-distribution panel as the target; preserve all 462 official values and the native ragged three-level column tree.",
+      "Reverse-design input from the same table's headcounts: retain only Full-time/Part-time leaf sectors and all age categories, including Age unknown; remove all source totals and all percentages.",
+      "Display those unchanged 198 leaf headcounts in two compact attendance panels with explicit leaf-sector labels.",
+      "Use plain spreadsheet styling, omit source pagination and column serial numbers, and retain the relevant source notes."
+    ],
+    "source_audit": {
+      "published_percent_cells_checked": 462,
+      "mismatches": 0,
+      "all_integer_margins_exact": true,
+      "download_note": "NCES main host returned 503. The byte-pinned NCES publication was downloaded directly from the U.S. Department of Education's official ERIC repository."
+    },
+    "source_selection": "Printed page 234 (PDF page 286); continuous lower percentage panel, all columns and attendance/age rows"
+  },
+  "operations": [
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "primary_operation": "OP7",
+  "operation_nodes": [
+    {
+      "id": "pooled_margins",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate All-students, control totals, enrollment-level totals, and known-age denominators from leaf counts",
+      "record_placement": "inline_rows",
+      "output_block_ids": [
+        "age_distribution"
+      ],
+      "semantic_contract": {
+        "precondition": "Leaf headcounts identified by attendance, age, enrollment level and institution sector.",
+        "semantic_effect": "Create pooled logical count records for the target marginal categories, including All students.",
+        "invariant": "Each eligible leaf count contributes exactly once to its appropriate marginal category; unknown-age observations remain identifiable.",
+        "postcondition": "All source integer margins are reproducible and every target group has its own known-age denominator."
+      }
+    },
+    {
+      "id": "known_age_share",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive within-group known-age percentages and rounded-zero markers",
+      "semantic_contract": {
+        "precondition": "Age numerators and pooled known-age denominators for each target category.",
+        "semantic_effect": "Replace the count measure with the target known-age share at the same age/category grain.",
+        "invariant": "Unknown age is excluded from every denominator; pooled percentages are not means of percentages.",
+        "postcondition": "One-decimal percentage points or # for strictly positive values rounding to zero."
+      }
+    },
+    {
+      "id": "native_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Reconstruct the published ragged column tree and attendance/age row hierarchy",
+      "semantic_contract": {
+        "precondition": "Declared target category identities and row group membership.",
+        "semantic_effect": "Encode enrollment-level/control/institution-level parents using semantic Excel merges, with shorter Postbaccalaureate leaves.",
+        "invariant": "No fabricated institution subdivision, duplicated group, or flattened path substitutes for the required hierarchy.",
+        "postcondition": "One correctly grouped report whose values have unambiguous row and column paths."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "pooled_margins",
+      "known_age_share"
+    ]
+  ],
+  "structure_tags": [
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_rationale": "Three real semantic operations, native ragged three-level columns, nested row groups, and unknown-age denominators; not a claim of measured model difficulty.",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "data_blocks": 2,
+    "rows_per_block": 11,
+    "leaf_numeric_columns": 9,
+    "numeric_cells": 198,
+    "unknown_age_cells": 18
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "data_rows": 33,
+    "data_columns": 15,
+    "header_depth": 3,
+    "numeric_cells": 434,
+    "text_cells": 61,
+    "blank_cells": 0,
+    "rounds_to_zero_markers": 28,
+    "count_scope": "body only: 33 row labels plus 462 measures"
+  },
+  "rules": {
+    "rounding": "ROUND_HALF_UP to 0.1 percentage points",
+    "unknown_age": "Exclude from every denominator and output body",
+    "color_evaluated": false,
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Age distribution",
+          "blocks": [
+            {
+              "block_id": "age_distribution",
+              "title": "Enrollment age distribution, fall 2017",
+              "header_depth": 3,
+              "row_stub": "Attendance status and age of student",
+              "header_paths": [
+                [
+                  "Undergraduate",
+                  "Total"
+                ],
+                [
+                  "Undergraduate",
+                  "Public",
+                  "Total"
+                ],
+                [
+                  "Undergraduate",
+                  "Public",
+                  "4-year"
+                ],
+                [
+                  "Undergraduate",
+                  "Public",
+                  "2-year"
+                ],
+                [
+                  "Undergraduate",
+                  "Private nonprofit",
+                  "Total"
+                ],
+                [
+                  "Undergraduate",
+                  "Private nonprofit",
+                  "4-year"
+                ],
+                [
+                  "Undergraduate",
+                  "Private nonprofit",
+                  "2-year"
+                ],
+                [
+                  "Undergraduate",
+                  "Private for-profit",
+                  "Total"
+                ],
+                [
+                  "Undergraduate",
+                  "Private for-profit",
+                  "4-year"
+                ],
+                [
+                  "Undergraduate",
+                  "Private for-profit",
+                  "2-year"
+                ],
+                [
+                  "Postbaccalaureate",
+                  "Total"
+                ],
+                [
+                  "Postbaccalaureate",
+                  "Public"
+                ],
+                [
+                  "Postbaccalaureate",
+                  "Private nonprofit"
+                ],
+                [
+                  "Postbaccalaureate",
+                  "Private for-profit"
+                ]
+              ],
+              "grain": "attendance group × known-age category or total × column category",
+              "row_order": "All students, Full-time, Part-time; each total followed by known source ages",
+              "expected_rows": 33,
+              "columns": 15,
+              "semantic_merges": "Horizontal parents must span exactly their children; terminal vertical merges are optional.",
+              "display_formats": "Numeric body cells show one decimal place without percent scaling.",
+              "notes": [
+                "Percent of students with known age; students whose age is unknown are excluded.",
+                "# Rounds to zero.",
+                "Detail may not sum to totals because of rounding."
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "pooled_margins",
+        "to": "known_age_share",
+        "reason": "The share for an aggregate attendance/sector category requires its pooled count mass and eligible known-age denominator. Averaging component percentages is not equivalent; inline weighted computation still satisfies this pooled-count goal."
+      }
+    ],
+    "parallel_operations": [
+      [
+        "pooled_margins",
+        "native_hierarchy"
+      ]
+    ],
+    "checkpoint_review": {
+      "status": "reviewed_not_materialized",
+      "checkpoints": [],
+      "rationale": "The compact eight-file package includes an independent official-value verifier; separate intermediate workbooks and oracle tasks are not supplied."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "not_provided",
+      "rationale": "No claim of ready oracle/checkpoint diagnostics."
+    },
+    "human_review_status": "pending"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "numeric_abs_tol": 1e-09,
+    "reference_basis": "Recompute from the byte-pinned input counts; independent verifier uses published official percentage cells.",
+    "formula_support": "Safe arithmetic with in-block references; optional cached values must agree with evaluated formula results.",
+    "layout_equivalence": "Whole table translation, harmless styling, optional vertical terminal merges, and identity merges are accepted.",
+    "reference_gold_success": 1,
+    "regression_tests_passed": 37,
+    "regression_scope": "Block translation, semantic merges, formula/cache, output coverage, visibility, numeric types, pooled denominator, markers, display scaling; tested in external scratch fixtures.",
+    "independent_reference_verification": {
+      "input_leaf_counts": 198,
+      "published_percentages": 462,
+      "mismatches": 0
+    }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independent official PDF percentage snapshot and leaf headcounts; compare input and Gold without importing evaluator."
+  },
+  "integration": {
+    "archive": {
+      "source_url": "https://files.eric.ed.gov/fulltext/ED601992.pdf",
+      "source_sha256": "4187519c38bcc85ab0016cd4d8aae7111a66bd256873b261401feeab352001eb",
+      "purpose": "Record official source provenance; not an acceptance waiver."
+    },
+    "repository": "https://github.com/mmmmmhy-1/Table_transfer_bench",
+    "branch": "candidates",
+    "reviewed_commit": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+    "package_workbook_sha256": {
+      "input.xlsx": "228b484acd9237af37ae3f1814dfc2dacbe09f85bc9cbd19d091ee16ae0e5473",
+      "gold_output.xlsx": "bbb868bbe54dc31a672842fb5310f8d5d37b603b1aa3b04273688bf6ebe69604"
+    },
+    "standards_revision": "2026-12-15 current candidates"
+  },
+  "trial": {
+    "status": "not_run",
+    "note": "No model trial or independent human acceptance is claimed."
+  },
+  "publication_policy": "Review candidate with public Gold; do not treat as a hidden benchmark example. Keep the whole NCES/IPEDS age table family in one split."
+}

@@ -878,6 +878,89 @@
       "path": "data/labor/case_5_ons_ashe2025_occupation_pay",
       "source_dataset": "ONS Annual Survey of Hours and Earnings, 2025 revised",
       "source_table_id": "ASHE_2025R_Table14.6a_Full-Time_SOC2020_Major5and9"
+    },
+    {
+      "case_id": "TTB_V2_2_DFE2025_TEACHER_CAPACITY_008",
+      "case_number": 8,
+      "case_slug": "case_8_dfe_2025_teacher_capacity",
+      "domain": "education",
+      "source_family_id": "DfE_SchoolWorkforce_Size_2025",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/education/case_8_dfe_2025_teacher_capacity",
+      "source_dataset": "Department for Education — Size of the school workforce",
+      "source_table_id": "National records, time_period 202526; all 20 establishment_type_group populations; 14 selected indicators"
+    },
+    {
+      "case_id": "TTB_V2_2_NCES2017_AGE_DISTRIBUTION_009",
+      "case_number": 9,
+      "case_slug": "case_9_nces2017_age_distribution",
+      "domain": "education",
+      "source_family_id": "NCES_IPEDS_Digest30350_EnrollmentAge",
+      "operations": [
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/education/case_9_nces2017_age_distribution",
+      "source_dataset": "NCES Digest of Education Statistics 2018 / IPEDS Fall Enrollment",
+      "source_table_id": "Table 303.50, fall 2017, known-age percentage distribution panel"
+    },
+    {
+      "case_id": "TTB_V2_2_NSF_BERD2024_T42_OP5_OP6_OP7_003",
+      "case_number": 3,
+      "case_slug": "case_3_nsf_berd2024_nonmanufacturing_reconstruction",
+      "domain": "industry",
+      "source_family_id": "NCSES_BERD_2024",
+      "operations": [
+        "OP5",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/industry/case_3_nsf_berd2024_nonmanufacturing_reconstruction",
+      "source_dataset": "Business Enterprise Research and Development (BERD) Survey 2024",
+      "source_table_id": "NSF 27-300, Table 42, continuous Nonmanufacturing industries section"
+    },
+    {
+      "case_id": "TTB_V2_2_DFT_RFS0122_2025_BOUNDARY_FREIGHT_002",
+      "case_number": 2,
+      "case_slug": "case_2_dft_rfs0122_2025_boundary_freight",
+      "domain": "transport",
+      "source_family_id": "DfT_RFS0122_Domestic_Road_Freight",
+      "operations": [
+        "OP6",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/transport/case_2_dft_rfs0122_2025_boundary_freight",
+      "source_dataset": "UK Department for Transport domestic road freight activity",
+      "source_table_id": "RFS0122 2025, May 2026 release"
     }
   ]
 }

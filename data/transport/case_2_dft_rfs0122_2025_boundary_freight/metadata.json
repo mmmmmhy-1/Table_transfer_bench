@@ -1,0 +1,375 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_DFT_RFS0122_2025_BOUNDARY_FREIGHT_002",
+  "case_number": 2,
+  "case_slug": "case_2_dft_rfs0122_2025_boundary_freight",
+  "case_relative_path": "data/transport/case_2_dft_rfs0122_2025_boundary_freight",
+  "domain": "transport",
+  "category": "transport",
+  "source_family_id": "DfT_RFS0122_Domestic_Road_Freight",
+  "source_id": "RFS0122_2025_GB_registered_HGV_OD",
+  "source": {
+    "source_dataset": "UK Department for Transport domestic road freight activity",
+    "source_instance": "RFS0122 2025, May 2026 release",
+    "source_table_id": "RFS0122 2025, May 2026 release",
+    "source_filename": "rfs0122.ods",
+    "source_title": "Goods lifted and goods moved by region and country of origin and destination, 2025",
+    "source_url": "https://assets.publishing.service.gov.uk/media/6a0712dc5f39105e0848a346/rfs0122.ods",
+    "dataset_url": "https://www.gov.uk/government/statistical-data-sets/domestic-road-freight-activity-rfs01",
+    "source_type": "real_benchmark_derived",
+    "underlying_source_type": "government_statistics",
+    "license": "Open Government Licence v3.0, except where otherwise stated",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "source_domain": "transport",
+    "source_sha256": "20b4cd779cc9433f5db7d5d0337318708891b0e426a2d637e5fbc1733833bcf2",
+    "downloaded_on": "2026-12-14",
+    "official_source_byte_identity_verified": true,
+    "coverage": "UK activity of GB-registered heavy goods vehicles (HGVs), 2025",
+    "modifications": [
+      "Preserve all 450 published observations from two 15-by-15 matrices, including [u] and [low].",
+      "Combine the two genuine measurement schedules in one input worksheet; retain source origin and destination codes.",
+      "Reconstruct semantic Great Britain / England / region column groups from source geography identities, with published totals retained as overlapping controls.",
+      "Keep the goods-lifted matrix in source orientation; transpose the goods-moved matrix and explicitly label its rows as destinations and columns as origins.",
+      "Add concise source, marker and independent-rounding notes. No source fact is invented, repeated or perturbed.",
+      "Derive one 15-row report of boundary flows, mean haul and largest disclosed external destination; construct its three-level measure / boundary-status / direction header."
+    ],
+    "source_mapping": {
+      "RFS0122_GoodsLifted!B9:P23": "Freight matrices!D8:R22, identical row/column order",
+      "RFS0122_GoodsMoved!B9:P23": "Freight matrices!D30:R44, transposed: source origin row becomes input column",
+      "source_code_order": "RFS0122_GoodsLifted!B8:P8; input D7:R7 and D29:R29",
+      "numeric_and_marker_observations_verified": 450
+    },
+    "original_source_table_id": "RFS0122 2025 GoodsLifted and GoodsMoved origin-destination matrices"
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP6",
+    "OP2",
+    "OP7"
+  ],
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "operation_nodes": [
+    {
+      "id": "match_origin_destination_measures",
+      "operation": "OP6",
+      "subtype": "J4",
+      "target": "Match two independently oriented schedules on origin_code and destination_code",
+      "semantic_contract": {
+        "precondition": "Two logical source tables have distinct axis orientation and one observation per geographic pair.",
+        "semantic_effect": "Attach goods lifted and goods moved to the same origin-destination identity.",
+        "invariant": "Preserve the official observations, their geographic identities, published rounding and non-numeric marker states.",
+        "postcondition": "Exactly 225 pair identities each carry both original measures without reversing direction."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "lifted_od",
+          "moved_od"
+        ],
+        "output_tables": [
+          "matched_od"
+        ],
+        "keys": [
+          {
+            "left": "origin_code",
+            "right": "origin_code"
+          },
+          {
+            "left": "destination_code",
+            "right": "destination_code"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "Reject unmatched pair identities.",
+        "duplicate_policy": "Reject duplicate origin-destination identities within either schedule.",
+        "null_policy": "Both code keys are mandatory; [u] and [low] remain non-numeric payload markers.",
+        "order_policy": "Preserve the goods-lifted geography order for the final 15 reporting scopes."
+      }
+    },
+    {
+      "id": "derive_boundary_profile",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Derive geography-scope attributes using diagonals, UK margins, rates and constrained destination ranking",
+      "semantic_contract": {
+        "precondition": "Published controls and paired measures are identified by geographic scope; geographic membership defines eligible disjoint external destinations.",
+        "semantic_effect": "Add boundary quantities, corresponding average hauls and a selected external-destination attribute for each existing geography record.",
+        "invariant": "Preserve the official observations, their geographic identities, published rounding and non-numeric marker states.",
+        "postcondition": "15 unchanged geography identities carry 14 correct measure/code attributes, including numeric boundary zeros and eight true blanks."
+      }
+    },
+    {
+      "id": "construct_hierarchical_report",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct the semantic measure / boundary-status / flow-direction column hierarchy",
+      "semantic_contract": {
+        "precondition": "Output attributes have measure, scope-status and direction semantics.",
+        "semantic_effect": "Build one compact table with shared parent headers and shorter leaves spanning unused header levels.",
+        "invariant": "Preserve the official observations, their geographic identities, published rounding and non-numeric marker states.",
+        "postcondition": "One 15-by-16 body under three header rows with 17 semantic merged ranges; no duplicate report or auxiliary output."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "match_origin_destination_measures",
+      "derive_boundary_profile"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "structure_evidence": {
+    "S1": "Input hierarchy Great Britain / England / individual English region; the separate code row is not counted as a business level.",
+    "S2": "Merged England row grouping contains its nine constituent regions and its published control; totals and leaf areas coexist.",
+    "S3": "Semantic merged header spans govern region membership and output measure/boundary/direction paths. Decorative source/title spans are excluded."
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 47,
+    "used_columns": 18,
+    "total_data_rows": 30,
+    "logical_table_count": 2,
+    "observations": 450,
+    "column_header_depth": 3,
+    "code_header_rows_per_table": 1,
+    "merged_region_count": 30
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 18,
+    "used_columns": 16,
+    "total_data_rows": 15,
+    "column_header_depth": 3,
+    "merged_region_count": 17,
+    "numeric_cells": 189,
+    "text_cells": 43,
+    "blank_cells": 8,
+    "formula_cells": 86,
+    "count_scope": "15 x 16 data body, excluding headers"
+  },
+  "header_merges_input": [
+    "A1:R1",
+    "A2:R2",
+    "A3:R3",
+    "A4:A7",
+    "B4:B7",
+    "C4:C7",
+    "D4:P4",
+    "Q4:Q6",
+    "R4:R6",
+    "D5:M5",
+    "N5:N6",
+    "O5:O6",
+    "P5:P6",
+    "A8:A17",
+    "A25:R25",
+    "A26:A29",
+    "B26:B29",
+    "C26:C29",
+    "D26:P26",
+    "Q26:Q28",
+    "R26:R28",
+    "D27:M27",
+    "N27:N28",
+    "O27:O28",
+    "P27:P28",
+    "A30:A39",
+    "A23:R23",
+    "A45:R45",
+    "A46:R46",
+    "A47:R47"
+  ],
+  "header_merges_gold": [
+    "A1:A3",
+    "B1:B3",
+    "C1:F1",
+    "G1:J1",
+    "K1:M1",
+    "N1:P1",
+    "C2:C3",
+    "D2:E2",
+    "F2:F3",
+    "G2:G3",
+    "H2:I2",
+    "J2:J3",
+    "K2:K3",
+    "L2:M2",
+    "N2:N3",
+    "O2:O3",
+    "P2:P3"
+  ],
+  "difficulty": "L4",
+  "difficulty_rationale": "Three distinct semantic objectives with compound geographic matching, overlapping controls, opposite matrix orientation and a three-level output. L4 is a structural/operation heuristic, not measured model difficulty; no agent trial is claimed.",
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "worksheet": "Boundary freight",
+      "num_worksheets": 1,
+      "header_rows": 3,
+      "data_rows": 15,
+      "columns": 16,
+      "merged_headers": "17 semantic merges defined by the shared paths; whole block may translate.",
+      "extra_content": "No other nonempty cells, extra worksheets or hidden report data.",
+      "styles": "Ordinary styles and number formats are not scored. Percentage display for shares and two decimal places for mean haul are recommended."
+    },
+    "row_order": "The 15 geography codes in the goods-lifted source row order, including England, Great Britain and UK.",
+    "scope_membership": "England contains its nine regions; Great Britain contains England, Wales and Scotland; UK also contains Northern Ireland.",
+    "rounding_policy": "Use each published diagonal and UK margin directly. Do not sum overlapping totals or recompute them from rounded or marked cells.",
+    "marker_policy": "[u] and [low] are not numeric. They cannot enter destination ranking or be imputed from residuals.",
+    "ratio_policy": "Unrounded numeric ratios; zero denominator gives a genuinely empty cell. Percentages are stored as fractions.",
+    "destination_policy": "Disjoint leaf destinations only, outside current scope; highest published tonnes, ascending code tie break; all three fields blank if none eligible."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "source_verified_candidate_pending_human_review_and_isolated_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "checker_version": "rfs0122_boundary_1.0",
+    "numeric_tolerance_abs": 1e-08,
+    "numeric_tolerance_rel": 1e-10,
+    "expected_source": "Pinned input.xlsx, separately parsed by evaluate.py; never read Gold to compute expected.",
+    "formula_policy": "Bounded same-sheet Excel arithmetic with strict lexical checks; constants accepted; existing numeric caches must agree.",
+    "entrypoint": "evaluate.py:evaluate",
+    "cli": "python evaluate.py submission.xlsx"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "match_origin_destination_measures",
+        "to": "derive_boundary_profile",
+        "reason": "Average haul is a ratio of two measures for the same geographic flow. The pair identity must be reconciled across opposite source axes before the two measures can be combined semantically; no materialized join or prescribed tool sequence is required. Boundary differences within either measure and output header construction can otherwise be independent."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "verified_by_case_verifier",
+      "checkpoints": [
+        {
+          "after_node": "match_origin_destination_measures",
+          "semantic_result": "225 correctly oriented geographic pairs across the two measures.",
+          "verification_contract": "verify_reference.py parses XLSX XML separately and verifies source orientation and the complete matched key domain."
+        },
+        {
+          "after_node": "derive_boundary_profile",
+          "semantic_result": "15 source-keyed profiles; correct controls, ranking, ratios and blank semantics.",
+          "verification_contract": "verify_reference.py independently calculates with fractions and compares all 240 data cells and formula caches."
+        },
+        {
+          "after_node": "construct_hierarchical_report",
+          "semantic_result": "Three-level semantic header paths and exactly one compact report.",
+          "verification_contract": "verify_reference.py checks all header labels and 17 relative merged ranges."
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "not_packaged",
+      "rationale": "Separate intermediate outputs are omitted to keep the requested eight-file review package compact; the verifier reports checkpoints directly."
+    },
+    "human_review_status": "pending",
+    "agent_trial_status": "not_run",
+    "node_count": 3,
+    "longest_dependency_path_nodes": 2
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independent OOXML parsing and Fraction arithmetic from pinned input, all 240 Gold body cells, hierarchy, formulas/caches, and optional official ODS reconciliation."
+  },
+  "integration": {
+    "repository": "https://github.com/mmmmmhy-1/Table_transfer_bench",
+    "reference_branch": "main",
+    "reference_commit": "834c3d7c609ab10c513a8eb889c234c0d7a9d413",
+    "schema": "schemas/case_metadata.schema.json",
+    "case_files": [
+      "input.xlsx",
+      "gold_output.xlsx",
+      "instruction.txt",
+      "instruction_guided.txt",
+      "evaluate.py",
+      "metadata.json",
+      "README.md",
+      "verify_reference.py"
+    ],
+    "agent_input_files": [
+      "input.xlsx",
+      "instruction.txt"
+    ],
+    "reviewer_only": [
+      "gold_output.xlsx",
+      "evaluate.py",
+      "metadata.json",
+      "README.md",
+      "verify_reference.py"
+    ],
+    "input_sha256": "7b8f0867f5babb89175c7536b44263a3f4411d6e492362777e2849a410dd2a69",
+    "gold_sha256": "b2d15d1038ac8f76dcbcf168db5b05c2f6a12ed5f78f8e2301041d7eb962ed77",
+    "repository_validation_status": "passed_without_docker",
+    "repository_base_branch": "candidates",
+    "repository_base_revision": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+    "repository_validation": {
+      "repository": "https://github.com/mmmmmhy-1/Table_transfer_bench",
+      "base_branch": "candidates",
+      "base_revision": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+      "catalog_case_count": 44,
+      "command": "python scripts/check_cases.py --without-docker",
+      "result": "PASS",
+      "gold_cases_passed": 44,
+      "unit_tests_passed": 44,
+      "unit_tests_skipped": 1,
+      "docker_integration": "not_run",
+      "remote_repository_modified": false
+    }
+  },
+  "runtime": {
+    "python": ">=3.10",
+    "dependencies": [
+      "openpyxl>=3.1,<4"
+    ],
+    "install": "python -m pip install 'openpyxl>=3.1,<4'"
+  },
+  "review_examples": [
+    {
+      "error": "Transpose the two matrix axes without interpreting their labels",
+      "area": "North West",
+      "correct_outbound_tonne_km": 11022,
+      "wrong_outbound_tonne_km": 10672
+    },
+    {
+      "error": "Sum all destination columns, including overlapping England, GB and UK totals",
+      "area": "North West",
+      "correct_origin_tonnes": 174,
+      "wrong_origin_tonnes_sum_numeric": 685
+    },
+    {
+      "error": "Treat aggregate England as an eligible external destination",
+      "area": "Wales",
+      "correct_destination": "E12000005",
+      "correct_tonnes": 6,
+      "wrong_destination": "E92000001",
+      "wrong_tonnes": 24
+    }
+  ],
+  "validation": {
+    "official_observations_reconciled": 450,
+    "independently_verified_output_cells": 240,
+    "independent_gold_formula_caches_verified": 86,
+    "evaluator_regression_scenarios": 30,
+    "schema_and_composition_checks": "passed against the recorded main commit",
+    "verification_date": "2026-12-14",
+    "real_agent_trial": "not_run"
+  },
+  "revision": "1.0",
+  "created_on": "2026-12-14"
+}

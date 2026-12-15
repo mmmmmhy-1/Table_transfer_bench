@@ -1,0 +1,21 @@
+Create submission.xlsx from input.xlsx: a 2025 UK regional road-freight boundary profile for GB-registered heavy goods vehicles.
+
+Use the two published origin–destination schedules, goods lifted and goods moved, interpreting each schedule's stated row and column directions. Match observations by origin and destination geography codes. Keep all 15 published areas in the order shown in the goods-lifted schedule, including England, Great Britain and United Kingdom; their aggregate rows are separate reporting scopes, not additional disjoint regions.
+
+For each area, report its within-scope goods, outbound and inbound cross-boundary goods, and origin total. The diagonal is within-scope activity. Outbound is the area's published UK origin total less its diagonal; inbound is its published UK destination total less its diagonal. Use the published margins and aggregate diagonals rather than summing displayed regional estimates: the geography totals overlap and estimates are independently rounded. Apply these definitions separately to million tonnes and million tonne-kilometres.
+
+Calculate average haul in kilometres for within-scope, outbound and inbound activity by dividing the corresponding goods-moved measure by goods lifted. The million factors cancel. Keep an undefined ratio genuinely blank when the denominator is zero; retain genuine zero quantities as numeric zero.
+
+Also identify each area's largest disclosed external destination by goods lifted. Eligible destinations are the nine individual English regions, Wales, Scotland and Northern Ireland, excluding every destination inside the reporting area's scope. England, Great Britain and United Kingdom totals are never candidates. Consider only published numeric observations: do not replace [u] or [low] by zero or infer a numeric observation from a margin. Break equal-tonnage ties by ascending destination code. Report the selected code, its million tonnes, and its share of the area's outbound million tonnes. If there is no eligible numeric destination, leave all three fields genuinely blank. A zero outbound denominator also makes the share blank.
+
+Produce exactly one worksheet named Boundary freight and one table with 15 data rows and the following columns, in this order. Use three header rows. Merge each shared parent across its children, and merge a shorter leaf vertically through the remaining header rows:
+
+Area; Area code;
+Goods lifted (million tonnes) > Within scope, Cross-boundary > Outbound / Inbound, Origin total;
+Goods moved (million tonne-km) > Within scope, Cross-boundary > Outbound / Inbound, Origin total;
+Average haul (km) > Within scope, Cross-boundary > Outbound / Inbound;
+Largest disclosed external destination > Destination code, Goods lifted (million tonnes), Share of outbound (%).
+
+Use the labels above verbatim. Repeat the area and its code on every data row. Store quantities and ratios as numbers, not numeric text. Store shares as Excel fractions (0.25 represents 25%) and retain full calculation precision. Percentage display and two decimal places for average haul are recommended; display formats are not scored. Numeric constants and equivalent same-worksheet arithmetic formulas using +, -, *, /, %, SUM, ROUND, ABS, MIN or MAX are accepted; formula references must stay inside the report data. Undefined cells must be truly empty, not a dash, zero or formula returning empty text.
+
+The complete table may start at any cell. Preserve its header relationships, row order and column order. Fonts, borders and other ordinary styling are free. Do not add titles, footers, other tables, extra worksheets or hidden data.

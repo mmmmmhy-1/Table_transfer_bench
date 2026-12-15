@@ -1,0 +1,14 @@
+Prepare the fall 2017 enrollment age-distribution report from the student headcounts in input.xlsx. Save submission.xlsx with exactly one visible worksheet named "Age distribution" and one contiguous report table. Do not include the input count panels, other tables, or extra worksheets.
+
+Use the title "Enrollment age distribution, fall 2017" above the table. The left stub is "Attendance status and age of student". Arrange the columns in the following hierarchy and order:
+- Undergraduate: Total; Public (Total, 4-year, 2-year); Private nonprofit (Total, 4-year, 2-year); Private for-profit (Total, 4-year, 2-year).
+- Postbaccalaureate: Total, Public, Private nonprofit, Private for-profit. Do not invent an institution-level subdivision for this branch.
+Use three header rows. Merge each parent heading horizontally over its own children. A terminal heading on a shorter branch may be vertically merged through the unused header row or left over a blank header cell. Keep the stub distinct from the enrollment-level headings.
+
+The row groups, in order, are All students, Full-time, and Part-time. Begin each group with its named total row, followed by the known age categories in their source order. Age labels belong to their attendance group; do not repeat group names as an extra column. Exclude the Age unknown category from the displayed rows.
+
+Each body value is the percentage of students of that age among students with known age in the same attendance group and column category. All students combines the Full-time and Part-time headcounts. Each Total column combines the underlying eligible sectors. Compute pooled distributions from headcounts, not by averaging sector or attendance percentages. Exclude unknown-age students from every percentage denominator. A group total covers its known-age students.
+
+Report percentages on the 0–100 scale as numeric values, rounded to one decimal place using round-half-up, and display one decimal place without a percent sign. Use the literal text # for a strictly positive percentage that rounds to zero; a true zero remains numeric zero. Numeric results or formulas using arithmetic, parentheses, SUM, MIN, MAX, ABS, ROUND, COUNT, or AVERAGE are acceptable. Formula references must stay within this report on the same worksheet; otherwise provide the evaluated numeric results.
+
+Place these notes below the table: "Percent of students with known age; students whose age is unknown are excluded.", "# Rounds to zero.", and "Detail may not sum to totals because of rounding." Keep all report rows and columns visible. The table may start anywhere on the sheet; fonts, colors, borders, and decorative title/note merges are optional.

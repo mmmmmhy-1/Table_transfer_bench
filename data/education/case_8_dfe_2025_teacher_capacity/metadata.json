@@ -1,0 +1,356 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_DFE2025_TEACHER_CAPACITY_008",
+  "case_number": 8,
+  "case_slug": "case_8_dfe_2025_teacher_capacity",
+  "case_relative_path": "data/education/case_8_dfe_2025_teacher_capacity",
+  "case_version": "1.0",
+  "domain": "education",
+  "source_family_id": "DfE_SchoolWorkforce_Size_2025",
+  "title": "England qualified-teacher capacity and classroom support, 2025/26",
+  "source": {
+    "source_dataset": "Department for Education — Size of the school workforce",
+    "source_instance": "National records, time_period 202526; all 20 establishment_type_group populations; 14 selected indicators",
+    "source_filename": "official_workforce.csv",
+    "source_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/47006239-5f46-4c97-8ae0-38fd288d1c1e",
+    "download_url": "https://explore-education-statistics.service.gov.uk/data-catalogue/data-set/47006239-5f46-4c97-8ae0-38fd288d1c1e/csv",
+    "resolved_download_url": "https://content.explore-education-statistics.service.gov.uk/api/data-set-files/47006239-5f46-4c97-8ae0-38fd288d1c1e/download",
+    "source_type": "real_benchmark_derived",
+    "license": "Open Government Licence v3.0",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "license_evidence": "Dataset landing page JSON-LD license field and GOV.UK footer both specify OGL v3.0.",
+    "attribution": "Contains Department for Education public sector information licensed under the Open Government Licence v3.0.",
+    "published_date": "2026-06-04",
+    "dataset_updated_date": "2026-07-09",
+    "retrieved_date": "2026-12-14",
+    "source_sha256": "064d40ace56bc4402bdb74def5da35d4a36a54ae2b10909f8853309a061c25dc",
+    "source_size_bytes": 20914823,
+    "source_data_records": 43595,
+    "selected_records": 20,
+    "selected_observations": 280,
+    "official_source_byte_identity_verified": true,
+    "selected_source_columns": [
+      "hc_all_teachers",
+      "fte_all_teachers",
+      "hc_ft_all_teachers",
+      "fte_ft_all_teachers",
+      "hc_pt_all_teachers",
+      "fte_pt_all_teachers",
+      "hc_all_teachers_without_qts",
+      "fte_all_teachers_without_qts",
+      "hc_ft_all_teachers_without_qts",
+      "fte_ft_all_teachers_without_qts",
+      "hc_pt_all_teachers_without_qts",
+      "fte_pt_all_teachers_without_qts",
+      "hc_teaching_assistants",
+      "fte_teaching_assistants"
+    ],
+    "selected_excerpt_sha256": "a12533c03ca0c84548b0c69f3ef7b6508ed3113ad7a12fc3cd8368e2afb7c9ff",
+    "selected_excerpt_location": "verify_reference.py: SNAPSHOT (source strings, CSV record indices, source group names, input row paths)",
+    "methodology_url": "https://explore-education-statistics.service.gov.uk/methodology/school-workforce-in-england",
+    "modifications": [
+      "Select all National 2025/26 records and 14 actual published workforce indicators from the official CSV.",
+      "Decompose published school-group names into Phase / Governance / School group; exact original names and values are retained in the verifier snapshot.",
+      "Represent actual source measure dimensions with four-level merged column headers and three row-label columns.",
+      "Preserve source order, all numeric observations, overlapping aggregates, and independently rounded published totals. No synthetic populations, values, years, or missing markers are added.",
+      "Derive the specified qualified-capacity measures and support ratios; present a single compact hierarchical output report."
+    ],
+    "source_table_id": "National records, time_period 202526; all 20 establishment_type_group populations; 14 selected indicators"
+  },
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "primary_operation": "OP2",
+  "operation_nodes": [
+    {
+      "id": "capacity_metrics",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Qualified FTE/headcount, population-specific shares and staffing ratios",
+      "semantic_contract": {
+        "precondition": "Source values resolved by complete row path and complete role/qualification/pattern/measure column path.",
+        "semantic_effect": "Derive qualified capacity by matching subset subtraction and calculate population-specific ratios at the existing 20-record grain.",
+        "invariant": "Published population totals and all row identities remain intact; headcount and FTE denominators are not interchangeable.",
+        "postcondition": "All 260 output numeric cells agree with independent exact arithmetic on the official source excerpt."
+      }
+    },
+    {
+      "id": "capacity_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Reconstruct the new qualified-capacity and support-ratio header paths",
+      "semantic_contract": {
+        "precondition": "Declared target paths and the complete source population hierarchy.",
+        "semantic_effect": "Encode the new Qualified, qualification-share, part-time-share and support-ratio branches using valid four-level merged headers.",
+        "invariant": "Equal child labels under different parents remain distinct; retain all source population paths in their original order.",
+        "postcondition": "Exactly one 20-row report has the specified 16 column paths and semantic header/body merges, up to translation."
+      }
+    }
+  ],
+  "dependency_edges": [],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "source_verified_candidate_pending_human_review_and_isolated_agent_trial",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "difficulty": "L4",
+  "difficulty_rationale": "Two genuine operation classes occur with four-level semantic column paths and three row-label levels. L4 follows the complex-structure/multiple-operation branch of V2.2; this is a provisional design label, not an empirically established difficulty ordering.",
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Workforce source",
+    "data_rows": 20,
+    "columns": 17,
+    "used_rows": 31,
+    "used_columns": 17,
+    "column_header_depth": 4,
+    "row_header_depth": 3,
+    "merged_region_count": 27,
+    "numeric_cells": 280,
+    "text_cells": 36,
+    "blank_cells": 24,
+    "nonempty_cells": 349,
+    "stats_scope": "numeric/text/blank counts are physical body cells; merged covered cells are blank",
+    "file_size_bytes": 7944
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Teacher capacity",
+    "data_rows": 20,
+    "columns": 16,
+    "used_rows": 24,
+    "used_columns": 16,
+    "column_header_depth": 4,
+    "row_header_depth": 3,
+    "merged_region_count": 21,
+    "numeric_cells": 260,
+    "text_cells": 36,
+    "blank_cells": 24,
+    "nonempty_cells": 325,
+    "stats_scope": "numeric/text/blank counts are physical body cells; merged covered cells are blank",
+    "file_size_bytes": 8632,
+    "formula_count": 80
+  },
+  "rules": {
+    "rounding": "No intermediate or stored answer rounding; display formatting only.",
+    "numeric_tolerance": {
+      "absolute": 1e-08,
+      "relative": 0
+    },
+    "shares": "Store numeric fractions, not percentage-point values.",
+    "published_totals": "Use published all-working-pattern values. Do not substitute sums of independently rounded components or overlapping school groups.",
+    "support_headcount": "Preserve DfE support-staff contract counts; do not assert unique-person denominators.",
+    "color_evaluated": false,
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "allow_extra_blocks": false,
+      "sheets": [
+        {
+          "name": "Teacher capacity",
+          "blocks": [
+            {
+              "block_id": "teacher_capacity",
+              "header_depth": 4,
+              "key_columns": [
+                "Phase",
+                "Governance",
+                "School group"
+              ],
+              "grain": "one published national school-group population in 2025/26",
+              "row_order": "source order, including all overlapping published aggregates",
+              "height": 24,
+              "width": 16,
+              "expected_rows": 20,
+              "header_paths": [
+                [
+                  "Phase"
+                ],
+                [
+                  "Governance"
+                ],
+                [
+                  "School group"
+                ],
+                [
+                  "Teachers",
+                  "Qualified",
+                  "All working patterns",
+                  "FTE"
+                ],
+                [
+                  "Teachers",
+                  "Qualified",
+                  "Full-time",
+                  "FTE"
+                ],
+                [
+                  "Teachers",
+                  "Qualified",
+                  "Part-time",
+                  "FTE"
+                ],
+                [
+                  "Teachers",
+                  "Qualified",
+                  "Part-time",
+                  "Headcount"
+                ],
+                [
+                  "Teachers",
+                  "Qualified",
+                  "Part-time",
+                  "FTE / headcount"
+                ],
+                [
+                  "Teachers",
+                  "Without QTS",
+                  "All working patterns",
+                  "FTE"
+                ],
+                [
+                  "Teachers",
+                  "Without QTS",
+                  "Share of all teachers",
+                  "FTE"
+                ],
+                [
+                  "Teachers",
+                  "All qualifications",
+                  "Part-time share",
+                  "Headcount"
+                ],
+                [
+                  "Teachers",
+                  "All qualifications",
+                  "Part-time share",
+                  "FTE"
+                ],
+                [
+                  "Teaching assistants",
+                  "All working patterns",
+                  "FTE"
+                ],
+                [
+                  "Teaching assistants",
+                  "All working patterns",
+                  "Headcount"
+                ],
+                [
+                  "Teaching assistants",
+                  "All working patterns",
+                  "FTE / headcount"
+                ],
+                [
+                  "Teaching assistants",
+                  "Support ratio",
+                  "FTE per 100 qualified teacher FTE"
+                ]
+              ],
+              "reference_start_row": 1,
+              "reference_start_column": 1,
+              "merge_policy": "adjacent equal column prefixes and vertical leaf extension; body Phase and Governance within full parent path"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "composition_review": {
+    "dependency_type": "parallel",
+    "dependency_rationales": [],
+    "parallel_operations": [
+      [
+        "capacity_metrics",
+        "capacity_hierarchy"
+      ]
+    ],
+    "ordering_constraints": [
+      "Data rows retain source order. This is a presentation requirement, not a semantic dependency edge."
+    ],
+    "rationale": "The target grouping can be constructed from declared paths without calculating staffing values, and arithmetic can be performed without materializing the output hierarchy.",
+    "checkpoint_review": {
+      "status": "not_materialized",
+      "checkpoints": [],
+      "rationale": "The final single report already exposes every derived quantity. Independent source arithmetic verifies all numeric cells; no separate intermediate workbook adds useful coverage to this compact case."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "not_materialized",
+      "rationale": "Arithmetic and hierarchy could be isolated for future study; no diagnostic artifacts or Agent trial are claimed in this eight-file candidate."
+    },
+    "human_review_status": "pending_maintainer_review"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "entry_point": "evaluate.py:evaluate",
+    "return_contract": "dict with integer hard_task_success, score, errors",
+    "numeric_abs_tol": 1e-08,
+    "numeric_rel_tol": 0,
+    "expected_source": "Re-read pinned input.xlsx using complete expanded header and row paths; Decimal arithmetic; gold_output.xlsx is never an evaluator oracle.",
+    "formula_support": "Constants, bounded valid same-sheet + - * / % parentheses, SUM/ROUND/ABS/MIN/MAX. Stale numeric caches, invalid Excel spelling, external references, text numbers and booleans are rejected.",
+    "structural_policy": "Exactly one visible worksheet and no additional worksheets; no extra populated content; translation permitted; semantic merges required; cosmetic styles and unused styled extents ignored.",
+    "reference_gold_success": 1,
+    "regression_tests_entry": "python verify_reference.py --check-evaluator",
+    "regression_tests_passed": 33,
+    "independent_source_observations_verified": 280,
+    "independent_output_numeric_cells_verified": 260,
+    "real_agent_trial_status": "not_run"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "args": [
+      "--check-evaluator"
+    ],
+    "scope": "Independent ZIP/XML input and Gold parsing; exact source strings with CSV row indices; integer-hundredths/Fraction arithmetic verifies all 280 source observations and 260 output numeric cells, plus paths/merges; optional exact official CSV reconciliation and evaluator adversarial regression checks."
+  },
+  "integration": {
+    "package_workbook_sha256": {
+      "input.xlsx": "2a14b3cb83874f5522d05fa253f0c4dc06a046a213c44f0291c3da7412c8960e",
+      "gold_output.xlsx": "cdc7ed81f76ab995fffb1a97632da73aef3176a8331d9823be9dd51a578945dd"
+    },
+    "standards_revision": "benchmark_standard_v2.2_zh; explicit gold_verification case_verifier",
+    "package_files": [
+      "input.xlsx",
+      "gold_output.xlsx",
+      "instruction.txt",
+      "instruction_guided.txt",
+      "evaluate.py",
+      "metadata.json",
+      "README.md",
+      "verify_reference.py"
+    ],
+    "repository_validation_status": "passed_without_docker",
+    "input_gold_generated_with": "OpenAI Artifact Tool; evaluated independently with openpyxl and ZIP/XML readers",
+    "repository_base_branch": "candidates",
+    "repository_base_revision": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+    "repository_validation": {
+      "repository": "https://github.com/mmmmmhy-1/Table_transfer_bench",
+      "base_branch": "candidates",
+      "base_revision": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+      "catalog_case_count": 44,
+      "command": "python scripts/check_cases.py --without-docker",
+      "result": "PASS",
+      "gold_cases_passed": 44,
+      "unit_tests_passed": 44,
+      "unit_tests_skipped": 1,
+      "docker_integration": "not_run",
+      "remote_repository_modified": false
+    }
+  },
+  "publication_policy": "Public example with disclosed Gold. Keep this source family within the example split. Human review and real Agent trials remain pending."
+}

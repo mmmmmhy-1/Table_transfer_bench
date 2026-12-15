@@ -1,0 +1,30 @@
+Input location hints
+The Workforce source worksheet contains a single table. Its four header rows occupy A4:Q7, and its 20 school-group records occupy A8:Q27. Columns A:C encode Phase, Governance and School group using merged parent labels. Columns D:O contain Teachers, separated by qualification scope, working pattern, then Headcount/FTE; columns P:Q contain Teaching assistants. Definitions and aggregation cautions are below the table.
+
+Create submission.xlsx from input.xlsx for an England school-workforce planning review. Produce exactly one worksheet named Teacher capacity, containing one continuous report with the 20 school-group records in source order. Retain all published aggregate rows and the centrally employed row. Each row is identified by the complete Phase / Governance / School group path.
+
+Calculate qualified-teacher capacity as the matching All qualifications value minus Without QTS. Do this separately for all-working-pattern FTE, full-time FTE, part-time FTE, and part-time headcount. Calculate qualified part-time FTE per headcount using those derived part-time quantities. Retain published all-working-pattern estimates for aggregate measures: do not replace them by sums of working-pattern components or sums of overlapping school-group rows.
+
+Also report Without QTS FTE and its share of all-teacher FTE; the part-time share of all-teacher headcount and the part-time share of all-teacher FTE; teaching-assistant FTE, headcount, and FTE per headcount; and teaching-assistant FTE per 100 qualified-teacher FTE. Every numerator and denominator must refer to the same full row path. Teaching-assistant headcount retains the source's contract-count definition.
+
+Use these column paths, in this exact left-to-right order. A slash separates hierarchy levels; quoted labels containing a slash are single labels:
+1. Phase
+2. Governance
+3. School group
+4. Teachers / Qualified / All working patterns / FTE
+5. Teachers / Qualified / Full-time / FTE
+6. Teachers / Qualified / Part-time / FTE
+7. Teachers / Qualified / Part-time / Headcount
+8. Teachers / Qualified / Part-time / "FTE / headcount"
+9. Teachers / Without QTS / All working patterns / FTE
+10. Teachers / Without QTS / Share of all teachers / FTE
+11. Teachers / All qualifications / Part-time share / Headcount
+12. Teachers / All qualifications / Part-time share / FTE
+13. Teaching assistants / All working patterns / FTE
+14. Teaching assistants / All working patterns / Headcount
+15. Teaching assistants / All working patterns / "FTE / headcount"
+16. Teaching assistants / Support ratio / FTE per 100 qualified teacher FTE
+
+Build a four-row header. Merge adjacent equal parent labels only within their common parent path. When a path ends early, merge its leaf vertically through the remaining header rows. In the body, vertically merge consecutive identical Phase labels, and consecutive identical Governance labels only within the same Phase; do not merge School group or numeric cells. Keep all data rows and columns visible. The whole report may begin at any cell, with no additional populated content anywhere in the workbook.
+
+All calculated and retained measures must remain numeric. Store shares as fractions, for example 0.25 for 25%, and retain full calculation precision. Display formats can show percentages and sensible decimal places without rounding stored answers. Numeric constants and valid same-sheet arithmetic formulas are accepted; supported functions are SUM, ROUND, ABS, MIN and MAX. Formula references must stay inside this report's numeric data. No external links or other worksheets are needed. Font, fill, borders, column widths and exact starting cell are not scored.

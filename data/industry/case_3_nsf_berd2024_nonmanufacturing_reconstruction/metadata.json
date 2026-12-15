@@ -1,0 +1,317 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_NSF_BERD2024_T42_OP5_OP6_OP7_003",
+  "case_number": 3,
+  "case_slug": "case_3_nsf_berd2024_nonmanufacturing_reconstruction",
+  "case_relative_path": "data/industry/case_3_nsf_berd2024_nonmanufacturing_reconstruction",
+  "title": "Reconstruct the official BERD 2024 nonmanufacturing funding report",
+  "domain": "industry",
+  "category": "industry",
+  "source_family_id": "NCSES_BERD_2024",
+  "source_id": "NSF27300_Table42_Nonmanufacturing",
+  "source": {
+    "source_dataset": "Business Enterprise Research and Development (BERD) Survey 2024",
+    "source_instance": "NSF 27-300, Table 42, continuous Nonmanufacturing industries section",
+    "source_table_id": "Table 42: Domestic R&D performance, by source of funds, performer, industry, and company size: 2024",
+    "source_filename": "nsf27300-tab042.xlsx",
+    "source_url": "https://ncses.nsf.gov/pubs/nsf27300/assets/data-tables/tables/nsf27300-tab042.xlsx",
+    "dataset_url": "https://ncses.nsf.gov/surveys/business-enterprise-research-development/2024",
+    "source_pdf_url": "https://ncses.nsf.gov/pubs/nsf27300/assets/data-tables/tables/nsf27300-tab042.pdf",
+    "source_sha256": "b1acb7f6c6c4a461af5ccd1d243d37d9f6402cf5185c532bea1389f152ed1477",
+    "source_pdf_sha256": "bf321c1f181f935297f31d01e09f3c95d293df2ac9564c88014b596986611a47",
+    "source_type": "official_report_reverse_designed_input",
+    "source_domain": "industry",
+    "retrieved_date": "2026-12-15",
+    "license": "U.S. federal statistical facts; NSF government-produced web-content reuse policy applies.",
+    "license_url": "https://www.nsf.gov/policies/digital",
+    "official_source_byte_identity_verified": true,
+    "source_sheet": "Table 42",
+    "source_header_range": "A4:R6",
+    "source_body_range": "A52:R79",
+    "verification_note": "Official XLSX and PDF were downloaded directly. The offline verifier contains an independently extracted factual appendix with original SHA-256. Source facts were frozen before input or Gold authoring.",
+    "modifications": [
+      "Select the complete continuous Nonmanufacturing industries section; do not combine disjoint source sections.",
+      "Design a compact input account matrix by multiplying every published numeric million-dollar amount by 1000, with no added statistical precision.",
+      "Move source industry labels, parent links and sibling order into an independently sorted directory; use explicit industry keys.",
+      "Encode account identities and provide a dimension register without output cell addresses or a completed target layout.",
+      "Move the sparse i/r qualifiers to a separate register keyed by industry and account; keep D and * in their estimate slots.",
+      "Gold restores the original unequal-depth three-row column header, source row tree, values, symbols and adjacent qualifier positions.",
+      "Normalize NAICS codes to textual identifiers and blank source qualifier slots to genuine blank cells; remove source pagination and colors."
+    ]
+  },
+  "primary_operation": "OP7",
+  "operations": [
+    "OP5",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "normalize_units",
+      "operation": "OP5",
+      "subtype": "N3",
+      "target": "Restore the monetary attribute from thousands to millions of U.S. dollars.",
+      "semantic_contract": {
+        "precondition": "Numeric input monetary values carry a declared thousand-dollar unit.",
+        "semantic_effect": "Restore the monetary attribute from thousands to millions of U.S. dollars.",
+        "invariant": "Keep monetary identity, all D/* markers and all published independent totals.",
+        "postcondition": "Numeric values are divided by 1000, without new rounding or total recomputation."
+      }
+    },
+    {
+      "id": "attach_industry_identity",
+      "operation": "OP6",
+      "subtype": "J1",
+      "target": "Associate each matrix industry with its published label and parent path.",
+      "semantic_contract": {
+        "precondition": "Independent amount and directory records share a unique industry key.",
+        "semantic_effect": "Associate each matrix industry with its published label and parent path.",
+        "invariant": "Preserve one source amount record per industry; positional alignment is invalid.",
+        "postcondition": "Every amount record is assigned the correct published identity and directory relationship."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "amount_matrix",
+          "industry_directory"
+        ],
+        "output_tables": [
+          "classified_amounts"
+        ],
+        "keys": [
+          {
+            "left": "industry_key",
+            "right": "industry_key"
+          }
+        ],
+        "join_type": "left",
+        "cardinality": "one_to_one",
+        "duplicate_policy": "Reject duplicate identities; never resolve them by row position.",
+        "null_policy": "Industry and account join keys cannot be null.",
+        "order_policy": "Input row order has no join meaning.",
+        "unmatched_policy": "All amount keys must match one directory record; reject extra or missing keys."
+      }
+    },
+    {
+      "id": "attach_publication_qualifiers",
+      "operation": "OP6",
+      "subtype": "J4",
+      "target": "Associate sparse quality flags with the correct industry-account estimates.",
+      "semantic_contract": {
+        "precondition": "The amount matrix identifies industry/account observations; quality records use the same composite identity.",
+        "semantic_effect": "Associate sparse quality flags with the correct industry-account estimates.",
+        "invariant": "A missing qualifier remains blank; i/r never replaces a numeric value, D or *.",
+        "postcondition": "Every recorded qualifier is attached once to its own adjacent value slot."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "amount_observations",
+          "quality_register"
+        ],
+        "output_tables": [
+          "qualified_amounts"
+        ],
+        "keys": [
+          {
+            "left": "industry_key",
+            "right": "industry_key"
+          },
+          {
+            "left": "account_code",
+            "right": "account_code"
+          }
+        ],
+        "join_type": "left",
+        "cardinality": "one_to_one",
+        "duplicate_policy": "Reject duplicate identities; never resolve them by row position.",
+        "null_policy": "Industry and account join keys cannot be null.",
+        "order_policy": "Input row order has no join meaning.",
+        "unmatched_policy": "Amounts without a quality record get a blank quality slot; any unused quality key is an error."
+      }
+    },
+    {
+      "id": "rebuild_publication_hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Reconstruct the source publication column tree and industry row tree.",
+      "semantic_contract": {
+        "precondition": "Account dimension meanings and correctly classified industry identities are available.",
+        "semantic_effect": "Reconstruct the source publication column tree and industry row tree.",
+        "invariant": "Preserve account membership, original published order within each subtree and all supplied aggregate rows.",
+        "postcondition": "One report has the correct unequal-depth three-row column hierarchy and four-level industry tree."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "attach_industry_identity",
+      "rebuild_publication_hierarchy"
+    ]
+  ],
+  "structure_tags": [
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_notes": "Three true operation families, two distinct key-association contracts, genuine source column/row trees and marker/qualifier semantics. The input is intentionally compact and relational; output depth comes from the official source. No empirical difficulty or trial success is claimed.",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_source_verified",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "input_table_stats": {
+    "num_sheets": 2,
+    "logical_table_count": 4,
+    "amount_rows": 28,
+    "amount_columns": 8,
+    "industry_directory_rows": 28,
+    "account_register_rows": 8,
+    "quality_register_rows": 17,
+    "published_observations": 224,
+    "numeric_cells_in_amounts": 180,
+    "marker_cells_in_amounts": 44,
+    "actual_row_order_matches_between_matrix_and_directory": 2,
+    "maximum_semantic_column_header_depth": 1,
+    "structure_evidence": "Reference contains a directory and two independently keyed registers at different positions; these are separate logical tables, not a merged decorative title."
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 31,
+    "used_columns": 18,
+    "header_rows": 3,
+    "total_data_rows": 28,
+    "logical_estimate_columns": 8,
+    "qualifier_columns": 8,
+    "identifier_columns": 2,
+    "maximum_column_header_depth": 3,
+    "maximum_row_header_depth": 4,
+    "merged_region_count": 13,
+    "numeric_cells": 180,
+    "text_cells": 117,
+    "blank_cells": 207,
+    "true_zero_cells": 26,
+    "withheld_markers": 39,
+    "below_threshold_markers": 5,
+    "imputation_flags": 15,
+    "high_rse_flags": 2,
+    "count_scope": "Data body only; text includes 56 identifiers, 44 estimate markers and 17 quality flags."
+  },
+  "header_merges_input": [],
+  "header_merges_gold": [
+    "A1:A3",
+    "B1:B3",
+    "C1:H2",
+    "I1:R1",
+    "I2:J3",
+    "K2:L3",
+    "M2:R2",
+    "C3:D3",
+    "E3:F3",
+    "G3:H3",
+    "M3:N3",
+    "O3:P3",
+    "Q3:R3"
+  ],
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "single_worksheet": true,
+      "sheet_name": "Domestic R&D",
+      "blocks": [
+        {
+          "name": "nonmanufacturing_report",
+          "record_grain": "published industry group",
+          "header_rows": 3,
+          "semantic_merge_count": 13
+        }
+      ],
+      "row_hierarchy": "Depth-first traversal of parent links, local sibling order; one indent level or two leading spaces per generation.",
+      "qualifier_cells": "Adjacent distinct columns; absence is a genuine empty cell."
+    },
+    "units": "Input thousands of U.S. dollars; output millions, numeric divide by 1000.",
+    "published_totals": "Copy normalized independent totals; never sum rounded/withheld detail.",
+    "marker_policy": "D and * are preserved text; * is less than $500,000, not exact zero.",
+    "quality_policy": "i/r are sparse qualifiers joined by industry and account; missing means blank, not a placeholder.",
+    "styles": "Cosmetic choices and block translation are ignored. Semantic merges and indentation are checked."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "attach_industry_identity",
+        "to": "rebuild_publication_hierarchy",
+        "reason": "Each amount row must acquire the correct published parent path before it can be assigned to the target industry tree; a direct keyed construction also satisfies this semantic association."
+      }
+    ],
+    "parallel_operations": [
+      "normalize_units",
+      "attach_publication_qualifiers"
+    ],
+    "ordering_constraints": [
+      "Published sibling order governs output order, not a mandatory code execution sequence."
+    ],
+    "checkpoint_review": {
+      "status": "not_packaged",
+      "checkpoints": [],
+      "rationale": "The requested minimal package omits intermediate workbooks; the case verifier checks all source facts offline."
+    },
+    "diagnostic_review": {
+      "status": "not_packaged",
+      "suitable": true,
+      "rationale": "Association and unit-normalization diagnostics are possible but are not included in this eight-file candidate."
+    },
+    "human_review_status": "pending"
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "entrypoint": "evaluate.py",
+    "callable": "evaluate(path)",
+    "submission_filename": "submission.xlsx",
+    "return_type": "dict",
+    "checker_version": "berd_reverse_v1",
+    "reference_gold_success": 1,
+    "numeric_tolerance_abs": 1e-08,
+    "numeric_tolerance_rel": 0,
+    "expected_source": "Pinned input matrix, directory, dimension register and sparse quality register; Gold is not read.",
+    "formula_support": "Self-contained bounded arithmetic and selected standard aggregates; external references, stale caches, cycles, errors and nonnumeric substitutions rejected.",
+    "numeric_display_policy": "General or ordinary whole-number formats, allowing color sections/accounting padding. Percent, scaled, date, scientific, conditional and hidden-value formats are rejected.",
+    "independent_source_check": "verify_reference.py uses separately frozen official facts; no import of evaluate.py.",
+    "single_agent_first_submission_passed": null,
+    "real_agent_trial_status": "not_run"
+  },
+  "integration": {
+    "repository_branch": "candidates",
+    "reviewed_repository_commit": "8af15fd76e86ea02b7226f3c60e1a57cde238a37",
+    "artifact_sha256": {
+      "input.xlsx": "188a742d4333a5bea6b6ffd0994ec2f9903166029e8143410ca9747256b8347d",
+      "gold_output.xlsx": "cf8277ef9915ddf2d3d4a44a85744a97fdc8d5de696b75aad9a3e6d26b5708e2"
+    },
+    "case_files": [
+      "input.xlsx",
+      "gold_output.xlsx",
+      "instruction.txt",
+      "instruction_guided.txt",
+      "evaluate.py",
+      "metadata.json",
+      "README.md",
+      "verify_reference.py"
+    ],
+    "standalone_runtime": "Python 3.10+; openpyxl>=3.1,<4",
+    "archive_exemption_used": false
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Offline independent source-fact checks of all 224 monetary cells, 17 qualifiers, 207 blank qualifier slots, NAICS labels, the original header and industry tree. Also verify input/Gold hashes and Guided exact-suffix contract."
+  }
+}
