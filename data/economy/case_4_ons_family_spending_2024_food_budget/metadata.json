@@ -103,10 +103,10 @@
     "file_sha256": {
       "input.xlsx": "a55d048606763c2a876753c30d001ab90b728fcdd243135186f6f3feb7f20f1f",
       "gold_output.xlsx": "0fae2d478ee923c089234eea3ec61a280a9a5b5be4c29260aca7888702c8583b",
-      "instruction.txt": "c86ffb0858173696949e19d282d1ad97c03b9537e9010576c91eb1ef522ad3f3",
-      "instruction_guided.txt": "92b7537c2288d3b6b6bf7a77260f037368efae9068bfe46de1f6b410a3fa7f5f",
-      "evaluate.py": "2a0e33990ccf38987076ae9f17243750767e09285f794f71015ac3069adc059b",
-      "verify_reference.py": "df3d0cea5e19303580eb50e41d81038ef7905ea472640314dd41ebb6dc06b4be"
+      "instruction.txt": "016d1a474854a774cdd63984708a097818944f5c602f9bcf5b4fddda527ed225",
+      "instruction_guided.txt": "4f587fe52d5566c747e33888f1a057212ee94a00bb0397c5534a534a85a0ea54",
+      "evaluate.py": "0148046755a6fe5d4c06b410c1f30ca0d8003c1c91571bc7c8a45180a2413a17",
+      "verify_reference.py": "dc56b40eaf3682da08c8b7acc5a31626f343a30e38ba9eaec4815f6b9b48cb1e"
     }
   },
   "case_revision": "V2.1",
@@ -174,6 +174,7 @@
   "gold_verification": {
     "method": "case_verifier",
     "script": "verify_reference.py",
+    "args": ["--check-evaluator"],
     "scope": "Recalculate all subgroup ranks, shares and signed differences from the packaged input."
   }
 }

@@ -165,10 +165,10 @@
     "file_sha256": {
       "input.xlsx": "53e8e429c628ec7b6908aacaf51dedf004b863bde0692816e44803d39e76051c",
       "gold_output.xlsx": "9d3c50d66d6cb924123d5d73303f4a8dd0cfabb66063227801c5ede064c89926",
-      "instruction.txt": "92c52c8e108f59c1f9c2472257590118042aee35477b0dc2b2a754cca464375e",
-      "instruction_guided.txt": "13519000bba25b5843d3b4df7f48fd113901003fa78953f82133e5b5aea78ef2",
-      "evaluate.py": "c263abcb65c8e76ef5fc5d4610fb9f6f61fb653f4bc0521f6bb08a21631cd449",
-      "verify_reference.py": "4b7b30b78a60478e282782c6c61dd6f5d3a4157fd8e0b27265b64e9e5d2fda66",
+      "instruction.txt": "892051df752d472e6e99aa3412548b01eb09c828754b0cc2d2ed50d368b3f22e",
+      "instruction_guided.txt": "47bf2e82e02d33289d4e89e58083d204ea69378e4836ed60334e6b288b8e17c8",
+      "evaluate.py": "c92e7548cca9ef347aad9c206caf2b6139e3a12733e1306e1e1ece317356452f",
+      "verify_reference.py": "853f7498cfff670dd20b897d2a359cc14341f13eae493e087c9aeeb0d5cff65b",
       "README.md": "78a1a7f63fc1d4d1d7dab814f68db827dfb59ac0ec119de791444be09a5d0109"
     },
     "parent_revision": "V2",

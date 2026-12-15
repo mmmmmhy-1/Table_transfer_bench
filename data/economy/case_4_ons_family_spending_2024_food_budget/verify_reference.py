@@ -102,5 +102,54 @@ def main():
     print(json.dumps({"top3_in_rank_order":top,"selected_records":len(records),"gold_verified":True},indent=2))
 
 
-if __name__=="__main__":
+def verify_formula_regressions():
+    from tempfile import TemporaryDirectory
+    from evaluate import evaluate
+
+    examples = (("=(G5-E5)*100", 1),
+                ("=('Budget comparison'!$G5-'Budget comparison'!E$5)*100", 1),
+                ("=(G5-E5)*100 # manually checked", 0),
+                ("=H5", 0), ("=1/0", 0))
+    with TemporaryDirectory() as temporary:
+        submission = Path(temporary) / "formula.xlsx"
+        for formula, expected in examples:
+            book = load_workbook(HERE / "gold_output.xlsx")
+            book.active["H5"] = formula
+            book.save(submission)
+            book.close()
+            result = evaluate(submission)
+            if result["hard_task_success"] != expected:
+                raise AssertionError((formula, result))
+
+
+def verify_visibility():
+    from tempfile import TemporaryDirectory
+    from evaluate import evaluate
+
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary) / "visibility.xlsx"
+        for mode, expected in (("row", 0), ("group", 0), ("margin", 1)):
+            book = load_workbook(HERE / "gold_output.xlsx")
+            sheet = book.active
+            if mode == "row":
+                sheet.row_dimensions[5].hidden = True
+            elif mode == "group":
+                sheet.column_dimensions.group("F", "H", hidden=True)
+            else:
+                sheet.column_dimensions["Z"].hidden = True
+            book.save(path)
+            book.close()
+            result = evaluate(path)
+            if result["hard_task_success"] != expected:
+                raise AssertionError((mode, result))
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--check-evaluator", action="store_true")
+    args = parser.parse_args()
     main()
+    if args.check_evaluator:
+        verify_formula_regressions()
+        verify_visibility()

@@ -103,6 +103,28 @@ def verify_formula_regressions():
             print(f"{formula}: {expected}")
 
 
+def verify_visibility():
+    from tempfile import TemporaryDirectory
+    from evaluate import evaluate
+
+    with TemporaryDirectory() as temporary:
+        path = Path(temporary) / "visibility.xlsx"
+        for mode, expected in (("row", 0), ("group", 0), ("margin", 1)):
+            book = load_workbook(HERE / "gold_output.xlsx")
+            sheet = book.active
+            if mode == "row":
+                sheet.row_dimensions[2].hidden = True
+            elif mode == "group":
+                sheet.column_dimensions.group("F", "H", hidden=True)
+            else:
+                sheet.column_dimensions["Z"].hidden = True
+            book.save(path)
+            book.close()
+            result = evaluate(path)
+            if result["hard_task_success"] != expected:
+                raise AssertionError((mode, result))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("official", nargs="?", type=Path)
@@ -111,3 +133,4 @@ if __name__ == "__main__":
     main(args.official)
     if args.check_evaluator:
         verify_formula_regressions()
+        verify_visibility()

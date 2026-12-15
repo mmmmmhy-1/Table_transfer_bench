@@ -11,7 +11,7 @@ import sys
 
 from openpyxl import load_workbook
 from openpyxl.formula import Tokenizer
-from openpyxl.utils.cell import coordinate_to_tuple
+from openpyxl.utils.cell import coordinate_to_tuple, column_index_from_string
 
 HERE = Path(__file__).resolve().parent
 SHEET = "Occupation alerts"
@@ -162,6 +162,18 @@ def report_layout(rows):
     return display, merges
 
 
+def check_visibility(sheet, top, left, bottom, right):
+    for row in range(top, bottom + 1):
+        dim = sheet.row_dimensions.get(row)
+        if (dim is None and sheet.sheet_format.zeroHeight) or (
+                dim is not None and (dim.hidden or dim.height == 0)):
+            raise ValueError(f"Hidden report row {row}")
+    for dim in sheet.column_dimensions.values():
+        first = dim.min or column_index_from_string(dim.index)
+        if first <= right and (dim.max or first) >= left and (dim.hidden or dim.width == 0):
+            raise ValueError(f"Hidden report column {dim.index}")
+
+
 def evaluate(submission_path):
     errors = []
     try:
@@ -178,6 +190,7 @@ def evaluate(submission_path):
             raise ValueError("Expected one report with the specified headers")
         top, left = origins[0]
         bottom, right = top + len(rows), left + len(HEADERS) - 1
+        check_visibility(sheet, top, left, bottom, right)
         if any(not (top <= cell.row <= bottom and left <= cell.column <= right) for cell in filled):
             errors.append("Extra content outside the report")
         actual_merges = {

@@ -1,5 +1,6 @@
 """Path-aware scoring for the ONS subgroup comparison."""
-import ast
+from decimal import Decimal, ROUND_HALF_UP
+from openpyxl.formula import Tokenizer
 from fractions import Fraction
 import json
 import math
@@ -9,7 +10,7 @@ import re
 import sys
 
 from openpyxl import load_workbook
-from openpyxl.utils.cell import coordinate_to_tuple
+from openpyxl.utils.cell import coordinate_to_tuple, column_index_from_string
 
 HERE = Path(__file__).resolve().parent
 SHEET = "Budget comparison"
@@ -27,7 +28,15 @@ HEADER = {
     (2,3,2,4):"State pension", (2,5,2,6):"Other retired", (2,8,2,9):"One child", (2,10,2,11):"Two children",
     (2,7,3,7):"Other retired − State pension (pp)", (2,12,3,12):"Two children − One child (pp)",
 }
-OPS = {ast.Add:operator.add, ast.Sub:operator.sub, ast.Mult:operator.mul, ast.Div:operator.truediv}
+ARITHMETIC = {"+": operator.add, "-": operator.sub,
+              "*": operator.mul, "/": operator.truediv}
+PRECEDENCE = {"+": 1, "-": 1, "*": 2, "/": 2}
+REFERENCE = re.compile(
+    r"(?:(?:'" + re.escape(SHEET) + r"')!)?(\$?[A-Z]{1,3}\$?[1-9][0-9]{0,6})",
+    re.IGNORECASE,
+)
+
+
 PERCENT_COLS = (4,6,9,11)
 PP_COLS = (7,12)
 
@@ -140,6 +149,88 @@ def format_ok(code, value, point):
     return sign in ("","+")
 
 
+def candidate_value(sheet, cell, body, seen=frozenset()):
+    if cell.data_type != "f":
+        return cell.value
+    if cell.coordinate in seen or len(seen) >= 32 or len(cell.value) > 300:
+        raise ValueError(f"Invalid formula at {cell.coordinate}")
+    visited = seen | {cell.coordinate}
+    tokens = iter(token for token in Tokenizer(cell.value).items if token.type != "WHITE-SPACE")
+    current = next(tokens, None)
+
+    def consume(kind, subtype=None, literal=None):
+        nonlocal current
+        if (current is None or current.type != kind
+                or (subtype is not None and current.subtype != subtype)
+                or (literal is not None and current.value.upper() != literal)):
+            return None
+        token, current = current, next(tokens, None)
+        return token
+
+    def require(kind, subtype):
+        if not consume(kind, subtype):
+            raise ValueError(f"Invalid Excel formula at {cell.coordinate}")
+
+    def atom():
+        token = consume("OPERATOR-PREFIX")
+        if token and token.value in ("+", "-"):
+            value = atom()
+            return value if token.value == "+" else -value
+        if consume("PAREN", "OPEN"):
+            value = expression()
+            require("PAREN", "CLOSE")
+            return value
+        if consume("FUNC", "OPEN", "ROUND("):
+            number = expression()
+            require("SEP", "ARG")
+            places = expression()
+            require("FUNC", "CLOSE")
+            if not places.is_finite() or not -15 <= places <= 15:
+                raise ValueError(f"Unsupported ROUND precision at {cell.coordinate}")
+            quantum = Decimal(1).scaleb(-int(places))
+            return number.quantize(quantum, rounding=ROUND_HALF_UP)
+        token = consume("OPERAND")
+        if token and token.subtype == "NUMBER":
+            return Decimal(token.value)
+        if token and token.subtype == "RANGE":
+            ref = REFERENCE.fullmatch(token.value)
+            if ref:
+                row, col = coordinate_to_tuple(ref[1].replace("$", "").upper())
+                top, left, bottom, right = body
+                if top <= row <= bottom and left + 3 <= col <= right:
+                    value = candidate_value(sheet, sheet.cell(row, col), body, visited)
+                    if type(value) in (int, float, Decimal):
+                        return Decimal(str(value))
+        raise ValueError(f"Unsupported same-sheet numeric formula at {cell.coordinate}")
+
+    def expression(minimum=1):
+        value = atom()
+        while current is not None and current.type == "OPERATOR-INFIX":
+            precedence = PRECEDENCE.get(current.value, 0)
+            if precedence < minimum:
+                break
+            operation = consume("OPERATOR-INFIX").value
+            value = ARITHMETIC[operation](value, expression(precedence + 1))
+        return value
+
+    value = expression()
+    if current is not None:
+        raise ValueError(f"Unexpected Excel token in formula at {cell.coordinate}")
+    return value
+
+
+def check_visibility(sheet, top, left, bottom, right):
+    for row in range(top, bottom + 1):
+        dim = sheet.row_dimensions.get(row)
+        if (dim is None and sheet.sheet_format.zeroHeight) or (
+                dim is not None and (dim.hidden or dim.height == 0)):
+            raise ValueError(f"Hidden report row {row}")
+    for dim in sheet.column_dimensions.values():
+        first = dim.min or column_index_from_string(dim.index)
+        if first <= right and (dim.max or first) >= left and (dim.hidden or dim.width == 0):
+            raise ValueError(f"Hidden report column {dim.index}")
+
+
 def evaluate(submission):
     errors = []
     def finish():
@@ -162,6 +253,7 @@ def evaluate(submission):
             return finish()
         r,c = anchors[0].row,anchors[0].column
         last = r+3+len(expected)
+        check_visibility(w, r, c, last, c+12)
         rel_merges = {(m.min_row-r,m.min_col-c,m.max_row-r,m.max_col-c)
                        for m in w.merged_cells.ranges if m.min_row!=m.max_row or m.min_col!=m.max_col}
         required = set(HEADER)
@@ -183,31 +275,6 @@ def evaluate(submission):
         if w.freeze_panes!=w.cell(r+4,c+3).coordinate:
             errors.append("Expected freeze pane below headers and after item fields")
 
-        def value(x, stack=frozenset()):
-            if x.data_type!="f":
-                return x.value
-            if x.coordinate in stack or len(stack)>=32 or len(x.value)>300:
-                raise ValueError("Circular or oversized formula")
-            expression=x.value[1:].replace("$","").strip().upper()
-            expression=expression.replace("'BUDGET COMPARISON'!","")
-            current=stack|{x.coordinate}
-            def calc(n):
-                if isinstance(n,ast.Constant) and type(n.value) in (int,float):
-                    return n.value
-                if isinstance(n,ast.Name) and re.fullmatch(r"[A-Z]{1,3}[1-9][0-9]{0,6}",n.id):
-                    rr,cc=coordinate_to_tuple(n.id)
-                    if r+4<=rr<=last and c+3<=cc<=c+12:
-                        v=value(w.cell(rr,cc),current)
-                        if type(v) in (int,float):
-                            return v
-                    raise ValueError("Reference must be a numeric report cell")
-                if isinstance(n,ast.BinOp) and type(n.op) in OPS:
-                    return OPS[type(n.op)](calc(n.left),calc(n.right))
-                if isinstance(n,ast.UnaryOp) and isinstance(n.op,(ast.UAdd,ast.USub)):
-                    return calc(n.operand)*(-1 if isinstance(n.op,ast.USub) else 1)
-                raise ValueError("Only same-sheet arithmetic is supported")
-            return calc(ast.parse(expression,mode="eval").body)
-
         previous=None
         for i,row in enumerate(expected,4):
             for j,wanted in enumerate(row):
@@ -215,9 +282,9 @@ def evaluate(submission):
                 target=None if j==0 and wanted==previous else wanted
                 number=type(target) in (int,float,Fraction)
                 try:
-                    actual=value(x)
+                    actual=candidate_value(w, x, (r+4, c, last, c+12))
                     if number:
-                        ok=type(actual) in (int,float) and math.isclose(actual,float(target),rel_tol=0,abs_tol=1e-10)
+                        ok=type(actual) in (int,float,Decimal) and math.isclose(actual,float(target),rel_tol=0,abs_tol=1e-10)
                         if ok and j in (*PERCENT_COLS,*PP_COLS):
                             ok=format_ok(x.number_format,actual,j in PP_COLS)
                     else:
