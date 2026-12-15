@@ -961,6 +961,30 @@
       "path": "data/transport/case_2_dft_rfs0122_2025_boundary_freight",
       "source_dataset": "UK Department for Transport domestic road freight activity",
       "source_table_id": "RFS0122 2025, May 2026 release"
+    },
+    {
+      "case_id": "TTB_V2_2_ONS_SUBNATIONAL_TRADE_2023_OP2_OP3_OP6_OP7_005",
+      "case_number": 5,
+      "case_slug": "case_5_ons_subnational_trade_2023",
+      "domain": "economy",
+      "source_family_id": "ONS_Subnational_Trade_Timeseries",
+      "operations": [
+        "OP6",
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/economy/case_5_ons_subnational_trade_2023",
+      "source_dataset": "ONS Subnational trade time series, 2016–2023 edition",
+      "source_table_id": "2023 ITL1 all-industries observations from Tables 1, 2, 3, 8 and 9"
     }
   ]
 }

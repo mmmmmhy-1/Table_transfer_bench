@@ -1,0 +1,13 @@
+Which markets drive the 2023 trade balance across UK regions, and how much of Worldwide imports is not covered by published partner figures? Use both accounts in input.xlsx, matched one-to-one by ITL code. Report current-price £ million for all industries.
+
+Create submission.xlsx with one visible sheet named Regional trade reconciliation. Place one continuous table anywhere, with three header rows and six data rows. Keep all report rows and columns visible. No extra content. Use these first two headings, each merged vertically across all three rows: Scope, Coverage (£m). In order, use these Scope groups and Coverage labels:
+- Allocated: England (nine English regions), Great Britain (England plus Wales and Scotland), All allocated (Great Britain plus Northern Ireland).
+- Unallocated: Unknown, Extra regio.
+- Combined: All areas (all 14 source codes once).
+Use just the names before the parentheses. Merge each repeated Scope vertically. These are overlapping views. Never add a subtotal to its own members.
+
+Next use EU then Non-EU as top headers. Under each show Goods then Services, each with Exports then Imports, followed by a Balance column spanning the two lower header rows. Balance is total goods and services exports minus total goods and services imports for that market. Under the last top header, Worldwide, show Services (Exports, Imports), All trade (Exports, Imports, Balance), then Import gap spanning the two lower header rows. Merge every parent horizontally across exactly its children. Use these exact labels.
+
+Sum published numeric observations within each coverage and full column path. Worldwide fields come from the controls, including All trade, whose balance is exports minus imports. Preserve a single area's [z] as text. Leave any path with no observations empty. A market balance needs all four flows for every member, otherwise leave it empty. Never infer a missing split. Import gap is Worldwide All trade imports minus the sum of all published numeric import entries across both partner markets and sectors in that coverage. This measures coverage even where a breakdown is incomplete. Keep numeric zeros.
+
+Use numeric constants or finite same-sheet arithmetic within the report body (numbers, cell references, parentheses, + - * / %, SUM, ROUND, ABS, MIN, MAX). Stored caches must agree. Use plain, readable formatting. Colors, fonts, borders and number styles are not scored.
