@@ -1,0 +1,165 @@
+{
+  "case_id": "TTB_V2_2_ONS2021_REGIONAL_SERVICE_EXPORT_COMPARISON_001",
+  "domain": "economy",
+  "source_family_id": "ONS_ITS_Service_Product_Country_2021_Revised",
+  "operations": [
+    "OP1",
+    "OP3",
+    "OP2",
+    "OP7"
+  ],
+  "structure_tags": [
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "review",
+  "case_number": 5,
+  "case_slug": "case_5_ons2021_regional_service_export_comparison",
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_relative_path": "data/economy/case_5_ons2021_regional_service_export_comparison",
+  "source": {
+    "source_dataset": "ONS International Trade in Services by Service Product and Country",
+    "source_instance": "2021 revised, 2 - Exports and Service Product Codes",
+    "source_filename": "058geographybyproduct20212.xlsx",
+    "source_url": "https://www.ons.gov.uk/businessindustryandtrade/internationaltrade/datasets/internationaltradeinservicesbyserviceproductandcountry",
+    "source_type": "government_statistics",
+    "license": "Contains public sector information licensed under the Open Government Licence v3.0. Source: Office for National Statistics, revised 2021. Third-party rights excluded.",
+    "modifications": [
+      "Select nine trading partners, use source Note 1 units with no rescaling, and preserve the suppression marker."
+    ],
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+  },
+  "primary_operation": "OP1",
+  "operation_nodes": [
+    {
+      "id": "pivot",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Pivot the selected country values by product",
+      "semantic_contract": {
+        "precondition": "Long region/country/product facts",
+        "semantic_effect": "Pivot the selected country values by product",
+        "invariant": "Keep all numeric values and Suppressed markers",
+        "postcondition": "One report row per service product"
+      }
+    },
+    {
+      "id": "all_services",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Construct an All Services cross-region summary record",
+      "semantic_contract": {
+        "precondition": "Separate published totals for the nine selected partners",
+        "semantic_effect": "Construct an All Services cross-region summary record",
+        "invariant": "Use reported partner totals as the nine operands",
+        "postcondition": "One derived summary record with matching report grain"
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "indicators",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive numeric disclosed sums, shares and disclosure rates",
+      "semantic_contract": {
+        "precondition": "Three selected country values per region and row",
+        "semantic_effect": "Derive numeric disclosed sums, shares and disclosure rates",
+        "invariant": "Numeric zero is disclosed and withheld data stays suppressed",
+        "postcondition": "Three regional indicator sets per report record"
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct region/country/metric hierarchy",
+      "semantic_contract": {
+        "precondition": "Region and country dimensions",
+        "semantic_effect": "Construct region/country/metric hierarchy",
+        "invariant": "Keep country associations and use actual semantic merges",
+        "postcondition": "Three-level column headers"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "all_services",
+      "indicators"
+    ]
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 469,
+    "used_columns": 5,
+    "total_data_rows": 459,
+    "merged_region_count": 6
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 62,
+    "used_columns": 26,
+    "total_data_rows": 51,
+    "merged_region_count": 24
+  },
+  "difficulty": "L4",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "mode": "block_relative",
+    "primary_metric": "Hard Task Success"
+  },
+  "integration": {
+    "archive": "ons2021_regional_export_case.zip",
+    "archive_case_path": "ons_regional/case_ons2021_regional_service_export_comparison",
+    "package_workbook_sha256": {
+      "input.xlsx": "ced540a9c5e791e696614bb9cbf4da40970b29d7a30188868095cae742789024",
+      "gold_output.xlsx": "efe121befe13c1d966dcc55c96b97129b42c663737f4d3696995e41fc232ed6f"
+    }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independently reconcile workbook values and diagnostic records where provided directly from input."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "all_services",
+        "to": "indicators",
+        "reason": "For the All Services record, the indicators use the separate published country totals. Product indicators can be computed independently from long-form amounts."
+      }
+    ],
+    "ordering_constraints": [
+      "Report arrangement and merge placement are independent of the choice of calculation sequence."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_node": "pivot",
+          "semantic_result": "Aligned product amounts before indicators; includes the separately supplied published totals.",
+          "verification_contract": "Recalculate source values and compare every checkpoint record.",
+          "reference_xlsx": "diagnostics/intermediate_pivoted.xlsx",
+          "verified": true
+        }
+      ],
+      "rationale": "Intermediate data is independently reconciled."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoint is available for a future diagnostic run."
+    },
+    "human_review_status": "pending_user_audit"
+  }
+}

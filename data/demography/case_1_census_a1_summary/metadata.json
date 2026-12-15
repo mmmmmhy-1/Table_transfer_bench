@@ -1,0 +1,211 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_CENSUS_A1_SUMMARY_001",
+  "case_number": 1,
+  "case_slug": "case_1_census_a1_summary",
+  "case_relative_path": "data/demography/case_1_census_a1_summary",
+  "domain": "demography",
+  "category": "demography",
+  "source_family_id": "US_CENSUS_CPS_ASEC_2023_A1",
+  "source": {
+    "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+    "source_instance": "Marital Status of People 15 Years and Over, by Age and Sex: 2023",
+    "source_table_id": "Table A1-All.",
+    "source_url": "https://www.census.gov/data/tables/2023/demo/families/cps-2023.html",
+    "source_filename": "taba1-all.xls",
+    "source_sha256": "29d64ccb9629f57241cd34c55eab99f5462e3bbf5b2da4b8d870dddd9c2e90c9",
+    "source_type": "government_statistics",
+    "source_domain": "demography",
+    "license": "U.S. federal statistical data. 17 USC 105 applies to U.S. Government works in the United States. Third-party content excluded.",
+    "license_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "modifications": [
+      "Retain C21:H27 and C32:H38 with original labels, removing leading hierarchy dots. Exclude published totals, percentages and overlapping aggregates.",
+      "Keep sex section headings in one worksheet."
+    ]
+  },
+  "primary_operation": "OP3",
+  "operations": [
+    "OP1",
+    "OP3",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Reorganize sex-first observations into age-first groups",
+      "semantic_contract": {
+        "precondition": "Sex and age dimensions",
+        "semantic_effect": "Reorganize sex-first observations into age-first groups",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Seven age groups with the two source sexes aligned"
+      }
+    },
+    {
+      "id": "counts",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate combined-sex and broad-age records",
+      "semantic_contract": {
+        "precondition": "14 age and sex observations",
+        "semantic_effect": "Generate combined-sex and broad-age records",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "30 distinct age and sex keys, with six counts each"
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "totals",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Sum counts for each row",
+      "semantic_contract": {
+        "precondition": "Six counts per record",
+        "semantic_effect": "Sum counts for each row",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "30 population totals"
+      }
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate status shares",
+      "semantic_contract": {
+        "precondition": "Row totals and counts",
+        "semantic_effect": "Calculate status shares",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Six shares per row with its own denominator"
+      }
+    },
+    {
+      "id": "hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild row and column hierarchy",
+      "semantic_contract": {
+        "precondition": "Known dimensions and measures",
+        "semantic_effect": "Rebuild row and column hierarchy",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Merge ages over three sexes and each status over two measures"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "reshape",
+      "counts"
+    ],
+    [
+      "counts",
+      "totals"
+    ],
+    [
+      "totals",
+      "shares"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 19,
+    "used_columns": 7,
+    "total_data_rows": 14,
+    "merged_region_count": 4
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 34,
+    "used_columns": 15,
+    "total_data_rows": 30,
+    "merged_region_count": 20
+  },
+  "difficulty": "L4",
+  "rules": {
+    "unit": "thousands",
+    "precision": "Unrounded proportions, one decimal percent display",
+    "calculation": "Group rows by age. After the seven original age groups, add \"15-64 years\", \"65+ years\" and \"Total 15+\" in that order. Each age group must contain \"Male\", \"Female\" and \"Both sexes\" in that order, with the age label vertically merged across the three rows. Sum corresponding counts across sexes for Both sexes. For each broad age group, sum only the mutually exclusive original age bands in its range. Count each observation once in Total 15+.\n\nUse a two-row header. Merge \"Age Group\" and \"Sex\" vertically across the two rows, followed by \"Total\" over \"Number\". Then merge each marital status heading horizontally over \"Number\" and \"Percent\", in that order. Compute each row total from the six status counts. Divide each status count by that row total, including for summary rows. Do not average percentages."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "single_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Numeric literals or local arithmetic and SUM"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "reshape",
+        "to": "counts",
+        "reason": "Combined-sex rows require corresponding age and status observations aligned across sexes."
+      },
+      {
+        "from": "counts",
+        "to": "totals",
+        "reason": "Totals cover the generated records as well as original records."
+      },
+      {
+        "from": "totals",
+        "to": "shares",
+        "reason": "Every status share uses its own row total."
+      }
+    ],
+    "ordering_constraints": [
+      "Header design can proceed independently of arithmetic."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Counts have standalone meaning before rate calculation.",
+      "checkpoints": [
+        {
+          "after_node": "counts",
+          "semantic_result": "30 count records before adding totals and percentages",
+          "verification_contract": "Sum original counts by age and sex membership for every status",
+          "reference_xlsx": "diagnostics/intermediate_counts.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoints support separate tests; no standalone diagnostic tasks included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute from input with rational arithmetic and verify all checkpoints and Gold"
+  },
+  "integration": {
+    "archive": "Census_A1_ABC.zip",
+    "archive_case_path": "data/demography/case_1_census_a1_summary",
+    "package_workbook_sha256": {
+      "input.xlsx": "28c4ceb9326560633aa34043c6fb52a8789e43f7a921ae5e3d89bb154a6d41b3",
+      "gold_output.xlsx": "973bf07aaebc5396d672c7be0c3c93cae02679b9e8a9b0e0eb72006916ca867a"
+    }
+  }
+}

@@ -1,0 +1,227 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_BLS_HOUSING_RELIABILITY_004",
+  "case_number": 8,
+  "case_slug": "case_8_bls_housing_reliability",
+  "case_relative_path": "data/economy/case_8_bls_housing_reliability",
+  "domain": "economy",
+  "category": "economy",
+  "source_family_id": "BLS_CE_TABLE_2500_2025",
+  "source": {
+    "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+    "source_instance": "Table 2500. All consumer units, 2025, Housing",
+    "source_table_id": "Table 2500",
+    "source_url": "https://www.bls.gov/cex/tables.htm",
+    "source_filename": "cu-all-detail-2025.xlsx",
+    "source_sha256": "6fa19ac428ed43dc8984cfa38d6b6a72d9a5c8d7397f6cee90b777475a4a9e28",
+    "source_type": "government_statistics",
+    "source_domain": "economy",
+    "license": "BLS published statistical data in the public domain. Excludes third-party illustrations and photographs.",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "modifications": [
+      "Extract A816:B2353, preserving values, source order and native indentation. Restyle and include relevant notes."
+    ]
+  },
+  "primary_operation": "OP3",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "paths",
+      "operation": "OP7",
+      "subtype": "T1",
+      "target": "Materialize ancestor relationships",
+      "semantic_contract": {
+        "precondition": "Indented item headings",
+        "semantic_effect": "Materialize ancestor relationships",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "Each item has its own unique path from Housing"
+      }
+    },
+    {
+      "id": "wide",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Move measures into item columns",
+      "semantic_contract": {
+        "precondition": "Five repeated statistic labels per occurrence",
+        "semantic_effect": "Move measures into item columns",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "One row per occurrence with five measures and intact markers"
+      }
+    },
+    {
+      "id": "header",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Group columns under semantic headers",
+      "semantic_contract": {
+        "precondition": "Measure definitions",
+        "semantic_effect": "Group columns under semantic headers",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "Two header levels with merged parent groups"
+      }
+    },
+    {
+      "id": "risk",
+      "operation": "OP2",
+      "subtype": "D2",
+      "target": "Assign caution and missing labels",
+      "semantic_contract": {
+        "precondition": "Published RSE per item",
+        "semantic_effect": "Assign caution and missing labels",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "Threshold is inclusive at 25 percent"
+      }
+    },
+    {
+      "id": "counts",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Count items in three classes and overall",
+      "semantic_contract": {
+        "precondition": "Reliability labels",
+        "semantic_effect": "Count items in three classes and overall",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "One separate summary below the detail block"
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Compute class weights",
+      "semantic_contract": {
+        "precondition": "Category counts and overall count",
+        "semantic_effect": "Compute class weights",
+        "invariant": "Keep each original node and its source statistics identifiable by full path",
+        "postcondition": "All nodes included in denominator"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "wide",
+      "risk"
+    ],
+    [
+      "risk",
+      "counts"
+    ],
+    [
+      "counts",
+      "shares"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 1547,
+    "used_columns": 2,
+    "total_data_rows": 242,
+    "measure_rows": 1210,
+    "merged_region_count": 8,
+    "maximum_depth": 8
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 253,
+    "used_columns": 8,
+    "total_data_rows": 246,
+    "merged_region_count": 5,
+    "column_header_depth": 2
+  },
+  "difficulty": "L4",
+  "rules": {
+    "unit": "Annual USD per consumer unit",
+    "contract": "Save submission.xlsx with one sheet named \"Housing Reliability\". Use the following two-row header groups and fields in order. Merge each multi-column group across its fields.\n\n- Housing: Item\n- Expenditure: Mean (USD), Share (%)\n- Survey Statistics: SE (USD), RSE (%), Reporting (%), Reliability\n- Classification: Ancestor Path\n\nPreserve complete item labels including survey tags. Join the ancestors from Housing to the immediate parent with \" > \" in Ancestor Path, retaining their survey tags. Leave the root path empty. Keep all three main-table rate fields on the original 0–100 scale with ordinary numeric formatting. Reporting (%) is Percent Reporting.\n\nClassify each item by its published RSE. Use \"No data reported\" for d/, \"Use with caution\" for numeric RSE of 25 or more, and \"Standard\" for lower numeric RSE.\n\nBelow the main table on the same worksheet, merge the title \"Statistical Reliability Summary\" across three columns. Directly beneath it use Reliability, Item Count and Share. List Standard, Use with caution, No data reported and Total in that order. Count all nodes including the root and intermediate groups once each. Divide each count by the total number of items, including missing estimates. Keep full precision and format these summary shares as Excel percentages with two decimal places."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "summary_below_main_same_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Literal results or local arithmetic, SUM, IF with equality or >= and exact COUNTIF"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "wide",
+        "to": "risk",
+        "reason": "Classification uses the RSE associated with each record."
+      },
+      {
+        "from": "risk",
+        "to": "counts",
+        "reason": "The grouping key is the derived reliability label."
+      },
+      {
+        "from": "counts",
+        "to": "shares",
+        "reason": "Summary percentages divide class counts by the total count."
+      }
+    ],
+    "ordering_constraints": [
+      "Path extraction and measure pivoting may proceed independently. Group headings can be laid out separately."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "A path-aware item table enables separate structure and calculation checks.",
+      "checkpoints": [
+        {
+          "after_nodes": [
+            "paths",
+            "wide"
+          ],
+          "semantic_result": "Items with raw measures and complete ancestor labels",
+          "verification_contract": "Read native indents and independently recover every ancestor and measure",
+          "reference_xlsx": "diagnostics/intermediate_wide.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The checkpoint isolates parsing from downstream calculations. No separate agent trials included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Reverse ancestry lookup from input, independent counts or Decimal ratios, checkpoint, Gold cache and canonical comparison"
+  },
+  "integration": {
+    "archive": "BLS_Housing_AB_C.zip",
+    "archive_case_path": "data/economy/case_4_bls_housing_reliability",
+    "package_workbook_sha256": {
+      "input.xlsx": "545eb366659b553bddf51d739949590c988a64cda88ce4eefc0aa0e4881601e8",
+      "gold_output.xlsx": "5e349e2cbaa2782385a48df4682290cdcceed3326d3a48921d1779e979d5d2a8"
+    }
+  }
+}

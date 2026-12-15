@@ -1,0 +1,18 @@
+In the Housing worksheet, the source block is A4:B1541. Item labels and statistic names are in column A, values in column B and explanatory notes in rows 1542–1547.
+
+Use input.xlsx to prepare a 2025 housing expenditure report for all consumer units. Keep every expenditure item, including Housing and intermediate categories, once in source order. Turn each item's five stacked statistics into columns. Use item indentation to recover the tree. The nearest preceding item one level shallower is the immediate parent. Ignore the indentation of measure rows. Keep identical names in different branches separate. Preserve b/, d/ and n.a. exactly wherever they appear in the source measures. Keep Mean and SE in USD.
+
+Save submission.xlsx with one sheet named "Housing Reliability". Use the following two-row header groups and fields in order. Merge each multi-column group across its fields.
+
+- Housing: Item
+- Expenditure: Mean (USD), Share (%)
+- Survey Statistics: SE (USD), RSE (%), Reporting (%), Reliability
+- Classification: Ancestor Path
+
+Preserve complete item labels including survey tags. Join the ancestors from Housing to the immediate parent with " > " in Ancestor Path, retaining their survey tags. Leave the root path empty. Keep all three main-table rate fields on the original 0–100 scale with ordinary numeric formatting. Reporting (%) is Percent Reporting.
+
+Classify each item by its published RSE. Use "No data reported" for d/, "Use with caution" for numeric RSE of 25 or more, and "Standard" for lower numeric RSE.
+
+Below the main table on the same worksheet, merge the title "Statistical Reliability Summary" across three columns. Directly beneath it use Reliability, Item Count and Share. List Standard, Use with caution, No data reported and Total in that order. Count all nodes including the root and intermediate groups once each. Divide each count by the total number of items, including missing estimates. Keep full precision and format these summary shares as Excel percentages with two decimal places.
+
+Include only the requested tables, optionally preceded by a title and notes. Static results are accepted. Supported formulas use same-sheet cell references, arithmetic, SUM, IF with equality or >=, and COUNTIF with exact labels.

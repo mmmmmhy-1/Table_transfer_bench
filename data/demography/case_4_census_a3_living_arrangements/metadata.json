@@ -1,0 +1,243 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_CENSUS_A3_LIVING_ARRANGEMENTS_004",
+  "case_number": 4,
+  "case_slug": "case_4_census_a3_living_arrangements",
+  "case_relative_path": "data/demography/case_4_census_a3_living_arrangements",
+  "domain": "demography",
+  "category": "demography",
+  "source_family_id": "US_CENSUS_CPS_ASEC_2023_A3",
+  "source": {
+    "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+    "source_instance": "Parents With Coresident Children Under 18, by Living Arrangement, Sex, and Selected Characteristics: 2023",
+    "source_table_id": "Table A3",
+    "source_url": "https://www.census.gov/data/tables/2023/demo/families/cps-2023.html",
+    "source_filename": "taba3.xls",
+    "source_sha256": "83e3d243510cd2188afb12ea17be7fefb18ac10e5f71ba2587efec4deefc3f71",
+    "source_type": "government_statistics",
+    "source_domain": "demography",
+    "license": "U.S. federal statistical data. 17 USC 105 applies to U.S. Government works in the United States. Third-party content excluded.",
+    "license_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "modifications": [
+      "All coresident parents only. Use labels in A and four counts in C:F for rows 17-23, 34-37, 42-45 and 47-49. Remove indentation markers and preserve the cohabiting hierarchy.",
+      "Exclude official totals and percentages. Derive results from retained rounded counts."
+    ]
+  },
+  "primary_operation": "OP7",
+  "operations": [
+    "OP3",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "subtotals",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Generate within-category subtotal records",
+      "semantic_contract": {
+        "precondition": "Four distinct perspectives on one population",
+        "semantic_effect": "Generate within-category subtotal records",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "One inline subtotal per category covering only its own details"
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "cohabiting",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive cohabiting parent count",
+      "semantic_contract": {
+        "precondition": "Two cohabiting subgroups for each record",
+        "semantic_effect": "Derive cohabiting parent count",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "Sum both cohabiting subgroups once"
+      }
+    },
+    {
+      "id": "total",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive row population",
+      "semantic_contract": {
+        "precondition": "Married, cohabiting and no partner counts",
+        "semantic_effect": "Derive row population",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "Include each of the four original components exactly once"
+      }
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate living arrangement shares",
+      "semantic_contract": {
+        "precondition": "Five counts and a common positive row denominator",
+        "semantic_effect": "Calculate living arrangement shares",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "Divide each count by the overall row total, even for cohabiting children in the hierarchy"
+      }
+    },
+    {
+      "id": "row_groups",
+      "operation": "OP7",
+      "subtype": "T1",
+      "target": "Represent sections as a merged category column",
+      "semantic_contract": {
+        "precondition": "Section labels identifying characteristics",
+        "semantic_effect": "Represent sections as a merged category column",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "Four separate category spans include their subtotals"
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build a three-tier column hierarchy",
+      "semantic_contract": {
+        "precondition": "Known arrangement and measure labels",
+        "semantic_effect": "Build a three-tier column hierarchy",
+        "invariant": "Preserve all 72 detail counts and their category paths in thousands",
+        "postcondition": "Cohabiting spans three count and percent pairs"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "subtotals",
+      "cohabiting"
+    ],
+    [
+      "subtotals",
+      "total"
+    ],
+    [
+      "cohabiting",
+      "total"
+    ],
+    [
+      "total",
+      "shares"
+    ],
+    [
+      "cohabiting",
+      "shares"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 26,
+    "used_columns": 5,
+    "total_data_rows": 18,
+    "merged_region_count": 10,
+    "column_header_depth": 2
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 27,
+    "used_columns": 13,
+    "total_data_rows": 22,
+    "merged_region_count": 15,
+    "column_header_depth": 3
+  },
+  "difficulty": "L4",
+  "rules": {
+    "unit": "thousands of parents",
+    "aggregation": "Independent sums by category. No cross-category total.",
+    "percent": "Count divided by full row total, one decimal percentage display."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "single_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Numeric literals or local arithmetic and SUM"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "subtotals",
+        "to": "cohabiting",
+        "reason": "Subtotal rows need both aggregated cohabiting components."
+      },
+      {
+        "from": "subtotals",
+        "to": "total",
+        "reason": "The married and no-partner counts for subtotal rows come from within-group sums."
+      },
+      {
+        "from": "cohabiting",
+        "to": "total",
+        "reason": "Use combined cohabiting counts once in the row population."
+      },
+      {
+        "from": "total",
+        "to": "shares",
+        "reason": "Every share uses its own row population."
+      },
+      {
+        "from": "cohabiting",
+        "to": "shares",
+        "reason": "The combined cohabiting share requires its combined numerator."
+      }
+    ],
+    "ordering_constraints": [
+      "Include subtotal records in category spans. Header construction is independent of numeric calculation."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Source layout with independent category totals before rate calculation.",
+      "checkpoints": [
+        {
+          "after_node": "subtotals",
+          "semantic_result": "18 records and four inline count subtotals",
+          "verification_contract": "Check each of four original components separately within each category",
+          "reference_xlsx": "diagnostics/intermediate_subtotals.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoints support separate tests; no standalone diagnostic tasks included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute from input with rational arithmetic and verify all checkpoints and Gold"
+  },
+  "integration": {
+    "archive": "Census_A3_Case_A.zip",
+    "archive_case_path": "data/demography/case_4_census_a3_living_arrangements",
+    "package_workbook_sha256": {
+      "input.xlsx": "267bb7a1838a1053e99fa9e749918bf44a03a1b92580dc773cfc2b4af2523d98",
+      "gold_output.xlsx": "ca76b3823a2377b821163c1c310b635d2147e448f3b10c6e805daa63c0c943d9"
+    }
+  }
+}

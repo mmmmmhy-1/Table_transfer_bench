@@ -42,7 +42,7 @@ The generated workbooks reproduce original data and the important semantic heade
 - **Shared output contract:** Guided adds source locations to exactly the same Discovery business instruction. Fonts, sizes, colors, borders and decorative title/footnote merge widths are flexible. The standalone Total header may be vertically merged or left unmerged.
 - **Gold / Evaluator:** preserve original semantic header groups and keep Total outside Type of anaesthesia. Values, row order, hierarchy, source text and percentage precision remain strict. Gold's title/footnote merge widths are illustrative. The evaluator accepts supported uncached numeric formulas.
 
-See [agentic prompt authoring](../../../docs/instruction_authoring_v2.1_zh.md). These public examples must not be counted in a held-out test set.
+See [agentic prompt authoring](../../../docs/benchmark_standard_v2.2_zh.md#prompts). These public examples must not be counted in a held-out test set.
 
 
 ## Local standards review — 2026-11-19

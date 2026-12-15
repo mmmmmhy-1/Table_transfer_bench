@@ -1,0 +1,188 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_CENSUS_A1_GENDER_GAP_002",
+  "case_number": 2,
+  "case_slug": "case_2_census_a1_gender_gap",
+  "case_relative_path": "data/demography/case_2_census_a1_gender_gap",
+  "domain": "demography",
+  "category": "demography",
+  "source_family_id": "US_CENSUS_CPS_ASEC_2023_A1",
+  "source": {
+    "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+    "source_instance": "Marital Status of People 15 Years and Over, by Age and Sex: 2023",
+    "source_table_id": "Table A1-All.",
+    "source_url": "https://www.census.gov/data/tables/2023/demo/families/cps-2023.html",
+    "source_filename": "taba1-all.xls",
+    "source_sha256": "29d64ccb9629f57241cd34c55eab99f5462e3bbf5b2da4b8d870dddd9c2e90c9",
+    "source_type": "government_statistics",
+    "source_domain": "demography",
+    "license": "U.S. federal statistical data. 17 USC 105 applies to U.S. Government works in the United States. Third-party content excluded.",
+    "license_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "modifications": [
+      "Retain C21:H27 and C32:H38 with original labels, removing leading hierarchy dots. Exclude published totals, percentages and overlapping aggregates.",
+      "Keep sex section headings in one worksheet."
+    ]
+  },
+  "primary_operation": "OP1",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "paired",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Pivot sex to columns and marital status to rows",
+      "semantic_contract": {
+        "precondition": "Two sex sections and six status columns",
+        "semantic_effect": "Pivot sex to columns and marital status to rows",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "42 unique age and status pairs with two counts each"
+      }
+    },
+    {
+      "id": "shares",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Calculate sex-specific shares",
+      "semantic_contract": {
+        "precondition": "Paired counts",
+        "semantic_effect": "Calculate sex-specific shares",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Use the six counts within each age and sex"
+      }
+    },
+    {
+      "id": "gap",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute the percentage point difference",
+      "semantic_contract": {
+        "precondition": "Unrounded male and female shares",
+        "semantic_effect": "Compute the percentage point difference",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Female minus male in percentage points"
+      }
+    },
+    {
+      "id": "hierarchy",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild row and column hierarchy",
+      "semantic_contract": {
+        "precondition": "Known dimensions and measures",
+        "semantic_effect": "Rebuild row and column hierarchy",
+        "invariant": "Preserve the 84 original age, sex and status counts in thousands without duplication",
+        "postcondition": "Merge ages over six statuses and each sex over two measures"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "paired",
+      "shares"
+    ],
+    [
+      "shares",
+      "gap"
+    ]
+  ],
+  "structure_tags": [
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 19,
+    "used_columns": 7,
+    "total_data_rows": 14,
+    "merged_region_count": 4
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 46,
+    "used_columns": 7,
+    "total_data_rows": 42,
+    "merged_region_count": 14
+  },
+  "difficulty": "L4",
+  "rules": {
+    "unit": "thousands",
+    "precision": "Unrounded proportions, one decimal percent display",
+    "calculation": "Compare the two sexes within each age group. Provide six rows per age group, one per marital status. Merge each age label vertically across its six rows. Use a two-row header. From left to right, use \"Age Group\", \"Marital Status\", \"Male\", \"Female\" and \"Gender Gap (pp)\". Merge each sex heading across \"Number\" and \"Percent\", in that order. Merge the other three headings vertically across both header rows.\n\nFor each sex, divide the count by the sum of all six counts for that same sex and age. Compute Gender Gap (pp) as 100 times the female proportion minus 100 times the male proportion. Show the signed difference in percentage points as a number with one decimal place and no percent symbol. Do not add summary rows."
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "single_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Numeric literals or local arithmetic and SUM"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "paired",
+        "to": "shares",
+        "reason": "Each denominator uses the six statuses of one age and sex."
+      },
+      {
+        "from": "shares",
+        "to": "gap",
+        "reason": "The gap uses both unrounded proportions."
+      }
+    ],
+    "ordering_constraints": [
+      "Header design can proceed independently of arithmetic."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Counts have standalone meaning before rate calculation.",
+      "checkpoints": [
+        {
+          "after_node": "paired",
+          "semantic_result": "Age and status pairs with both counts",
+          "verification_contract": "Check all 84 sex-specific values by age and status",
+          "reference_xlsx": "diagnostics/intermediate_paired.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoints support separate tests; no standalone diagnostic tasks included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Recompute from input with rational arithmetic and verify all checkpoints and Gold"
+  },
+  "integration": {
+    "archive": "Census_A1_ABC.zip",
+    "archive_case_path": "data/demography/case_2_census_a1_gender_gap",
+    "package_workbook_sha256": {
+      "input.xlsx": "28c4ceb9326560633aa34043c6fb52a8789e43f7a921ae5e3d89bb154a6d41b3",
+      "gold_output.xlsx": "4d502e1bbb8f22971393ddb3e6c31aa5e2b78c4b982aeb6e82b32ff015b1a79c"
+    }
+  }
+}

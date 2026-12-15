@@ -1,0 +1,156 @@
+{
+  "case_id": "TTB_V2_2_MOUSA2024_CONTRIBUTION_ANALYSIS_001",
+  "domain": "economy",
+  "source_family_id": "BEA_MOUSA_2024_Selected_Industry_Data",
+  "operations": [
+    "OP7",
+    "OP2",
+    "OP3"
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "split": "example",
+  "release_role": "review",
+  "case_number": 4,
+  "case_slug": "case_4_mousa2024_contribution_analysis",
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_relative_path": "data/economy/case_4_mousa2024_contribution_analysis",
+  "source": {
+    "source_dataset": "BEA Activities of U.S. Affiliates of Foreign MNEs",
+    "source_instance": "Selected Data of Majority-Owned U.S. Affiliates by Industry of Affiliate, 2024",
+    "source_filename": "mousa-all-selected-indy.xls",
+    "source_url": "https://www.bea.gov/international/di1fdiop",
+    "source_type": "government_statistics",
+    "license": "Source: U.S. Bureau of Economic Analysis. Public domain unless otherwise stated.",
+    "modifications": [
+      "Keep official published parents and original row facts; compute contribution from those published values."
+    ],
+    "license_url": "https://www.bea.gov/help/faq/147"
+  },
+  "primary_operation": "OP7",
+  "operation_nodes": [
+    {
+      "id": "hierarchy",
+      "operation": "OP7",
+      "subtype": "T1",
+      "target": "Expand hierarchy into explicit path fields and group the headers",
+      "semantic_contract": {
+        "precondition": "Source indentation and root label",
+        "semantic_effect": "Expand hierarchy into explicit path fields and group the headers",
+        "invariant": "Keep original records and order",
+        "postcondition": "Every industry receives explicit hierarchy fields"
+      }
+    },
+    {
+      "id": "parent_shares",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Derive four contributions to direct parents",
+      "semantic_contract": {
+        "precondition": "Matched direct parent and child facts",
+        "semantic_effect": "Derive four contributions to direct parents",
+        "invariant": "Use published denominators and leave undefined ratios blank",
+        "postcondition": "Four new attributes for each non-root industry"
+      }
+    },
+    {
+      "id": "sector_summary",
+      "operation": "OP3",
+      "subtype": "G3",
+      "target": "Create a separate sector performance summary",
+      "semantic_contract": {
+        "precondition": "Root and eight published sector records",
+        "semantic_effect": "Create a separate sector performance summary",
+        "invariant": "Use published values and exclude root and descendants",
+        "postcondition": "Eight new records keyed by sector"
+      },
+      "record_placement": "separate_block"
+    }
+  ],
+  "dependency_edges": [
+    [
+      "hierarchy",
+      "parent_shares"
+    ],
+    [
+      "hierarchy",
+      "sector_summary"
+    ]
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 83,
+    "used_columns": 12,
+    "total_data_rows": 58,
+    "merged_region_count": 9
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 79,
+    "used_columns": 19,
+    "total_data_rows": 58,
+    "merged_region_count": 12
+  },
+  "difficulty": "L4",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "mode": "block_relative",
+    "primary_metric": "Hard Task Success"
+  },
+  "integration": {
+    "archive": "mousa2024_benchmark_AB_revised.zip",
+    "archive_case_path": "mousa_revised_ab/case_mousa2024_contribution_analysis",
+    "package_workbook_sha256": {
+      "input.xlsx": "28386bb6c9bcac75c5b982faadc7dbeda990157146591e96e6b664b72c914a12",
+      "gold_output.xlsx": "64864905762c98c83150fc805c7069f149372c55e40b8a8aef80293722c18df2"
+    }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independently reconcile workbook values and diagnostic records where provided directly from input."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "hierarchy",
+        "to": "parent_shares",
+        "reason": "The parent shares require identifying each row's direct parent."
+      },
+      {
+        "from": "hierarchy",
+        "to": "sector_summary",
+        "reason": "The sector summary requires distinguishing root, sector and descendant records."
+      }
+    ],
+    "ordering_constraints": [
+      "Report arrangement and merge placement are independent of the choice of calculation sequence."
+    ],
+    "checkpoint_review": {
+      "status": "not_applicable",
+      "checkpoints": [],
+      "rationale": "Published values and both final blocks can be checked directly."
+    },
+    "diagnostic_review": {
+      "suitable": false,
+      "status": "not_applicable",
+      "rationale": "No intermediate workbook is needed."
+    },
+    "human_review_status": "pending_user_audit"
+  }
+}

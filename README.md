@@ -4,20 +4,13 @@
 
 This repository develops a benchmark for **instruction-driven XLSX transformations by tool-using LLM agents**. Agents inspect a workbook and a natural-language instruction, and deliver a completed workbook for deterministic evaluation.
 
-**Status:** research preview with 36 public examples across 23 source families. Three examples in [Education](data/education/README.md) use independently generated AP-style and GCSE-style values. All 36 examples provide both Discovery and Guided prompts.
+**Status:** research preview with 59 public examples across 41 source families. Three examples in [Education](data/education/README.md) use independently generated AP-style and GCSE-style values. All 59 examples provide both Discovery and Guided prompts.
 
 ## Benchmark construction and annotation standards
 
-The project follows the established **V2.2 Agent-Oriented specification**:
+Use the [V2.2 construction, annotation and acceptance guide (中文)](docs/benchmark_standard_v2.2_zh.md) for new cases, reviews and experiments. Start with [case files](docs/benchmark_standard_v2.2_zh.md#files), [operation boundaries](docs/benchmark_standard_v2.2_zh.md#operations) and the [acceptance checklist](docs/benchmark_standard_v2.2_zh.md#acceptance).
 
-- [Complete V2.2 Construction Standard (中文)](docs/benchmark_standard_v2.2_zh.md)
-- [V2.2 Semantic Operation Definitions & Boundary Decision Rules (中文)](docs/operation_semantics_v2.2_zh.md)
-- [V2.2 Output Table Blocks & Semantic Evaluation (中文)](docs/output_table_blocks_v2.2_zh.md)
-
-- [V2.2 Composition Diagnostics / Intermediate Gold Case Construction (中文)](docs/composition_diagnostics_v2.2_zh.md)
-- [Agentic Discovery/Guided 指令编写与审核规范](docs/instruction_authoring_v2.2_zh.md)
-- [Machine-readable Metadata JSON Schema](schemas/case_metadata.schema.json)
-- [Documentation index](docs/README.md)
+Machine-readable contracts are available for [case metadata](schemas/case_metadata.schema.json) and the [catalog](schemas/catalog.schema.json).
 
 All new cases should carry source attribution and licensing, independently assigned OP1–OP7 and S0–S4 labels, a reproducible Gold and evaluator, and a leak-safe `source_family_id`. Case folders live directly under `data/<domain>/case_<N>_<source-slug>/`.
 
@@ -28,7 +21,7 @@ python -m pip install -r requirements.txt
 python scripts/check_cases.py
 ```
 
-See the [new-case acceptance checklist](docs/case_acceptance_zh.md) for the required files, evaluator contract, and Gold verification. The default command requires Docker.
+The default command requires Docker.
 
 **Dataset targets in the standard are research goals, not released counts.** The public cases are reproducibility examples, not a hidden test set.
 
@@ -44,19 +37,19 @@ See the [new-case acceptance checklist](docs/case_acceptance_zh.md) for the requ
 | OP6 | Table Integration & Decomposition | Key-based joins, row-wise consolidation, and rule-based row/column table splitting |
 | OP7 | Structural Transformation | Semantics-preserving merge/group hierarchy and multi-level header transformation |
 
-**Semantic interpretation (2026-11-19):** OP1 preserves existing facts while changing dimension/grain; OP2 derives attributes at existing record grain; OP3 generates new derived logical records (inline or in separate tables); OP4 decomposes compound fields; OP5 normalizes representations of the same attribute; OP6 changes relations among logical tables; OP7 transforms semantic hierarchy. Operation IDs and existing case artifacts are unchanged. See the [five boundary decisions](docs/operation_semantics_v2.2_zh.md) for counterexamples and evaluator invariants.
+**Semantic interpretation (2026-11-19):** OP1 preserves existing facts while changing dimension/grain; OP2 derives attributes at existing record grain; OP3 generates new derived logical records (inline or in separate tables); OP4 decomposes compound fields; OP5 normalizes representations of the same attribute; OP6 changes relations among logical tables; OP7 transforms semantic hierarchy. Operation IDs and existing case artifacts are unchanged. See the [operation definitions](docs/benchmark_standard_v2.2_zh.md#operations) for counterexamples and evaluator invariants.
 
 **OP3 clarification (2026-12-02):** OP3 retains its ID and G1–G4 subtype IDs. G1 covers grouped aggregation, G2 global aggregation, G3 other rule-based record generation, and G4 dimension completion. A separate summary table is OP3, not automatically OP6. Output placement is an auxiliary annotation; the new block-relative evaluation contract is a construction requirement, not a claim that all existing evaluators have been migrated.
 
 We annotate table structure separately (**S0** flat, **S1** multi-level column headers, **S2** hierarchical row headers, **S3** merged cells, **S4** irregular layouts). Scale is measured continuously, not assigned fixed Small/Medium bins. Compositions and their dependencies are explicitly recorded.
 
-OP7 is distinct from input structure tags (S0–S4). Only an explicitly requested semantic merge/header/hierarchy transformation earns OP7; retaining pre-existing structure does not. The previous V2.1 construction documents remain in `docs/` as historical references.
+OP7 is distinct from input structure tags (S0–S4). Only an explicitly requested semantic merge/header/hierarchy transformation earns OP7; retaining pre-existing structure does not.
 
-The [OP6 contract addendum (中文)](docs/op6_table_integration_v2.2_zh.md) retains J1–J4 and adds J5 append rows, J6 partition rows, and J7 split columns. Cell merge/unmerge remains OP7. New OP6 nodes require a machine-checkable `table_contract`; [annotation examples](examples/op6_contracts.json) are not additional released cases.
+The [OP6 section (中文)](docs/benchmark_standard_v2.2_zh.md#relations) retains J1–J4 and adds J5 append rows, J6 partition rows, and J7 split columns. Cell merge/unmerge remains OP7. New OP6 nodes require a machine-checkable `table_contract`; [annotation examples](examples/op6_contracts.json) are not additional released cases.
 
 ## Isolated agent pilot
 
-A lightweight Docker runner exposes `view_xlsx`, `bash`, and `submit`, records tool trajectories, and evaluates outputs outside the agent container. It is an independent scaffold inspired by SpreadsheetBench 2. See the [setup and experiment protocol (中文)](docs/agent_baseline_zh.md).
+A lightweight Docker runner exposes `view_xlsx`, `bash`, and `submit`, records tool trajectories, and evaluates outputs outside the agent container. It is an independent scaffold inspired by SpreadsheetBench 2. See the [setup and experiment protocol (中文)](docs/benchmark_standard_v2.2_zh.md#experiments).
 
 ## Dataset organization
 

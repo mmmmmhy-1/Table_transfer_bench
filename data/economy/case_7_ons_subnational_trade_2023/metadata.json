@@ -1,0 +1,474 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_ONS_SUBNATIONAL_TRADE_2023_OP2_OP3_OP6_OP7_005",
+  "title": "Regional market balances and import coverage (2023)",
+  "domain": "economy",
+  "case_number": 7,
+  "case_slug": "case_7_ons_subnational_trade_2023",
+  "case_relative_path": "data/economy/case_7_ons_subnational_trade_2023",
+  "source_family_id": "ONS_Subnational_Trade_Timeseries",
+  "source_id": "ONS_Subnational_Trade_2016_2023_Tables_1_2_3_8_9",
+  "source": {
+    "source_dataset": "ONS Subnational trade time series, 2016–2023 edition",
+    "source_instance": "2023 ITL1 all-industries observations from Tables 1, 2, 3, 8 and 9",
+    "source_table_id": "2023 ITL1 all-industries observations from Tables 1, 2, 3, 8 and 9",
+    "source_filename": "subnationaltradetimeseries2016to2023.xlsx",
+    "source_url": "https://www.ons.gov.uk/businessindustryandtrade/internationaltrade/datasets/subnationaltradetimeseries",
+    "dataset_url": "https://www.ons.gov.uk/file?uri=/businessindustryandtrade/internationaltrade/datasets/subnationaltradetimeseries/2016to2023/subnationaltradetimeseries2016to2023.xlsx",
+    "source_type": "real_report_derived",
+    "source_domain": "economy",
+    "license": "Open Government Licence v3.0, except where otherwise stated",
+    "license_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+    "source_sha256": "c0850b3226bc79344c72dc41930e0e2393c38c5c09c3f23d0500d8c828783271",
+    "downloaded_bytes": 1551915,
+    "downloaded_on": "2026-12-14",
+    "official_source_byte_identity_verified": true,
+    "official_source_value_comparison": {
+      "observations": 186,
+      "numeric": 185,
+      "text_markers": 1,
+      "method": "verify_reference.py --official compares every selected observation by area/sector/partner/flow to the captured official workbook"
+    },
+    "release_date": "2025-08-06",
+    "last_update": "2025-08-08",
+    "statistical_status": "Official statistics in development",
+    "units": "Current-price £ million",
+    "period": 2023,
+    "industry_scope": "All industries",
+    "selected_area_codes": [
+      "TLC",
+      "TLD",
+      "TLE",
+      "TLF",
+      "TLG",
+      "TLH",
+      "TLI",
+      "TLJ",
+      "TLK",
+      "TLL",
+      "TLM",
+      "TLN",
+      "K99000001",
+      "K99000003"
+    ],
+    "selection": "ITL1 English regions, devolved nations, Unknown and Extra regio. UK and England aggregates excluded. EU and Non-EU partner observations and Worldwide controls retained.",
+    "source_cell_map": {
+      "header_row": 6,
+      "first_data_row": 7,
+      "key_columns": {
+        "ITL level": "B",
+        "ITL code": "C",
+        "area": "D",
+        "industry": "E",
+        "partner": "F",
+        "direction": "G"
+      },
+      "2023_values_column": "O",
+      "sheets": [
+        "Table 1 Total Trade",
+        "Table 2 Trade in Goods (TiG)",
+        "Table 3 Trade in Services (TiS)",
+        "Table 8 TiG Country Splits",
+        "Table 9 TiS Country Splits"
+      ]
+    },
+    "selected_facts_sha256": "ba97341a0def0b69b8a18f636d1d80b78f870e00b5d20d5770089614f4eafbce",
+    "modifications": [
+      "Selected 186 published observations for 14 ITL1 areas and 2023, retaining every value and the [z] marker without numerical change.",
+      "Reflowed official long-form sector, partner and direction dimensions into two three-level account blocks on one worksheet; this is a benchmark layout, not the original official layout.",
+      "Added explicit English regions, Devolved nations and Unallocated areas scope groups without aggregating their observations.",
+      "Listed Goods partners as EU then Non-EU, and Services partners as Non-EU then EU, with correct labels and unchanged values.",
+      "Sorted the Worldwide account by published All trade imports descending; thirteen of fourteen area row positions differ from the Partner account.",
+      "Kept blank cells where no complete source-path observation exists. Unknown service imports remain available only at Worldwide level.",
+      "Aggregate 14 matched records into three nested allocated views, two unallocated entries and one combined view. These are derived views, not published national controls."
+    ]
+  },
+  "operations": [
+    "OP6",
+    "OP3",
+    "OP2",
+    "OP7"
+  ],
+  "primary_operation": "OP3",
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "operation_nodes": [
+    {
+      "id": "match_area_accounts",
+      "operation": "OP6",
+      "subtype": "J1",
+      "target": "Match Partner accounts to Worldwide controls by ITL code.",
+      "semantic_contract": {
+        "precondition": "Two account blocks have the same unique area keys but different row order and payload columns.",
+        "semantic_effect": "Associate each area's partner observations with its published Worldwide control observations.",
+        "invariant": "Keep all 14 geographic keys and original payload values; never match by row position.",
+        "postcondition": "One matched geographic record per area contains both partner and Worldwide observations."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "partner_accounts",
+          "worldwide_controls"
+        ],
+        "output_tables": [
+          "regional_trade_reconciliation"
+        ],
+        "keys": [
+          {
+            "left": "ITL code",
+            "right": "ITL code"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "Both key sets must be identical; reject a missing area rather than silently drop it.",
+        "duplicate_policy": "Reject duplicate ITL codes within either account.",
+        "null_policy": "Key fields cannot be blank. Keep blank payload observations and [z]/[c] markers; never zero-fill them.",
+        "order_policy": "No dependence on source row order. Group matched records into named coverage sets."
+      }
+    },
+    {
+      "id": "aggregate_views",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Create geographic coverage records.",
+      "semantic_contract": {
+        "precondition": "Each area has both accounts keyed by ITL.",
+        "semantic_effect": "Sum complete-path numeric observations by coverage; carry completeness and single-area markers.",
+        "invariant": "Count each ITL once per view. No double counting of nested views.",
+        "postcondition": "Six ordered records distinguish allocated, unallocated and combined coverage."
+      }
+    },
+    {
+      "id": "derive_trade_profile",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive signed balances and uncovered imports.",
+      "semantic_contract": {
+        "precondition": "Sector flows and completeness are available for each geographic view.",
+        "semantic_effect": "Subtract imports from exports and subtract observed partner imports from Worldwide imports.",
+        "invariant": "Use Worldwide All trade controls directly. Incomplete market balances are blank.",
+        "postcondition": "Each coverage has a signed Worldwide balance, import gap and only supported partner balances."
+      }
+    },
+    {
+      "id": "rebuild_trade_headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Build market, sector and direction headers and scope groups.",
+      "semantic_contract": {
+        "precondition": "Market, sector, flow and coverage identities are known.",
+        "semantic_effect": "Reorient sector-first paths into a merged market-first hierarchy.",
+        "invariant": "Short balance and gap branches span two lower levels.",
+        "postcondition": "One continuous 18-column report with six data rows."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "match_area_accounts",
+      "aggregate_views"
+    ],
+    [
+      "aggregate_views",
+      "derive_trade_profile"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_notes": "Provisional L4: matched accounts, nested reductions, partial coverage and market-specific arithmetic with reoriented headers. No agent trial.",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "source_verified_candidate_pending_human_review_and_isolated_agent_trial",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Trade accounts",
+    "used_rows": 42,
+    "used_columns": 11,
+    "logical_tables": 2,
+    "total_data_rows": 28,
+    "unique_area_keys_per_table": 14,
+    "numeric_observations": 185,
+    "text_marker_observations": 1,
+    "semantic_header_depth": 3,
+    "merged_region_count": 27,
+    "misaligned_key_positions": 13,
+    "row_header_depth": 2,
+    "column_header_depth": 3
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Regional trade reconciliation",
+    "used_rows": 9,
+    "used_columns": 18,
+    "total_data_rows": 6,
+    "header_rows": 3,
+    "semantic_header_depth": 3,
+    "merged_region_count": 16,
+    "formula_cells": 0,
+    "text_cells": 10,
+    "numeric_cells": 79,
+    "blank_cells": 19,
+    "count_scope": "Physical body cells only; merged continuation cells are counted as blank.",
+    "row_header_depth": 2,
+    "column_header_depth": 3
+  },
+  "header_merges_input": [
+    "A1:K1",
+    "A2:A4",
+    "B2:B4",
+    "C2:C4",
+    "D2:G2",
+    "H2:K2",
+    "D3:E3",
+    "F3:G3",
+    "H3:I3",
+    "J3:K3",
+    "A5:A13",
+    "A14:A16",
+    "A17:A18",
+    "A20:I20",
+    "A21:A23",
+    "B21:B23",
+    "C21:C23",
+    "D21:E21",
+    "F21:G21",
+    "H21:I21",
+    "D22:E22",
+    "F22:G22",
+    "H22:I22",
+    "A39:K39",
+    "A40:K40",
+    "A41:K41",
+    "A42:K42"
+  ],
+  "header_merges_gold": [
+    "A1:A3",
+    "A4:A6",
+    "A7:A8",
+    "B1:B3",
+    "C1:G1",
+    "C2:D2",
+    "E2:F2",
+    "G2:G3",
+    "H1:L1",
+    "H2:I2",
+    "J2:K2",
+    "L2:L3",
+    "M1:R1",
+    "M2:N2",
+    "O2:Q2",
+    "R2:R3"
+  ],
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "sheet_count": 1,
+      "sheet_name": "Regional trade reconciliation",
+      "header_rows": 3,
+      "data_rows": 6,
+      "columns": 18,
+      "anchor": "ITL code is the second field on the first header row",
+      "relative_merges": [
+        "A1:A3",
+        "A4:A6",
+        "A7:A8",
+        "B1:B3",
+        "C1:G1",
+        "C2:D2",
+        "E2:F2",
+        "G2:G3",
+        "H1:L1",
+        "H2:I2",
+        "J2:K2",
+        "L2:L3",
+        "M1:R1",
+        "M2:N2",
+        "O2:Q2",
+        "R2:R3"
+      ],
+      "extra_content_policy": "No valued cells outside the single report; no extra worksheets or hidden report rows/columns.",
+      "style_policy": "Plain table without color coding. Ordinary fonts, widths, borders and number styling are not scored.",
+      "column_paths": [
+        [
+          "EU",
+          "Goods",
+          "Exports"
+        ],
+        [
+          "EU",
+          "Goods",
+          "Imports"
+        ],
+        [
+          "EU",
+          "Services",
+          "Exports"
+        ],
+        [
+          "EU",
+          "Services",
+          "Imports"
+        ],
+        [
+          "EU",
+          "Balance"
+        ],
+        [
+          "Non-EU",
+          "Goods",
+          "Exports"
+        ],
+        [
+          "Non-EU",
+          "Goods",
+          "Imports"
+        ],
+        [
+          "Non-EU",
+          "Services",
+          "Exports"
+        ],
+        [
+          "Non-EU",
+          "Services",
+          "Imports"
+        ],
+        [
+          "Non-EU",
+          "Balance"
+        ],
+        [
+          "Worldwide",
+          "Services",
+          "Exports"
+        ],
+        [
+          "Worldwide",
+          "Services",
+          "Imports"
+        ],
+        [
+          "Worldwide",
+          "All trade",
+          "Exports"
+        ],
+        [
+          "Worldwide",
+          "All trade",
+          "Imports"
+        ],
+        [
+          "Worldwide",
+          "All trade",
+          "Balance"
+        ],
+        [
+          "Worldwide",
+          "Import gap"
+        ]
+      ]
+    },
+    "missing_values": "Sum published numerics per path. Keep singleton [z]. No observations means blank. Any incomplete member blocks its market balance. Gap uses only published splits.",
+    "numeric_policy": "Integer £ million, absolute tolerance 1e-8. No numeric text or Booleans.",
+    "formula_policy": "Finite same-report-body arithmetic using literals, references, parentheses, + - * / %, SUM ROUND ABS MIN MAX. Strict Excel token spelling and consistent stored caches are required.",
+    "import_gap": "Worldwide All trade imports less all published numeric partner imports across both sectors.",
+    "coverage": [
+      "TLC:TLK",
+      "TLC:TLM",
+      "TLC:TLN",
+      "K99000001",
+      "K99000003",
+      "All 14 keys once"
+    ]
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "match_area_accounts",
+        "to": "aggregate_views",
+        "reason": "Coverage membership applies to both accounts through ITL identity. A positional join puts London controls in North East and Scotland in England."
+      },
+      {
+        "from": "aggregate_views",
+        "to": "derive_trade_profile",
+        "reason": "The gap and balance use the sums and completeness of the selected members. Adding Northern Ireland changes the Worldwide balance from -358 to 3701."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "planned",
+      "checkpoints": [],
+      "reason": "No separate diagnostic artifacts are packaged. The independent verifier checks all source observations and final cells; node-level diagnostic tasks remain pending."
+    },
+    "diagnostic_review": {
+      "status": "planned",
+      "suitable": true
+    },
+    "human_review_status": "pending",
+    "agent_trial_status": "not_run"
+  },
+  "composition_notes": "Logical dependencies only. Equivalent keyed reductions before joining are valid. The fixed layout is independent.",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "entrypoint": "evaluate.py:evaluate",
+    "checker_version": "ons_trade_coverage_v2",
+    "expected_values": "Derived from hash-pinned input by merged semantic paths and ITL-key association, not read from Gold.",
+    "reference_gold_success": 1,
+    "independent_verification": "Direct OOXML, integer per-area calculations and full official-source comparison.",
+    "regression_checks": 15,
+    "real_agent_trial": false
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Decode 186 source observations; independently verify 162 report cells and 16 merges. Optional official comparison.",
+    "args": [
+      "--check-evaluator"
+    ]
+  },
+  "integration": {
+    "package_workbook_sha256": {
+      "input.xlsx": "ddcf1d578de03c2a7741610f21d65822d430870e1fd60bec3f7e487447b4cfbe",
+      "gold_output.xlsx": "0fe05046d8d76cc3d3b7ce36c0f0b8e43c9f2b8f194471ed27e4066a0f6edfba"
+    },
+    "dependency": {
+      "python": ">=3.10",
+      "packages": [
+        "openpyxl"
+      ]
+    },
+    "verification_commands": [
+      "python evaluate.py gold_output.xlsx",
+      "python verify_reference.py",
+      "python verify_reference.py --check-evaluator"
+    ],
+    "case_files": [
+      "input.xlsx",
+      "gold_output.xlsx",
+      "instruction.txt",
+      "instruction_guided.txt",
+      "evaluate.py",
+      "metadata.json",
+      "README.md",
+      "verify_reference.py"
+    ],
+    "repository_base_branch": "candidates",
+    "repository_base_revision": "648242d868bb90e0c473a35057bdf19c273ff30e"
+  }
+}

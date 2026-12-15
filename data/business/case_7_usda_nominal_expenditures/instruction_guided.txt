@@ -1,0 +1,9 @@
+Input location guidance: The source worksheet is Nominal expenditures. Row 1 is the title, row 2 contains the original flat field labels, and the detailed annual records are below it. The Food At Home details are B:H, Food Away from Home I:Q, Alcohol At Home R:T, and Alcohol Away from Home U:W. The final two text rows contain the revision note and source statement.
+
+Create a single-sheet expenditure analysis workbook from the supplied annual nominal food and alcohol expenditures. Save it as submission.xlsx with one worksheet named Expenditure Analysis.
+
+Keep every annual record and all original detailed expenditure values at their existing precision and unit (millions of nominal U.S. dollars). Use Year as the first column, followed by Food and Alcohol, each subdivided into At Home and Away from Home. Within each of the four groups, keep its detailed expenditure fields in source order. Use the original field descriptions without the repeated unit suffix. Add Total and Share (%) as the last two columns of each group.
+
+Use three consecutive semantic header rows, with actual horizontal Excel merges for Food, Alcohol and each consumption context across their respective columns. Vertically merge Year across all three header rows. Keep the original title and a unit note above the headers, and retain the original revision note and source statement below the annual records.
+
+For each year and consumption context, derive Total by summing its detailed expenditure fields only. For each context, derive Share (%) as its Total divided by the sum of both context totals within the same category (Food or Alcohol). Display shares as numeric percentages with two decimal places; retain calculation precision. Do not use a grand food-plus-alcohol denominator. If a category denominator is zero, leave the corresponding shares blank. Preserve the annual records in ascending year order; do not generate additional summary rows. Save the report in submission.xlsx.

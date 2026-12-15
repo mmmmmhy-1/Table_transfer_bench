@@ -1,0 +1,7 @@
+Prepare a 2023 marital status report from input.xlsx. Use the sex group labels to interpret each age row. Save submission.xlsx with exactly one worksheet named "Marital Status Summary". Keep all counts in thousands. Use the original age and marital status labels in source order.
+
+Group rows by age. After the seven original age groups, add "15-64 years", "65+ years" and "Total 15+" in that order. Each age group must contain "Male", "Female" and "Both sexes" in that order, with the age label vertically merged across the three rows. Sum corresponding counts across sexes for Both sexes. For each broad age group, sum only the mutually exclusive original age bands in its range. Count each observation once in Total 15+.
+
+Use a two-row header. Merge "Age Group" and "Sex" vertically across the two rows, followed by "Total" over "Number". Then merge each marital status heading horizontally over "Number" and "Percent", in that order. Compute each row total from the six status counts. Divide each status count by that row total, including for summary rows. Do not average percentages.
+
+Use full precision throughout. Display proportions as numeric Excel percentages with one decimal place. Use numeric values or local arithmetic formulas with cell references and SUM. Include only the requested table, optionally preceded by a title and notes.

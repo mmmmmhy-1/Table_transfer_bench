@@ -1,0 +1,7 @@
+Create submission.xlsx with one sheet named "Spending Mix" from input.xlsx. Turn the income columns into rows, preserving their order and labels with line breaks replaced by spaces. Treat "All consumer units" as a separate benchmark row. Use the original expenditure categories in source order.
+
+Make a two-row header. Merge "Income Group" vertically. Follow it with "Total Expenditure" over "Amount". Merge each category across "Amount" and "Share" in that order. Sum the category amounts within each row to calculate total expenditure. Divide each amount by that row total.
+
+Below the main table on the same sheet, merge "Expenditure Composition Comparison" across the four summary columns. Directly beneath, use "Category", "Lowest Income Share", "Highest Income Share", "Difference (pp)". Give one row per category in source order. Compare the lowest and highest income brackets, excluding the benchmark. Subtract the lowest share from the highest and multiply by 100 for percentage points. Display that difference as a number with two decimals, without a percent sign. Use Excel percentages with two decimals for all shares.
+
+Preserve every original b/ caution suffix on its corresponding published numeric estimate using an Excel number format, including negative values. Do not add b/ to derived fields. Keep numeric cells numeric. Retain full precision. Use static results or local arithmetic formulas with cell references and SUM. Include only the requested tables with optional title and notes above them.

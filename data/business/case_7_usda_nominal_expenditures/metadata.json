@@ -1,0 +1,192 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_USDA_NOMINAL_EXPENDITURES_OP2_OP7_001",
+  "case_number": 7,
+  "case_slug": "case_7_usda_nominal_expenditures",
+  "case_relative_path": "data/business/case_7_usda_nominal_expenditures",
+  "domain": "business",
+  "category": "business",
+  "source_family_id": "USDA_ERS_Food_Expenditure_Series_2026",
+  "source": {
+    "source_dataset": "USDA ERS Food Expenditure Series",
+    "source_instance": "Nominal food and alcohol expenditures, with taxes and tips, for all purchasers, by outlet type",
+    "source_table_id": "Nominal expenditures",
+    "source_filename": "nominal_expenditures.xlsx",
+    "source_url": "https://www.ers.usda.gov/data-products/food-expenditure-series",
+    "source_type": "government_statistics",
+    "source_domain": "business",
+    "license": "U.S. federal statistical data. 17 USC 105 applies to U.S. Government works in the United States. Third-party content excluded.",
+    "license_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "source_sha256": "7881a8ce58e329a134a0254f975dbc265e7fd0fcfa9450869b6fef2feda4402d",
+    "modifications": [
+      "Remove four published total columns (source I, S, W, AA); retain all 29 years and 22 detail fields, title, source and revision notes.",
+      "Gold recomputes totals from the retained component values; published totals may differ by rounding and are not targets.",
+      "Group detail fields and derived Total / Share (%) under Food and Alcohol, then At Home and Away from Home."
+    ]
+  },
+  "primary_operation": "OP2",
+  "operations": [
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "derive_totals",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate four context totals",
+      "semantic_contract": {
+        "precondition": "22 source detail values per year",
+        "semantic_effect": "Four new sum attributes per year",
+        "invariant": "Preserve detailed expenditures and unit",
+        "postcondition": "Each context total equals the sum of its own detail values"
+      }
+    },
+    {
+      "id": "derive_shares",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate within-category context shares",
+      "semantic_contract": {
+        "precondition": "Four context totals",
+        "semantic_effect": "Four new within-category proportion attributes",
+        "invariant": "Use category-specific denominators; blank on zero denominator",
+        "postcondition": "Each context share equals its total / sum of both contexts in its category"
+      }
+    },
+    {
+      "id": "rebuild_header",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct three-level header",
+      "semantic_contract": {
+        "precondition": "Field semantics identify product category and consumption context",
+        "semantic_effect": "Explicit semantic hierarchy and merged headers",
+        "invariant": "All source detail values remain unchanged",
+        "postcondition": "Year spans 3 rows; Food/Alcohol each span their contexts and all measures"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "derive_totals",
+      "derive_shares"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 33,
+    "used_columns": 23,
+    "total_data_rows": 29,
+    "source_observations": 638,
+    "merged_region_count": 3
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 36,
+    "used_columns": 31,
+    "total_data_rows": 29,
+    "original_numeric_cells": 638,
+    "derived_numeric_cells": 232,
+    "merged_region_count": 11,
+    "column_header_depth": 3
+  },
+  "difficulty": "L3",
+  "rules": {
+    "unit": "millions of nominal U.S. dollars",
+    "total": "Sum the context detail values, not source published totals",
+    "share": "Context total / sum of both context totals within same category",
+    "missing": "Blank share on zero denominator",
+    "precision": "Preserve values; numeric shares with two decimal percentage display",
+    "source_notes": "Retain original revision and source statements"
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "placement": "single_sheet",
+    "mode": "block_relative",
+    "formula_policy": "Numeric literals or supported safe local arithmetic formulas",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "derive_totals",
+        "to": "derive_shares",
+        "reason": "Share uses the context total and the other context total in the same category as business inputs, even if implemented inline."
+      }
+    ],
+    "ordering_constraints": [
+      "OP7 is an independent semantic presentation constraint, not a prerequisite for arithmetic."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "The flat annual table with regenerated totals but no shares is independently useful and verifiable.",
+      "checkpoints": [
+        {
+          "after_node": "derive_totals",
+          "semantic_result": "Annual detail and four recomputed totals per year, prior to shares and header reconstruction",
+          "verification_contract": "Preserve year/detail facts; verify each total as sum of context components",
+          "reference_xlsx": "diagnostics/intermediate_totals.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The total-only checkpoint supports potential isolated and oracle diagnostics. Dedicated diagnostic prompts/evaluators have not yet been built."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independent Decimal recomputation of totals and shares, and intermediate checkpoint comparison"
+  },
+  "integration": {
+    "archive": "usda_nominal_case_a.zip",
+    "archive_case_path": "data/business/case_7_usda_nominal_expenditures",
+    "package_workbook_sha256": {
+      "input.xlsx": "18bd024902ebe749ca08ced3351433f0b3fee011ab55a48dc28ee261e7c3c1bf",
+      "gold_output.xlsx": "565d891c5b62d6601e5b2178b380f2e00fd61e20d4749e9fa82493436475711d"
+    }
+  },
+  "header_merges_input": {
+    "Nominal expenditures": [
+      "A1:W1",
+      "A32:W32",
+      "A33:W33"
+    ]
+  },
+  "header_merges_gold": [
+    "A1:AE1",
+    "A2:AE2",
+    "A35:AE35",
+    "A36:AE36",
+    "A3:A5",
+    "AA4:AE4",
+    "B3:U3",
+    "B4:J4",
+    "K4:U4",
+    "V3:AE3",
+    "V4:Z4"
+  ]
+}

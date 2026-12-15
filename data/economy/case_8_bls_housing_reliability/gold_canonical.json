@@ -1,0 +1,2507 @@
+{
+  "sheet": "Housing Reliability",
+  "main": {
+    "data": [
+      [
+        "Housing",
+        "Expenditure",
+        null,
+        "Survey Statistics",
+        null,
+        null,
+        null,
+        "Classification"
+      ],
+      [
+        "Item",
+        "Mean (USD)",
+        "Share (%)",
+        "SE (USD)",
+        "RSE (%)",
+        "Reporting (%)",
+        "Reliability",
+        "Ancestor Path"
+      ],
+      [
+        "Housing",
+        27790.32,
+        33.9,
+        507.82,
+        1.83,
+        "n.a.",
+        "Standard",
+        null
+      ],
+      [
+        "Shelter [I]",
+        17626.07,
+        21.5,
+        412.69,
+        2.34,
+        97.95,
+        "Standard",
+        "Housing"
+      ],
+      [
+        "Owned dwellings [I]",
+        9987.53,
+        12.2,
+        311.8,
+        3.12,
+        64.89,
+        "Standard",
+        "Housing > Shelter [I]"
+      ],
+      [
+        "Mortgage interest and charges [I]",
+        3811.79,
+        4.7,
+        107.09,
+        2.81,
+        36.47,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I]"
+      ],
+      [
+        "Mortgage interest [I]",
+        3640.78,
+        4.4,
+        103.98,
+        2.86,
+        35.44,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Interest paid, home equity loan [I]",
+        47.28,
+        0.1,
+        9.87,
+        20.89,
+        1.4,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Interest paid, home equity line of credit [I]",
+        123.67,
+        0.2,
+        11.54,
+        9.33,
+        2.31,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Late fee mortgage pay (owned home) [I]",
+        0.06,
+        "b/",
+        0.05,
+        82.72,
+        0.01,
+        "Use with caution",
+        "Housing > Shelter [I] > Owned dwellings [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Property taxes [I]",
+        2872.45,
+        3.5,
+        68.14,
+        2.37,
+        63.06,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I]"
+      ],
+      [
+        "Maintenance, repairs, insurance, and other expenses [I]",
+        3303.29,
+        4,
+        240.11,
+        7.27,
+        52.05,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I]"
+      ],
+      [
+        "Homeowners insurance [I]",
+        959.84,
+        1.2,
+        28.27,
+        2.95,
+        42.49,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Ground rent [I]",
+        70.42,
+        0.1,
+        6.28,
+        8.92,
+        1.45,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Maintenance and repair services [I]",
+        1870.27,
+        2.3,
+        222.54,
+        11.9,
+        22.5,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Painting and papering [I]",
+        144.82,
+        0.2,
+        26.91,
+        18.58,
+        1.15,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Plumbing and water heating [I]",
+        199.07,
+        0.2,
+        21.71,
+        10.91,
+        4.58,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Heat, a/c, and electrical work [I]",
+        405.76,
+        0.5,
+        34.75,
+        8.56,
+        8.01,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Roofing and gutters [I]",
+        426.74,
+        0.5,
+        183.49,
+        43,
+        1.38,
+        "Use with caution",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Other repair and maintenance services [I]",
+        542.9,
+        0.7,
+        54.08,
+        9.96,
+        6.64,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Household appliance repair and home warranty (owner) [I]",
+        25.99,
+        "b/",
+        5.2,
+        20.02,
+        2.28,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Flooring installation, repair, and replacement [I]",
+        124.99,
+        0.2,
+        24.62,
+        19.7,
+        5.83,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Maintenance and repair commodities [I]",
+        222.13,
+        0.3,
+        32.22,
+        14.5,
+        9.32,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Paints, wallpaper, and supplies [I]",
+        27.91,
+        "b/",
+        2.86,
+        10.25,
+        7.02,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Tools and equipment for painting and wallpapering [I]",
+        3,
+        "b/",
+        0.31,
+        10.25,
+        7.02,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Plumbing supplies and equipment [I]",
+        21.34,
+        "b/",
+        2.86,
+        13.4,
+        6.26,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Electrical supplies, heating, and cooling equipment [I]",
+        30.15,
+        "b/",
+        9.7,
+        32.17,
+        5.85,
+        "Use with caution",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials and equipment for roofs and gutters [I]",
+        43.69,
+        0.1,
+        25.4,
+        58.14,
+        5.48,
+        "Use with caution",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for plaster, panel, siding, windows, doors, screens, and awnings [I]",
+        45.75,
+        0.1,
+        6.16,
+        13.46,
+        6.12,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for patio, walk, fence, driveway, masonry, brick, and stucco work [I]",
+        5.44,
+        "b/",
+        1.5,
+        27.67,
+        5.74,
+        "Use with caution",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for landscaping maintenance [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Miscellaneous supplies and equipment [I]",
+        44.86,
+        0.1,
+        6.2,
+        13.82,
+        5.76,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Material for insulation, other maintenance, and repair [I]",
+        44.86,
+        0.1,
+        6.2,
+        13.82,
+        5.76,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Materials to finish basements, remodel rooms, or build patios or walkways [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Property management and security [I]",
+        169.14,
+        0.2,
+        18.46,
+        10.91,
+        10.63,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Property management [I]",
+        156.91,
+        0.2,
+        17.83,
+        11.37,
+        10.3,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Property management and security [I]"
+      ],
+      [
+        "Management and upkeep services for security [I]",
+        12.23,
+        "b/",
+        1.68,
+        13.76,
+        1.82,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I] > Property management and security [I]"
+      ],
+      [
+        "Parking [I]",
+        11.5,
+        "b/",
+        1.98,
+        17.26,
+        1.59,
+        "Standard",
+        "Housing > Shelter [I] > Owned dwellings [I] > Maintenance, repairs, insurance, and other expenses [I]"
+      ],
+      [
+        "Rented dwellings [I]",
+        6272.17,
+        7.7,
+        109.51,
+        1.75,
+        34.41,
+        "Standard",
+        "Housing > Shelter [I]"
+      ],
+      [
+        "Rent [I]",
+        6063.26,
+        7.4,
+        108.16,
+        1.78,
+        32.88,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I]"
+      ],
+      [
+        "Rent as pay [I]",
+        102.82,
+        0.1,
+        12.67,
+        12.32,
+        1.21,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I]"
+      ],
+      [
+        "Maintenance, insurance, and other expenses [I]",
+        106.09,
+        0.1,
+        8.45,
+        7.97,
+        14,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I]"
+      ],
+      [
+        "Tenant's insurance [I]",
+        48.13,
+        0.1,
+        3.34,
+        6.95,
+        12.52,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Maintenance and repair services [I]",
+        31.66,
+        "b/",
+        6.97,
+        22.01,
+        1.45,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Repair or maintenance services [I]",
+        28.3,
+        "b/",
+        7.07,
+        24.97,
+        0.68,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Household appliance repair and home warranty (renter) [I]",
+        0.63,
+        "b/",
+        0.23,
+        36.97,
+        0.07,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Flooring installation, repair, and replacement [I]",
+        2.73,
+        "b/",
+        1.14,
+        41.95,
+        0.82,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Maintenance and repair commodities [I]",
+        26.29,
+        "b/",
+        4.05,
+        15.39,
+        1.5,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Paint, wallpaper, and supplies [I]",
+        3.35,
+        "b/",
+        0.71,
+        21.19,
+        1.04,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Tools and equipment for painting and wallpapering [I]",
+        0.36,
+        "b/",
+        0.08,
+        21.18,
+        1.04,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for plastering, panels, roofing, and gutters, etc. [I]",
+        2.4,
+        "b/",
+        0.86,
+        35.73,
+        0.86,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for patio, walk, fence, driveway, masonry, brick and stucco work [I]",
+        0.06,
+        "b/",
+        0.01,
+        21.48,
+        0.79,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Plumbing supplies and equipment [I]",
+        2.52,
+        "b/",
+        1.17,
+        46.63,
+        0.87,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Electrical supplies, heating, and cooling equipment [I]",
+        0.4,
+        "b/",
+        0.18,
+        44.81,
+        0.81,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Miscellaneous supplies and equipment [I]",
+        15.67,
+        "b/",
+        3.49,
+        22.27,
+        1.06,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Material for insulation, other maintenance, and repair [I]",
+        4.67,
+        "b/",
+        0.84,
+        17.92,
+        0.91,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Materials for additions, finishing basements, and remodeling rooms [I]",
+        9.18,
+        "b/",
+        3,
+        32.65,
+        0.21,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Construction materials for jobs not started [I]",
+        1.82,
+        "b/",
+        0.34,
+        18.9,
+        0.77,
+        "Standard",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Material for landscape maintenance [I]",
+        1.53,
+        "b/",
+        0.57,
+        37.24,
+        0.88,
+        "Use with caution",
+        "Housing > Shelter [I] > Rented dwellings [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Other lodging [I]",
+        1366.38,
+        1.7,
+        79.58,
+        5.82,
+        20.8,
+        "Standard",
+        "Housing > Shelter [I]"
+      ],
+      [
+        "Owned vacation homes [I]",
+        312.97,
+        0.4,
+        33.47,
+        10.69,
+        2.92,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I]"
+      ],
+      [
+        "Mortgage interest and charges [I]",
+        64.27,
+        0.1,
+        12.4,
+        19.29,
+        0.62,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I]"
+      ],
+      [
+        "Mortgage interest [I]",
+        60.62,
+        0.1,
+        11.5,
+        18.98,
+        0.62,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Interest paid, home equity loan [I]",
+        3.37,
+        "b/",
+        3.31,
+        98.4,
+        0.02,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Interest paid, home equity line of credit [I]",
+        0.28,
+        "b/",
+        0.24,
+        85.11,
+        0.01,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Late fee mortgage pay (owned vacation) [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Mortgage interest and charges [I]"
+      ],
+      [
+        "Property taxes [I]",
+        125.44,
+        0.2,
+        26.41,
+        21.05,
+        2.7,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I]"
+      ],
+      [
+        "Maintenance, insurance, and other expenses [I]",
+        123.26,
+        0.2,
+        22.56,
+        18.3,
+        1.53,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I]"
+      ],
+      [
+        "Homeowners insurance [I]",
+        14.72,
+        "b/",
+        2.5,
+        17.01,
+        0.67,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Ground rent [I]",
+        0.3,
+        "b/",
+        0.19,
+        63.01,
+        0.02,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Maintenance and repair services [I]",
+        69.69,
+        0.1,
+        18.23,
+        26.16,
+        0.78,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Repair and remodeling services [I]",
+        66.81,
+        0.1,
+        18.33,
+        27.43,
+        0.78,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Flooring installation, repair, and replacement [I]",
+        2.88,
+        "b/",
+        1.98,
+        68.57,
+        0.02,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair services [I]"
+      ],
+      [
+        "Maintenance and repair commodities [I]",
+        4.46,
+        "b/",
+        2.2,
+        49.19,
+        0.1,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Paints, wallpaper, and supplies [I]",
+        0.71,
+        "b/",
+        0.38,
+        54.06,
+        0.07,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Tools and equipment for painting and wallpapering [I]",
+        0.08,
+        "b/",
+        0.04,
+        54.06,
+        0.07,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Materials for plastering, paneling, roofing, gutters, downspouts, siding, windows, doors, screens, and awnings [I]",
+        0.78,
+        "b/",
+        0.43,
+        55.66,
+        0.03,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Material for patio, walk, fence, drive, masonry, brick, and stucco [I]",
+        0.12,
+        "b/",
+        0.07,
+        58.48,
+        0.03,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Plumbing supplies and equipment [I]",
+        0.61,
+        "b/",
+        0.61,
+        100.45,
+        0.01,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Electrical supplies, heating, and cooling equipment [I]",
+        0.02,
+        "b/",
+        0.02,
+        85.08,
+        0,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Miscellaneous supplies and equipment [I]",
+        2.16,
+        "b/",
+        1.95,
+        90.22,
+        0.01,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Material for insulation, other maintenance, and repair [I]",
+        2.16,
+        "b/",
+        1.95,
+        90.22,
+        0.01,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Material for finishing basements and remodeling rooms [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I] > Miscellaneous supplies and equipment [I]"
+      ],
+      [
+        "Materials for landscaping maintenance [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Maintenance and repair commodities [I]"
+      ],
+      [
+        "Property management and security [I]",
+        32.1,
+        "b/",
+        7.82,
+        24.35,
+        0.76,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Property management [I]",
+        29.68,
+        "b/",
+        7.36,
+        24.79,
+        0.74,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Property management and security [I]"
+      ],
+      [
+        "Management and upkeep services for security [I]",
+        2.42,
+        "b/",
+        1.15,
+        47.57,
+        0.25,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I] > Property management and security [I]"
+      ],
+      [
+        "Parking [I]",
+        1.98,
+        "b/",
+        0.6,
+        30.3,
+        0.28,
+        "Use with caution",
+        "Housing > Shelter [I] > Other lodging [I] > Owned vacation homes [I] > Maintenance, insurance, and other expenses [I]"
+      ],
+      [
+        "Housing while attending school [I]",
+        152.14,
+        0.2,
+        30.74,
+        20.2,
+        0.81,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I]"
+      ],
+      [
+        "Lodging on out of town trips [I]",
+        901.27,
+        1.1,
+        49.41,
+        5.48,
+        18.38,
+        "Standard",
+        "Housing > Shelter [I] > Other lodging [I]"
+      ],
+      [
+        "Utilities, fuels, and public services [I]",
+        4931.28,
+        6,
+        65.38,
+        1.33,
+        97.4,
+        "Standard",
+        "Housing"
+      ],
+      [
+        "Natural gas [I]",
+        561.54,
+        0.7,
+        21.37,
+        3.81,
+        52.37,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I]"
+      ],
+      [
+        "Natural gas (renter) [I]",
+        108.83,
+        0.1,
+        8.38,
+        7.7,
+        12.27,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Natural gas [I]"
+      ],
+      [
+        "Natural gas (owned home) [I]",
+        449.95,
+        0.5,
+        15.77,
+        3.5,
+        40.01,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Natural gas [I]"
+      ],
+      [
+        "Natural gas (owned vacation) [I]",
+        1.98,
+        "b/",
+        0.47,
+        23.75,
+        0.3,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Natural gas [I]"
+      ],
+      [
+        "Natural gas (rented vacation) [I]",
+        0.77,
+        "b/",
+        0.21,
+        26.57,
+        0.06,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Natural gas [I]"
+      ],
+      [
+        "Electricity [I]",
+        1885.86,
+        2.3,
+        26.03,
+        1.38,
+        90.79,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I]"
+      ],
+      [
+        "Electricity (renter) [I]",
+        469.06,
+        0.6,
+        12.03,
+        2.56,
+        27.87,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Electricity [I]"
+      ],
+      [
+        "Electricity (owned home) [I]",
+        1404.71,
+        1.7,
+        19.47,
+        1.39,
+        62.91,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Electricity [I]"
+      ],
+      [
+        "Electricity (owned vacation) [I]",
+        8.95,
+        "b/",
+        1.37,
+        15.35,
+        0.71,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Electricity [I]"
+      ],
+      [
+        "Electricity (rented vacation) [I]",
+        3.15,
+        "b/",
+        0.8,
+        25.51,
+        0.24,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Electricity [I]"
+      ],
+      [
+        "Fuel oil and other fuels [I]",
+        129.47,
+        0.2,
+        15.05,
+        11.62,
+        6.09,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I]"
+      ],
+      [
+        "Fuel oil [I]",
+        49.57,
+        0.1,
+        4.74,
+        9.55,
+        1.54,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I]"
+      ],
+      [
+        "Fuel oil (renter) [I]",
+        3.56,
+        "b/",
+        1.15,
+        32.3,
+        0.13,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Fuel oil [I]"
+      ],
+      [
+        "Fuel oil (owned home) [I]",
+        45.35,
+        0.1,
+        5.08,
+        11.21,
+        1.37,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Fuel oil [I]"
+      ],
+      [
+        "Fuel oil (owned vacation) [I]",
+        0.66,
+        "b/",
+        0.42,
+        63.41,
+        0.04,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Fuel oil [I]"
+      ],
+      [
+        "Fuel oil (rented vacation) [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Fuel oil [I]"
+      ],
+      [
+        "Coal, wood, and other fuels [I]",
+        10.65,
+        "b/",
+        1.73,
+        16.26,
+        0.71,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I]"
+      ],
+      [
+        "Coal, wood, and other fuels (renter) [I]",
+        0.52,
+        "b/",
+        0.3,
+        57.74,
+        0.07,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Coal, wood, and other fuels [I]"
+      ],
+      [
+        "Coal, wood, and other fuels (owned home) [I]",
+        10.11,
+        "b/",
+        1.69,
+        16.73,
+        0.63,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Coal, wood, and other fuels [I]"
+      ],
+      [
+        "Coal, wood, and other fuels (owned vacation) [I]",
+        0.02,
+        "b/",
+        0.02,
+        100.12,
+        0.01,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Coal, wood, and other fuels [I]"
+      ],
+      [
+        "Coal, wood, and other fuels (rented vacation) [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Coal, wood, and other fuels [I]"
+      ],
+      [
+        "Bottled gas [I]",
+        69.24,
+        0.1,
+        13.5,
+        19.5,
+        4.19,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I]"
+      ],
+      [
+        "Gas, bottled/tank (renter) [I]",
+        2.45,
+        "b/",
+        0.64,
+        26.14,
+        0.27,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Bottled gas [I]"
+      ],
+      [
+        "Gas, bottled/tank (owned home) [I]",
+        63.46,
+        0.1,
+        13.19,
+        20.79,
+        3.24,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Bottled gas [I]"
+      ],
+      [
+        "Gas, bottled/tank (owned vacation) [I]",
+        3.26,
+        "b/",
+        1.2,
+        36.73,
+        0.76,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Bottled gas [I]"
+      ],
+      [
+        "Gas, bottled/tank (rented vacation) [I]",
+        0.07,
+        "b/",
+        0.07,
+        92.65,
+        0,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Fuel oil and other fuels [I] > Bottled gas [I]"
+      ],
+      [
+        "Telephone services [I]",
+        1471.9,
+        1.8,
+        15.92,
+        1.08,
+        87.07,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I]"
+      ],
+      [
+        "Residential phone service, VOIP, and phone cards [I]",
+        82.11,
+        0.1,
+        3.61,
+        4.4,
+        "d/",
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Telephone services [I]"
+      ],
+      [
+        "Phone cards [I]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Utilities, fuels, and public services [I] > Telephone services [I] > Residential phone service, VOIP, and phone cards [I]"
+      ],
+      [
+        "Residential telephone including VOIP [I]",
+        82.11,
+        0.1,
+        3.61,
+        4.4,
+        12.12,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Telephone services [I] > Residential phone service, VOIP, and phone cards [I]"
+      ],
+      [
+        "Cellular phone service [I]",
+        1389.79,
+        1.7,
+        15.81,
+        1.14,
+        84.04,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Telephone services [I]"
+      ],
+      [
+        "Water and other public services [I]",
+        882.51,
+        1.1,
+        25.32,
+        2.87,
+        69.11,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I]"
+      ],
+      [
+        "Water and sewerage maintenance [I]",
+        600.36,
+        0.7,
+        18.66,
+        3.11,
+        62.46,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I]"
+      ],
+      [
+        "Water/sewer maintenance (renter) [I]",
+        98.93,
+        0.1,
+        4.34,
+        4.39,
+        11.67,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Water and sewerage maintenance [I]"
+      ],
+      [
+        "Water/sewer maintenance (owned home) [I]",
+        497.51,
+        0.6,
+        15.9,
+        3.2,
+        50.77,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Water and sewerage maintenance [I]"
+      ],
+      [
+        "Water/sewer maintenance (owned vacation) [I]",
+        2.82,
+        "b/",
+        0.52,
+        18.55,
+        0.52,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Water and sewerage maintenance [I]"
+      ],
+      [
+        "Water/sewer maintenance (rented vacation) [I]",
+        1.1,
+        "b/",
+        0.28,
+        25.38,
+        0.1,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Water and sewerage maintenance [I]"
+      ],
+      [
+        "Trash and garbage collection [I]",
+        272.7,
+        0.3,
+        11.35,
+        4.16,
+        45.13,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I]"
+      ],
+      [
+        "Trash/garbage collection (renter) [I]",
+        30.52,
+        "b/",
+        2.43,
+        7.97,
+        6.53,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Trash and garbage collection [I]"
+      ],
+      [
+        "Trash/garbage collection (owned home) [I]",
+        236.72,
+        0.3,
+        9.52,
+        4.02,
+        38.4,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Trash and garbage collection [I]"
+      ],
+      [
+        "Trash/garbage collection (owned vacation) [I]",
+        5.23,
+        "b/",
+        1.03,
+        19.72,
+        0.53,
+        "Standard",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Trash and garbage collection [I]"
+      ],
+      [
+        "Trash/garbage collection (rented vacation) [I]",
+        0.23,
+        "b/",
+        0.09,
+        40.13,
+        0.04,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Trash and garbage collection [I]"
+      ],
+      [
+        "Septic tank cleaning [I]",
+        9.45,
+        "b/",
+        2.41,
+        25.46,
+        0.57,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I]"
+      ],
+      [
+        "Septic tank cleaning (renter) [I]",
+        0.28,
+        "b/",
+        0.2,
+        70.39,
+        0.02,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Septic tank cleaning [I]"
+      ],
+      [
+        "Septic tank cleaning (owner) [I]",
+        9.17,
+        "b/",
+        2.39,
+        26.07,
+        0.56,
+        "Use with caution",
+        "Housing > Utilities, fuels, and public services [I] > Water and other public services [I] > Septic tank cleaning [I]"
+      ],
+      [
+        "Household operations",
+        2033.7,
+        2.5,
+        68.13,
+        3.35,
+        "n.a.",
+        "Standard",
+        "Housing"
+      ],
+      [
+        "Personal services [I]",
+        621.81,
+        0.8,
+        52.72,
+        8.48,
+        4.79,
+        "Standard",
+        "Housing > Household operations"
+      ],
+      [
+        "Care for elderly, invalids, handicapped, etc. [I]",
+        113.91,
+        0.1,
+        33.42,
+        29.34,
+        0.37,
+        "Use with caution",
+        "Housing > Household operations > Personal services [I]"
+      ],
+      [
+        "Adult day care centers [I]",
+        1.68,
+        "b/",
+        1.16,
+        69.28,
+        0.04,
+        "Use with caution",
+        "Housing > Household operations > Personal services [I]"
+      ],
+      [
+        "Babysitting, childcare, daycare, preschool [I]",
+        506.22,
+        0.6,
+        39.57,
+        7.82,
+        4.39,
+        "Standard",
+        "Housing > Household operations > Personal services [I]"
+      ],
+      [
+        "Other household expenses",
+        1411.89,
+        1.7,
+        33.61,
+        2.38,
+        "n.a.",
+        "Standard",
+        "Housing > Household operations"
+      ],
+      [
+        "Housekeeping services [I]",
+        187.92,
+        0.2,
+        12.9,
+        6.87,
+        6.79,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Gardening and lawn care service [I]",
+        233.27,
+        0.3,
+        12.4,
+        5.31,
+        19.08,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Water softening services (owner) [I]",
+        6.99,
+        "b/",
+        1.34,
+        19.16,
+        0.91,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Water softening services (renter) [I]",
+        0.18,
+        "b/",
+        0.09,
+        50.78,
+        0.05,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Household laundry and dry cleaning, sent out (nonclothing) not coin-operated [D]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Coin-operated household laundry and dry cleaning (nonclothing) [D]",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "d/",
+        "No data reported",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Services for termite/pest control [I]",
+        70.36,
+        0.1,
+        3.49,
+        4.96,
+        11.41,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Home security system service fees [I]",
+        43.93,
+        0.1,
+        2.56,
+        5.83,
+        7.39,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Other home services [I]",
+        36.85,
+        "b/",
+        4.06,
+        11.03,
+        2.1,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Termite/pest control products [I]",
+        17.59,
+        "b/",
+        0.87,
+        4.96,
+        11.41,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Moving, storage, and freight [I]",
+        68.86,
+        0.1,
+        10.63,
+        15.44,
+        2.02,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Reupholstering, furniture repair [I]",
+        4.25,
+        "b/",
+        1.38,
+        32.4,
+        0.42,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Repairs/rentals of lawn and garden equipment, hand or power tools, and other household equipment [I]",
+        8.31,
+        "b/",
+        1.81,
+        21.77,
+        0.75,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Appliance rentals [I]",
+        3.5,
+        "b/",
+        1.33,
+        38.17,
+        0.25,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Rental of office equipment for nonbusiness use [I]",
+        1.03,
+        "b/",
+        0.27,
+        26.42,
+        0.17,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Repair of miscellaneous household equipment and furnishings [D]",
+        1.83,
+        "b/",
+        0.97,
+        53.11,
+        0.03,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Repair of computer systems for nonbusiness use [I]",
+        6.17,
+        "b/",
+        1.19,
+        19.21,
+        1.06,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Computer information services (internet) [I]",
+        720.47,
+        0.9,
+        9.28,
+        1.29,
+        77.1,
+        "Standard",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Installation of computers [I]",
+        0.27,
+        "b/",
+        0.1,
+        37.35,
+        0.05,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Rental and installation of dishwashers, range hoods, and garbage disposals [I]",
+        0.1,
+        "b/",
+        0.07,
+        72.48,
+        0,
+        "Use with caution",
+        "Housing > Household operations > Other household expenses"
+      ],
+      [
+        "Housekeeping supplies [D]",
+        844.04,
+        1,
+        23.9,
+        2.83,
+        43.64,
+        "Standard",
+        "Housing"
+      ],
+      [
+        "Laundry and cleaning products [D]",
+        198.52,
+        0.2,
+        8.21,
+        4.13,
+        19.82,
+        "Standard",
+        "Housing > Housekeeping supplies [D]"
+      ],
+      [
+        "Other household products [D]",
+        541.53,
+        0.7,
+        19.89,
+        3.67,
+        32.77,
+        "Standard",
+        "Housing > Housekeeping supplies [D]"
+      ],
+      [
+        "Paper towels, napkins, and toilet tissue [D]",
+        134.82,
+        0.2,
+        5.65,
+        4.19,
+        14.56,
+        "Standard",
+        "Housing > Housekeeping supplies [D] > Other household products [D]"
+      ],
+      [
+        "Miscellaneous household products [D]",
+        277.47,
+        0.3,
+        15.82,
+        5.7,
+        21.76,
+        "Standard",
+        "Housing > Housekeeping supplies [D] > Other household products [D]"
+      ],
+      [
+        "Lawn and garden supplies [D]",
+        129.24,
+        0.2,
+        15.97,
+        12.36,
+        6.58,
+        "Standard",
+        "Housing > Housekeeping supplies [D] > Other household products [D]"
+      ],
+      [
+        "Postage and stationery [D]",
+        103.99,
+        0.1,
+        7.17,
+        6.9,
+        12.43,
+        "Standard",
+        "Housing > Housekeeping supplies [D]"
+      ],
+      [
+        "Stationery, stationery supplies, and gift wrap [D]",
+        65.7,
+        0.1,
+        4.88,
+        7.42,
+        10.64,
+        "Standard",
+        "Housing > Housekeeping supplies [D] > Postage and stationery [D]"
+      ],
+      [
+        "Postage [D]",
+        35.04,
+        "b/",
+        4.17,
+        11.89,
+        2.41,
+        "Standard",
+        "Housing > Housekeeping supplies [D] > Postage and stationery [D]"
+      ],
+      [
+        "Delivery services [D]",
+        3.24,
+        "b/",
+        2.08,
+        64.03,
+        0.1,
+        "Use with caution",
+        "Housing > Housekeeping supplies [D] > Postage and stationery [D]"
+      ],
+      [
+        "Household furnishings and equipment",
+        2355.23,
+        2.9,
+        110.38,
+        4.69,
+        "n.a.",
+        "Standard",
+        "Housing"
+      ],
+      [
+        "Household textiles",
+        103.54,
+        0.1,
+        8.82,
+        8.52,
+        "n.a.",
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Bathroom linens [D]",
+        23.12,
+        "b/",
+        3.04,
+        13.13,
+        2.19,
+        "Standard",
+        "Housing > Household furnishings and equipment > Household textiles"
+      ],
+      [
+        "Bedroom linens [D]",
+        55.59,
+        0.1,
+        6.92,
+        12.44,
+        2.18,
+        "Standard",
+        "Housing > Household furnishings and equipment > Household textiles"
+      ],
+      [
+        "Curtains and draperies [I]",
+        11.15,
+        "b/",
+        1.15,
+        10.29,
+        2.38,
+        "Standard",
+        "Housing > Household furnishings and equipment > Household textiles"
+      ],
+      [
+        "Slipcovers and decorative pillows [I]",
+        7.63,
+        "b/",
+        1.07,
+        14.03,
+        2.24,
+        "Standard",
+        "Housing > Household furnishings and equipment > Household textiles"
+      ],
+      [
+        "Kitchen, dining room, and other linens [D]",
+        6.05,
+        "b/",
+        1.3,
+        21.54,
+        0.97,
+        "Standard",
+        "Housing > Household furnishings and equipment > Household textiles"
+      ],
+      [
+        "Furniture [I]",
+        537.96,
+        0.7,
+        30.3,
+        5.63,
+        13.24,
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Mattresses and springs [I]",
+        81.88,
+        0.1,
+        7.81,
+        9.54,
+        2.73,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Other bedroom furniture [I]",
+        103.94,
+        0.1,
+        12.65,
+        12.17,
+        3.18,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Sofas [I]",
+        162.49,
+        0.2,
+        14.64,
+        9.01,
+        3.05,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Living room chairs [I]",
+        47.97,
+        0.1,
+        7.07,
+        14.74,
+        1.78,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Living room tables [I]",
+        12.14,
+        "b/",
+        1.96,
+        16.14,
+        1.27,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Kitchen and dining room furniture [I]",
+        31.07,
+        "b/",
+        4.75,
+        15.29,
+        1.3,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Infants' furniture [I]",
+        13.98,
+        "b/",
+        2.27,
+        16.23,
+        1.08,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Outdoor furniture [I]",
+        43.23,
+        0.1,
+        4.82,
+        11.14,
+        2.22,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Wall units, cabinets, and other furniture [I]",
+        41.27,
+        0.1,
+        4.56,
+        11.05,
+        2.42,
+        "Standard",
+        "Housing > Household furnishings and equipment > Furniture [I]"
+      ],
+      [
+        "Floor coverings [I]",
+        25.8,
+        "b/",
+        2.6,
+        10.06,
+        4.26,
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Floor coverings, nonpermanent [I]",
+        25.8,
+        "b/",
+        2.6,
+        10.06,
+        4.26,
+        "Standard",
+        "Housing > Household furnishings and equipment > Floor coverings [I]"
+      ],
+      [
+        "Major appliances",
+        365.31,
+        0.4,
+        29.31,
+        8.02,
+        "n.a.",
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Dishwashers (built-in), garbage disposals, and range hoods (renter) [I]",
+        1.02,
+        "b/",
+        0.53,
+        52.07,
+        0.07,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Dishwashers (built-in), garbage disposals, and range hoods (owned home) [I]",
+        29.65,
+        "b/",
+        2.98,
+        10.06,
+        1.17,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Refrigerators and freezers (renter) [I]",
+        12.19,
+        "b/",
+        4.21,
+        34.57,
+        0.35,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Refrigerators and freezers (owned home) [I]",
+        91.34,
+        0.1,
+        9.74,
+        10.66,
+        1.84,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Clothes washers or dryers (renter) [I]",
+        20.27,
+        "b/",
+        4.67,
+        23.03,
+        0.46,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Clothes washers or dryers (owned home) [I]",
+        77.14,
+        0.1,
+        10.12,
+        13.11,
+        1.78,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Cooking stoves and ovens (renter) [I]",
+        6.31,
+        "b/",
+        2.89,
+        45.84,
+        0.14,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Cooking stoves and ovens (owned home) [I]",
+        56.5,
+        0.1,
+        10.91,
+        19.31,
+        1.07,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Microwave ovens (renter) [I]",
+        5.39,
+        "b/",
+        1.53,
+        28.42,
+        0.86,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Microwave ovens (owned home) [I]",
+        13.93,
+        "b/",
+        1.38,
+        9.93,
+        1.32,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Portable dishwashers (renter) [I]",
+        0.02,
+        "b/",
+        0.02,
+        82.35,
+        0.02,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Portable dishwashers (owned home) [I]",
+        0.93,
+        "b/",
+        0.27,
+        28.83,
+        0.05,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Window air conditioners (renter) [I]",
+        2.65,
+        "b/",
+        0.65,
+        24.38,
+        0.27,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Window air conditioners (owned home) [I]",
+        6.57,
+        "b/",
+        2.22,
+        33.8,
+        0.45,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Electric floor cleaning equipment [I]",
+        26.13,
+        "b/",
+        2.76,
+        10.56,
+        2.81,
+        "Standard",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Sewing machines [I]",
+        1.65,
+        "b/",
+        0.48,
+        28.79,
+        0.2,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Miscellaneous household appliances [D]",
+        13.63,
+        "b/",
+        5.85,
+        42.88,
+        0.24,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Major appliances"
+      ],
+      [
+        "Small appliances and miscellaneous housewares",
+        131.94,
+        0.2,
+        8.01,
+        6.07,
+        "n.a.",
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Housewares [D]",
+        80.53,
+        0.1,
+        7.2,
+        8.94,
+        7.4,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares"
+      ],
+      [
+        "Flatware [D]",
+        4.08,
+        "b/",
+        1.33,
+        32.74,
+        0.81,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Housewares [D]"
+      ],
+      [
+        "Dinnerware, glassware, and serving pieces [D]",
+        34.54,
+        "b/",
+        5.07,
+        14.68,
+        3.41,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Housewares [D]"
+      ],
+      [
+        "Nonelectric cookware [D]",
+        20.53,
+        "b/",
+        4.53,
+        22.05,
+        1.92,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Housewares [D]"
+      ],
+      [
+        "Tableware and nonelectric kitchenware [D]",
+        21.39,
+        "b/",
+        2.29,
+        10.72,
+        2.9,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Housewares [D]"
+      ],
+      [
+        "Small appliances [I]",
+        51.41,
+        0.1,
+        3.26,
+        6.34,
+        10.48,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares"
+      ],
+      [
+        "Small electric kitchen appliances [I]",
+        40.8,
+        "b/",
+        2.73,
+        6.68,
+        8.72,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Small appliances [I]"
+      ],
+      [
+        "Portable heating and cooling equipment [I]",
+        10.61,
+        "b/",
+        1.44,
+        13.59,
+        2.09,
+        "Standard",
+        "Housing > Household furnishings and equipment > Small appliances and miscellaneous housewares > Small appliances [I]"
+      ],
+      [
+        "Miscellaneous household equipment",
+        1190.67,
+        1.5,
+        97.43,
+        8.18,
+        "n.a.",
+        "Standard",
+        "Housing > Household furnishings and equipment"
+      ],
+      [
+        "Window coverings [I]",
+        18.27,
+        "b/",
+        2.35,
+        12.88,
+        1.38,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Infants' equipment [D]",
+        23.49,
+        "b/",
+        8.52,
+        36.26,
+        0.72,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Laundry and cleaning equipment [D]",
+        28.38,
+        "b/",
+        2.94,
+        10.35,
+        4.49,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Outdoor equipment [I]",
+        35.81,
+        "b/",
+        4.94,
+        13.79,
+        2.78,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Lamps, lighting fixtures, and ceiling fans [D]",
+        29.22,
+        "b/",
+        4.34,
+        14.85,
+        1.27,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Clocks and other household decorative items [D]",
+        124.58,
+        0.2,
+        12.08,
+        9.7,
+        7.07,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Telephones and accessories [I]",
+        102.04,
+        0.1,
+        7.48,
+        7.33,
+        6.29,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Lawn and garden equipment [D]",
+        205.14,
+        0.3,
+        94.62,
+        46.13,
+        1.76,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Power tools [I]",
+        46.84,
+        0.1,
+        12.07,
+        25.78,
+        3.03,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Office furniture for home use [I]",
+        20.28,
+        "b/",
+        5.9,
+        29.1,
+        1.58,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Hand tools [D]",
+        23.77,
+        "b/",
+        5.61,
+        23.62,
+        1.79,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Indoor plants and fresh flowers [I]",
+        79.59,
+        0.1,
+        5.33,
+        6.69,
+        16.24,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Closet and storage items [D]",
+        41.84,
+        0.1,
+        10.39,
+        24.83,
+        2.03,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Rental of furniture [I]",
+        3.69,
+        "b/",
+        1.06,
+        28.7,
+        0.29,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Luggage [D]",
+        31,
+        "b/",
+        5.82,
+        18.77,
+        1.17,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Computers and computer hardware for nonbusiness use [I]",
+        179.16,
+        0.2,
+        10.49,
+        5.86,
+        5.52,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Portable memory [I]",
+        3.27,
+        "b/",
+        0.46,
+        14.14,
+        1.2,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Computer software [D]",
+        38.46,
+        "b/",
+        5.81,
+        15.1,
+        1.52,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Computer accessories [D]",
+        17.4,
+        "b/",
+        2.5,
+        14.34,
+        1.01,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Internet services away from home [I]",
+        3.72,
+        "b/",
+        0.43,
+        11.58,
+        1.57,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Business equipment for home use [I]",
+        2.42,
+        "b/",
+        0.53,
+        22.08,
+        0.37,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Other hardware [D]",
+        33.2,
+        "b/",
+        18.37,
+        55.33,
+        0.58,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Other household appliances (owned home) [I]",
+        10.91,
+        "b/",
+        1.76,
+        16.16,
+        1.42,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Other household appliances (renter) [I]",
+        4.43,
+        "b/",
+        1.51,
+        34.14,
+        0.54,
+        "Use with caution",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ],
+      [
+        "Miscellaneous household equipment and parts [D]",
+        83.75,
+        0.1,
+        5.64,
+        6.74,
+        6.33,
+        "Standard",
+        "Housing > Household furnishings and equipment > Miscellaneous household equipment"
+      ]
+    ],
+    "merges": [
+      [
+        0,
+        1,
+        0,
+        2
+      ],
+      [
+        0,
+        3,
+        0,
+        6
+      ]
+    ],
+    "percent": {}
+  },
+  "summary": {
+    "data": [
+      [
+        "Statistical Reliability Summary",
+        null,
+        null
+      ],
+      [
+        "Reliability",
+        "Item Count",
+        "Share"
+      ],
+      [
+        "Standard",
+        162,
+        0.6694214876033058
+      ],
+      [
+        "Use with caution",
+        70,
+        0.2892561983471074
+      ],
+      [
+        "No data reported",
+        10,
+        0.04132231404958678
+      ],
+      [
+        "Total",
+        242,
+        1
+      ]
+    ],
+    "merges": [
+      [
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "percent": {
+      "2": 2
+    }
+  }
+}

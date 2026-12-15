@@ -2,7 +2,7 @@
 
 The canonical dataset lives under [data/](../data/README.md), grouped by **domain then case**; this directory is only a navigation page.
 
-[OP6 contract examples](op6_contracts.json) illustrate join, append, row partition and column splitting metadata. They contain no new benchmark workbooks and do not increase the released case count. See the [V2.2 addendum](../docs/op6_table_integration_v2.2_zh.md).
+[OP6 contract examples](op6_contracts.json) illustrate join, append, row partition and column splitting metadata. They contain no new benchmark workbooks and do not increase the released case count. See the [V2.2 OP6 section](../docs/benchmark_standard_v2.2_zh.md#relations).
 
 - [Environment / case_1_realhitbench_environment21 — OP2 + OP3](../data/environment/case_1_realhitbench_environment21/README.md) — original dataset: RealHiTBench environment21 (public example)
 

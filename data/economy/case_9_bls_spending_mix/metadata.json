@@ -1,0 +1,221 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_BLS_1203_SPENDING_MIX_005",
+  "case_number": 9,
+  "case_slug": "case_9_bls_spending_mix",
+  "case_relative_path": "data/economy/case_9_bls_spending_mix",
+  "domain": "economy",
+  "category": "economy",
+  "source_family_id": "BLS_CE_TABLE_1203_2025",
+  "source": {
+    "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+    "source_instance": "Table 1203. Income before taxes, 2025",
+    "source_table_id": "Table 1203",
+    "source_url": "https://www.bls.gov/cex/tables.htm",
+    "source_filename": "cu-income-before-taxes-2025.xlsx",
+    "source_sha256": "31e4bab8b4edc87763d55edcc3d5303d961bfbfcb168b2df04b6decd942e1c94",
+    "source_type": "government_statistics",
+    "source_domain": "economy",
+    "license": "BLS published statistical data in the public domain. Excludes third-party illustrations and photographs.",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "modifications": [
+      "Top-level expenditure means from B:K in rows 56, 187, 193, 344, 395, 456, 482, 518, 524, 530, 536, 542, 548 and 554. Remove published totals and shares.",
+      "Keep source-specific caution suffixes on numeric estimates."
+    ]
+  },
+  "primary_operation": "OP3",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Transpose income columns into group records",
+      "semantic_contract": {
+        "precondition": "Income labels on columns",
+        "semantic_effect": "Transpose income columns into group records",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Ten keyed records per source"
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct grouped two-level column headings",
+      "semantic_contract": {
+        "precondition": "Known reporting fields",
+        "semantic_effect": "Construct grouped two-level column headings",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Merged headings identify all measure families"
+      }
+    },
+    {
+      "id": "total",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate annual expenditure",
+      "semantic_contract": {
+        "precondition": "14 amounts per group",
+        "semantic_effect": "Calculate annual expenditure",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Each component counted once"
+      }
+    },
+    {
+      "id": "share",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute category proportions",
+      "semantic_contract": {
+        "precondition": "Group expenditure",
+        "semantic_effect": "Compute category proportions",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Use own row denominator"
+      }
+    },
+    {
+      "id": "compare",
+      "operation": "OP3",
+      "subtype": "G3",
+      "target": "Create a separate comparison by category",
+      "semantic_contract": {
+        "precondition": "Shares for the two extreme groups",
+        "semantic_effect": "Create a separate comparison by category",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "14 rows below the main table"
+      },
+      "record_placement": "separate_block"
+    },
+    {
+      "id": "gap",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compare spending mix",
+      "semantic_contract": {
+        "precondition": "Two proportions per category",
+        "semantic_effect": "Compare spending mix",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "High minus low in percentage points"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "total",
+      "share"
+    ],
+    [
+      "share",
+      "compare"
+    ],
+    [
+      "compare",
+      "gap"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 17,
+    "used_columns": 11,
+    "total_data_rows": 14,
+    "merged_region_count": 2
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 31,
+    "used_columns": 30,
+    "total_data_rows": 24,
+    "merged_region_count": 18,
+    "column_header_depth": 2
+  },
+  "difficulty": "L4",
+  "rules": {
+    "contract": "Create submission.xlsx with one sheet named \"Spending Mix\" from input.xlsx. Turn the income columns into rows, preserving their order and labels with line breaks replaced by spaces. Treat \"All consumer units\" as a separate benchmark row. Use the original expenditure categories in source order.\n\nMake a two-row header. Merge \"Income Group\" vertically. Follow it with \"Total Expenditure\" over \"Amount\". Merge each category across \"Amount\" and \"Share\" in that order. Sum the category amounts within each row to calculate total expenditure. Divide each amount by that row total.\n\nBelow the main table on the same sheet, merge \"Expenditure Composition Comparison\" across the four summary columns. Directly beneath, use \"Category\", \"Lowest Income Share\", \"Highest Income Share\", \"Difference (pp)\". Give one row per category in source order. Compare the lowest and highest income brackets, excluding the benchmark. Subtract the lowest share from the highest and multiply by 100 for percentage points. Display that difference as a number with two decimals, without a percent sign. Use Excel percentages with two decimals for all shares.\n\nPreserve every original b/ caution suffix on its corresponding published numeric estimate using an Excel number format, including negative values. Do not add b/ to derived fields. Keep numeric cells numeric. Retain full precision. Use static results or local arithmetic formulas with cell references and SUM. Include only the requested tables with optional title and notes above them.\n",
+    "warning": "b/ marks RSE >= 25% on a published estimate"
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "summary_below_main_same_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Numeric literals, local arithmetic and SUM"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "total",
+        "to": "share",
+        "reason": "Each group total is the denominator."
+      },
+      {
+        "from": "share",
+        "to": "compare",
+        "reason": "The summary uses the extreme groups’ proportions."
+      },
+      {
+        "from": "compare",
+        "to": "gap",
+        "reason": "The difference uses paired comparison fields."
+      }
+    ],
+    "ordering_constraints": [
+      "Header styling does not constrain computation."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "An independently checkable aligned dataset before derived calculations or conversion.",
+      "checkpoints": [
+        {
+          "after_node": "reshape",
+          "semantic_result": "Aligned source records in original units",
+          "verification_contract": "Verify all source keys, warnings and measurements directly from input.xlsx",
+          "reference_xlsx": "diagnostics/intermediate_reshape.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The reference separates alignment from subsequent processing. No separate diagnostic trials included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Input recomputation, suffix locations, checkpoint, canonical and Gold values"
+  },
+  "integration": {
+    "archive": "BLS_Income_ABC.zip",
+    "archive_case_path": "data/economy/case_5_bls_spending_mix",
+    "package_workbook_sha256": {
+      "input.xlsx": "6a14501fd3e8ff113f92f53f8407c15baba59d3b21b53ec5bb1f1e3704a6e184",
+      "gold_output.xlsx": "2462acb2ae2bbb2f868bcc9ec908b477980d73217ba6e2d0991c1bd9312af65f"
+    }
+  }
+}

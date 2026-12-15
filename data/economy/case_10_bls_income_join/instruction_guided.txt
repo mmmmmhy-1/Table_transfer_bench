@@ -1,0 +1,15 @@
+The group labels are in B3:K3 on each sheet. Source rows are 4–7 on Consumer Characteristics, 4–10 on Income Sources and 4–17 on Expenditures.
+
+Build submission.xlsx with a single sheet named "Income and Spending". Turn the income columns of each source into records. Match all three sheets by income label, ignoring line breaks and repeated whitespace. Keep every group once in Consumer Characteristics order, including the separate All consumer units benchmark. Use single spaces in the output group labels.
+
+Use a two-row header starting with a vertically merged "Income Group". Merge each following group horizontally over its fields. Use these exact groups and field order:
+- Consumer Characteristics: Units (000s), Age (years), People, Earners
+- Financial Overview: Income, Expenditure, Balance, Expenditure / Income
+- Per Person: Income per Person, Spending per Person
+- Income Ratios: Wages / Income, Housing / Income
+- Income Sources: all seven original source labels in their worksheet row order
+- Expenditures: all fourteen original category labels in their worksheet row order
+
+Sum the seven sources including any losses for pretax Income. Sum the fourteen categories for Expenditure. Balance is Income minus Expenditure. Divide income and spending by People for per-person amounts. Use Wages and salaries for Wages, and divide spending, wages and housing by pretax income for the three respective ratios. Display ratios as Excel percentages with two decimals, even above 100%. Display per-person amounts with two decimals. All amounts are USD. Do not sum the benchmark with other groups.
+
+Preserve every original b/ caution suffix on its corresponding published numeric estimate using an Excel number format, including negative values. Do not add b/ to derived fields. Keep numeric cells numeric. Retain full precision. Use static results or local arithmetic formulas with cell references and SUM. Include only the requested tables with optional title and notes above them.

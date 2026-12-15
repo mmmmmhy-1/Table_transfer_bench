@@ -1,0 +1,9 @@
+In input.xlsx, the Population sheet has headers in A3:G3, section labels in A4 and A12 and data in A5:G11 and A13:G19.
+
+Prepare a 2023 marital status report from input.xlsx. Use the sex group labels to interpret each age row. Save submission.xlsx with exactly one worksheet named "Gender Comparison". Keep all counts in thousands. Use the original age and marital status labels in source order.
+
+Compare the two sexes within each age group. Provide six rows per age group, one per marital status. Merge each age label vertically across its six rows. Use a two-row header. From left to right, use "Age Group", "Marital Status", "Male", "Female" and "Gender Gap (pp)". Merge each sex heading across "Number" and "Percent", in that order. Merge the other three headings vertically across both header rows.
+
+For each sex, divide the count by the sum of all six counts for that same sex and age. Compute Gender Gap (pp) as 100 times the female proportion minus 100 times the male proportion. Show the signed difference in percentage points as a number with one decimal place and no percent symbol. Do not add summary rows.
+
+Use full precision throughout. Display proportions as numeric Excel percentages with one decimal place. Use numeric values or local arithmetic formulas with cell references and SUM. Include only the requested table, optionally preceded by a title and notes.

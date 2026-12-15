@@ -1,0 +1,9 @@
+On the Parents worksheet of input.xlsx, the headers occupy A3:E4. Section labels appear in A5, A13, A18 and A23. The four count columns are B:E.
+
+Create a 2023 report on parents living with children under 18 from input.xlsx. Save submission.xlsx with one worksheet named "Living Arrangements". Keep all counts in thousands. Preserve the source labels and order of the categories and their characteristics.
+
+Move each section heading to a "Category" column beside "Characteristic". End each category with one "Subtotal" row summing its detail counts. Merge each category label vertically over its details and subtotal. The categories describe the same population from different perspectives. Do not combine them into a grand total or force subtotals to match.
+
+Use a three-row header. Merge the two label headings vertically across all three rows. Follow them with "Total", "Married spouse present", "Cohabiting" and "No partner present" in that order. Merge "Cohabiting" across three second-level groups in this order: "Total", "Joint biological child" and "No joint biological child". Merge each other top-level numeric heading across the first two header rows. The bottom row has "Number" alone for the overall total and a "Number", "Percent" pair for every other group. Merge each parent across all its child columns.
+
+For each detail and subtotal, sum the two cohabiting counts for the cohabiting total. Count each of the four original living arrangements once in the overall total. Divide every reported count other than the overall total by that row's overall total, including both cohabiting subgroups. Use unrounded proportions with a one-decimal Excel percentage format. Calculate subtotal shares from subtotal counts. Use numeric values or same-sheet arithmetic formulas with cell references and SUM. Include only this table, optionally preceded by a report title and notes.

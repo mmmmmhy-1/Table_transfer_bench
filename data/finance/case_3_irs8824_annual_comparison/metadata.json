@@ -1,0 +1,284 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_IRS_8824_2011_2013_OP6_OP1_OP2_OP7_001",
+  "case_number": 3,
+  "case_slug": "case_3_irs8824_annual_comparison",
+  "case_relative_path": "data/finance/case_3_irs8824_annual_comparison",
+  "domain": "finance",
+  "category": "finance",
+  "source_family_id": "IRS_SOI_Form8824_1995_2013",
+  "source": {
+    "source_dataset": "IRS Statistics of Income (SOI)",
+    "source_instance": "Form 8824 Data for Tax Years 1995–2013",
+    "source_table_id": "Form 8824 Data for Tax Years 1995–2013",
+    "source_filename": "95ot8824all.xls",
+    "source_url": "https://www.irs.gov/statistics/soi-tax-stats-business-tax-statistics",
+    "source_type": "government_statistics",
+    "source_domain": "finance",
+    "license": "U.S. federal statistical data. 17 USC 105 applies to U.S. Government works in the United States. Third-party content excluded.",
+    "license_url": "https://uscode.house.gov/us/usc/t17/s105/",
+    "source_sha256": "c5ad195a55dbfb7f4495dc876970c828abbc5ada9af772a817219dfffef04412",
+    "modifications": [
+      "Extract source Sheet1 annual blocks 2013, 2012, 2011 only; split into three independently titled annual worksheets.",
+      "Preserve filing counts above the measure header in each annual block, merged across its taxpayer group. Replace inconsistent year-bearing label with neutral Forms 8824 filed. Source 2013 and 2012 blocks both say Tax Year 2011 in that label; values unchanged, assigned to enclosing blocks for benchmark preparation, not independently verified.",
+      "Preserve all original numbered item labels, line numbers, frequencies, amounts, precision, blanks and thousands-of-dollars units.",
+      "Rebuild semantic headers and derive amount YoY in Gold."
+    ]
+  },
+  "primary_operation": "OP6",
+  "operations": [
+    "OP6",
+    "OP1",
+    "OP2",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "integrate",
+      "operation": "OP6",
+      "subtype": "J5",
+      "target": "Consolidate three annual logical tables",
+      "semantic_contract": {
+        "precondition": "Three annual tables share the same fields and one record per item",
+        "semantic_effect": "Append annual records with explicit year identity",
+        "invariant": "Every original numbered item-year fact preserved exactly once; nine filing counts retained independently at taxpayer/year grain.",
+        "postcondition": "One consolidated annual fact table"
+      },
+      "table_contract": {
+        "kind": "append_rows",
+        "input_tables": [
+          "Tax Year 2013",
+          "Tax Year 2012",
+          "Tax Year 2011"
+        ],
+        "output_tables": [
+          "Consolidated Annual Data"
+        ],
+        "column_alignment": "by_name",
+        "schema_policy": "strict",
+        "missing_column_policy": "Reject missing required item fields; preserve blanks",
+        "duplicate_policy": "No duplicate year/item/line keys; each source record retained once",
+        "null_policy": "Preserve blank item measures if present; filing counts are a separate statistic",
+        "order_policy": "Ascending year and ascending numbered line"
+      }
+    },
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Align annual facts at the item grain",
+      "semantic_contract": {
+        "precondition": "Explicit year, taxpayer and measure identities",
+        "semantic_effect": "Move year dimension into columns",
+        "invariant": "Preserve original facts and key identity",
+        "postcondition": "One row per tax item with all original annual measures"
+      }
+    },
+    {
+      "id": "derive_yoy",
+      "operation": "OP2",
+      "subtype": "D4",
+      "target": "Derive amount year-over-year growth",
+      "semantic_contract": {
+        "precondition": "Amounts from current and preceding year matched by item and taxpayer",
+        "semantic_effect": "Create amount growth attribute",
+        "invariant": "Keep precision and leave missing/zero denominator blank",
+        "postcondition": "Correct numeric growth rates for 2012 and 2013"
+      }
+    },
+    {
+      "id": "rebuild_header",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild taxpayer-year-measure hierarchy",
+      "semantic_contract": {
+        "precondition": "Known taxpayer, year and measure paths",
+        "semantic_effect": "Semantic grouping and actual merges",
+        "invariant": "Preserve facts and header identities",
+        "postcondition": "Three-level merged column hierarchy with an intervening taxpayer/year-level filing-count row and unmerged Item and Line No. headers at measure level."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "integrate",
+      "reshape"
+    ],
+    [
+      "integrate",
+      "derive_yoy"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3",
+    "S4"
+  ],
+  "input_table_stats": {
+    "num_sheets": 3,
+    "used_rows": 57,
+    "used_columns": 8,
+    "total_data_rows": 42,
+    "source_observations": 261,
+    "merged_region_count": 27,
+    "filing_count_observations": 9
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 20,
+    "used_columns": 26,
+    "total_data_rows": 14,
+    "original_numeric_cells": 261,
+    "derived_numeric_cells": 84,
+    "merged_region_count": 24,
+    "column_header_depth": 3,
+    "filing_count_observations": 9
+  },
+  "difficulty": "L4",
+  "rules": {
+    "record_key": [
+      "Item",
+      "Line No."
+    ],
+    "filer_key": "Tax Year and Taxpayer Type; separate merged statistical row, not an item/frequency/amount observation",
+    "unit": "thousands of US dollars",
+    "yoy": "(current amount - previous amount)/previous amount",
+    "missing": "Blank when either missing or prior amount zero",
+    "precision": "Original source precision; numeric YoY with 0.00% display"
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "placement": "single_sheet",
+    "mode": "block_relative",
+    "formula_policy": "Numeric literals or safe local arithmetic formulas; unsupported formula forms may be rejected",
+    "numeric_tolerance_abs": 1e-10,
+    "numeric_tolerance_rel": 1e-12
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "integrate",
+        "to": "reshape",
+        "reason": "The output reshapes the union of all annual tables; its dimension coverage depends on integrated records."
+      },
+      {
+        "from": "integrate",
+        "to": "derive_yoy",
+        "reason": "The cross-year comparison requires matching amounts across independent annual logical tables, not necessarily a materialized intermediate."
+      }
+    ],
+    "ordering_constraints": [
+      "Taxpayer, year and item order are presentation constraints; OP7 is independently determined from the output contract.",
+      "OP1 and OP2 may proceed independently once the source facts are matched; no dependency edge between them."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "Consolidated year-item records provide an independently verifiable intermediate.",
+      "checkpoints": [
+        {
+          "after_node": "integrate",
+          "semantic_result": "All numbered annual records with explicit year; separate Filing Counts sheet with one year row and taxpayer columns",
+          "verification_contract": "Exact year/item/line keys, original measures, blanks and record coverage; nine separate filing counts keyed by year and taxpayer",
+          "reference_xlsx": "diagnostics/intermediate_integrate.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoint is validated; standalone and oracle diagnostic prompts/evaluators still need dedicated construction. Do not mark ready."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independently reconcile numbered input facts and separate filing counts, recompute rates using Decimal, and verify both checkpoint grains."
+  },
+  "integration": {
+    "archive": "irs8824_case_a_revised.zip",
+    "archive_case_path": "data/finance/case_3_irs8824_annual_comparison",
+    "package_workbook_sha256": {
+      "input.xlsx": "f663289c1a0a375a69685a069ef8501dac307e9f1dffa9c67849042c758f7bb7",
+      "gold_output.xlsx": "92a9a0503c6b55bd32692603c311cf5dfd867b5ffdca3d6f2ae6995ea338fecc"
+    }
+  },
+  "header_merges_input": {
+    "Tax Year 2013": [
+      "A1:H1",
+      "A2:H2",
+      "A4:B4",
+      "C3:D3",
+      "C4:D4",
+      "E3:F3",
+      "E4:F4",
+      "G3:H3",
+      "G4:H4"
+    ],
+    "Tax Year 2012": [
+      "A1:H1",
+      "A2:H2",
+      "A4:B4",
+      "C3:D3",
+      "C4:D4",
+      "E3:F3",
+      "E4:F4",
+      "G3:H3",
+      "G4:H4"
+    ],
+    "Tax Year 2011": [
+      "A1:H1",
+      "A2:H2",
+      "A4:B4",
+      "C3:D3",
+      "C4:D4",
+      "E3:F3",
+      "E4:F4",
+      "G3:H3",
+      "G4:H4"
+    ]
+  },
+  "header_merges_gold": [
+    "A1:Z1",
+    "A2:Z2",
+    "A5:B5",
+    "C3:J3",
+    "C4:D4",
+    "C5:D5",
+    "E4:G4",
+    "E5:G5",
+    "H4:J4",
+    "H5:J5",
+    "K3:R3",
+    "K4:L4",
+    "K5:L5",
+    "M4:O4",
+    "M5:O5",
+    "P4:R4",
+    "P5:R5",
+    "S3:Z3",
+    "S4:T4",
+    "S5:T5",
+    "U4:W4",
+    "U5:W5",
+    "X4:Z4",
+    "X5:Z5"
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_BLS_1203_INCOME_JOIN_006",
+  "case_number": 10,
+  "case_slug": "case_10_bls_income_join",
+  "case_relative_path": "data/economy/case_10_bls_income_join",
+  "domain": "economy",
+  "category": "economy",
+  "source_family_id": "BLS_CE_TABLE_1203_2025",
+  "source": {
+    "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+    "source_instance": "Table 1203. Income before taxes, 2025",
+    "source_table_id": "Table 1203",
+    "source_url": "https://www.bls.gov/cex/tables.htm",
+    "source_filename": "cu-income-before-taxes-2025.xlsx",
+    "source_sha256": "31e4bab8b4edc87763d55edcc3d5303d961bfbfcb168b2df04b6decd942e1c94",
+    "source_type": "government_statistics",
+    "source_domain": "economy",
+    "license": "BLS published statistical data in the public domain. Excludes third-party illustrations and photographs.",
+    "license_url": "https://www.bls.gov/opub/copyright-information.htm",
+    "modifications": [
+      "Top-level expenditure means from B:K in rows 56, 187, 193, 344, 395, 456, 482, 518, 524, 530, 536, 542, 548 and 554. Remove published totals and shares. Add characteristics from rows 4, 13, 16 and 19 and signed income means in rows 576 through 606 at five-row intervals. Permute groups independently.",
+      "Keep source-specific caution suffixes on numeric estimates."
+    ]
+  },
+  "primary_operation": "OP6",
+  "operations": [
+    "OP1",
+    "OP2",
+    "OP6",
+    "OP7"
+  ],
+  "operation_nodes": [
+    {
+      "id": "reshape",
+      "operation": "OP1",
+      "subtype": "R3",
+      "target": "Transpose income columns into group records",
+      "semantic_contract": {
+        "precondition": "Income labels on columns",
+        "semantic_effect": "Transpose income columns into group records",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Ten keyed records per source"
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Construct grouped two-level column headings",
+      "semantic_contract": {
+        "precondition": "Known reporting fields",
+        "semantic_effect": "Construct grouped two-level column headings",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Merged headings identify all measure families"
+      }
+    },
+    {
+      "id": "income_join",
+      "operation": "OP6",
+      "subtype": "J1",
+      "target": "Join Consumer Characteristics with Income Sources",
+      "semantic_contract": {
+        "precondition": "Unique income labels on both sides",
+        "semantic_effect": "Join Consumer Characteristics with Income Sources",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Ten unique matched groups"
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Consumer Characteristics",
+          "Income Sources"
+        ],
+        "output_tables": [
+          "Profile and Income"
+        ],
+        "keys": [
+          {
+            "left": "Income Group",
+            "right": "Income Group"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "Reject unmatched groups",
+        "duplicate_policy": "Reject duplicate labels",
+        "null_policy": "Reject blank labels",
+        "order_policy": "Consumer Characteristics source order"
+      }
+    },
+    {
+      "id": "joined",
+      "operation": "OP6",
+      "subtype": "J1",
+      "target": "Join Profile and Income with Expenditures",
+      "semantic_contract": {
+        "precondition": "Unique income labels on both sides",
+        "semantic_effect": "Join Profile and Income with Expenditures",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Ten unique matched groups"
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Profile and Income",
+          "Expenditures"
+        ],
+        "output_tables": [
+          "Joined Means"
+        ],
+        "keys": [
+          {
+            "left": "Income Group",
+            "right": "Income Group"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "one_to_one",
+        "unmatched_policy": "Reject unmatched groups",
+        "duplicate_policy": "Reject duplicate labels",
+        "null_policy": "Reject blank labels",
+        "order_policy": "Consumer Characteristics source order"
+      }
+    },
+    {
+      "id": "totals",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Calculate signed income and spending totals",
+      "semantic_contract": {
+        "precondition": "Income and spending components",
+        "semantic_effect": "Calculate signed income and spending totals",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Two sums per consumer unit group"
+      }
+    },
+    {
+      "id": "metrics",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive balance, ratios and per-person estimates",
+      "semantic_contract": {
+        "precondition": "Totals and matching counts, wages and housing amounts",
+        "semantic_effect": "Derive balance, ratios and per-person estimates",
+        "invariant": "Preserve income-group identity, source values and associated warnings under the required representation",
+        "postcondition": "Six correctly denominated indicators"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "reshape",
+      "income_join"
+    ],
+    [
+      "income_join",
+      "joined"
+    ],
+    [
+      "joined",
+      "metrics"
+    ],
+    [
+      "totals",
+      "metrics"
+    ]
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 3,
+    "used_rows": 34,
+    "used_columns": 11,
+    "total_data_rows": 25,
+    "merged_region_count": 6
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 14,
+    "used_columns": 34,
+    "total_data_rows": 10,
+    "merged_region_count": 9,
+    "column_header_depth": 2
+  },
+  "difficulty": "L4",
+  "rules": {
+    "contract": "Build submission.xlsx with a single sheet named \"Income and Spending\". Turn the income columns of each source into records. Match all three sheets by income label, ignoring line breaks and repeated whitespace. Keep every group once in Consumer Characteristics order, including the separate All consumer units benchmark. Use single spaces in the output group labels.\n\nUse a two-row header starting with a vertically merged \"Income Group\". Merge each following group horizontally over its fields. Use these exact groups and field order:\n- Consumer Characteristics: Units (000s), Age (years), People, Earners\n- Financial Overview: Income, Expenditure, Balance, Expenditure / Income\n- Per Person: Income per Person, Spending per Person\n- Income Ratios: Wages / Income, Housing / Income\n- Income Sources: all seven original source labels in their worksheet row order\n- Expenditures: all fourteen original category labels in their worksheet row order\n\nSum the seven sources including any losses for pretax Income. Sum the fourteen categories for Expenditure. Balance is Income minus Expenditure. Divide income and spending by People for per-person amounts. Use Wages and salaries for Wages, and divide spending, wages and housing by pretax income for the three respective ratios. Display ratios as Excel percentages with two decimals, even above 100%. Display per-person amounts with two decimals. All amounts are USD. Do not sum the benchmark with other groups.\n\nPreserve every original b/ caution suffix on its corresponding published numeric estimate using an Excel number format, including negative values. Do not add b/ to derived fields. Keep numeric cells numeric. Retain full precision. Use static results or local arithmetic formulas with cell references and SUM. Include only the requested tables with optional title and notes above them.\n",
+    "warning": "b/ marks RSE >= 25% on a published estimate"
+  },
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "review_candidate_no_agent_trial",
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "mode": "block_relative",
+    "placement": "single_sheet",
+    "numeric_tolerance_abs": 1e-09,
+    "numeric_tolerance_rel": 1e-12,
+    "formula_policy": "Numeric literals, local arithmetic and SUM"
+  },
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "reshape",
+        "to": "income_join",
+        "reason": "Income labels become record keys."
+      },
+      {
+        "from": "income_join",
+        "to": "joined",
+        "reason": "Second join uses matched profile and income records."
+      },
+      {
+        "from": "joined",
+        "to": "metrics",
+        "reason": "The indicators require aligned profile and expenditure data."
+      },
+      {
+        "from": "totals",
+        "to": "metrics",
+        "reason": "Totals supply the ratio denominators and balance inputs."
+      }
+    ],
+    "ordering_constraints": [
+      "Header styling does not constrain computation."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "rationale": "An independently checkable aligned dataset before derived calculations or conversion.",
+      "checkpoints": [
+        {
+          "after_node": "joined",
+          "semantic_result": "Aligned source records in original units",
+          "verification_contract": "Verify all source keys, warnings and measurements directly from input.xlsx",
+          "reference_xlsx": "diagnostics/intermediate_joined.xlsx",
+          "verified": true
+        }
+      ]
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "The reference separates alignment from subsequent processing. No separate diagnostic trials included."
+    },
+    "human_review_status": "pending_user_audit"
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Input recomputation, suffix locations, checkpoint, canonical and Gold values"
+  },
+  "integration": {
+    "archive": "BLS_Income_ABC.zip",
+    "archive_case_path": "data/economy/case_6_bls_income_join",
+    "package_workbook_sha256": {
+      "input.xlsx": "b6fe7f5b0798e9337aa7217de06872b6d76d7edc1036c3d725cb400c74a1cc2a",
+      "gold_output.xlsx": "11c2980937f250c3cc07a061169614a5ed7a33ab6564f684573180751824c4a1"
+    }
+  }
+}

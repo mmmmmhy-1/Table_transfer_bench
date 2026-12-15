@@ -766,6 +766,114 @@
       "source_table_id": "Uploaded 1194 data rows; 31 source columns; header excluded"
     },
     {
+      "case_id": "TTB_V2_2_IRS_8824_2011_2013_OP6_OP1_OP2_OP7_001",
+      "domain": "finance",
+      "source_family_id": "IRS_SOI_Form8824_1995_2013",
+      "operations": [
+        "OP6",
+        "OP1",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 3,
+      "case_slug": "case_3_irs8824_annual_comparison",
+      "path": "data/finance/case_3_irs8824_annual_comparison",
+      "source_dataset": "IRS Statistics of Income (SOI)",
+      "source_table_id": "Form 8824 Data for Tax Years 1995–2013"
+    },
+    {
+      "case_id": "TTB_V2_2_USDA_NOMINAL_EXPENDITURES_OP2_OP7_001",
+      "domain": "business",
+      "source_family_id": "USDA_ERS_Food_Expenditure_Series_2026",
+      "operations": [
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 7,
+      "case_slug": "case_7_usda_nominal_expenditures",
+      "path": "data/business/case_7_usda_nominal_expenditures",
+      "source_dataset": "USDA ERS Food Expenditure Series",
+      "source_table_id": "Nominal food and alcohol expenditures, with taxes and tips, for all purchasers, by outlet type"
+    },
+    {
+      "case_id": "TTB_V2_2_MOUSA2024_REPORT_GENERATION_001",
+      "domain": "economy",
+      "source_family_id": "BEA_MOUSA_2024_Selected_Industry_Data",
+      "operations": [
+        "OP1",
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 3,
+      "case_slug": "case_3_mousa2024_report_generation",
+      "path": "data/economy/case_3_mousa2024_report_generation",
+      "source_dataset": "BEA Activities of U.S. Affiliates of Foreign MNEs",
+      "source_table_id": "Selected Data of Majority-Owned U.S. Affiliates by Industry of Affiliate, 2024"
+    },
+    {
+      "case_id": "TTB_V2_2_MOUSA2024_CONTRIBUTION_ANALYSIS_001",
+      "domain": "economy",
+      "source_family_id": "BEA_MOUSA_2024_Selected_Industry_Data",
+      "operations": [
+        "OP7",
+        "OP2",
+        "OP3"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 4,
+      "case_slug": "case_4_mousa2024_contribution_analysis",
+      "path": "data/economy/case_4_mousa2024_contribution_analysis",
+      "source_dataset": "BEA Activities of U.S. Affiliates of Foreign MNEs",
+      "source_table_id": "Selected Data of Majority-Owned U.S. Affiliates by Industry of Affiliate, 2024"
+    },
+    {
+      "case_id": "TTB_V2_2_ONS2021_REGIONAL_SERVICE_EXPORT_COMPARISON_001",
+      "domain": "economy",
+      "source_family_id": "ONS_ITS_Service_Product_Country_2021_Revised",
+      "operations": [
+        "OP1",
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S3",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 5,
+      "case_slug": "case_5_ons2021_regional_service_export_comparison",
+      "path": "data/economy/case_5_ons2021_regional_service_export_comparison",
+      "source_dataset": "ONS International Trade in Services by Service Product and Country",
+      "source_table_id": "2021 revised, 2 - Exports and Service Product Codes"
+    },
+    {
       "case_id": "TTB_V2_2_EIA_NET_GENERATION_MIX_2025_001",
       "case_number": 4,
       "case_slug": "case_4_eia_generation_mix_2025",
@@ -815,8 +923,8 @@
     },
     {
       "case_id": "TTB_V2_2_PESA_2026_CAPITAL_PROCUREMENT_001",
-      "case_number": 3,
-      "case_slug": "case_3_pesa_2026_capital_procurement",
+      "case_number": 4,
+      "case_slug": "case_4_pesa_2026_capital_procurement",
       "domain": "finance",
       "source_family_id": "HMT_PESA_2026_Chapter5",
       "operations": [
@@ -834,14 +942,14 @@
       ],
       "split": "example",
       "release_role": "review",
-      "path": "data/finance/case_3_pesa_2026_capital_procurement",
+      "path": "data/finance/case_4_pesa_2026_capital_procurement",
       "source_dataset": "Public Expenditure Statistical Analyses (PESA) 2026",
       "source_table_id": "Chapter 5, Table 5.6 capital procurement and Table 5.3 expenditure by economic category, 2021-22 to 2025-26"
     },
     {
       "case_id": "TTB_V2_2_ONS3014_FOOD_BUDGET_OP2_OP7_004",
-      "case_number": 4,
-      "case_slug": "case_4_ons_family_spending_2024_food_budget",
+      "case_number": 6,
+      "case_slug": "case_6_ons_family_spending_2024_food_budget",
       "domain": "economy",
       "source_family_id": "ONS_FamilySpending_FYE2024_Request3014",
       "operations": [
@@ -855,7 +963,7 @@
       ],
       "split": "example",
       "release_role": "review",
-      "path": "data/economy/case_4_ons_family_spending_2024_food_budget",
+      "path": "data/economy/case_6_ons_family_spending_2024_food_budget",
       "source_dataset": "ONS Family spending ad hoc tables, UK, financial year ending 2024",
       "source_table_id": "3014_Table5_HouseholdComposition"
     },
@@ -964,8 +1072,8 @@
     },
     {
       "case_id": "TTB_V2_2_ONS_SUBNATIONAL_TRADE_2023_OP2_OP3_OP6_OP7_005",
-      "case_number": 5,
-      "case_slug": "case_5_ons_subnational_trade_2023",
+      "case_number": 7,
+      "case_slug": "case_7_ons_subnational_trade_2023",
       "domain": "economy",
       "source_family_id": "ONS_Subnational_Trade_Timeseries",
       "operations": [
@@ -982,9 +1090,183 @@
       ],
       "split": "example",
       "release_role": "review",
-      "path": "data/economy/case_5_ons_subnational_trade_2023",
+      "path": "data/economy/case_7_ons_subnational_trade_2023",
       "source_dataset": "ONS Subnational trade time series, 2016–2023 edition",
       "source_table_id": "2023 ITL1 all-industries observations from Tables 1, 2, 3, 8 and 9"
+    },
+    {
+      "case_id": "TTB_V2_2_BLS_HOUSING_RELIABILITY_004",
+      "domain": "economy",
+      "source_family_id": "BLS_CE_TABLE_2500_2025",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S4"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 8,
+      "case_slug": "case_8_bls_housing_reliability",
+      "path": "data/economy/case_8_bls_housing_reliability",
+      "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+      "source_table_id": "Table 2500. All consumer units, 2025, Housing"
+    },
+    {
+      "case_id": "TTB_V2_2_BLS_1203_SPENDING_MIX_005",
+      "domain": "economy",
+      "source_family_id": "BLS_CE_TABLE_1203_2025",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 9,
+      "case_slug": "case_9_bls_spending_mix",
+      "path": "data/economy/case_9_bls_spending_mix",
+      "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+      "source_table_id": "Table 1203. Income before taxes, 2025"
+    },
+    {
+      "case_id": "TTB_V2_2_BLS_1203_INCOME_JOIN_006",
+      "domain": "economy",
+      "source_family_id": "BLS_CE_TABLE_1203_2025",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP6",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 10,
+      "case_slug": "case_10_bls_income_join",
+      "path": "data/economy/case_10_bls_income_join",
+      "source_dataset": "U.S. Bureau of Labor Statistics, Consumer Expenditure Surveys",
+      "source_table_id": "Table 1203. Income before taxes, 2025"
+    },
+    {
+      "case_id": "TTB_V2_2_CENSUS_A1_SUMMARY_001",
+      "domain": "demography",
+      "source_family_id": "US_CENSUS_CPS_ASEC_2023_A1",
+      "operations": [
+        "OP1",
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 1,
+      "case_slug": "case_1_census_a1_summary",
+      "path": "data/demography/case_1_census_a1_summary",
+      "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+      "source_table_id": "Marital Status of People 15 Years and Over, by Age and Sex: 2023"
+    },
+    {
+      "case_id": "TTB_V2_2_CENSUS_A1_GENDER_GAP_002",
+      "domain": "demography",
+      "source_family_id": "US_CENSUS_CPS_ASEC_2023_A1",
+      "operations": [
+        "OP1",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 2,
+      "case_slug": "case_2_census_a1_gender_gap",
+      "path": "data/demography/case_2_census_a1_gender_gap",
+      "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+      "source_table_id": "Marital Status of People 15 Years and Over, by Age and Sex: 2023"
+    },
+    {
+      "case_id": "TTB_V2_2_CENSUS_A1_INTEGRATION_003",
+      "domain": "demography",
+      "source_family_id": "US_CENSUS_CPS_ASEC_2023_A1",
+      "operations": [
+        "OP6",
+        "OP1",
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S0"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 3,
+      "case_slug": "case_3_census_a1_integration",
+      "path": "data/demography/case_3_census_a1_integration",
+      "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+      "source_table_id": "Marital Status of People 15 Years and Over, by Age and Sex: 2023"
+    },
+    {
+      "case_id": "TTB_V2_2_CENSUS_A3_LIVING_ARRANGEMENTS_004",
+      "domain": "demography",
+      "source_family_id": "US_CENSUS_CPS_ASEC_2023_A3",
+      "operations": [
+        "OP3",
+        "OP2",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 4,
+      "case_slug": "case_4_census_a3_living_arrangements",
+      "path": "data/demography/case_4_census_a3_living_arrangements",
+      "source_dataset": "U.S. Census Bureau, Current Population Survey, 2023 Annual Social and Economic Supplement",
+      "source_table_id": "Parents With Coresident Children Under 18, by Living Arrangement, Sex, and Selected Characteristics: 2023"
+    },
+    {
+      "case_id": "TTB_V2_2_NOAA_ISD_WIND_2023_OP4_OP2_OP5_OP3_OP7_007",
+      "domain": "environment",
+      "source_family_id": "NOAA_ISD_Global_Hourly",
+      "operations": [
+        "OP4",
+        "OP2",
+        "OP5",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "case_number": 7,
+      "case_slug": "case_7_noaa_airport_wind_2023",
+      "path": "data/environment/case_7_noaa_airport_wind_2023",
+      "source_dataset": "NOAA NCEI Global Hourly – Integrated Surface Database",
+      "source_table_id": "US airports FM-15 WND, January 2023, UTC 00/06/12/18"
     }
   ]
 }

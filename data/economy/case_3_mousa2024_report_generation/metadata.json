@@ -1,0 +1,196 @@
+{
+  "case_id": "TTB_V2_2_MOUSA2024_REPORT_GENERATION_001",
+  "domain": "economy",
+  "source_family_id": "BEA_MOUSA_2024_Selected_Industry_Data",
+  "operations": [
+    "OP1",
+    "OP3",
+    "OP2",
+    "OP7"
+  ],
+  "structure_tags": [
+    "S0"
+  ],
+  "split": "example",
+  "release_role": "review",
+  "case_number": 3,
+  "case_slug": "case_3_mousa2024_report_generation",
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_relative_path": "data/economy/case_3_mousa2024_report_generation",
+  "source": {
+    "source_dataset": "BEA Activities of U.S. Affiliates of Foreign MNEs",
+    "source_instance": "Selected Data of Majority-Owned U.S. Affiliates by Industry of Affiliate, 2024",
+    "source_filename": "mousa-all-selected-indy.xls",
+    "source_url": "https://www.bea.gov/international/di1fdiop",
+    "source_type": "government_statistics",
+    "license": "Source: U.S. Bureau of Economic Analysis. Public domain unless otherwise stated.",
+    "modifications": [
+      "Reconstruct industry and root records from 2024 leaf-only facts, preserving source units and markers."
+    ],
+    "license_url": "https://www.bea.gov/help/faq/147"
+  },
+  "primary_operation": "OP1",
+  "operation_nodes": [
+    {
+      "id": "pivot",
+      "operation": "OP1",
+      "subtype": "R2",
+      "target": "Move metrics into columns",
+      "semantic_contract": {
+        "precondition": "Leaf path and metric observations",
+        "semantic_effect": "Move metrics into columns",
+        "invariant": "Keep every observation and original unit",
+        "postcondition": "One wide record per leaf path"
+      }
+    },
+    {
+      "id": "parents",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Reconstruct sector and group records recursively",
+      "semantic_contract": {
+        "precondition": "Complete leaf measure facts and parent paths",
+        "semantic_effect": "Reconstruct sector and group records recursively",
+        "invariant": "Aggregate direct children only and propagate suppressed measures",
+        "postcondition": "One reconstructed record per non-root parent"
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "root_summary",
+      "operation": "OP3",
+      "subtype": "G2",
+      "target": "Generate All industries overall summary",
+      "semantic_contract": {
+        "precondition": "Reconstructed sector totals",
+        "semantic_effect": "Generate All industries overall summary",
+        "invariant": "Sum only immediate sectors and propagate nonnumeric measures",
+        "postcondition": "One overall root record"
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "ratios",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Derive five ratios",
+      "semantic_contract": {
+        "precondition": "Measures aligned within each industry record",
+        "semantic_effect": "Derive five ratios",
+        "invariant": "Keep undefined denominators blank and retain full precision",
+        "postcondition": "Five additional attributes per industry"
+      }
+    },
+    {
+      "id": "headers",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Encode column groups and row hierarchy",
+      "semantic_contract": {
+        "precondition": "Metric units and full industry paths",
+        "semantic_effect": "Encode column groups and row hierarchy",
+        "invariant": "Maintain unique path and source sibling order",
+        "postcondition": "Merged semantic headers and indented industry rows"
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "parents",
+      "root_summary"
+    ],
+    [
+      "parents",
+      "ratios"
+    ],
+    [
+      "root_summary",
+      "ratios"
+    ]
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "input_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 502,
+    "used_columns": 6,
+    "total_data_rows": 495,
+    "merged_region_count": 5
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "used_rows": 68,
+    "used_columns": 17,
+    "total_data_rows": 58,
+    "merged_region_count": 12
+  },
+  "difficulty": "L4",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "evaluation": {
+    "mode": "block_relative",
+    "primary_metric": "Hard Task Success"
+  },
+  "integration": {
+    "archive": "mousa2024_benchmark_AB_revised.zip",
+    "archive_case_path": "mousa_revised_ab/case_mousa2024_report_generation",
+    "package_workbook_sha256": {
+      "input.xlsx": "d4fd2695c058ab04b14148807c921100878e70f3bc1b06632c20607857817815",
+      "gold_output.xlsx": "99676b32fc93e73d8eae29d80b5a0093e4ae885f6ab9052c79420b7cabfea9bf"
+    }
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independently reconcile workbook values and diagnostic records where provided directly from input."
+  },
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "parents",
+        "to": "root_summary",
+        "reason": "The overall total aggregates the already reconstructed sectors."
+      },
+      {
+        "from": "parents",
+        "to": "ratios",
+        "reason": "Reconstructed group and sector values supply the operands for their ratios."
+      },
+      {
+        "from": "root_summary",
+        "to": "ratios",
+        "reason": "Ratios on All industries use its reconstructed overall values."
+      }
+    ],
+    "ordering_constraints": [
+      "Report arrangement and merge placement are independent of the choice of calculation sequence."
+    ],
+    "checkpoint_review": {
+      "status": "available",
+      "checkpoints": [
+        {
+          "after_node": "parents",
+          "semantic_result": "Wide leaf records and reconstructed parents before adding ratios.",
+          "verification_contract": "Recalculate source values and compare every checkpoint record.",
+          "reference_xlsx": "diagnostics/intermediate_reconstructed.xlsx",
+          "verified": true
+        }
+      ],
+      "rationale": "Intermediate data is independently reconciled."
+    },
+    "diagnostic_review": {
+      "suitable": true,
+      "status": "planned",
+      "rationale": "Checkpoint is available for a future diagnostic run."
+    },
+    "human_review_status": "pending_user_audit"
+  }
+}

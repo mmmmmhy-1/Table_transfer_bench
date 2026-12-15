@@ -29,7 +29,7 @@ The evaluator checks exact values, row order, grouping and merges, with limited 
 - **Guided diagnostic:** use `instruction_guided.txt` *instead of*, never together with, the Discovery prompt; report results separately. Do not add guided examples to the main leaderboard.
 - **Gold / Evaluator:** reference layout is illustrative where the main prompt does not prescribe a location; this case's evaluator checks specified business semantics, values and required merges, including supported uncached numeric formulas.
 
-See [agentic prompt authoring](../../../docs/instruction_authoring_v2.2_zh.md). These public examples must not be counted in a held-out test set.
+See [agentic prompt authoring](../../../docs/benchmark_standard_v2.2_zh.md#prompts). These public examples must not be counted in a held-out test set.
 
 
 ## Local standards review — 2026-11-19
