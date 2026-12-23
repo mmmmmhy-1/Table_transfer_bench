@@ -1,0 +1,14 @@
+On HU fixes the storm identifiers and UTC information are at the left. The wind-radius headers occupy F1:Q3. Records start in row 4.
+
+Which Atlantic and eastern Pacific hurricane fixes had the broadest wind reach across all four quadrants? Compare the 2022–2024 seasons in this HURDAT2 hurricane-only extract. Each ATCF ID consists of a two-letter basin, a two-digit storm number and a four-digit season. Names and numbers alone are not identifiers. Carry storm labels across their merged rows.
+
+For every season and basin, report one winning fix at each wind threshold. A fix scores the smallest of its NE, SE, SW and NW maximum radii at that threshold, in nautical miles. Zero is a real radius. Maximize this minimum across fixes. Break ties by earliest UTC date and time, then smallest storm number. Keep all four values from the same fix. This comparison of reported extents does not imply continuous wind coverage.
+
+Use the sheet name Quadrant reach. Order by ascending Season, then Basin (AL before EP), then Threshold (kt) in increasing order. These three labels head the first columns, each spanning all header rows. Merge each season down its rows and each basin within its season. Use numeric seasons and thresholds. Follow with these header paths in order:
+Winning fix → Storm → No., Name
+Winning fix → UTC → YYYYMMDD, HHMM
+Radii (nmi) → By quadrant → NE, SE, SW, NW
+Radii (nmi) → Minimum
+Keep No. as two-character text and both UTC fields as zero-padded source text.
+
+Save submission.xlsx as one visible worksheet containing one continuous table starting anywhere. Use the exact labels shown and three header rows. Merge each parent horizontally over its children and extend shorter headings vertically through the remaining levels. Merge repeated row labels only across their contiguous group. Do not merge singletons. Keep all report rows and columns visible. No extra content. Use numbers for quantities, or equivalent same-sheet arithmetic referencing numeric report data with +, -, *, / and parentheses. Keep full precision. Plain formatting is sufficient.

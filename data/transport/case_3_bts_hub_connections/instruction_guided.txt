@@ -1,0 +1,16 @@
+Inbound and Outbound both have headers in rows 1–3, with flight identifiers in A:B and departure and arrival blocks in C:F and G:J.
+
+For the supplied 15 February 2024 flights from Boston to western US destinations via one hub, how many scheduled transfer options retained enough time after delays? This is a timing study across all reporting carriers, independent of ticketing or minimum-connection policies.
+
+Count each distinct inbound and outbound flight pair meeting at the same airport. Include every hub and outbound destination combination present in the outbound schedule, even with zero planned pairs. Planned means a scheduled gap of 60 through 120 minutes inclusive between inbound arrival and outbound departure at the hub. Read scheduled HHMM as local clock times on the same service day, with no next-day wrap. Retained pairs have at least 45 minutes between actual arrival and departure. Each actual time is its scheduled time plus its own signed delay in minutes. Lost is planned minus retained. Ignore pairs outside the scheduled window even if delays bring them inside.
+
+Among retained pairs show the shortest planned gap and its actual gap. Break ties by inbound carrier, inbound flight number, outbound carrier, outbound flight number in ascending order, comparing numbers numerically. Preserve both carrier codes and flight numbers as text. Show the selected pair’s scheduled arrival and departure at the hub as zero-padded HH:MM text. Leave all eight connection fields truly empty if none survived. Counts include numeric zero.
+
+Name the sheet Transfer windows. Sort ascending by Hub code, State (the two-letter suffix of the destination city and state) and Destination airport code. Use Hub, State, Destination, City as the first four headings. Preserve the entire destination city name before the final comma. Span all header rows with each heading. Merge each hub vertically and each state within its hub. Follow with these header paths in order:
+Pair counts → Planned, Retained, Lost
+Shortest retained connection → Inbound → Carrier, Number
+Shortest retained connection → Outbound → Carrier, Number
+Shortest retained connection → Gap (min) → Planned, Actual
+Shortest retained connection → Scheduled at hub → Arrive, Depart
+
+Save submission.xlsx as one visible worksheet containing one continuous table starting anywhere. Use the exact labels shown and three header rows. Merge each parent horizontally over its children and extend shorter headings vertically through the remaining levels. Merge repeated row labels only across their contiguous group. Do not merge singletons. Keep all report rows and columns visible. No extra content. Use numbers for quantities, or equivalent same-sheet arithmetic referencing numeric report data with +, -, *, / and parentheses. Keep full precision. Plain formatting is sufficient.

@@ -1,0 +1,12 @@
+Audit how often earthquake location descriptions include a measured offset, and identify the shortest reported offset each month. Use the supplied USGS catalogue for January–December 2023 (UTC). Only include these exact final place suffixes in order: Indonesia, Japan, Japan region, Philippines. A suffix is the trimmed text after the last comma. Ignore descriptions without a comma. Never combine Japan with Japan region.
+
+For each suffix include all twelve months in order, even with no events. Count every event ID once. A description has an offset only when the part before the suffix starts with an integer distance, km, an uppercase compass bearing and the word of, followed by a reference place. Keep the entire remaining place name. Count other matching descriptions as offset absent. Among events with offsets choose the smallest distance, then earliest UTC timestamp, then lexicographically first ID. Copy the winning event's magnitude. Use numeric zeros for empty counts. Leave all winner fields genuinely empty when no measured offset exists.
+
+Name the sheet Place coverage. Start with Place suffix, Quarter and Month spanning all header rows. Merge each suffix down its rows and each Q1–Q4 label down its months within that suffix. Use integer month numbers. Follow with these header paths in order:
+Event counts → Total
+Event counts → Offset → Present, Absent
+Smallest reported offset → Event ID
+Smallest reported offset → Location → Reference place, Bearing, km
+Smallest reported offset → Magnitude
+
+Save submission.xlsx as one visible worksheet containing one continuous table starting anywhere. Use the exact labels shown and three header rows. Merge each parent horizontally over its children and extend shorter headings vertically through the remaining levels. Merge repeated row labels only across their contiguous group. Do not merge singletons. Keep all report rows and columns visible. No extra content. Use numbers for quantities, or equivalent same-sheet arithmetic referencing numeric report data with +, -, *, / and parentheses. Keep full precision. Plain formatting is sufficient.

@@ -1267,6 +1267,74 @@
       "path": "data/environment/case_7_noaa_airport_wind_2023",
       "source_dataset": "NOAA NCEI Global Hourly – Integrated Surface Database",
       "source_table_id": "US airports FM-15 WND, January 2023, UTC 00/06/12/18"
+    },
+    {
+      "case_id": "TTB_V2_2_NHC_HURRICANE_FOOTPRINTS_008",
+      "case_number": 8,
+      "case_slug": "case_8_nhc_quadrant_reach",
+      "domain": "environment",
+      "source_family_id": "NHC_HURDAT2",
+      "operations": [
+        "OP4",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/environment/case_8_nhc_quadrant_reach",
+      "source_dataset": "NOAA National Hurricane Center HURDAT2",
+      "source_table_id": "Atlantic and Northeast Pacific September 2026 files, 2022–24 AL and EP HU fixes"
+    },
+    {
+      "case_id": "TTB_V2_2_USGS_EARTHQUAKE_PLACES_005",
+      "case_number": 5,
+      "case_slug": "case_5_usgs_monthly_places",
+      "domain": "science",
+      "source_family_id": "USGS_ComCat",
+      "operations": [
+        "OP4",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/science/case_5_usgs_monthly_places",
+      "source_dataset": "USGS Earthquake Catalog",
+      "source_table_id": "2023 worldwide earthquakes M5.5 and above, ascending UTC time"
+    },
+    {
+      "case_id": "TTB_V2_2_BTS_HUB_CONNECTIONS_003",
+      "case_number": 3,
+      "case_slug": "case_3_bts_hub_connections",
+      "domain": "transport",
+      "source_family_id": "BTS_Reporting_Carrier_On_Time",
+      "operations": [
+        "OP4",
+        "OP6",
+        "OP2",
+        "OP3",
+        "OP7"
+      ],
+      "structure_tags": [
+        "S1",
+        "S3"
+      ],
+      "split": "example",
+      "release_role": "review",
+      "path": "data/transport/case_3_bts_hub_connections",
+      "source_dataset": "US DOT BTS Reporting Carrier On-Time Performance",
+      "source_table_id": "February 2024, 15 February Boston transfers"
     }
   ]
 }

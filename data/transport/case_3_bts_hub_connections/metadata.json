@@ -1,0 +1,378 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_BTS_HUB_CONNECTIONS_003",
+  "case_slug": "case_3_bts_hub_connections",
+  "case_number": 3,
+  "title": "Transfer windows",
+  "domain": "transport",
+  "case_relative_path": "data/transport/case_3_bts_hub_connections",
+  "source_family_id": "BTS_Reporting_Carrier_On_Time",
+  "source_id": "BTS_Reporting_Carrier_On_Time_2024",
+  "source": {
+    "source_dataset": "US DOT BTS Reporting Carrier On-Time Performance",
+    "source_table_id": "February 2024, 15 February Boston transfers",
+    "source_url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+    "source_filename": "On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+    "license": "US factual extract. Independently selected flight facts from public BTS information in a new table design. No standalone license asserted for the source archive.",
+    "license_url": "https://www.law.cornell.edu/uscode/text/44/3506",
+    "captures": [
+      {
+        "url": "https://transtats.bts.gov/PREZIP/On_Time_Reporting_Carrier_On_Time_Performance_1987_present_2024_2.zip",
+        "sha256": "8463683d100504a97847497d2f2281008fd9add9639bf7436a9747032df15f9a"
+      }
+    ],
+    "modifications": [
+      "Select 2024-02-15 BOS arrivals at ATL DEN DFW ORD and departures from these hubs to LAX SAN SFO SJC PDX SEA. Retain reporting carrier, flight number, airport and city labels, scheduled local times and signed delays. All selected flights operated without diversion."
+    ],
+    "source_instance": "February 2024, 15 February Boston transfers",
+    "reuse_scope": "Only the selected 277 flight records, in benchmark-authored tables, and independently derived outputs. Excludes the source archive, its original compilation layout and documentation.",
+    "reuse_basis_urls": [
+      "https://www.law.cornell.edu/uscode/text/44/3502",
+      "https://www.law.cornell.edu/uscode/text/44/3506",
+      "https://www.transportation.gov/sites/dot.gov/files/2023-04/Policy%20-%20Data%20Management%20-%201351.34.pdf",
+      "https://www.copyright.gov/help/faq/faq-protect.html",
+      "https://www.law.cornell.edu/supremecourt/text/499/340"
+    ]
+  },
+  "operations": [
+    "OP4",
+    "OP6",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "primary_operation": "OP6",
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "operation_nodes": [
+    {
+      "id": "city",
+      "operation": "OP4",
+      "subtype": "F1",
+      "target": "Separate destination name and state at the last comma.",
+      "semantic_contract": {
+        "precondition": "A combined destination label is supplied.",
+        "semantic_effect": "Separate destination name and state at the last comma.",
+        "invariant": "Retain the city verbatim.",
+        "postcondition": "Two fields for state and city."
+      }
+    },
+    {
+      "id": "pairs",
+      "operation": "OP6",
+      "subtype": "J3",
+      "target": "Match every inbound with every outbound at a common hub.",
+      "semantic_contract": {
+        "precondition": "Both schedules have repeated hub values.",
+        "semantic_effect": "Match every inbound with every outbound at a common hub.",
+        "invariant": "Preserve every distinct flight pair exactly once.",
+        "postcondition": "All hub-matched pairs before time filtering."
+      },
+      "table_contract": {
+        "kind": "join",
+        "input_tables": [
+          "Inbound",
+          "Outbound"
+        ],
+        "output_tables": [
+          "paired_legs"
+        ],
+        "keys": [
+          {
+            "left": "Arrival airport",
+            "right": "Departure airport"
+          }
+        ],
+        "join_type": "inner",
+        "cardinality": "many_to_many",
+        "unmatched_policy": "No partner for unmatched hubs. Every outbound hub here has inbound flights.",
+        "duplicate_policy": "Keep every pair of distinct source rows. Expected pre-window counts: ATL 444, DEN 688, DFW 549, ORD 768.",
+        "null_policy": "No blank keys. Missing winners are not flights.",
+        "order_policy": "Join order is immaterial. Sort final groups by hub, state and destination."
+      }
+    },
+    {
+      "id": "gap",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute planned and delay-adjusted gap in minutes.",
+      "semantic_contract": {
+        "precondition": "Both legs are identified.",
+        "semantic_effect": "Compute planned and delay-adjusted gap in minutes.",
+        "invariant": "Subtract arrival delay and add departure delay.",
+        "postcondition": "Two intervals per matched pair."
+      }
+    },
+    {
+      "id": "summarize",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Count planned and retained connections and pick the shortest retained option.",
+      "semantic_contract": {
+        "precondition": "Intervals are known for the full route universe.",
+        "semantic_effect": "Count planned and retained connections and pick the shortest retained option.",
+        "invariant": "Retain zero-count destinations.",
+        "postcondition": "One row per hub and destination."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "layout",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild the specified merged hierarchy.",
+      "semantic_contract": {
+        "precondition": "Ordered groups and field roles are available.",
+        "semantic_effect": "Rebuild the specified merged hierarchy.",
+        "invariant": "Children stay under their own parents.",
+        "postcondition": "One three-row header with nested row groups."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "pairs",
+      "gap"
+    ],
+    [
+      "gap",
+      "summarize"
+    ],
+    [
+      "city",
+      "layout"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_notes": "Provisional multi-operation label under section 3. Agent performance unmeasured.",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "candidate_pending_human_review",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "sheets": [
+      {
+        "sheet_name": "Inbound",
+        "used_rows": 48,
+        "used_columns": 10,
+        "header_rows": 3,
+        "total_data_rows": 45,
+        "merged_region_count": 9,
+        "row_header_depth": 1,
+        "column_header_depth": 3,
+        "formula_cells": 0
+      },
+      {
+        "sheet_name": "Outbound",
+        "used_rows": 235,
+        "used_columns": 10,
+        "header_rows": 3,
+        "total_data_rows": 232,
+        "merged_region_count": 9,
+        "row_header_depth": 1,
+        "column_header_depth": 3,
+        "formula_cells": 0
+      }
+    ],
+    "total_data_rows": 277,
+    "num_sheets": 2
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Transfer windows",
+    "used_rows": 27,
+    "used_columns": 15,
+    "header_rows": 3,
+    "total_data_rows": 24,
+    "merged_region_count": 21,
+    "row_header_depth": 3,
+    "column_header_depth": 3,
+    "formula_cells": 0
+  },
+  "header_merges_input": [
+    "Inbound!A1:B1",
+    "Inbound!A2:A3",
+    "Inbound!B2:B3",
+    "Inbound!C1:F1",
+    "Inbound!C2:D2",
+    "Inbound!E2:F2",
+    "Inbound!G1:J1",
+    "Inbound!G2:H2",
+    "Inbound!I2:J2",
+    "Outbound!A1:B1",
+    "Outbound!A2:A3",
+    "Outbound!B2:B3",
+    "Outbound!C1:F1",
+    "Outbound!C2:D2",
+    "Outbound!E2:F2",
+    "Outbound!G1:J1",
+    "Outbound!G2:H2",
+    "Outbound!I2:J2"
+  ],
+  "header_merges_gold": [
+    "A1:A3",
+    "B1:B3",
+    "C1:C3",
+    "D1:D3",
+    "E1:G1",
+    "E2:E3",
+    "F2:F3",
+    "G2:G3",
+    "H1:O1",
+    "H2:I2",
+    "J2:K2",
+    "L2:M2",
+    "N2:O2"
+  ],
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "pairs",
+        "to": "gap",
+        "reason": "Both legs supply the hub times and their own delays."
+      },
+      {
+        "from": "gap",
+        "to": "summarize",
+        "reason": "Both intervals determine retained options and the chosen itinerary."
+      },
+      {
+        "from": "city",
+        "to": "layout",
+        "reason": "State boundaries define the second row-group level."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "planned",
+      "checkpoints": [],
+      "reason": "Standalone diagnostic checkpoints not packaged."
+    },
+    "diagnostic_review": {
+      "status": "planned",
+      "suitable": true
+    },
+    "human_review_status": "pending",
+    "agent_trial_status": "not_run"
+  },
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "sheet_name": "Transfer windows",
+      "headers": [
+        [
+          "Hub",
+          "State",
+          "Destination",
+          "City",
+          "Pair counts",
+          null,
+          null,
+          "Shortest retained connection",
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          "Planned",
+          "Retained",
+          "Lost",
+          "Inbound",
+          null,
+          "Outbound",
+          null,
+          "Gap (min)",
+          null,
+          "Scheduled at hub",
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          "Carrier",
+          "Number",
+          "Carrier",
+          "Number",
+          "Planned",
+          "Actual",
+          "Arrive",
+          "Depart"
+        ]
+      ],
+      "header_merges": [
+        "A1:A3",
+        "B1:B3",
+        "C1:C3",
+        "D1:D3",
+        "E1:G1",
+        "E2:E3",
+        "F2:F3",
+        "G2:G3",
+        "H1:O1",
+        "H2:I2",
+        "J2:K2",
+        "L2:M2",
+        "N2:O2"
+      ],
+      "grain": "hub, destination airport",
+      "data_rows": 24,
+      "columns": 15,
+      "body_merges": [
+        "A10:A15",
+        "A16:A21",
+        "A22:A27",
+        "A4:A9",
+        "B10:B13",
+        "B16:B19",
+        "B22:B25",
+        "B4:B7"
+      ]
+    }
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "entrypoint": "evaluate.py:evaluate",
+    "absolute_tolerance": 1e-08,
+    "real_agent_trial": false
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independent input recomputation, merge spans and scorer checks."
+  },
+  "integration": {
+    "reference_commit": "c854f2e3d029cc7c7e2a6a2681a14ab1f4c7c108",
+    "sha256": {
+      "input.xlsx": "ecc4e55e21e5697c9c1adac57321aa8aee21c2787dc42f5f11ab4d60f667b1e1",
+      "gold_output.xlsx": "9e75aea6e23b90852ca251b401d7003d369d4d4e3aa2d040ae17b5a0dc002198"
+    }
+  },
+  "composition_notes": "HH:MM is a display contract for two selected times. Both input columns already share the same clock notation. This display change is not counted as a separate normalization operation.",
+  "case_revision": "V1.1"
+}

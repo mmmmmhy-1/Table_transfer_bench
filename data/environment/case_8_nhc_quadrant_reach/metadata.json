@@ -1,0 +1,292 @@
+{
+  "benchmark": "Table Transformation Benchmark",
+  "benchmark_version": "2.2",
+  "case_id": "TTB_V2_2_NHC_HURRICANE_FOOTPRINTS_008",
+  "case_slug": "case_8_nhc_quadrant_reach",
+  "case_number": 8,
+  "title": "Quadrant reach",
+  "domain": "environment",
+  "case_relative_path": "data/environment/case_8_nhc_quadrant_reach",
+  "source_family_id": "NHC_HURDAT2",
+  "source_id": "NHC_HURDAT2_2022",
+  "source": {
+    "source_dataset": "NOAA National Hurricane Center HURDAT2",
+    "source_table_id": "Atlantic and Northeast Pacific September 2026 files, 2022–24 AL and EP HU fixes",
+    "source_url": "https://www.nhc.noaa.gov/data/",
+    "source_filename": "hurdat2-1851-2025-092326.txt, hurdat2-nepac-1949-2025-092926.txt",
+    "license": "NOAA public domain data, retain attribution.",
+    "license_url": "https://www.weather.gov/disclaimer/",
+    "captures": [
+      {
+        "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-1851-2025-092326.txt",
+        "sha256": "75202780ce56c8458f16fbef5fb8a026b99b00878dbb95c458211b3e6ef125b4"
+      },
+      {
+        "url": "https://www.nhc.noaa.gov/data/hurdat/hurdat2-nepac-1949-2025-092926.txt",
+        "sha256": "caece626f7038db64a803a73f5985b563693f0130f3ff16b4b0a0a93c7aa0507"
+      }
+    ],
+    "modifications": [
+      "Select every HU fix including off-cycle observations for AL and EP seasons 2022–24. Preserve IDs, names, dates, times, peak wind and 12 quadrant radii. Merge storm labels over fixes."
+    ],
+    "source_instance": "Atlantic and Northeast Pacific September 2026 files, 2022–24 AL and EP HU fixes"
+  },
+  "operations": [
+    "OP4",
+    "OP2",
+    "OP3",
+    "OP7"
+  ],
+  "primary_operation": "OP4",
+  "operation_taxonomy_revision": "2.2-op6-v2",
+  "operation_nodes": [
+    {
+      "id": "id",
+      "operation": "OP4",
+      "subtype": "F2",
+      "target": "Decode the fixed-width ATCF key.",
+      "semantic_contract": {
+        "precondition": "Each fix inherits its storm ID.",
+        "semantic_effect": "Decode the fixed-width ATCF key.",
+        "invariant": "Retain the two-character serial, including leading zero.",
+        "postcondition": "Basin, number and season are distinct."
+      }
+    },
+    {
+      "id": "floor",
+      "operation": "OP2",
+      "subtype": "D1",
+      "target": "Compute the minimum of the four radii for each threshold.",
+      "semantic_contract": {
+        "precondition": "Four quadrant extents are aligned within one fix and threshold.",
+        "semantic_effect": "Compute the minimum of the four radii for each threshold.",
+        "invariant": "Keep zero and never mix thresholds.",
+        "postcondition": "One comparable minimum per fix and threshold."
+      }
+    },
+    {
+      "id": "winner",
+      "operation": "OP3",
+      "subtype": "G1",
+      "target": "Select the greatest minimum by season, basin and threshold.",
+      "semantic_contract": {
+        "precondition": "IDs and per-fix minima are available.",
+        "semantic_effect": "Select the greatest minimum by season, basin and threshold.",
+        "invariant": "Earliest fix wins ties, then lowest storm number.",
+        "postcondition": "One record with all four original radii per group."
+      },
+      "record_placement": "inline_rows"
+    },
+    {
+      "id": "layout",
+      "operation": "OP7",
+      "subtype": "T3",
+      "target": "Rebuild the specified merged hierarchy.",
+      "semantic_contract": {
+        "precondition": "Ordered groups and field roles are available.",
+        "semantic_effect": "Rebuild the specified merged hierarchy.",
+        "invariant": "Children stay under their own parents.",
+        "postcondition": "One three-row header with nested row groups."
+      }
+    }
+  ],
+  "dependency_edges": [
+    [
+      "id",
+      "winner"
+    ],
+    [
+      "floor",
+      "winner"
+    ]
+  ],
+  "structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "output_structure_tags": [
+    "S1",
+    "S2",
+    "S3"
+  ],
+  "difficulty": "L4",
+  "difficulty_notes": "Provisional multi-operation label under section 3. Agent performance unmeasured.",
+  "split": "example",
+  "release_role": "review",
+  "dataset_status": "candidate_pending_human_review",
+  "prompt_mode": "discovery",
+  "prompt_tracks": {
+    "discovery": "instruction.txt",
+    "guided": "instruction_guided.txt"
+  },
+  "input_table_stats": {
+    "sheet_name": "HU fixes",
+    "used_rows": 722,
+    "used_columns": 17,
+    "header_rows": 3,
+    "total_data_rows": 719,
+    "merged_region_count": 115,
+    "row_header_depth": 2,
+    "column_header_depth": 3,
+    "formula_cells": 0,
+    "num_sheets": 1
+  },
+  "gold_table_stats": {
+    "num_sheets": 1,
+    "sheet_name": "Quadrant reach",
+    "used_rows": 21,
+    "used_columns": 12,
+    "header_rows": 3,
+    "total_data_rows": 18,
+    "merged_region_count": 18,
+    "row_header_depth": 3,
+    "column_header_depth": 3,
+    "formula_cells": 0
+  },
+  "header_merges_input": [
+    "HU fixes!A1:B1",
+    "HU fixes!A2:A3",
+    "HU fixes!B2:B3",
+    "HU fixes!C1:D1",
+    "HU fixes!C2:C3",
+    "HU fixes!D2:D3",
+    "HU fixes!E1:E3",
+    "HU fixes!F1:Q1",
+    "HU fixes!F2:I2",
+    "HU fixes!J2:M2",
+    "HU fixes!N2:Q2"
+  ],
+  "header_merges_gold": [
+    "A1:A3",
+    "B1:B3",
+    "C1:C3",
+    "D1:G1",
+    "D2:E2",
+    "F2:G2",
+    "H1:L1",
+    "H2:K2",
+    "L2:L3"
+  ],
+  "composition_review": {
+    "dependency_type": "mixed",
+    "dependency_rationales": [
+      {
+        "from": "id",
+        "to": "winner",
+        "reason": "Basin and season identify competing fixes; serial breaks ties."
+      },
+      {
+        "from": "floor",
+        "to": "winner",
+        "reason": "Maximizing a single quadrant selects a different fix."
+      }
+    ],
+    "checkpoint_review": {
+      "status": "planned",
+      "checkpoints": [],
+      "reason": "Standalone diagnostic checkpoints not packaged."
+    },
+    "diagnostic_review": {
+      "status": "planned",
+      "suitable": true
+    },
+    "human_review_status": "pending",
+    "agent_trial_status": "not_run"
+  },
+  "rules": {
+    "output_contract": {
+      "layout_policy": "block_relative",
+      "sheet_name": "Quadrant reach",
+      "headers": [
+        [
+          "Season",
+          "Basin",
+          "Threshold (kt)",
+          "Winning fix",
+          null,
+          null,
+          null,
+          "Radii (nmi)",
+          null,
+          null,
+          null,
+          null
+        ],
+        [
+          null,
+          null,
+          null,
+          "Storm",
+          null,
+          "UTC",
+          null,
+          "By quadrant",
+          null,
+          null,
+          null,
+          "Minimum"
+        ],
+        [
+          null,
+          null,
+          null,
+          "No.",
+          "Name",
+          "YYYYMMDD",
+          "HHMM",
+          "NE",
+          "SE",
+          "SW",
+          "NW",
+          null
+        ]
+      ],
+      "header_merges": [
+        "A1:A3",
+        "B1:B3",
+        "C1:C3",
+        "D1:G1",
+        "D2:E2",
+        "F2:G2",
+        "H1:L1",
+        "H2:K2",
+        "L2:L3"
+      ],
+      "grain": "season, basin, threshold",
+      "data_rows": 18,
+      "columns": 12,
+      "body_merges": [
+        "A10:A15",
+        "A16:A21",
+        "A4:A9",
+        "B10:B12",
+        "B13:B15",
+        "B16:B18",
+        "B19:B21",
+        "B4:B6",
+        "B7:B9"
+      ]
+    }
+  },
+  "evaluation": {
+    "primary_metric": "Hard Task Success",
+    "entrypoint": "evaluate.py:evaluate",
+    "absolute_tolerance": 1e-08,
+    "real_agent_trial": false
+  },
+  "gold_verification": {
+    "method": "case_verifier",
+    "script": "verify_reference.py",
+    "scope": "Independent input recomputation, merge spans and scorer checks."
+  },
+  "integration": {
+    "reference_commit": "c854f2e3d029cc7c7e2a6a2681a14ab1f4c7c108",
+    "sha256": {
+      "input.xlsx": "b7a6d19224cbdf5aac27fb918ce22562099e69b8853d8c88c3258b4554b0329c",
+      "gold_output.xlsx": "155fc64737144e5ce042f9f7b0580a896afc4a528a5ab3ce722256a16f91cdcb"
+    }
+  },
+  "composition_notes": "G1 summarizes each season, basin and threshold by the maximum of the per-fix minima. Its witness fields all come from one winning fix. The witness selection is part of this grouped statistic.",
+  "case_revision": "V1.1"
+}
